@@ -13,68 +13,48 @@ Bài thực hành 2 — Nhóm 1, môn Các hệ cơ sở tri thức (CS217.R11).
 
 ## Mô hình và các tệp
 
-Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts định nghĩa loại đối tượng, Attributes quy định thuộc tính, Relations định nghĩa liên kết; Facts lưu đối tượng và liên kết cụ thể, Rules suy ra kết luận từ Facts.
+Mô hình **Concepts–Attributes–Relations–Facts–Rules**. Repo đang ở giai đoạn **dựng lại CSTT theo `data/pipeline.md`**: Food lấy từ bảng thành phần thực phẩm Việt Nam SMILING (SOT02, 164 mã, 16 chỉ số), món ăn từ công thức monngonmoingay.com (SOT01), 30 hồ sơ mới do model con sinh. Trạng thái từng phase, quyết định và số liệu: [CHECKPOINT.md](CHECKPOINT.md); kết quả cuối: [FINAL_REPORT.md](FINAL_REPORT.md).
 
 | Tệp | Nội dung |
 |---|---|
-| [kb/concepts.json](kb/concepts.json) | 10 Concepts, mỗi Concept có 3–6 thuộc tính, kiểu và ràng buộc |
-| [kb/relations.json](kb/relations.json) | 12 Relations: cú pháp, miền, miền giá trị, bội số, ràng buộc |
-| [kb/facts.json](kb/facts.json) | `entities`, 572 `edges` khẳng định, 11 `negative_edges` phủ định và danh mục 15 `sources` |
-| [kb/rules.json](kb/rules.json) | 15 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên và thứ tự xử lý |
-| [docs/concepts.md](docs/concepts.md) | Bảng Concepts, Attributes và cách đọc Facts |
-| [docs/relations.md](docs/relations.md) | Bảng Relations, ràng buộc và sơ đồ tổng thể |
-| [docs/rules.md](docs/rules.md) | Bảng Rules và cách giải thích kết luận |
-| [docs/model.md](docs/model.md) | Bước 3: mô tả hình thức của mô hình, ánh xạ Concepts/Relations, phân loại luật, sơ đồ, ví dụ |
-| [docs/kb_organization.md](docs/kb_organization.md) | Bước 4: tổ chức CSTT trên máy, định dạng tệp, cú pháp `exec`, cách mở rộng và chạy |
-| [src/](src) | `kb_loader.py` nạp CSTT, `validate_kb.py` kiểm tra, `engine.py` suy diễn tiến, `explain.py` giải thích, `demo_queries.py` CLI, `package_kb.py` đóng gói |
-| [tests/test_cases.md](tests/test_cases.md) | 14 ca kiểm thử: đầu vào, kỳ vọng, kết quả thực tế do chương trình ghi |
-| [tests/](tests) | 65 unit test (`test_cases_md.py`, `test_validate.py`, `test_engine.py`) |
-
-Dữ liệu gồm **30 thực phẩm, 6 nhóm, 6 chất dinh dưỡng, 5 tác nhân dị ứng, 12 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 180 bản ghi hàm lượng: 179 giá trị đã biết và 1 giá trị `null`.
-
-Để dùng các tệp sẵn có, dữ liệu tương ứng `foods.json` và `dishes.json` trong phân công được lưu chung tại `facts.entities.food` và `facts.entities.dish`.
+| [schema/](schema) | Schema mới: 12 Concepts, 17 Relations (REL01–REL17), 21 luật (R01–R20, R12R), 21 nguồn, danh mục (nhóm, dị nguyên, diet, 12 meal role, 6 meal template) |
+| `build/kb/` (không commit) | Bốn JSON của bản dựng mới do `scripts/build_kb.py` ghép; báo cáo `build/build_report.json` (PASS/BLOCKED) |
+| [kb/](kb) | CSTT **cũ** (TH2, USDA, 7 hồ sơ). Chỉ được thay bằng `build/kb` khi bản dựng PASS; không tương thích schema/engine mới |
+| [curation/](curation) | Đầu vào đã duyệt: hướng dẫn phân loại, đề xuất của model con, `ingredient_aliases.json` (2.053 tên), quyết định duyệt |
+| [scripts/](scripts) | Pipeline: crawl, parse, SOT02, `build_dishes`, `merge_aliases`, `generate_meals_menus`, `generate_users`, `build_kb`, `gen_docs` |
+| [src/](src) | `kb_loader.py`, `validate_kb.py`, `engine.py` (suy diễn tiến, bối cảnh ăn, EER, R16–R20), `nutrition_needs.py`, `meal_templates.py`, `explain.py`, `demo_queries.py`, `package_kb.py` |
+| [docs/](docs) | [pipeline.md](docs/pipeline.md) (quy trình, quyết định), bảng sinh tự động [concepts](docs/concepts.md), [relations](docs/relations.md), [rules](docs/rules.md), [sources](docs/sources.md); [model.md](docs/model.md), [kb_organization.md](docs/kb_organization.md) |
+| [tests/](tests) | [test_cases.md](tests/test_cases.md) TC01–TC24 (mỗi ca một hàm chạy, chạy trên fixture SOT02), unit test engine/validator/parser, tích hợp `build/kb` |
 
 ## Quy ước sử dụng
 
-- ID tiếng Anh `snake_case`; luật dùng mã `R01`–`R15`. Liên kết dùng `subject_id` và `object_id`.
-- Dinh dưỡng theo 100 g phần ăn được, đúng `food_state`; đơn vị lấy từ Nutrient. Nguồn và ID bản ghi gốc được giữ để tra cứu.
-- Thiếu dữ liệu là `unknown`/`null`. Dị ứng, cần tránh và chế độ ăn được xét trước mục tiêu/sở thích.
-- Một nhóm chính/Food, một chế độ chính/User và ba bữa/Menu một ngày là lựa chọn thiết kế của nhóm.
-- Hồ sơ là giả lập; phạm vi dị ứng gồm 5 tác nhân trong bài. `eligible_in_model` nghĩa là đạt các điều kiện đã mô hình hóa.
+- ID: `food_<mã SOT02>`, `nc_<mã>_<tagname>`, `dish_<slug URL>`, `meal_<thời điểm>_<nnn>`, `menu_<diet>_<nn>`, `user_001`–`user_030`; luật `R01`–`R20`.
+- Dinh dưỡng theo 100 g phần ăn được; ô trống SOT02 là `null`, không bao giờ thành 0. `uses_ingredient.amount_g` là gram cả công thức, `dish.servings` là số suất gốc.
+- Dị ứng, cần tránh, chế độ ăn (kể cả gia vị bị bỏ qua khi tính lượng) được xét trước mục tiêu và sở thích. Bối cảnh ăn `{meal_type, available_ingredients, people_count}` chỉ là tham số truy vấn.
+- Hồ sơ là giả lập; `eligible_in_model` nghĩa là đạt các điều kiện đã mô hình hóa.
 
-## Trạng thái triển khai
+## Trạng thái triển khai (bản dựng lại)
 
-JSON là dữ liệu và đặc tả; mỗi luật có thêm trường `exec` để bộ máy suy diễn thực thi, nên thêm luật cùng loại không cần sửa mã.
-
-- [x] Nạp 4 JSON, kiểm tra theo `concepts.attributes` và `relations` — [src/kb_loader.py](src/kb_loader.py), [src/validate_kb.py](src/validate_kb.py) (Karry)
-- [x] Triển khai luật theo `evaluation_plan`: suy diễn tiến, lặp tới điểm cố định, xếp hạng — [src/engine.py](src/engine.py) (Karry)
-- [x] Cơ chế giải thích: mã luật, Facts tiền đề, đường lan truyền — [src/explain.py](src/explain.py) (Karry)
-- [x] Truy vấn và demo với 7 hồ sơ mẫu — [src/demo_queries.py](src/demo_queries.py) (Karry)
-- [x] Kiểm thử: `actual_result` của 14 ca do chương trình ghi (14/14 PASS ngày 2026-10-15); 65 unit test đạt (Karry)
-- [x] Đóng gói ZIP kèm bằng chứng chạy thử — [src/package_kb.py](src/package_kb.py) (Karry)
-- [x] Tài liệu tổ chức CSTT trên máy (bước 4) — [docs/kb_organization.md](docs/kb_organization.md) (Karry)
-- [x] Luật bổ sung R11–R15 (năng lượng theo DGA 2020–2025, giảm cân an toàn, cân bằng nhóm) và 2 hồ sơ `user_an`, `user_tam` — Karry; **cần Chiều và Bình duyệt** vì có thêm dữ liệu vào `rules.json`, `concepts.json`, `facts.json`
-- [x] Tài liệu mô hình biểu diễn (bước 3) — [docs/model.md](docs/model.md); Karry viết hỗ trợ, **cần Võ Hoài Chiều duyệt**
-- [x] Báo cáo PDF 4–6 trang `CS217_TH2_Nhom1_BaoCao.pdf` — tích hợp báo cáo: Nguyễn Thái Bảo
-- [x] PDF phân công công việc `CS217_TH2_Nhom1_PhanCong.pdf` — chưa giao người cụ thể
+- [x] Engine/schema/validator theo đặc tả mới, 24 ca kiểm thử trên fixture — PASS
+- [x] Crawler lịch sự có cache/resume, parser HTML + JSON-LD, chỉ mục SOT02
+- [x] Phân loại thành phần bằng model con + kiểm tra bằng code; `build_dishes.py`, `build/review.jsonl`
+- [ ] **Quota Dish/Meal/Menu: BLOCKED** — SOT02 thiếu nhiều nguyên liệu bắt buộc phổ biến và không có hệ số quy đổi muỗng/quả có nguồn, nên chưa công thức nào đạt đủ điều kiện (chi tiết trong FINAL_REPORT.md)
+- [ ] Thay `kb/` bằng bản dựng mới và đóng gói — chưa làm vì bản dựng chưa PASS
 
 ## Cách chạy
 
 Cần Python 3.10 trở lên; không cần cài thêm thư viện. Chạy tại thư mục gốc của repo:
 
 ```bash
-python src/validate_kb.py                         # kiểm tra CSTT: 0 lỗi -> HỢP LỆ
-python src/demo_queries.py demo                   # kịch bản minh họa đầy đủ
-python src/demo_queries.py users                  # danh sách hồ sơ mẫu
-python src/demo_queries.py lookup food_rice_cooked
-python src/demo_queries.py check user_minh menu_ordinary          # trạng thái + giải thích
-python src/demo_queries.py recommend user_an --level menu         # gợi ý thực đơn có xếp hạng
-python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
-python -m unittest discover -s tests              # 65 test (hoặc: python -m pytest tests)
-python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
-python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
+python -m unittest discover -s tests              # toàn bộ test (fixture, không gọi web/model)
+python tests/update_case_results.py               # chạy TC01–TC24, ghi actual_result vào tests/test_cases.md
+python scripts/build_kb.py                        # ghép build/kb từ các bước đã chạy (xem docs/pipeline.md)
+python src/validate_kb.py --kb build/kb
+python src/demo_queries.py --kb build/kb users
+python src/demo_queries.py --kb build/kb demo
+python src/demo_queries.py --kb build/kb recommend user_001 --level meal --meal-type lunch --people 3 --available food_1004
 ```
 
-Thêm `--json` vào các lệnh của `demo_queries.py` để nhận kết quả dạng JSON. Cách thêm thực phẩm, món, hồ sơ hoặc luật mới xem [docs/kb_organization.md](docs/kb_organization.md).
+Toàn bộ pipeline (crawl → món → bữa/thực đơn → hồ sơ → KB) và cách thêm dữ liệu: [docs/pipeline.md](docs/pipeline.md). Thêm `--json` vào các lệnh `demo_queries.py` để nhận kết quả JSON.
 
 > Kết quả chỉ mang tính tham khảo trong phạm vi tri thức đã mô hình hóa, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.
