@@ -1,60 +1,41 @@
+<!-- Sinh tự động bởi scripts/gen_docs.py từ schema/*.json; sửa JSON rồi chạy lại, không sửa tay. -->
+
 # Rules IF–THEN
 
-[rules.json](../kb/rules.json) chứa 15 đặc tả khai báo (R11–R15 bổ sung cho năng lượng, giảm cân và cân bằng nhóm). `if_all` nghĩa là thỏa tất cả điều kiện; `if_any` nghĩa là thỏa ít nhất một; `then` mô tả kết luận/hành động. Mỗi luật có thêm trường `exec` để [src/engine.py](../src/engine.py) thực thi; cú pháp `exec` xem [kb_organization.md](kb_organization.md).
+Nguồn: [schema/rules.json](../schema/rules.json). `hard` = ràng buộc, `soft` = tiêu chí xếp hạng, `calculation` = tính toán. THEN tóm tắt từ `exec.then` (hành động, giá trị, lý do).
 
-## Bảng Rules
+## Thứ tự xử lý
 
-`hard` = ràng buộc bắt buộc; `soft` = ưu tiên xếp hạng; `calculation` = tính toán. Nguồn tra trong `facts.sources`; mã REL tra [bảng Relations](relations.md).
+- "validate_structure"
+- "hard_constraints + propagation until fixed point"
+- "aggregation"
+- "goal_checks + propagation until fixed point"
+- "eligibility"
+- "reporting"
+- "ranking"
 
-| Mã | Loại / ưu tiên | IF | THEN | Concepts (Obj) | Quan hệ | Nguồn |
-| --- | --- | --- | --- | --- | --- | --- |
-| R01 | hard / 100 | Dị ứng tác nhân a và Food f chứa a. | Loại f: rejected/allergen_match. | user_profile, food, allergen | REL06, REL05 | source_fda, source_design |
-| R02 | hard / 95 | Một thành phần bị rejected hoặc requires_review. | Lan truyền lên Dish → Meal → Menu; rejected ưu tiên hơn requires_review. | food, dish, meal, menu | REL04, REL09, REL10 | source_th2, source_design |
-| R03 | hard / 100 | Theo chế độ d và đã biết Food f không phù hợp d. | Loại f: rejected/diet_mismatch. | user_profile, diet_pattern, food | REL07, REL08 | source_vegetarian, source_vegan, source_design |
-| R04 | hard / 100 | Người dùng khai báo tránh Food f. | Loại f: rejected/explicit_avoid, kể cả khi thích f. | user_profile, food | REL11 | source_th2, source_design |
-| R05 | hard / 90 | Thiếu một trong các thông tin dị ứng, tránh, chế độ, nguyên liệu hoặc hàm lượng cần dùng. | requires_review nếu chưa rejected; ghi thông tin thiếu. | user_profile, food, dish, nutrient_content, diet_pattern | REL07, REL08, REL02, REL03, REL04 | source_th2, source_design |
-| R06 | calculation / 70 | Hàm lượng đã biết, đúng trạng thái/100 g; định lượng và khẩu phần hợp lệ. | Tính dinh dưỡng món/khẩu phần, bữa và thực đơn; đầu vào thiếu giữ null. | food, nutrient, nutrient_content, dish, meal, menu | REL02, REL03, REL04, REL09, REL10 | source_usda_dictionary, source_design |
-| R07 | soft / 20 | Mục tiêu protein; hai ứng viên cùng cấp, đủ điều kiện, cùng cơ sở tính. | Ưu tiên protein cao hơn. | user_profile, food, dish, meal, menu, nutrient, nutrient_content | REL02, REL03, REL04, REL09, REL10 | source_th1, source_design |
-| R08 | soft / 20 | Mục tiêu chất xơ hoặc canxi; hai ứng viên cùng cấp, đủ điều kiện, cùng cơ sở tính. | Ưu tiên chất tương ứng cao hơn. | user_profile, food, dish, meal, menu, nutrient, nutrient_content | REL02, REL03, REL04, REL09, REL10 | source_th1, source_design |
-| R09 | soft / 10 | Ứng viên đủ điều kiện; không có mục tiêu hoặc đồng hạng mục tiêu. | Tính +1/thích, −1/không thích, 0/chưa khai báo; mỗi Food tính một lần. | user_profile, food, dish, meal, menu | REL12, REL04, REL09, REL10 | source_th2, source_design |
-| R10 | hard / 80 | Cấu trúc hợp lệ, đủ dữ liệu và kiểm tra cứng/lan truyền đã ổn định, không rejected/requires_review. | eligible_in_model; xếp mục tiêu giảm dần, sở thích giảm dần, độ phủ nhóm (R15, chỉ Menu) giảm dần, ID tăng dần. | user_profile, food, dish, meal, menu | REL04, REL09, REL10, REL07, REL08 | source_th2, source_design |
-| R11 | calculation / 65 | Biết tuổi, giới (female/male) và mức vận động của người dùng. | energy_requirement (kcal/ngày) tra bảng DGA Table A2-2; low/moderate/high = Sedentary/Moderately Active/Active; giới chưa rõ → null. | user_profile | — | source_dga_energy, source_design |
-| R12 | calculation / 60 | Đã có energy_requirement (R11). | energy_target = max(EER − 500, sàn 1200 nữ/1500 nam) nếu lose_weight, ngược lại = EER; Menu: tỷ lệ năng lượng/mục tiêu (chỉ hiển thị). | user_profile, menu, nutrient | REL02, REL03, REL04, REL09, REL10 | source_aha_2013, source_design |
-| R13 | hard / 90 | Mục tiêu lose_weight và (thiếu cân nặng/chiều cao, hoặc BMI < 25, hoặc giới chưa rõ). | requires_review mọi food (R02 lan truyền); lý do weight_loss_not_supported kèm BMI hoặc trường thiếu. | user_profile, food | — | source_who_bmi, source_aha_2013, source_design |
-| R14 | soft / 20 | Mục tiêu lose_weight; hai ứng viên cùng cấp, đủ điều kiện, cùng cơ sở tính. | Menu: ưu tiên năng lượng gần energy_target hơn; Food/Dish/Meal: ưu tiên năng lượng thấp hơn. | user_profile, food, dish, meal, menu, nutrient, nutrient_content | REL02, REL03, REL04, REL09, REL10 | source_aha_2013, source_design |
-| R15 | soft / 5 | Hai Menu đủ điều kiện, đồng hạng mục tiêu và sở thích. | Ưu tiên Menu phủ nhiều nhóm hơn trong 6 nhóm; bỏ group_dairy khi thuần chay hoặc dị ứng sữa; ghi nhóm thiếu. | user_profile, menu, food, food_group, diet_pattern, allergen | REL01, REL04, REL09, REL10, REL07, REL06 | source_dga_food_groups, source_design |
+## Bảng luật
 
-## Thứ tự xử lý và xung đột
-
-Theo `evaluation_plan`: kiểm tra cấu trúc → ràng buộc cứng và lan truyền tới khi trạng thái không đổi → tổng hợp dinh dưỡng → xác nhận đủ điều kiện → xếp hạng.
-
-Không chạy đơn thuần theo số mã hoặc priority toàn cục: R10 xác nhận đủ điều kiện trước R07–R09. Trong cùng pha, priority lớn được xét trước. Thứ tự trạng thái: `rejected` > `requires_review` > `eligible_in_model`; ràng buộc cứng luôn thắng ưu tiên mềm.
-
-Chỉ so ứng viên cùng Concept: Food/100 g, Dish/khẩu phần, Meal/toàn bữa, Menu/toàn ngày. R07/R08 là so sánh tương đối theo mục tiêu đã chọn.
-
-R11–R12 chạy ở pha aggregation sau R06 (priority 65, 60); R13 thuộc pha ràng buộc cứng như R05. Trong pha ranking, R07/R08/R14 cùng priority 20 nhưng mỗi hồ sơ chỉ có một `nutrition_goal` nên chỉ một luật áp dụng; sau đó R09 (10), R15 (5), cuối cùng ID tăng dần.
-
-## Công thức R06
-
-- Tổng món: `Σ amount_g × value_per_100g / 100`.
-- Một khẩu phần món: tổng món chia `dish.servings`.
-- Bữa ăn: `Σ servings_trên_cạnh_contains_dish × dinh_dưỡng_mỗi_khẩu_phần`.
-- Thực đơn: tổng các bữa.
-
-Giá trị cần dùng chưa biết thì kết quả chất đó là `null` kèm danh sách đầu vào thiếu. Không thay `null` bằng 0.
-
-## Công thức R11–R15
-
-- R11: `energy_requirement(u)` = ô của bảng DGA 2020–2025 Table A2-2 ứng với giới, nhóm tuổi và cột vận động của `u`. Ví dụ `user_an` (nữ, 35 tuổi, low) → hàng nữ 31–35, cột Sedentary → 1800 kcal/ngày.
-- R12: `lose_weight` → `energy_target = max(energy_requirement − 500, 1200 nữ | 1500 nam)`; mục tiêu khác → `energy_target = energy_requirement`. `energy_ratio(menu) = năng lượng menu / energy_target`. Ví dụ `user_an`: max(1800 − 500, 1200) = 1300.
-- R13: `BMI = weight_kg / (height_cm / 100)²`; ngưỡng 25 là tham số trong `exec`, có thể đổi mà không sửa mã.
-- R14: điểm Menu = `−|năng lượng − energy_target|`; điểm Food/Dish/Meal = `−năng lượng`; điểm lớn hơn xếp trước.
-- R15: điểm = số nhóm cần phủ có mặt trong các food của Menu.
-
-## Giải thích kết luận và kiểm thử
-
-Mỗi kết luận cần lưu mã luật, ID Facts/đối tượng tiền đề, lý do và đường dẫn thành phần. Ví dụ: `user_minh` dị ứng sữa; `food_milk_whole` chứa sữa → R01 loại thực phẩm → R02 truyền qua `dish_oat_milk`, `meal_ordinary_breakfast`, `menu_ordinary`.
-
-`children` là các thành phần lấy qua REL04/REL09/REL10; trạng thái và tổng dinh dưỡng là kết quả suy luận, không thêm Concept hay Relation lưu trữ mới.
-
-Xem [14 ca kiểm thử](../tests/test_cases.md) để có đầu vào và kỳ vọng; `actual_result` do chương trình ghi (14/14 PASS ngày 2026-10-15). Phạm vi `eligible_in_model` giới hạn ở tri thức đã khai báo; Menu mẫu chưa được kiểm chứng đáp ứng nhu cầu dinh dưỡng hằng ngày.
+| Mã | Tên | Pha / loại / ưu tiên | IF | THEN | Nguồn |
+|---|---|---|---|---|---|
+| R01 | Loại food chứa tác nhân người dùng dị ứng | hard_constraints / hard / 100 | allergic_to(u,a) VÀ contains_allergen(f,a) HOẶC gia vị bỏ qua của dish chứa a | set_status, value=rejected, reason=allergen_match | source_fda, source_design |
+| R02 | Lan truyền trạng thái qua nguyên liệu, món, bữa và thực đơn | propagation / hard / 95 | children(x) xác định bởi uses_ingredient / contains_dish / contains_meal VÀ Có ít nhất một child rejected hoặc requires_review | propagate_status | source_th2, source_design |
+| R03 | Loại food không phù hợp chế độ ăn | hard_constraints / hard / 100 | follows_diet(u,d) VÀ Not(compatible_with_diet(f,d)) đã biết tường minh hoặc theo danh mục complete | set_status, value=rejected, reason=diet_mismatch | source_vegetarian, source_vegan, source_design |
+| R04 | Loại food người dùng cần tránh | hard_constraints / hard / 100 | avoids_food(u,f) | set_status, value=rejected, reason=explicit_avoid | source_th2, source_design |
+| R05 | Chặn kết luận khi thiếu dữ liệu cần thiết | hard_constraints / hard / 90 | Thiếu khai báo dị ứng/tránh của user hoặc thiếu hồ sơ chế độ HOẶC HOẶC food allergen_status=unknown, kết quả chế độ đang chọn unknown, recipe_status=unknown HOẶC HOẶC hàm lượng cần cho mục tiêu hoặc định lượng thành phần chưa biết HOẶC HOẶC nutrition_goal=prefer_fiber: SOT02 chỉ có FIBC (xơ thô), không có FIBTG -> unsupported_goal HOẶC HOẶC gia vị bỏ qua chưa đủ bằng chứng dị ứng/chế độ ăn cho hạn chế người dùng đang có (thiếu lượng đơn thuần không kích hoạt) | set_status_unless_rejected, value=requires_review, reason=missing_required_data | source_th2, source_design |
+| R06 | Tổng hợp hàm lượng theo định lượng | aggregation / calculation / 70 | Mỗi giá trị cần dùng có status=known, basis_g=100, cùng đúng trạng thái Food VÀ Định lượng và servings hợp lệ | aggregate_nutrients | source_fao_checking, source_sot02, source_design |
+| R07 | Ưu tiên protein theo mục tiêu | ranking / soft / 20 | u.nutrition_goal=prefer_protein VÀ Ứng viên eligible cùng concept VÀ Food/Dish/Meal: protein cùng cơ sở so sánh lớn hơn; Menu: min(protein/RDA, 1) lớn hơn (RDA từ R19) | goal_metric | source_hc_macro, source_design |
+| R08 | Ưu tiên canxi theo mục tiêu (prefer_fiber: unsupported_goal) | ranking / soft / 20 | u.nutrition_goal=prefer_calcium VÀ Ứng viên eligible cùng concept VÀ Food/Dish/Meal: canxi lớn hơn; Menu: min(canxi/RDA, 1) lớn hơn | goal_metric | source_hc_elements, source_design |
+| R09 | Xếp hạng theo sở thích food và dish sau mục tiêu | ranking / soft / 10 | Ứng viên đã eligible theo R10 VÀ ±1 cho mỗi Food (REL12) và mỗi Dish (REL17) thích/không thích, đếm mỗi ID một lần | preference_score | source_th2, source_design |
+| R10 | Xác nhận eligible trong phạm vi mô hình | eligibility / hard / 80 | Validation cấu trúc không có lỗi VÀ Các kiểm tra bắt buộc cho user và mọi thành phần đều đủ dữ liệu VÀ Pha hard_constraints và propagation đã đạt điểm cố định; không có rejected/requires_review | set_eligible, value=eligible_in_model, reason=all_required_checks_passed | source_th2, source_design |
+| R11 | Năng lượng duy trì: bảng DGA (thang cũ) hoặc phương trình EER (thang PAL mới) | aggregation / calculation / 65 | u.profile có age, sex thuộc {female, male} và activity VÀ activity thuộc {low, moderate, high}: tra bảng DGA (method=dga_table) VÀ HOẶC activity thuộc {inactive, low_active, active, very_active}, tuổi ≥ 19, có height_cm và weight_kg: phương trình EER (method=eer) | energy_requirement, output=energy_requirement | source_dga_energy, source_hc_eer, source_design |
+| R12 | Mục tiêu năng lượng/ngày theo weight_goal và tỷ lệ đáp ứng của thực đơn | aggregation / calculation / 60 | R11 đã cho energy_requirement(u) VÀ maintain_weight: energy_target = energy_requirement VÀ lose/gain: chỉ dùng mục tiêu kcal đã duyệt, đúng chiều so với duy trì; chưa có thì energy_target=null (R12R review) VÀ legacy_demo: lose_weight dùng max(nhu cầu − 500, sàn theo giới) | energy_target, output=energy_target | source_nhlbi, source_aha_2013, source_design |
+| R12R | Chặn yêu cầu đổi cân nặng khi chưa có mục tiêu kcal đã duyệt | goal_checks / hard / 85 | u.weight_goal ∈ {lose_weight, gain_weight} VÀ energy_target chưa xác định (null) | set_status_unless_rejected, value=requires_review, reason=weight_goal_needs_review | source_design |
+| R13 | Chặn mục tiêu giảm cân khi chưa xác nhận thừa cân | hard_constraints / hard / 90 | u.weight_goal = lose_weight | set_status_unless_rejected, value=requires_review, reason=weight_loss_not_supported | source_who_bmi, source_design |
+| R14 | Ưu tiên năng lượng gần mục tiêu ngày ở cấp Menu | ranking / soft / 20 | Ứng viên Menu eligible VÀ Năng lượng menu known và energy_target known VÀ Ưu tiên \|kcal_menu − energy_target\| nhỏ nhất; cấp Dish chỉ dùng nhánh ít kcal hơn trong legacy_demo | goal_metric | source_nhlbi, source_design |
+| R15 | Ưu tiên thực đơn cân bằng nhóm thực phẩm | ranking / soft / 5 | Menu eligible VÀ Đồng hạng theo mục tiêu (R07/R08/R14) và sở thích (R09) | group_coverage | source_dga_food_groups, source_design |
+| R16 | Kiểm tra cấu trúc bữa theo template | hard_constraints / hard / 100 | Meal có đúng một template (REL16) VÀ Mỗi role bắt buộc đúng 1 món, role tùy chọn tối đa 1, không role ngoài template VÀ assigned_role của mỗi món là một role của món (REL13); một món một slot | check_meal_template, value=rejected, reason=template_structure_invalid | source_design |
+| R17 | Kiểm tra thời điểm bữa theo template | hard_constraints / hard / 100 | meal.meal_type thuộc meal_template.meal_times | check_meal_template, value=rejected, reason=template_time_invalid | source_design |
+| R18 | So phân bổ năng lượng giữa các bữa với cấu hình có nguồn | ranking / soft / 4 | Có cấu hình phân bổ năng lượng giữa bữa có nguồn; nếu không có thì bỏ qua | meal_energy_split | source_design |
+| R19 | Nhu cầu chất theo hồ sơ và độ phủ của thực đơn | reporting / calculation / 50 | R06 đã tính tổng Menu; nhu cầu từ derive_nutrition_needs(profile, energy_target) VÀ Báo độ phủ và phần thiếu so với tham chiếu; không chấm lại tiêu chí R07/R08/R14/R15 | needs_coverage | source_hc_macro, source_hc_elements, source_design |
+| R20 | Ưu tiên ít lặp món giữa ba bữa | ranking / soft / 3 | Menu eligible VÀ Ít Dish lặp giữa ba bữa hơn thì xếp trước | dish_repetition | source_design |

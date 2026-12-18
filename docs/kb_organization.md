@@ -1,5 +1,8 @@
 # Tổ chức cơ sở tri thức trên máy (Bước 4)
 
+> **Cập nhật (bản dựng lại theo `data/pipeline.md`)**: schema hiện hành nằm ở `schema/` (12 Concepts, 17 Relations REL01–REL17, 21 luật R01–R20 + R12R, 21 nguồn) và được ghép với facts sinh ra thành `build/kb/`. Thay đổi chính so với nội dung bên dưới: Food lấy từ SOT02 (`food_<mã>`, 16 chỉ số theo tagname), Dish từ SOT01 có `_meta.skipped_seasonings`; hồ sơ có `profile` + `weight_goal` + `nutrition_goal`; thêm `meal_role`, `meal_template` (REL13–REL17) và R16–R20; bối cảnh ăn là tham số truy vấn, không lưu trong hồ sơ. Bảng sinh tự động: [concepts.md](concepts.md), [relations.md](relations.md), [rules.md](rules.md), [sources.md](sources.md); quy trình: [pipeline.md](pipeline.md). Các ví dụ ID cũ bên dưới (`user_minh`, `food_rice_cooked`...) thuộc `kb/` cũ.
+
+
 Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, kiểm tra, suy diễn và giải thích trên máy; cách mở rộng; cách chạy demo, kiểm thử và đóng gói. Mô hình biểu diễn (Bước 3) xem [model.md](model.md); bảng Concepts, Relations, Rules xem [concepts.md](concepts.md), [relations.md](relations.md), [rules.md](rules.md).
 
 > Hệ thống chỉ mang tính tham khảo trong phạm vi tri thức đã mô hình hóa, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng. Hồ sơ người dùng là dữ liệu giả lập.
