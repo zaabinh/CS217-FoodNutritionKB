@@ -42,10 +42,13 @@ ACTIONS = {
     "aggregate_nutrients": ({"aggregation"}, ("steps",)),
     "lookup_table": ({"aggregation"}, ("output", "inputs", "columns", "rows", "match", "select")),
     "energy_target": ({"aggregation"}, ("requirement", "output")),
+    "classify_ratio": ({"aggregation"}, ("concept", "input", "output", "bands")),
     "set_eligible": ({"eligibility"}, ("value", "reason", "concepts")),
     "goal_metric": ({"ranking"}, ("goals",)),
     "preference_score": ({"ranking"}, ("relation", "attribute", "weights")),
     "group_coverage": ({"ranking"}, ("applies_to", "membership_relation", "groups")),
+    "prefer_level": ({"ranking"}, ("applies_to", "input", "preferred")),
+    "macro_balance": ({"ranking"}, ("applies_to", "factors", "ranges")),
 }
 MATCHING_ACTIONS = ("set_status", "set_status_unless_rejected")
 
@@ -240,6 +243,17 @@ def _check_conditions(conds, ctx, problems, where, bound):
         _check_condition(cond, ctx, problems, f"{where}[{i}]", bound)
 
 
+def _check_level_source(then, raw, problems):
+    """Nhãn mà prefer_level dùng phải do một luật classify_ratio sinh ra."""
+    labels = set()
+    for other in raw["rules"].get("rules", []):
+        source = other.get("exec", {}).get("then", {})
+        if source.get("action") == "classify_ratio" and source.get("output") == then.get("input"):
+            labels.update(b.get("label") for b in source.get("bands", []))
+    if then.get("preferred") not in labels:
+        problems.append(f"prefer_level: không có luật nào sinh {then.get('input')!r} với nhãn {then.get('preferred')!r}")
+
+
 def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
     """Trả về danh sách mô tả lỗi của trường exec trong một luật."""
     ctx = _Ctx(raw)
@@ -293,6 +307,12 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
             elif step.get("weight_attr") and step["weight_attr"] not in rel.get("edge_attributes", {}):
                 problems.append(f"steps[{i}]: {step['weight_attr']!r} không phải thuộc tính cạnh của {step['via']}")
     elif action == "goal_metric":
+        for concept, value in then.get("tolerance", {}).items():
+            if concept not in ctx.concepts:
+                problems.append(f"tolerance: concept {concept!r} không tồn tại")
+            if isinstance(value, bool) or not isinstance(value, (int, float)) or not 0 <= value < 1:
+                problems.append(f"tolerance.{concept}: {value!r} phải là số trong [0, 1)")
+        _check_conditions(then.get("exact_when", []), ctx, problems, "exact_when", {"?u"})
         for goal, spec in then.get("goals", {}).items():
             if goal not in ctx.goals:
                 problems.append(f"goals: mục tiêu {goal!r} không có trong enum nutrition_goal")
@@ -330,6 +350,23 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
         for col in select.get("map", {}).values():
             if col not in columns:
                 problems.append(f"select.map: cột {col!r} không có trong columns")
+    elif action == "classify_ratio":
+        if then.get("concept") not in ctx.concepts:
+            problems.append(f"classify_ratio: concept {then.get('concept')!r} không tồn tại")
+        bands = then.get("bands", [])
+        limits = [b.get("below", b.get("up_to")) for b in bands[:-1]]
+        if not bands or any("label" not in b for b in bands) or None in limits or limits != sorted(limits):
+            problems.append("bands: mỗi mức cần label; trừ mức cuối, cần below hoặc up_to tăng dần")
+    elif action == "prefer_level":
+        _check_level_source(then, raw, problems)
+    elif action == "macro_balance":
+        if set(then.get("factors", {})) != set(then.get("ranges", {})):
+            problems.append("macro_balance: factors và ranges phải gồm cùng các chất")
+        for nutrient, bounds in then.get("ranges", {}).items():
+            if ctx.entities.get(nutrient) != "nutrient":
+                problems.append(f"macro_balance: chất {nutrient!r} không tồn tại")
+            if not (isinstance(bounds, list) and len(bounds) == 2 and 0 <= bounds[0] < bounds[1] <= 1):
+                problems.append(f"ranges.{nutrient}: cần [thấp, cao] trong khoảng 0–1")
     elif action == "set_eligible":
         for c in then.get("concepts", []):
             if c not in ctx.concepts:

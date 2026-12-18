@@ -38,9 +38,10 @@ python src/consult.py --options
 |---|---|---|
 | `age` | có | Số nguyên từ 18 |
 | `sex` | có | `female`, `male`, `unspecified` (khi đó không ước tính được năng lượng) |
-| `activity` | có | `low`, `moderate`, `high` |
+| `activity` | có | `low` (nhẹ: nhân viên văn phòng, giáo viên), `moderate` (trung bình: sinh viên, công nhân), `high` (nặng: vận động viên, thợ mỏ), theo phân loại của Bộ Y tế 2016 |
 | `diet` | có | `ordinary`, `vegetarian`, `vegan` |
 | `goal` | | `none` (mặc định), `prefer_protein`, `prefer_fiber`, `prefer_calcium`, `lose_weight` |
+| `goal_priority` | | `balanced` (mặc định): món kém không quá 10% về mục tiêu (thực đơn 5%) được coi là ngang nhau, khi đó sở thích quyết định; `strict`: xếp đúng theo mục tiêu |
 | `weight_kg`, `height_cm` | | Cần khi mục tiêu là `lose_weight` |
 | `allergies` | | Danh sách dị nguyên, `[]` hoặc `null` |
 | `other_allergies` | | Dị ứng ngoài danh mục, ghi bằng chữ |
@@ -49,7 +50,7 @@ python src/consult.py --options
 
 ID được viết đầy đủ (`allergen_milk`) hoặc bỏ tiền tố (`milk`). Lựa chọn đọc từ CSTT, nên thêm dị nguyên vào `kb/` thì form tự có, không phải sửa mã.
 
-**`[]` khác `null`.** `"allergies": []` là người dùng xác nhận không dị ứng chất nào. `null` hoặc bỏ trống là chưa khai báo, khi đó luật R05 không cho kết luận món nào là phù hợp. Dị ứng ngoài danh mục cũng được xử lý như chưa biết. Giao diện phải hỏi rõ điều này, không được tự điền `[]`.
+**`[]` khác `null`.** `"allergies": []` là người dùng xác nhận không dị ứng chất nào. `null` hoặc bỏ trống là chưa khai báo, khi đó luật R05 không cho kết luận món nào là phù hợp. Dị ứng ngoài danh mục cũng bị R05 chặn, với lý do riêng. Giao diện phải hỏi rõ điều này, không được tự điền `[]`.
 
 ## Gọi từ mã
 
@@ -68,7 +69,7 @@ except ProfileError as exc:
 |---|---|
 | `advisor.options()` | Các lựa chọn cho form nhập |
 | `consultation.summary()` | Mục tiêu năng lượng, số lượng theo trạng thái, cảnh báo |
-| `consultation.recommend("dish", top=5)` | `items` (đã xếp hạng, kèm lý do), `excluded` (bị loại, kèm lý do), `message` khi không có gì phù hợp |
+| `consultation.recommend("dish", top=5)` | `items` (đã xếp hạng, kèm lý do; `trade_off` nói rõ cái giá khi món được xếp nhờ sở thích), `excluded` (bị loại, kèm lý do), `message` khi không có gì phù hợp |
 | `consultation.explain("dish_oat_milk")` | Trạng thái, lý do, đường lan truyền, dữ kiện đã dùng, dinh dưỡng |
 
 Mọi kết quả đều chuyển được sang JSON. Cấp gợi ý gồm `food`, `dish`, `meal`, `menu`. Giá trị dinh dưỡng chưa biết là `null` kèm tên thực phẩm thiếu số liệu, không thay bằng 0.

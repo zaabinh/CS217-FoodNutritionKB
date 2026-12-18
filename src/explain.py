@@ -28,6 +28,7 @@ REASON_VI = {
 DETAIL_VI = {
     "user_allergy_status_unknown": "hồ sơ chưa khai báo đầy đủ dị ứng",
     "user_avoid_status_unknown": "hồ sơ chưa khai báo đầy đủ thực phẩm cần tránh",
+    "allergy_outside_catalog": "dị ứng với chất mà hệ thống chưa có tri thức",
     "diet_policy_unknown": "định nghĩa chế độ ăn chưa hoàn chỉnh",
     "food_allergen_unknown": "chưa biết thực phẩm có chứa tác nhân dị ứng của người dùng hay không",
     "food_diet_unknown": "chưa biết thực phẩm có phù hợp chế độ ăn hay không",
@@ -37,6 +38,7 @@ DETAIL_VI = {
     "bmi_below_threshold": "BMI dưới ngưỡng thừa cân",
     "sex_unspecified": "chưa xác định giới tính để ước tính năng lượng",
 }
+LEVEL_VI = {"low": "thiếu năng lượng", "adequate": "đủ năng lượng", "high": "thừa năng lượng", None: "chưa rõ năng lượng"}
 NOTE_VI = {
     "avoid_overrides_like": "người dùng vừa thích vừa cần tránh; ràng buộc tránh thắng sở thích",
 }
@@ -158,6 +160,13 @@ def _criterion_text(kb, rule_id, info) -> str:
             return (f"{kb.name(info['nutrient'])} {_fmt(info['value'])} {info.get('unit', '')}, "
                     f"lệch {_fmt(info['distance'])} so với mục tiêu {info['target']}")
         return f"{kb.name(info['nutrient'])} {_fmt(info['value'], 3)} {info.get('unit', '')}"
+    if "level" in info:
+        return label(info["level"], LEVEL_VI) or LEVEL_VI[None]
+    if "balanced" in info:
+        if info["shares"] is None:
+            return "chưa đủ số liệu để tính tỷ lệ chất"
+        shares = ", ".join(f"{kb.name(n)} {v * 100:.0f}%" for n, v in info["shares"].items())
+        return f"{info['balanced']}/{info['of']} chất trong khoảng khuyến nghị ({shares})"
     if "covered" in info:
         missing = f", thiếu {', '.join(info['missing'])}" if info["missing"] else ""
         return f"phủ {info['value']}/{info['required']} nhóm{missing}"
@@ -190,6 +199,11 @@ def explain_ranking(kb: KnowledgeBase, ranking: dict, res=None, top: int | None 
             lines.append(f"  - {d['higher']} trước {d['lower']} do {d['rule_id']}: "
                          f"{_criterion_text(kb, d['rule_id'], d['higher_info'])} so với "
                          f"{_criterion_text(kb, d['rule_id'], d['lower_info'])}")
+        if d.get("trade_off"):
+            t = d["trade_off"]
+            lines.append(f"      dù kém hơn một chút về mục tiêu ({_criterion_text(kb, t['rule_id'], t['higher_info'])} so với "
+                         f"{_criterion_text(kb, t['rule_id'], t['lower_info'])}); chênh trong mức "
+                         f"{t['higher_info']['tolerance'] * 100:.0f}% nên coi là ngang nhau ({t['rule_id']})")
     if ranking["excluded"]:
         lines.append("  Không được xếp hạng:")
         for e in ranking["excluded"]:

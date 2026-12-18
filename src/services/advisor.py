@@ -10,7 +10,7 @@ Mọi kết luận lấy từ engine; lớp này chỉ chọn và diễn đạt 
 from __future__ import annotations
 
 from engine import ELIGIBLE, REJECTED, REVIEW, Engine
-from explain import DETAIL_VI, REASON_VI, describe_premise, label, rule_name
+from explain import DETAIL_VI, LEVEL_VI, REASON_VI, describe_premise, label, rule_name
 from kb_loader import KnowledgeBase
 from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, form_options, parse_profile
 from working_memory import extend
@@ -68,15 +68,35 @@ class Consultation:
         items = []
         for rank, item in enumerate(ranking["order"][:top], 1):
             scores = ranking["scores"][item]
+            values = self.result.item_values.get(item, {})
             items.append({"rank": rank, "id": item, "name": self.kb.name(item), "nutrients": self.nutrients(item),
-                          "energy_ratio": self.result.item_values.get(item, {}).get("energy_ratio"),
+                          "energy_ratio": values.get("energy_ratio"), "energy_level": values.get("energy_level"),
                           "reasons": [{"rule_id": rid, "text": text} for rid, info in scores.items()
-                                      if (text := self._criterion(info))]})
+                                      if (text := self._criterion(info))],
+                          "trade_off": self._trade_off(ranking, item)})
         excluded = [{"id": e["id"], "name": self.kb.name(e["id"]), "status": e["status"],
                      "status_text": STATUS_TEXT[e["status"]], "reasons": self.reasons(e["id"])}
                     for e in ranking["excluded"]]
         return {"level": level, "basis": BASIS_TEXT[level], "total_eligible": len(ranking["order"]), "items": items,
                 "excluded": excluded, "message": None if items else self._why_empty(excluded), "notice": NOTICE}
+
+    def _trade_off(self, ranking, item) -> dict | None:
+        """Nói rõ cái giá khi món được xếp trên một món tốt hơn chút ít về mục tiêu."""
+        order = ranking["order"]
+        for rid, info in ranking["scores"][item].items():
+            if "tier" not in info or info["value"] is None:
+                continue
+            key = "distance" if "distance" in info else "value"
+            sign = 1 if info.get("direction") == "desc" else -1      # giá trị lớn hơn hay nhỏ hơn là tốt
+            below = [(sign * (other[key] - info[key]), x) for x in order[order.index(item) + 1:]
+                     if (other := ranking["scores"][x][rid])["tier"] == info["tier"]]
+            gap, better = max(below, default=(0, None))
+            if gap >= 0.05:                                           # dưới mức hiển thị một chữ số lẻ
+                text = (f"{'lệch mục tiêu nhiều hơn' if key == 'distance' else 'ít hơn' if sign > 0 else 'nhiều hơn'} "
+                        f"{gap:.1f} {info['unit']} {self.kb.name(info['nutrient'])} so với {self.kb.name(better)}; "
+                        f"chênh trong mức {info['tolerance'] * 100:.0f}% nên được coi là ngang nhau")
+                return {"rule_id": rid, "text": text, "compared_to": better, "gap": round(gap, 2)}
+        return None
 
     def _why_empty(self, excluded) -> str:
         common: dict[str, int] = {}
@@ -163,6 +183,17 @@ class Consultation:
         if "likes" in info:
             parts = [("có thực phẩm bạn thích: ", info["likes"]), ("có thực phẩm bạn không thích: ", info["dislikes"])]
             return "; ".join(t + ", ".join(map(self.kb.name, f)) for t, f in parts if f) or None
+        if "level" in info:
+            return LEVEL_VI[info["level"]]
+        if "balanced" in info:
+            if info["shares"] is None:
+                return None
+            parts = []
+            for n, share in info["shares"].items():
+                low, high = info["ranges"][n]
+                parts.append(f"{self.kb.name(n)} {share * 100:.1f}%" + (
+                    f" (khuyến nghị {low * 100:.0f}–{high * 100:.0f}%)" if n in info["outside"] else ""))
+            return "tỷ lệ năng lượng: " + ", ".join(parts)
         if "covered" in info:
             missing = ", ".join(self.kb.name(g) for g in info["missing"])
             return f"có {info['value']}/{info['required']} nhóm thực phẩm" + (f", thiếu {missing}" if missing else "")
