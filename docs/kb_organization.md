@@ -15,18 +15,21 @@ Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, ki�
 ```text
 CS217-FoodNutritionKB/
 ├── kb/                         CƠ SỞ TRI THỨC (dữ liệu + luật)
-│   ├── concepts.json           10 Concepts và Attributes (kiểu, enum, ràng buộc)
-│   ├── relations.json          12 Relations: domain/range, bội số, thuộc tính cạnh, chính sách phủ định
-│   ├── facts.json              thực thể, 572 cạnh khẳng định, 11 cạnh phủ định, 15 nguồn
+│   ├── concepts.json           11 Concepts và Attributes (kiểu, enum, ràng buộc)
+│   ├── relations.json          13 Relations: domain/range, bội số, thuộc tính cạnh, chính sách phủ định
+│   ├── facts.json              dữ liệu soạn tay: thực thể, 597 cạnh khẳng định, 11 cạnh phủ định, 15 nguồn
+│   ├── facts_dataset.json      nguyên liệu và món sinh từ data/, không sửa tay
 │   └── rules.json              14 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis
 ├── src/                        BỘ MÁY SUY DIỄN VÀ CÔNG CỤ
-│   ├── kb_loader.py            nạp 4 JSON, đánh chỉ mục, truy vấn quan hệ 3 giá trị
+│   ├── kb_loader.py            nạp các tệp JSON, gộp hai phần Facts, đánh chỉ mục, truy vấn quan hệ 3 giá trị
 │   ├── rule_dsl.py             đặc tả ngôn ngữ exec, bộ tính biểu thức an toàn, kiểm tra cấu trúc luật
 │   ├── validate_kb.py          kiểm tra tính hợp lệ của CSTT (CLI)
 │   ├── engine.py               suy diễn tiến theo evaluation_plan, xếp hạng
 │   ├── explain.py              cơ chế giải thích bằng tiếng Việt
 │   ├── demo_queries.py         CLI truy vấn và kịch bản demo
 │   └── package_kb.py           đóng gói ZIP nộp bài kèm bằng chứng chạy thử
+├── data/                       DỮ LIỆU NHẬP: foods.json, dishes.json, hướng dẫn trong README.md
+├── tools/import_dataset.py     kiểm tra data/ và sinh kb/facts_dataset.json
 ├── tests/
 │   ├── test_cases.md           14 ca đặc tả: input, expected, actual_result (do chương trình ghi)
 │   ├── case_runner.py          chạy từng TC, đọc input/expected trực tiếp từ test_cases.md
@@ -163,6 +166,8 @@ Engine gọi validator trước khi suy diễn và từ chối chạy nếu còn
 
 ## 7. Mở rộng CSTT
 
+**Thêm nhiều nguyên liệu và món**: điền `data/foods.json`, `data/dishes.json` theo [hướng dẫn](../data/README.md) rồi chạy `python tools/import_dataset.py build`. Đây là cách nên dùng; cách soạn tay dưới đây chỉ dành cho thay đổi nhỏ.
+
 **Thêm thực phẩm**: thêm bản ghi `food` (có `food_state`, `origin`, `allergen_status`, `diet_status`, `_meta.fdc_id`); 6 bản ghi `nutrient_content` lấy từ nguồn có mã bản ghi (USDA hoặc Bảng thành phần thực phẩm Việt Nam) cùng 6 cạnh `has_nutrient_content` và 6 cạnh `measures_nutrient`; 1 cạnh `belongs_to_group`; các cạnh `contains_allergen` đã kiểm chứng; `compatible_with_diet` / `negative_edges` cho 3 chế độ. Giá trị chưa có nguồn thì để `status: unknown`, `value: null`, không tự điền. Sau đó chạy `python src/validate_kb.py`; validator sẽ báo nếu thiếu bội số (ví dụ thiếu nhóm) hoặc năng lượng lệch Atwater.
 
 **Thêm món / bữa / thực đơn**: thêm `dish` + cạnh `uses_ingredient` (`amount_g`, `unit: g`, `quantity_basis: recipe_total`); `meal` + `contains_dish` (`servings`); `menu` + đúng 3 `contains_meal` (sáng/trưa/tối).
@@ -195,14 +200,14 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 68 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 82 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```
 
 ## 9. Giới hạn
 
-- `eligible_in_model` chỉ nghĩa là đạt các ràng buộc đã mô hình hóa (5 tác nhân dị ứng, 3 chế độ ăn, danh sách tránh); chưa xét nhãn sản phẩm, nhiễm chéo hay bệnh lý.
+- `eligible_in_model` chỉ nghĩa là đạt các ràng buộc đã mô hình hóa (9 tác nhân dị ứng, 3 chế độ ăn, danh sách tránh); chưa xét nhãn sản phẩm, nhiễm chéo hay bệnh lý.
 - R10 dùng bảng ước tính theo tuổi/giới/mức vận động của DGA 2020–2025, áp cho người trưởng thành không mang thai/cho con bú; ánh xạ `low/moderate/high` sang `Sedentary/Moderately Active/Active` là quyết định của nhóm. R11–R13 chỉ xếp hạng các thực đơn mẫu, không phải phác đồ giảm cân; R12 chuyển mọi hồ sơ giảm cân chưa xác nhận thừa cân (BMI ≥ 25) sang "cần xem xét".
 - Các thực đơn mẫu chỉ cung cấp khoảng 1035–1439 kcal/ngày, thấp hơn nhu cầu ước tính của đa số hồ sơ (R11 hiển thị tỷ lệ đáp ứng); chúng minh họa cấu trúc, không phải thực đơn khuyến nghị.
 - Nhóm thực phẩm của bài là thiết kế riêng: khoai tây thuộc `group_starch` và bơ quả thuộc `group_fruits`, trong khi DGA xếp hai loại này vào rau; bơ sữa nằm trong `group_fats_oils`.

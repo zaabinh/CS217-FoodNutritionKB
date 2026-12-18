@@ -38,7 +38,8 @@
       {"id": "group_vegetables", "name": "Rau củ", "criterion": "Rau ăn lá, rau quả dùng như rau.", "_meta": {"source_ids": ["source_design"]}},
       {"id": "group_fruits", "name": "Trái cây", "criterion": "Quả ăn như trái cây, gồm bơ.", "_meta": {"source_ids": ["source_design"]}},
       {"id": "group_dairy", "name": "Sữa và sản phẩm sữa", "criterion": "Sữa, sữa chua, phô mai; bơ sữa được chọn vào fats_oils để có một nhóm chính.", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "group_fats_oils", "name": "Chất béo và dầu", "criterion": "Dầu ô liu, dầu hướng dương, bơ sữa.", "_meta": {"source_ids": ["source_design"]}}
+      {"id": "group_fats_oils", "name": "Chất béo và dầu", "criterion": "Dầu ô liu, dầu hướng dương, bơ sữa.", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "group_condiments", "name": "Gia vị", "criterion": "Nước mắm, nước tương, đường, nước dùng; chỉ để phân loại, không tính vào độ phủ nhóm của R14.", "_meta": {"source_ids": ["source_design"]}}
     ],
     "nutrient": [
       {"id": "nutrient_energy", "name": "Năng lượng", "unit": "kcal", "usda_nutrient_id": 1008, "_meta": {"source_ids": ["source_usda", "source_usda_dictionary"]}},
@@ -235,21 +236,25 @@
       {"id": "allergen_egg", "name": "Trứng", "description": "Trứng và thành phần từ trứng.", "_meta": {"source_ids": ["source_th2", "source_fda"]}},
       {"id": "allergen_soy", "name": "Đậu nành", "description": "Đậu nành và đậu hũ từ đậu nành.", "_meta": {"source_ids": ["source_th2", "source_fda"]}},
       {"id": "allergen_peanut", "name": "Đậu phộng", "description": "Đậu phộng, không gộp chung với các loại hạt khác.", "_meta": {"source_ids": ["source_th2", "source_fda"]}},
-      {"id": "allergen_shellfish", "name": "Hải sản giáp xác", "description": "Phạm vi mẫu gồm tôm, tương ứng crustacean shellfish của FDA; không bao quát mọi nhuyễn thể.", "_meta": {"source_ids": ["source_th2", "source_fda"]}}
+      {"id": "allergen_shellfish", "name": "Hải sản giáp xác", "description": "Phạm vi mẫu gồm tôm, tương ứng crustacean shellfish của FDA; không bao quát mọi nhuyễn thể.", "_meta": {"source_ids": ["source_th2", "source_fda"]}},
+      {"id": "allergen_fish", "name": "Cá", "description": "Cá các loại và sản phẩm từ cá, gồm nước mắm, mắm cá.", "_meta": {"source_ids": ["source_fda"]}},
+      {"id": "allergen_wheat", "name": "Lúa mì", "description": "Bột mì, bánh mì, mì sợi và gia vị lên men có lúa mì.", "_meta": {"source_ids": ["source_fda"]}},
+      {"id": "allergen_tree_nut", "name": "Hạt cây", "description": "Hạnh nhân, hạt điều, óc chó và các hạt cây khác; không gồm đậu phộng.", "_meta": {"source_ids": ["source_fda"]}},
+      {"id": "allergen_sesame", "name": "Mè", "description": "Mè (vừng), dầu mè, muối mè.", "_meta": {"source_ids": ["source_fda"]}}
     ],
     "dish": [
-      {"id": "dish_oat_banana_yogurt", "name": "Yến mạch, chuối và sữa chua", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_rice_chicken", "name": "Cơm, ức gà và bông cải", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_rice_tofu", "name": "Cơm, đậu hũ và rau bina", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_lentil_potato", "name": "Đậu lăng, khoai tây và cà rốt", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_chickpea_salad", "name": "Salad đậu gà, dưa leo, cà chua", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_egg_potato", "name": "Trứng, khoai tây và cà chua", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_shrimp_rice", "name": "Cơm, tôm và cà rốt", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_fruit_yogurt", "name": "Sữa chua, táo và đu đủ", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_peanut_banana", "name": "Chuối và đậu phộng rang", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_beef_rice", "name": "Cơm, bò và bắp cải", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_oat_milk", "name": "Yến mạch, sữa và chuối", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
-      {"id": "dish_fruit_plate", "name": "Đĩa trái cây hỗn hợp", "servings": 1, "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}}
+      {"id": "dish_oat_banana_yogurt", "name": "Yến mạch, chuối và sữa chua", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_rice_chicken", "name": "Cơm, ức gà và bông cải", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_rice_tofu", "name": "Cơm, đậu hũ và rau bina", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_lentil_potato", "name": "Đậu lăng, khoai tây và cà rốt", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_chickpea_salad", "name": "Salad đậu gà, dưa leo, cà chua", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_egg_potato", "name": "Trứng, khoai tây và cà chua", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_shrimp_rice", "name": "Cơm, tôm và cà rốt", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_fruit_yogurt", "name": "Sữa chua, táo và đu đủ", "servings": 1, "role": "dessert", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_peanut_banana", "name": "Chuối và đậu phộng rang", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_beef_rice", "name": "Cơm, bò và bắp cải", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_oat_milk", "name": "Yến mạch, sữa và chuối", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "dish_fruit_plate", "name": "Đĩa trái cây hỗn hợp", "servings": 1, "role": "dessert", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"]}}
     ],
     "meal": [
       {"id": "meal_ordinary_breakfast", "name": "Thực đơn thông thường - breakfast", "meal_type": "breakfast", "_meta": {"source_ids": ["source_design"]}},
@@ -274,6 +279,11 @@
       {"id": "menu_vegan", "name": "Thực đơn thuần chay có đậu phộng", "scope": "one_day", "_meta": {"source_ids": ["source_design"]}},
       {"id": "menu_milk_free", "name": "Thực đơn mẫu không dùng nguyên liệu sữa", "scope": "one_day", "_meta": {"source_ids": ["source_design"]}},
       {"id": "menu_vegan_peanut_free", "name": "Thực đơn thuần chay không dùng đậu phộng", "scope": "one_day", "_meta": {"source_ids": ["source_design"]}}
+    ],
+    "meal_slot": [
+      {"id": "slot_breakfast", "name": "Bữa sáng", "meal_type": "breakfast", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "slot_lunch", "name": "Bữa trưa", "meal_type": "lunch", "_meta": {"source_ids": ["source_design"]}},
+      {"id": "slot_dinner", "name": "Bữa tối", "meal_type": "dinner", "_meta": {"source_ids": ["source_design"]}}
     ],
     "user_profile": [
       {"id": "user_minh", "name": "Hồ sơ Minh", "context": {"age": 25, "sex": "male", "activity": "moderate"}, "nutrition_goal": "prefer_protein", "allergy_status": "complete", "avoid_status": "complete", "_meta": {"source_ids": ["source_synthetic"]}},
@@ -862,7 +872,32 @@
     {"id": "fact_0569", "relation": "follows_diet", "subject_id": "user_vy", "object_id": "diet_ordinary", "attributes": {}, "_meta": {"source_ids": ["source_synthetic"]}},
     {"id": "fact_0570", "relation": "prefers_food", "subject_id": "user_vy", "object_id": "food_milk_whole", "attributes": {"preference": "like"}, "_meta": {"source_ids": ["source_synthetic"]}},
     {"id": "fact_0571", "relation": "follows_diet", "subject_id": "user_an", "object_id": "diet_ordinary", "attributes": {}, "_meta": {"source_ids": ["source_synthetic"]}},
-    {"id": "fact_0572", "relation": "follows_diet", "subject_id": "user_tam", "object_id": "diet_ordinary", "attributes": {}, "_meta": {"source_ids": ["source_synthetic"]}}
+    {"id": "fact_0572", "relation": "follows_diet", "subject_id": "user_tam", "object_id": "diet_ordinary", "attributes": {}, "_meta": {"source_ids": ["source_synthetic"]}},
+    {"id": "fact_0573", "relation": "contains_allergen", "subject_id": "food_whole_wheat_bread", "object_id": "allergen_wheat", "attributes": {}, "_meta": {"source_ids": ["source_fda", "source_usda", "source_design"]}},
+    {"id": "fact_0574", "relation": "suitable_for", "subject_id": "dish_oat_banana_yogurt", "object_id": "slot_breakfast", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0575", "relation": "suitable_for", "subject_id": "dish_rice_chicken", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0576", "relation": "suitable_for", "subject_id": "dish_rice_chicken", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0577", "relation": "suitable_for", "subject_id": "dish_rice_tofu", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0578", "relation": "suitable_for", "subject_id": "dish_rice_tofu", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0579", "relation": "suitable_for", "subject_id": "dish_lentil_potato", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0580", "relation": "suitable_for", "subject_id": "dish_lentil_potato", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0581", "relation": "suitable_for", "subject_id": "dish_chickpea_salad", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0582", "relation": "suitable_for", "subject_id": "dish_chickpea_salad", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0583", "relation": "suitable_for", "subject_id": "dish_egg_potato", "object_id": "slot_breakfast", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0584", "relation": "suitable_for", "subject_id": "dish_egg_potato", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0585", "relation": "suitable_for", "subject_id": "dish_egg_potato", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0586", "relation": "suitable_for", "subject_id": "dish_shrimp_rice", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0587", "relation": "suitable_for", "subject_id": "dish_shrimp_rice", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0588", "relation": "suitable_for", "subject_id": "dish_fruit_yogurt", "object_id": "slot_breakfast", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0589", "relation": "suitable_for", "subject_id": "dish_fruit_yogurt", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0590", "relation": "suitable_for", "subject_id": "dish_fruit_yogurt", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0591", "relation": "suitable_for", "subject_id": "dish_peanut_banana", "object_id": "slot_breakfast", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0592", "relation": "suitable_for", "subject_id": "dish_beef_rice", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0593", "relation": "suitable_for", "subject_id": "dish_beef_rice", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0594", "relation": "suitable_for", "subject_id": "dish_oat_milk", "object_id": "slot_breakfast", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0595", "relation": "suitable_for", "subject_id": "dish_fruit_plate", "object_id": "slot_breakfast", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0596", "relation": "suitable_for", "subject_id": "dish_fruit_plate", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_0597", "relation": "suitable_for", "subject_id": "dish_fruit_plate", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}}
   ],
   "negative_edges": [
     {"id": "negative_fact_0001", "relation": "compatible_with_diet", "subject_id": "food_chicken_roasted", "object_id": "diet_vegetarian", "attributes": {}, "_meta": {"source_ids": ["source_vegetarian", "source_design"]}},
@@ -994,5 +1029,5 @@
       "retrieved_on": "2026-10-15"
     }
   ],
-  "notes": ["Quan hệ lưu ở edges/negative_edges. Không suy phủ định từ thiếu cạnh khi trạng thái unknown.", "Dinh dưỡng USDA SR Legacy 2018: trên 100 g phần ăn được, đúng food_state; giá trị thiếu là null.", "Chỉ xét 5 tác nhân dị ứng của bài, chưa xét nhãn sản phẩm hoặc nhiễm chéo. complete chỉ áp dụng trong danh mục đã đánh giá.", "Công thức phối hợp nguyên liệu ở trạng thái đã ghi; không tự ước lượng biến đổi dinh dưỡng khi nấu.", "Hồ sơ là giả lập. Bội số, nhóm chính, công thức và xếp hạng là quyết định thiết kế của nhóm.", "Menu minh họa cấu trúc; eligible_in_model chỉ là đạt ràng buộc đã mô hình hóa, chưa chứng minh đủ nhu cầu dinh dưỡng."]
+  "notes": ["Quan hệ lưu ở edges/negative_edges. Không suy phủ định từ thiếu cạnh khi trạng thái unknown.", "Dinh dưỡng USDA SR Legacy 2018: trên 100 g phần ăn được, đúng food_state; giá trị thiếu là null.", "Chỉ xét 9 tác nhân dị ứng theo danh mục FDA, chưa xét nhãn sản phẩm hoặc nhiễm chéo. complete chỉ áp dụng trong danh mục đã đánh giá.", "Công thức phối hợp nguyên liệu ở trạng thái đã ghi; không tự ước lượng biến đổi dinh dưỡng khi nấu.", "Hồ sơ là giả lập. Bội số, nhóm chính, công thức và xếp hạng là quyết định thiết kế của nhóm.", "Menu minh họa cấu trúc; eligible_in_model chỉ là đạt ràng buộc đã mô hình hóa, chưa chứng minh đủ nhu cầu dinh dưỡng."]
 }

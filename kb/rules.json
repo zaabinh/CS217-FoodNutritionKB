@@ -504,7 +504,7 @@
   "evaluation_plan": ["validate_structure", "hard_constraints + propagation until fixed point", "aggregation", "eligibility", "ranking"],
   "status_order": ["rejected", "requires_review", "eligible_in_model"],
   "derived_terms": {
-    "children": "View từ REL04, REL09, REL10; không thêm relation lưu trữ thứ 13.",
+    "children": "View từ REL04, REL09, REL10; không lưu thành relation riêng.",
     "candidate_status": "Kết quả suy luận theo user, không phải Concept mới.",
     "nutrient_total": "Giá trị dẫn xuất R06, không thay số liệu gốc."
   },

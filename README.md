@@ -17,9 +17,10 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 
 | Tệp | Nội dung |
 |---|---|
-| [kb/concepts.json](kb/concepts.json) | 10 Concepts, mỗi Concept có 3–6 thuộc tính, kiểu và ràng buộc |
-| [kb/relations.json](kb/relations.json) | 12 Relations: cú pháp, miền, miền giá trị, bội số, ràng buộc |
-| [kb/facts.json](kb/facts.json) | `entities`, 572 `edges` khẳng định, 11 `negative_edges` phủ định và danh mục 15 `sources` |
+| [kb/concepts.json](kb/concepts.json) | 11 Concepts, mỗi Concept có 3–6 thuộc tính, kiểu và ràng buộc |
+| [kb/relations.json](kb/relations.json) | 13 Relations: cú pháp, miền, miền giá trị, bội số, ràng buộc |
+| [kb/facts.json](kb/facts.json) | `entities`, 597 `edges` khẳng định, 11 `negative_edges` phủ định và danh mục 15 `sources`; do nhóm soạn tay |
+| [kb/facts_dataset.json](kb/facts_dataset.json) | Facts sinh tự động từ [data/](data), được gộp với `facts.json` khi nạp; không sửa tay |
 | [kb/rules.json](kb/rules.json) | 14 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên và thứ tự xử lý |
 | [docs/concepts.md](docs/concepts.md) | Bảng Concepts, Attributes và cách đọc Facts |
 | [docs/relations.md](docs/relations.md) | Bảng Relations, ràng buộc và sơ đồ tổng thể |
@@ -28,9 +29,11 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [docs/kb_organization.md](docs/kb_organization.md) | Bước 4: tổ chức CSTT trên máy, định dạng tệp, cú pháp `exec`, cách mở rộng và chạy |
 | [src/](src) | `kb_loader.py` nạp CSTT, `validate_kb.py` kiểm tra, `engine.py` suy diễn tiến, `explain.py` giải thích, `demo_queries.py` CLI, `package_kb.py` đóng gói |
 | [tests/test_cases.md](tests/test_cases.md) | 14 ca kiểm thử: đầu vào, kỳ vọng, kết quả thực tế do chương trình ghi |
-| [tests/](tests) | 68 unit test (`test_cases_md.py`, `test_validate.py`, `test_engine.py`) |
+| [data/](data) | Nguyên liệu và món do người làm dataset nhập; xem [hướng dẫn](data/README.md) |
+| [tools/import_dataset.py](tools/import_dataset.py) | Kiểm tra `data/`, lấy số liệu USDA theo mã FDC và sinh `kb/facts_dataset.json` |
+| [tests/](tests) | 82 unit test (`test_cases_md.py`, `test_validate.py`, `test_engine.py`, `test_import_dataset.py`) |
 
-Dữ liệu gồm **30 thực phẩm, 6 nhóm, 6 chất dinh dưỡng, 5 tác nhân dị ứng, 12 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 180 bản ghi hàm lượng: 179 giá trị đã biết và 1 giá trị `null`.
+Dữ liệu soạn tay gồm **30 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 12 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 180 bản ghi hàm lượng: 179 giá trị đã biết và 1 giá trị `null`.
 
 Để dùng các tệp sẵn có, dữ liệu tương ứng `foods.json` và `dishes.json` trong phân công được lưu chung tại `facts.entities.food` và `facts.entities.dish`.
 
@@ -42,7 +45,7 @@ R07 là luật ưu tiên dinh dưỡng tổng quát, nhận ba mục tiêu prote
 - Dinh dưỡng theo 100 g phần ăn được, đúng `food_state`; đơn vị lấy từ Nutrient. Nguồn và ID bản ghi gốc được giữ để tra cứu.
 - Thiếu dữ liệu là `unknown`/`null`. Dị ứng, cần tránh và chế độ ăn được xét trước mục tiêu/sở thích.
 - Một nhóm chính/Food, một chế độ chính/User và ba bữa/Menu một ngày là lựa chọn thiết kế của nhóm.
-- Hồ sơ là giả lập; phạm vi dị ứng gồm 5 tác nhân trong bài. `eligible_in_model` nghĩa là đạt các điều kiện đã mô hình hóa.
+- Hồ sơ là giả lập; phạm vi dị ứng gồm 9 tác nhân theo danh mục FDA. `eligible_in_model` nghĩa là đạt các điều kiện đã mô hình hóa.
 
 ## Trạng thái triển khai
 
@@ -72,7 +75,9 @@ python src/demo_queries.py lookup food_rice_cooked
 python src/demo_queries.py check user_minh menu_ordinary          # trạng thái + giải thích
 python src/demo_queries.py recommend user_an --level menu         # gợi ý thực đơn có xếp hạng
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
-python -m unittest discover -s tests              # 68 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests              # 82 test (hoặc: python -m pytest tests)
+python tools/import_dataset.py check              # kiểm tra nguyên liệu và món trong data/
+python tools/import_dataset.py build              # đưa data/ vào kb/facts_dataset.json
 python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
 python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
 ```

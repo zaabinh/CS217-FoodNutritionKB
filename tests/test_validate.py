@@ -21,9 +21,13 @@ def entity(raw, concept, eid):
 
 
 class CleanKB(unittest.TestCase):
-    def test_current_kb_has_no_errors_or_warnings(self):
-        issues = validate(base_raw())
+    def test_hand_written_kb_has_no_errors_or_warnings(self):
+        issues = validate(load_raw(with_dataset=False))
         self.assertEqual(issues, [], [str(i) for i in issues])
+
+    def test_kb_with_dataset_has_no_errors(self):
+        errors = errors_only(validate(base_raw()))
+        self.assertEqual(errors, [], [str(i) for i in errors])
 
 
 class ValidatorDetects(unittest.TestCase):

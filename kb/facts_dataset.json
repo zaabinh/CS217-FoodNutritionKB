@@ -1,0 +1,20 @@
+{
+  "generated_by": "tools/import_dataset.py; không sửa tay, hãy sửa data/*.json rồi chạy lại",
+  "entities": {
+    "food": [],
+    "nutrient_content": [],
+    "dish": [
+      {"id": "dish_rice_tofu_tomato", "name": "Cơm đậu hũ sốt cà chua", "servings": 1, "role": "main", "recipe_status": "complete", "_meta": {"source_ids": ["source_design"], "imported_from": "data/dishes.json"}}
+    ]
+  },
+  "edges": [
+    {"id": "fact_dish_rice_tofu_tomato__slot_lunch", "relation": "suitable_for", "subject_id": "dish_rice_tofu_tomato", "object_id": "slot_lunch", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_dish_rice_tofu_tomato__slot_dinner", "relation": "suitable_for", "subject_id": "dish_rice_tofu_tomato", "object_id": "slot_dinner", "attributes": {}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_dish_rice_tofu_tomato__food_rice_cooked", "relation": "uses_ingredient", "subject_id": "dish_rice_tofu_tomato", "object_id": "food_rice_cooked", "attributes": {"amount_g": 200, "unit": "g", "quantity_basis": "recipe_total"}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_dish_rice_tofu_tomato__food_tofu_firm", "relation": "uses_ingredient", "subject_id": "dish_rice_tofu_tomato", "object_id": "food_tofu_firm", "attributes": {"amount_g": 150, "unit": "g", "quantity_basis": "recipe_total"}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_dish_rice_tofu_tomato__food_tomato_raw", "relation": "uses_ingredient", "subject_id": "dish_rice_tofu_tomato", "object_id": "food_tomato_raw", "attributes": {"amount_g": 100, "unit": "g", "quantity_basis": "recipe_total"}, "_meta": {"source_ids": ["source_design"]}},
+    {"id": "fact_dish_rice_tofu_tomato__food_sunflower_oil", "relation": "uses_ingredient", "subject_id": "dish_rice_tofu_tomato", "object_id": "food_sunflower_oil", "attributes": {"amount_g": 10, "unit": "g", "quantity_basis": "recipe_total"}, "_meta": {"source_ids": ["source_design"]}}
+  ],
+  "negative_edges": [],
+  "sources": []
+}

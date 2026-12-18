@@ -21,7 +21,7 @@ Nhóm làm đề tài ngoài danh sách nên không có yêu cầu riêng. Bản
 | Có dùng LLM | 7/7 | Chưa có | PR 7 |
 | Giao diện hoặc demo nhập liệu | 7/7 | Chỉ có dòng lệnh | PR 5 |
 | Đánh giá kết quả | 7/7, trong đó 5 đề tài yêu cầu so sánh với LLM hoặc phương pháp khác | Chỉ có unit test | PR 8 |
-| Quy mô dữ liệu cụ thể | 6/7, thường 100–300 mẫu | 30 thực phẩm + 12 món | Tối thiểu 60 thực phẩm + 40 món |
+| Quy mô dữ liệu cụ thể | 6/7, thường 100–300 mẫu | 30 thực phẩm + 12 món | Thêm 150 món |
 
 ## 3. Nền tảng đã có
 
@@ -46,7 +46,7 @@ FastAPI được bỏ nhưng phần xử lý nằm riêng trong `src/services/`,
 | Ghép món với khẩu phần cố định | Khẩu phần 1 / 1,5 / 2 do máy chọn | Với 1 phần mỗi món và tối đa 6 món, 3 trong 5 hồ sơ có món hợp lệ không tổ hợp nào đạt 90–110% năng lượng |
 | Xếp hạng theo protein, chất xơ, canxi | Xét đủ năng lượng trước, rồi mới tới mục tiêu | Chỉ tối đa protein thì `user_minh` nhận 4.754 kcal, mục tiêu là 2.800 |
 | Chuẩn năng lượng của Mỹ (DGA) | Chuẩn khuyến nghị của Việt Nam | Đúng đối tượng; nam 25 tuổi vận động vừa: 2.570 so với 2.800 kcal |
-| Thêm tối đa 8 món, sửa JSON bằng tay | Nhập CSV, script sinh JSON | Một thực phẩm cần hơn 20 bản ghi, sửa tay dễ sai |
+| Thêm tối đa 8 món, sửa `facts.json` bằng tay | 150 món, nhập bằng JSON gọn, script sinh Facts | 150 món và khoảng 100 nguyên liệu thành hơn 3.000 bản ghi, sửa tay dễ sai |
 | 5 dị nguyên | 9 dị nguyên theo FDA | Món Việt có nước mắm (cá), bánh mì (lúa mì), mè |
 | FastAPI + Streamlit | Streamlit gọi thẳng `services` | Một người phát triển, demo chỉ chạy một chương trình |
 | Không nhắc LLM và BTTH3 | Có cả hai | Xem mục 2 và mục 3 |
@@ -63,7 +63,7 @@ flowchart TB
   EX --> LLM["LLM diễn giải (src/llm/)"]
   EX --> OUT["Kết quả trên giao diện"]
   LLM --> OUT
-  CSV["Dữ liệu CSV (data/)"] --> IM["Script import (tools/)"]
+  DATA["Dữ liệu nhập (data/*.json)"] --> IM["Script import (tools/)"]
   IM --> KB
   RC["Kiểm tra nhất quán, từ BTTH3 (src/rulebase/)"] --> KB
 ```
@@ -86,19 +86,19 @@ Ba nguyên tắc giữ nguyên trong mọi PR:
 
 Kết quả tách hai nhãn: **hợp lệ** (không vi phạm ràng buộc an toàn) và **đủ năng lượng** (đạt 90–110% mục tiêu). Tỷ lệ đạm–béo–bột đường dùng để xếp hạng và cảnh báo, không dùng để loại. Nếu không có thực đơn đủ năng lượng, hệ thống đưa phương án hợp lệ gần nhất và ghi rõ còn thiếu gì. Dị ứng, chế độ ăn và danh sách tránh không bao giờ được nới.
 
-### Tri thức cần thêm (PR 3)
+### Tri thức cần thêm (PR 1 và PR 3)
 
 | Tri thức | Cách biểu diễn |
 |---|---|
-| Món hợp bữa nào | Concept `meal_slot` (sáng, trưa, tối, kèm tỷ lệ năng lượng mỗi bữa) và quan hệ `suitable_for(dish, meal_slot)` |
-| Vai trò món | Thuộc tính `role` của `dish`: món chính, món phụ, canh, tráng miệng |
+| Món hợp bữa nào (PR 1) | Concept `meal_slot` (sáng, trưa, tối; tỷ lệ năng lượng mỗi bữa thêm ở PR 3) và quan hệ `suitable_for(dish, meal_slot)` |
+| Vai trò món (PR 1) | Thuộc tính `role` của `dish`: món chính, món phụ, canh, tráng miệng, đồ uống |
 | R15. Đủ năng lượng | Thực đơn đạt 90–110% mục tiêu năng lượng |
 | R16. Cân đối chất | Ưu tiên thực đơn gần khoảng đạm 13–20%, béo 20–25%, bột đường 55–65% năng lượng; lệch thì cảnh báo |
 | R17. Đa dạng | Ưu tiên thực đơn không lặp món trong ngày |
 | R18. Dị ứng ngoài danh mục | Người dùng khai dị ứng hệ thống chưa biết → "cần xem xét" |
-| 4 dị nguyên mới | Cá, lúa mì, hạt cây, mè |
+| 4 dị nguyên mới (PR 1) | Cá, lúa mì, hạt cây, mè |
 
-**Phải rà lại 30 thực phẩm cũ trước khi thêm dị nguyên.** 29 trong số đó có `allergen_status = complete` theo danh mục 5 chất, nên nếu chỉ thêm 4 chất mới, engine sẽ hiểu nhầm là "không chứa".
+30 thực phẩm cũ đã được rà lại theo danh mục 9 chất ở PR 1; nếu chỉ thêm chất mới mà không rà, engine sẽ hiểu nhầm là "không chứa".
 
 Mã luật và con số được chốt trong PR 3 sau khi kiểm tra nguồn. Ngưỡng 90–110% và tỷ lệ mỗi bữa là lựa chọn thiết kế nếu không tìm được nguồn, khi đó ghi `source_design`.
 
@@ -107,37 +107,37 @@ Mã luật và con số được chốt trong PR 3 sau khi kiểm tra nguồn. N
 | PR | Nhánh | Nội dung | Xong khi | Hạn |
 |---|---|---|---|---|
 | 0 | `tbao`, `docs/final-plan` | Gộp luật R07–R08, tạo `develop`, đưa kế hoạch vào repo | `develop` có 14 luật, 68 test đạt | 18/12 |
-| 1 | `feature/data-import` | Mẫu CSV, script import, CI, `.gitattributes` | Từ CSV mẫu sinh ra KB 0 lỗi; CI chạy trên PR | 19/12 |
+| 1 | `feature/data-import` | Định dạng dữ liệu, script import, 9 dị nguyên, món hợp bữa nào, CI | Món mẫu từ `data/` vào được KB, 0 lỗi; CI chạy trên PR | 19/12 |
 | 2 | `feature/runtime-profile` | Hồ sơ nhập lúc chạy, `src/services/` | Hồ sơ mới chạy được, `facts.json` không đổi | 19/12 |
-| 3 | `feature/planning-knowledge` | Tri thức ở mục 6, chuẩn Việt Nam | Validator 0 lỗi; luật mới có test và nguồn | 20/12 |
+| 3 | `feature/planning-knowledge` | Luật R15–R18, tỷ lệ năng lượng mỗi bữa, chuẩn Việt Nam | Validator 0 lỗi; luật mới có test và nguồn | 20/12 |
 | 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | 21/12 |
 | 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích | Demo trọn luồng trên trình duyệt | 22/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | 22/12 |
-| 7 | `feature/llm-explain` | LLM diễn giải, có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 23/12 |
+| 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 23/12 |
 | 8 | `feature/evaluation` | Golden cases, so sánh ba phương pháp | Bảng và biểu đồ kết quả | 23/12 |
 | 9 | `feature/backward-chaining` | Suy diễn lùi, hỏi lại thông tin thiếu (nên có) | `user_vy` được hỏi về dị ứng thay vì chỉ báo thiếu | 23/12 |
 | 10 | `docs/final-report` | README mới, báo cáo, slide, kịch bản demo | Chạy được trên máy sạch; gộp `develop` vào `main`, tag `v1.0` | 24/12 |
 
 **Khóa tính năng tối 23/12.** Ngày 24/12 chỉ sửa lỗi, hoàn tất tài liệu và diễn tập.
 
-**Nếu trễ, cắt theo thứ tự:** PR 9 → trang thử thêm luật → nhập hồ sơ bằng câu tự nhiên → số món (giữ tối thiểu 25). Không cắt PR 4, 5, 8.
+**Nếu trễ, cắt theo thứ tự:** PR 9 → trang thử thêm luật → nhập hồ sơ bằng câu tự nhiên → số món (giữ tối thiểu 40). Không cắt PR 4, 5, 8.
 
 ## 8. Phần dataset
 
-Người làm dataset chỉ điền CSV, không sửa `facts.json`. Mẫu và hướng dẫn có trong PR 1. Trong lúc chờ có thể lập danh sách món và định lượng nguyên liệu.
+Người làm dataset chỉ sửa `data/foods.json` và `data/dishes.json` theo [hướng dẫn](../data/README.md), không sửa `kb/facts.json`.
 
-| Mục tiêu | Tối thiểu | Tốt |
-|---|---|---|
-| Thực phẩm (tính cả 30 có sẵn) | 60 | 80 |
-| Món (tính cả 12 có sẵn) | 40 | 60 |
-| Trong đó món thuần chay | 10 | 15 |
-| Trong đó món hợp bữa sáng | 10 | 15 |
+| Mục tiêu | Số lượng |
+|---|---|
+| Món mới | 150 |
+| Trong đó món thuần chay | Từ 30 |
+| Trong đó món hợp bữa sáng | Từ 35 |
+| Món phụ, canh, tráng miệng, đồ uống | Từ 50 |
+| Nguyên liệu | Theo nhu cầu của món |
 
-- **Đợt 1, hạn 20/12:** khoảng 15 món Việt quen thuộc, ưu tiên món thuần chay nhiều năng lượng vì nhóm này đang thiếu nhất.
-- **Đợt 2, hạn 22/12:** phần còn lại.
-- Thực phẩm ghi mã FDC của USDA để script tự lấy số liệu dinh dưỡng. Nếu dùng nguồn khác phải ghi tên nguồn và trang.
-- Không biết thì để trống, không điền 0 và không đoán.
-- Dị nguyên xét đủ 9 chất, kể cả trong gia vị: nước mắm là cá, nước tương là đậu nành và thường có lúa mì.
+- **Đợt 1, hạn 20/12:** 20 món kèm nguyên liệu, để chạy thử và sửa lỗi nhập sớm.
+- **Đợt 2, hạn 22/12:** phần còn lại. Món chưa kiểm tra xong thì để lại, không đưa vào KB cho đủ số.
+- Số liệu dinh dưỡng lấy tự động từ USDA theo mã FDC, không nhập tay.
+- Trước khi gộp, một người khác kiểm tra ngẫu nhiên ít nhất 15 món: định lượng, dị nguyên, chế độ ăn.
 
 ## 9. Đánh giá
 

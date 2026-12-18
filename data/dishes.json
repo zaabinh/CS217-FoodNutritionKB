@@ -1,0 +1,18 @@
+{
+  "dishes": [
+    {
+      "id": "dish_rice_tofu_tomato",
+      "name": "Cơm đậu hũ sốt cà chua",
+      "servings": 1,
+      "role": "main",
+      "meals": ["lunch", "dinner"],
+      "ingredients": [
+        {"food": "food_rice_cooked", "amount_g": 200},
+        {"food": "food_tofu_firm", "amount_g": 150},
+        {"food": "food_tomato_raw", "amount_g": 100},
+        {"food": "food_sunflower_oil", "amount_g": 10}
+      ],
+      "note": "Món mẫu, do nhóm thiết kế từ nguyên liệu có sẵn"
+    }
+  ]
+}

@@ -22,7 +22,7 @@ $$K = (C,\ A,\ Rel,\ F,\ R)$$
 
 | Thành phần | Định nghĩa | Lưu ở |
 |---|---|---|
-| `C` | Tập 10 concept: food, food_group, nutrient, nutrient_content, allergen, dish, meal, menu, user_profile, diet_pattern | `concepts.json#concepts` |
+| `C` | Tập 11 concept: food, food_group, nutrient, nutrient_content, allergen, dish, meal, menu, meal_slot, user_profile, diet_pattern | `concepts.json#concepts` |
 | `A` | `A(c) = {(a, τ, κ)}`: tên thuộc tính `a`, kiểu/miền giá trị `τ` (string, integer, number, object, enum, null), ràng buộc `κ` (required, const, minimum, exclusive_minimum, required_fields) | `concepts.json#concepts[].attributes` |
 | `Rel` | `r = (name, dom, ran, card, E_attr, neg)`: miền và miền giá trị thuộc `C`, bội số `card = (objects_per_subject, subjects_per_object)`, thuộc tính cạnh `E_attr`, chính sách phủ định `neg` | `relations.json#relations` |
 | `F` | `F = (E, F⁺, F⁻, S)`: thực thể `e = (id, c, val)` với `val` thỏa `A(c)`; cạnh khẳng định `F⁺ ⊆ Rel × E × E × attrs`; cạnh phủ định tường minh `F⁻`; nguồn `S` | `facts.json#entities, edges, negative_edges, sources` |
@@ -62,9 +62,10 @@ $$
 | `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13) |
 | `nutrient_content` | value, basis_g = 100, status, source_id, source_record_id | `nc_shrimp_cooked_fiber` (unknown, null) | số liệu đầu vào R06; `unknown` kích hoạt R05 |
 | `allergen` | name, description | `allergen_peanut` | vế trái R01; loại nhóm sữa trong R14 |
-| `dish` | servings, recipe_status | `dish_rice_chicken` (1 khẩu phần) | ứng viên cấp 2; R02 lan truyền, R06 tổng hợp |
+| `dish` | servings, role, recipe_status | `dish_rice_chicken` (1 khẩu phần) | ứng viên cấp 2; R02 lan truyền, R06 tổng hợp |
 | `meal` | meal_type ∈ {breakfast, lunch, dinner} | `meal_ordinary_breakfast` | ứng viên cấp 3 |
 | `menu` | scope = one_day | `menu_ordinary` | ứng viên cấp 4; R11, R13, R14 |
+| `meal_slot` | meal_type ∈ {breakfast, lunch, dinner} | `slot_breakfast` | món hợp bữa nào; dùng khi lập thực đơn |
 | `user_profile` | context (age, sex, activity, weight_kg?, height_cm?), nutrition_goal, allergy_status, avoid_status | `user_minh`, `user_an` | chủ thể suy luận `?u` của mọi luật |
 | `diet_pattern` | policy_description, policy_status | `diet_vegan` | vế trái R03; `policy_status = unknown` kích hoạt R05 |
 
@@ -78,16 +79,17 @@ Các loại tri thức của TH1 được biểu diễn như sau: **khái niệm
 | REL02 | `has_nutrient_content(food, nutrient_content)` 0..6 | `edges` | — | — | R05, R06 |
 | REL03 | `measures_nutrient(nutrient_content, nutrient)` 1..1 | `edges` | — | — | R05, R06 |
 | REL04 | `uses_ingredient(dish, food)` 1..* | `edges` | amount_g > 0, unit = g, quantity_basis = recipe_total | — | R02, R06, R08, R14 |
-| REL05 | `contains_allergen(food, allergen)` 0..5 | `edges` + `negative_edges` | — | 3 giá trị theo `allergen_status` | R01, R05 |
-| REL06 | `allergic_to(user_profile, allergen)` 0..5 | `edges` | — | thế giới đóng + `allergy_status` | R01, R05, R14 |
+| REL05 | `contains_allergen(food, allergen)` 0..9 | `edges` + `negative_edges` | — | 3 giá trị theo `allergen_status` | R01, R05 |
+| REL06 | `allergic_to(user_profile, allergen)` 0..9 | `edges` | — | thế giới đóng + `allergy_status` | R01, R05, R14 |
 | REL07 | `follows_diet(user_profile, diet_pattern)` 1..1 | `edges` | — | — | R03, R05, R14 |
 | REL08 | `compatible_with_diet(food, diet_pattern)` 0..3 | `edges` + `negative_edges` | — | 3 giá trị theo `diet_status` | R03, R05 |
 | REL09 | `contains_dish(meal, dish)` 1..* | `edges` | servings > 0 | — | R02, R06 |
 | REL10 | `contains_meal(menu, meal)` 3..3 | `edges` | — | — | R02, R06 |
 | REL11 | `avoids_food(user_profile, food)` 0..* | `edges` | — | thế giới đóng + `avoid_status` | R04, R05 |
 | REL12 | `prefers_food(user_profile, food)` 0..* | `edges` | preference ∈ {like, dislike} | — | R04 (ghi xung đột), R08 |
+| REL13 | `suitable_for(dish, meal_slot)` 1..3 | `edges` | — | thế giới đóng | dùng khi lập thực đơn |
 
-**Quan hệ dẫn xuất (không lưu, không thêm Relation thứ 13):** `children(x)` = các con của `x` qua REL04 ∪ REL09 ∪ REL10 (lấy từ `exec.via` của R02); `foods(x)` = bao đóng bắc cầu của `children` xuống food; `status(u, x)`; `N(x, n)` (R06); `energy_requirement(u)`, `energy_target(u)`, `energy_ratio(u, menu)` (R10–R11).
+**Quan hệ dẫn xuất (không lưu thành Relation):** `children(x)` = các con của `x` qua REL04 ∪ REL09 ∪ REL10 (lấy từ `exec.via` của R02); `foods(x)` = bao đóng bắc cầu của `children` xuống food; `status(u, x)`; `N(x, n)` (R06); `energy_requirement(u)`, `energy_target(u)`, `energy_ratio(u, menu)` (R10–R11).
 
 ## 5. Sơ đồ
 
@@ -120,6 +122,7 @@ classDiagram
   }
   class dish {
     servings
+    role
     recipe_status
   }
   class meal {
@@ -127,6 +130,9 @@ classDiagram
   }
   class menu {
     scope
+  }
+  class meal_slot {
+    meal_type
   }
   class user_profile {
     context
@@ -141,12 +147,13 @@ classDiagram
   food "1" --> "0..6" nutrient_content : has_nutrient_content
   nutrient_content "0..*" --> "1" nutrient : measures_nutrient
   dish "0..*" --> "1..*" food : uses_ingredient(amount_g)
-  food "0..*" --> "0..5" allergen : contains_allergen (±)
-  user_profile "0..*" --> "0..5" allergen : allergic_to
+  food "0..*" --> "0..9" allergen : contains_allergen (±)
+  user_profile "0..*" --> "0..9" allergen : allergic_to
   user_profile "0..*" --> "1" diet_pattern : follows_diet
   food "0..*" --> "0..3" diet_pattern : compatible_with_diet (±)
   meal "0..*" --> "1..*" dish : contains_dish(servings)
   menu "0..*" --> "3" meal : contains_meal
+  dish "0..*" --> "1..3" meal_slot : suitable_for
   user_profile "0..*" --> "0..*" food : avoids_food
   user_profile "0..*" --> "0..*" food : prefers_food(preference)
 ```
@@ -247,7 +254,7 @@ Ngược lại, `menu_milk_free` có chất xơ `null` vì `nc_shrimp_cooked_fib
 |---|---|---|
 | `C`, `A` | `kb/concepts.json` | `validate_kb`: kiểu, enum, const, minimum, required |
 | `Rel`, `card`, `E_attr`, `neg` | `kb/relations.json` | `validate_kb`: domain/range, bội số, thuộc tính cạnh, phủ định hợp lệ; `kb_loader.holds` (3 giá trị) |
-| `F = (E, F⁺, F⁻, S)` | `kb/facts.json` | `validate_kb`: trùng ID, tham chiếu treo, `F⁺ ∩ F⁻ = ∅`, nguồn |
+| `F = (E, F⁺, F⁻, S)` | `kb/facts.json`, `kb/facts_dataset.json` | `validate_kb`: trùng ID, tham chiếu treo, `F⁺ ∩ F⁻ = ∅`, nguồn |
 | `R` | `kb/rules.json` (`if_all`/`if_any`/`then` + `exec`) | `rule_dsl.check_exec`; `engine.py` thực thi theo `evaluation_plan` |
 | Giải thích | kết quả suy luận | `explain.py`: mã luật, Facts tiền đề, đường lan truyền |
 
