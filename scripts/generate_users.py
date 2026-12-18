@@ -160,7 +160,8 @@ def check_batch(batch, rows, cat):
         likes = {e["object_id"] for e in mine if e["relation"] == "prefers_dish" and e.get("preference") == "like"}
         conflict = [d for d in likes if d in dishes and allergies & set(dishes[d]["allergens"])]
         if row["id"] == "user_028":
-            if not conflict:
+            # Chỉ đòi xung đột khi danh mục có món chứa dị nguyên; không có thì ghi "deferred", không bịa ID (mục 8).
+            if not conflict and any(d["allergens"] for d in cat["dishes"]):
                 errors[uid].append("biên 1 cần thích một món chứa tác nhân dị ứng của mình")
         elif conflict:
             errors[uid].append(f"mâu thuẫn ngoài ý muốn: thích {conflict} chứa dị nguyên")
@@ -216,11 +217,17 @@ def validate():
     if all_errors:
         print(json.dumps(all_errors, ensure_ascii=False, indent=1))
         return 1
+    deferred = []
+    if not any(d["allergens"] for d in cat["dishes"]):
+        deferred.append("user_028: danh mục chưa có Dish chứa dị nguyên -> chưa tạo được cạnh thích món xung đột")
+    if not any(f["id"] in ("food_8059", "food_4034") for f in cat["foods"]):
+        deferred.append("user_030: danh mục chưa có Food thiếu CA -> so sánh null kiểm trên fixture TC06/TC09")
     request = (BUILD / "users").glob("request_*.json")
     doc = {"_meta": {"model": "sub-agent claude-opus-5-5", "prompt_version": PROMPT_VERSION,
                      "prompt_sha256": hashlib.sha256(PROMPT.encode("utf-8")).hexdigest(),
                      "request_sha256": sorted(hashlib.sha256(p.read_bytes()).hexdigest() for p in request),
-                     "response_sha256": hashes, "seed": None, "regenerations": "xem CHECKPOINT.md"},
+                     "response_sha256": hashes, "seed": None, "regenerations": "xem CHECKPOINT.md",
+                     "deferred_edge_cases": deferred, "catalog_sizes": {k: len(v) for k, v in cat.items()}},
            "users": users}
     (CURATION / "users_approved.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"đạt: {len(users)} hồ sơ -> curation/users_approved.json")

@@ -1,15 +1,15 @@
 """CLI nạp CSTT, truy vấn và minh họa suy luận có giải thích.
 
-Ví dụ:
-  python src/demo_queries.py demo                         # kịch bản minh họa đầy đủ
-  python src/demo_queries.py users                        # danh sách hồ sơ mẫu
-  python src/demo_queries.py lookup food_rice_cooked      # tra cứu thực phẩm
-  python src/demo_queries.py check user_minh menu_ordinary
-  python src/demo_queries.py nutrients dish_rice_chicken
-  python src/demo_queries.py recommend user_minh --level menu
-  python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
+Ví dụ (ID theo bản dựng mới: food_<mã SOT02>, dish_<slug>, user_001..user_030):
+  python src/demo_queries.py demo                         # kịch bản minh họa, tự chọn ví dụ trong CSTT
+  python src/demo_queries.py users                        # danh sách hồ sơ
+  python src/demo_queries.py lookup food_3025             # tra cứu thực phẩm (SOT02)
+  python src/demo_queries.py check user_001 <item_id>
+  python src/demo_queries.py nutrients <dish_id>
+  python src/demo_queries.py recommend user_001 --level meal --meal-type lunch --people 3 --available food_1004 food_3025
+  python src/demo_queries.py compare user_001 <id1> <id2>
   python src/demo_queries.py rules
-Thêm --json để in kết quả máy đọc được; --kb THU_MUC để dùng CSTT khác.
+Thêm --json để in kết quả máy đọc được; --kb THU_MUC để dùng CSTT khác (ví dụ build/kb).
 """
 from __future__ import annotations
 
@@ -59,32 +59,35 @@ def lookup_food(kb: KnowledgeBase, food_id: str) -> dict:
                               "record_id": record["id"] if record else None,
                               "source_record_id": record.get("source_record_id") if record else None}
     return {"id": food_id, "name": food["name"], "food_state": food["food_state"], "origin": food["origin"],
-            "group_id": kb.group_of(food_id), "fdc_id": food.get("_meta", {}).get("fdc_id"),
+            "group_id": kb.group_of(food_id), "sot02_code": food.get("sot02_code"),
             "basis": "100 g phần ăn được", "allergens": allergens, "diets": diets, "nutrients": nutrients}
 
 
 def print_lookup(kb, data):
     print(f"{data['id']} — {data['name']}")
     print(f"  trạng thái: {data['food_state']}; nguồn gốc: {data['origin']}; nhóm (REL01): {data['group_id']}; "
-          f"USDA FDC {data['fdc_id']}")
+          f"SOT02 {data['sot02_code']}")
     print("  dị ứng (REL05): " + ", ".join(f"{a}={v['truth']}" for a, v in data["allergens"].items()))
     print("  chế độ ăn (REL08): " + ", ".join(f"{d}={v['truth']}" for d, v in data["diets"].items()))
     print(f"  hàm lượng trên {data['basis']}:")
     for nid, v in data["nutrients"].items():
-        value = "null" if v["value"] is None else v["value"]
-        print(f"    {kb.name(nid):30} {value!s:>8} {v['unit']:4} [{v['record_id']}; USDA {v['source_record_id']}]")
+        value = "null" if v["value"] is None else round(v["value"], 6)   # CSV nguồn có số như 94.99999999999996
+        print(f"    {kb.name(nid):30} {value!s:>8} {v['unit']:6} [{v['record_id']}; {v['source_record_id']}]")
 
 
 def profile_lines(kb, res) -> list[str]:
     uid = res.user_id
     user = kb.entity(uid)
-    ctx = user["context"]
-    lines = [f"{uid} — {user['name']}: {ctx.get('age')} tuổi, {ctx.get('sex')}, vận động {ctx.get('activity')}"
-             + (f", {ctx['weight_kg']} kg, {ctx['height_cm']} cm" if "weight_kg" in ctx and "height_cm" in ctx else ""),
-             f"  mục tiêu: {user['nutrition_goal']}; allergy_status={user['allergy_status']}; "
+    prof = user["profile"]
+    body = ", ".join(f"{prof[k]} {u}" for k, u in (("weight_kg", "kg"), ("height_cm", "cm")) if k in prof)
+    lines = [f"{uid} — {user['name']}: {prof.get('age')} tuổi, {prof.get('sex')}, vận động {prof.get('activity')}"
+             + (f", {body}" if body else ""),
+             f"  mục tiêu cân nặng: {user['weight_goal']}; mục tiêu dinh dưỡng: {user['nutrition_goal']}; "
+             f"allergy_status={user['allergy_status']}; "
              f"avoid_status={user['avoid_status']}"]
     rel = lambda name: [e["object_id"] for e in kb.objects(name, uid)]  # noqa: E731
-    prefs = [f"{e['object_id']}({e['attributes']['preference']})" for e in kb.objects("prefers_food", uid)]
+    prefs = [f"{e['object_id']}({e['attributes']['preference']})"
+             for rel_name in ("prefers_food", "prefers_dish") for e in kb.objects(rel_name, uid)]
     lines.append(f"  chế độ: {', '.join(rel('follows_diet'))}; dị ứng: {', '.join(rel('allergic_to')) or '—'}; "
                  f"tránh: {', '.join(rel('avoids_food')) or '—'}; sở thích: {', '.join(prefs) or '—'}")
     lines.extend(explain_user_values(res))
@@ -100,29 +103,43 @@ def run_demo(engine: Engine, kb: KnowledgeBase):
           f"{sum(s['entities'].values())} thực thể, {s['edges']} cạnh, {s['negative_edges']} cạnh phủ định")
     print(f"   validate_kb: {len(errors_only(issues))} lỗi, {len(issues) - len(errors_only(issues))} cảnh báo")
     print("=" * 78)
-    print("2. TRA CỨU TRI THỨC: food_rice_cooked")
-    print_lookup(kb, lookup_food(kb, "food_rice_cooked"))
+    foods = kb.items("food")
+    if foods:
+        print(f"2. TRA CỨU TRI THỨC: {foods[0]['id']}")
+        print_lookup(kb, lookup_food(kb, foods[0]["id"]))
+    else:
+        print("2. TRA CỨU TRI THỨC: CSTT chưa có Food nào (bản dựng BLOCKED)")
     print("=" * 78)
-    print("3. GỢI Ý THỰC ĐƠN CHO TỪNG HỒ SƠ MẪU")
+    print("3. GỢI Ý THỰC ĐƠN CHO TỪNG HỒ SƠ")
     for user in kb.items("user_profile"):
         res, ranking = engine.recommend(user["id"], "menu")
         print("-" * 78)
         _print(profile_lines(kb, res))
-        _print(explain_ranking(kb, ranking, res))
+        _print(explain_ranking(kb, ranking, res, top=3))
     print("=" * 78)
-    print("4. GIẢI THÍCH CHI TIẾT")
-    cases = [("user_minh", "menu_ordinary", "dị ứng sữa lan truyền từ nguyên liệu lên thực đơn"),
-             ("user_huy", "food_peanut_roasted", "dị ứng luôn bị loại dù người dùng thích"),
-             ("user_quang", "dish_rice_chicken", "cần tránh + thuần chay thắng sở thích"),
-             ("user_vy", "dish_fruit_plate", "thiếu khai báo dị ứng -> không kết luận đủ điều kiện")]
-    for uid, item, title in cases:
-        if kb.entity(uid) and kb.entity(item):
-            print(f"-- {title}")
-            _print(explain_status(engine.infer(uid), item))
-    print("-- tổng hợp dinh dưỡng (R06) và giá trị thiếu giữ null")
-    res = engine.infer("user_minh")
-    _print(explain_nutrients(res, "dish_rice_chicken"))
-    _print(explain_nutrients(res, "menu_milk_free"))
+    print("4. GIẢI THÍCH CHI TIẾT (ví dụ đầu tiên của mỗi loại kết luận)")
+    shown = set()
+    for user in kb.items("user_profile"):
+        res = engine.infer(user["id"])
+        for concept in LEVELS:
+            for item in kb.items(concept):
+                key = (concept, res.status(item["id"]), tuple(res.reasons(item["id"])[:1]))
+                if key[1] != "eligible_in_model" and key not in shown:
+                    shown.add(key)
+                    print(f"-- {user['id']} / {item['id']}")
+                    _print(explain_status(res, item["id"]))
+    dishes, menus = kb.items("dish"), kb.items("menu")
+    if dishes and kb.items("user_profile"):
+        print("-- tổng hợp dinh dưỡng (R06), giá trị thiếu giữ null, gia vị chưa tính")
+        res = engine.infer(kb.items("user_profile")[0]["id"])
+        _print(explain_nutrients(res, dishes[0]["id"]))
+        if menus:
+            _print(explain_nutrients(res, menus[0]["id"]))
+        print("-- bối cảnh: bữa trưa cho 3 người, kho chỉ có Food của món đầu tiên")
+        ctx = {"meal_type": "lunch", "people_count": 3,
+               "available_ingredients": [e["object_id"] for e in kb.objects("uses_ingredient", dishes[0]["id"])]}
+        res, ranking = engine.recommend(kb.items("user_profile")[0]["id"], "meal", ctx)
+        _print(explain_ranking(kb, ranking, res, top=3))
     print("=" * 78)
     print(DISCLAIMER)
 
@@ -153,6 +170,9 @@ def main(argv=None) -> int:
     p.add_argument("user_id")
     p.add_argument("--level", choices=LEVELS, default="menu")
     p.add_argument("--top", type=int)
+    p.add_argument("--meal-type", choices=("breakfast", "lunch", "dinner"), help="bối cảnh: thời điểm ăn")
+    p.add_argument("--people", type=int, default=1, help="bối cảnh: số người ăn")
+    p.add_argument("--available", nargs="*", default=None, help="bối cảnh: ID Food đang có")
     p = sub.add_parser("compare", help="xếp hạng các ứng viên cho trước")
     p.add_argument("user_id")
     p.add_argument("item_ids", nargs="+")
@@ -172,7 +192,7 @@ def main(argv=None) -> int:
         run_demo(engine, kb)
         return 0
     if args.command == "users":
-        rows = [{"id": u["id"], "name": u["name"], "goal": u["nutrition_goal"],
+        rows = [{"id": u["id"], "name": u["name"], "goal": u["nutrition_goal"], "weight_goal": u["weight_goal"],
                  "diet": [e["object_id"] for e in kb.objects("follows_diet", u["id"])],
                  "allergies": [e["object_id"] for e in kb.objects("allergic_to", u["id"])],
                  "avoid": [e["object_id"] for e in kb.objects("avoids_food", u["id"])],
@@ -181,7 +201,7 @@ def main(argv=None) -> int:
             print(json.dumps(rows, ensure_ascii=False, indent=2))
         else:
             for r in rows:
-                print(f"{r['id']:12} {r['name']:14} goal={r['goal']:15} diet={','.join(r['diet']):16} "
+                print(f"{r['id']:12} {r['name']:18} {r['weight_goal']:15} {r['goal']:15} diet={','.join(r['diet']):16} "
                       f"dị ứng={','.join(r['allergies']) or '—'} ({r['allergy_status']}) tránh={','.join(r['avoid']) or '—'}")
         return 0
     if args.command == "rules":
@@ -213,7 +233,14 @@ def main(argv=None) -> int:
         return 0
 
     _require(kb, args.user_id, ["user_profile"])
-    res = engine.infer(args.user_id)
+    context = None
+    if args.command == "recommend" and args.meal_type:
+        context = {"meal_type": args.meal_type, "people_count": args.people,
+                   "available_ingredients": args.available or []}
+    try:
+        res = engine.infer(args.user_id, context)
+    except ValueError as exc:
+        raise SystemExit(f"Lỗi bối cảnh: {exc}")
     if args.command == "profile":
         if args.json:
             print(json.dumps({"user": kb.entity(args.user_id), "derived": res.user_values}, ensure_ascii=False, indent=2))
