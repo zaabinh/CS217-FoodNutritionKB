@@ -328,6 +328,7 @@ class Engine:
             "aggregate_nutrients": self._fire_aggregate,
             "lookup_table": self._fire_lookup,
             "energy_target": self._fire_energy_target,
+            "classify_ratio": self._fire_classify,
             "set_eligible": self._fire_eligible,
         }.get(action)
         return handler(rule, res) if handler else False
@@ -492,6 +493,20 @@ class Engine:
         self._log(res, rule, uid, f"{then['output']}={value}")
         return True
 
+    def _fire_classify(self, rule, res) -> bool:
+        """Gán nhãn theo khoảng giá trị (ví dụ mức năng lượng); chưa biết thì giữ None."""
+        then = rule["exec"]["then"]
+        for item in self.kb.items(then["concept"]):
+            values = res.item_values[item["id"]]
+            if then["output"] in values:
+                return False
+            value = values.get(then["input"])
+            values[then["output"]] = None if value is None else next(
+                b["label"] for b in then["bands"]
+                if value < b.get("below", math.inf) and value <= b.get("up_to", math.inf))
+        self._log(res, rule, None, f"phân loại {then['output']} cho {then['concept']}")
+        return True
+
     def _fire_eligible(self, rule, res) -> bool:
         then = rule["exec"]["then"]
         changed = False
@@ -562,6 +577,29 @@ class Engine:
                         dislikes.append(food)
                 return total, {"value": total, "likes": likes, "dislikes": dislikes}
             return score
+        if action == "prefer_level":
+            if concept not in then["applies_to"]:
+                return None
+
+            def score(item):
+                level = res.item_values.get(item, {}).get(then["input"])
+                return int(level == then["preferred"]), {"level": level, "preferred": then["preferred"]}
+            return score
+        if action == "macro_balance":
+            if concept not in then["applies_to"]:
+                return None
+
+            def score(item):
+                grams = {n: res.nutrients.get(item, {}).get(n) for n in then["factors"]}
+                if None in grams.values() or not any(grams.values()):
+                    return 0, {"balanced": 0, "of": len(grams), "shares": None, "outside": []}
+                kcal = {n: g * then["factors"][n] for n, g in grams.items()}
+                shares = {n: k / sum(kcal.values()) for n, k in kcal.items()}
+                outside = [n for n, (low, high) in then["ranges"].items() if not low <= shares[n] <= high]
+                return len(shares) - len(outside), {
+                    "balanced": len(shares) - len(outside), "of": len(shares), "outside": outside,
+                    "shares": {n: round(v, 3) for n, v in shares.items()}, "ranges": then["ranges"]}
+            return score
         if action == "group_coverage":
             if concept not in then["applies_to"]:
                 return None
@@ -583,8 +621,39 @@ class Engine:
             return score
         return None
 
+    def _tolerance(self, rule, res, concept) -> float:
+        """Mức chênh được coi là ngang nhau; 0 khi luật không khai báo hoặc người dùng chọn strict."""
+        then = rule["exec"]["then"]
+        value = then.get("tolerance", {}).get(concept, 0)
+        if value and then.get("exact_when"):
+            if next(self._match(then["exact_when"], {"?u": res.user_id}, res), None) is not None:
+                return 0
+        return value
+
+    @staticmethod
+    def _tiers(scores: dict, tolerance: float) -> dict:
+        """Chia ứng viên thành các nhóm ngang nhau: {item: số thứ tự nhóm}.
+
+        Nhóm bắt đầu từ ứng viên tốt nhất còn lại và gồm mọi ứng viên kém nó không quá
+        ``tolerance`` (tính trên giá trị, hoặc trên mục tiêu khi xét khoảng cách tới mục tiêu).
+        So với ứng viên đầu nhóm thay vì so từng cặp nên thứ tự luôn nhất quán.
+        """
+        tiers, lead, tier = {}, None, -1
+        for item in sorted(scores, key=lambda i: (-scores[i][0], i)):
+            score, info = scores[item]
+            allowed = tolerance * abs(info["target"] if info.get("target") else lead if lead is not None else 0)
+            if lead is None or not (score == lead or lead - score <= allowed + 1e-9):
+                lead, tier = score, tier + 1
+            tiers[item] = tier
+        return tiers
+
     def rank(self, res: InferenceResult, item_ids=None, concept: str | None = None) -> dict:
-        """Xếp hạng ứng viên eligible cùng concept theo các luật pha ranking."""
+        """Xếp hạng ứng viên eligible cùng concept theo các luật pha ranking.
+
+        So lần lượt theo priority. Luật có ``tolerance`` chỉ phân định khi hai ứng viên khác
+        nhóm ngang nhau; trong cùng nhóm, các luật sau quyết định trước, cuối cùng mới tới
+        giá trị chính xác rồi ID.
+        """
         kb = self.kb
         if item_ids is None:
             item_ids = [x["id"] for x in kb.items(concept)]
@@ -593,31 +662,49 @@ class Engine:
             raise ValueError(f"chỉ so sánh ứng viên cùng một concept đã khai báo, nhận {sorted(map(str, concepts))}")
         concept = concepts.pop()
         eligible = [i for i in item_ids if res.status(i) == ELIGIBLE]
-        criteria = []
+        criteria, infos = [], {i: {} for i in eligible}
+        keys = []                                   # [(mã luật, {item: giá trị, lớn hơn xếp trước})]
+        refine = []
         for rule in self._rules_in(QUERY_PHASES):
             scorer = self._scorer(rule, res, concept)
-            if scorer is not None:
-                criteria.append((rule["id"], scorer))
-        scores = {i: [(rid, *scorer(i)) for rid, scorer in criteria] for i in eligible}
-        order = sorted(eligible, key=lambda i: (tuple(-s for _, s, _ in scores[i]), i))
+            if scorer is None:
+                continue
+            criteria.append(rule["id"])
+            scores = {i: scorer(i) for i in eligible}
+            exact = {i: s for i, (s, _) in scores.items()}
+            tolerance = self._tolerance(rule, res, concept)
+            for i, (_, info) in scores.items():
+                infos[i][rule["id"]] = info
+            if tolerance:
+                tiers = self._tiers(scores, tolerance)
+                for i in eligible:
+                    infos[i][rule["id"]].update(tier=tiers[i], tolerance=tolerance)
+                keys.append((rule["id"], {i: -t for i, t in tiers.items()}))
+                refine.append((rule["id"], exact))
+            else:
+                keys.append((rule["id"], exact))
+        keys += refine
+        order = sorted(eligible, key=lambda i: (tuple(-k[i] for _, k in keys), i))
         decisions = []
         for a, b in zip(order, order[1:]):
-            decided = next(((rid, sa, sb) for (rid, sa, da), (_, sb, db) in zip(scores[a], scores[b]) if sa != sb), None)
-            if decided:
-                rid = decided[0]
-                da = next(d for r, _, d in scores[a] if r == rid)
-                db = next(d for r, _, d in scores[b] if r == rid)
-                decisions.append({"higher": a, "lower": b, "rule_id": rid, "higher_info": da, "lower_info": db})
-            else:
-                decisions.append({"higher": a, "lower": b, "rule_id": self._tie_break_rule(),
-                                  "higher_info": {}, "lower_info": {}, "tie": True})
+            rid = next((r for r, k in keys if k[a] != k[b]), None)
+            decision = {"higher": a, "lower": b, "rule_id": rid or self._tie_break_rule(),
+                        "higher_info": infos[a].get(rid, {}), "lower_info": infos[b].get(rid, {})}
+            if rid is None:
+                decision["tie"] = True
+            # ứng viên xếp trước dù kém hơn một chút ở chất mục tiêu
+            traded = next((r for r, k in refine if r != rid and k[a] < k[b]), None)
+            if traded:
+                decision["trade_off"] = {"rule_id": traded, "higher_info": infos[a][traded],
+                                         "lower_info": infos[b][traded]}
+            decisions.append(decision)
         return {
             "user_id": res.user_id,
             "concept": concept,
             "basis": kb.comparison_basis.get(concept),
-            "criteria": [rid for rid, _ in criteria],
+            "criteria": criteria,
             "order": order,
-            "scores": {i: {rid: info for rid, _, info in scores[i]} for i in eligible},
+            "scores": infos,
             "decisions": decisions,
             "excluded": [{"id": i, "status": res.status(i), "reasons": res.reasons(i)}
                          for i in item_ids if i not in eligible],

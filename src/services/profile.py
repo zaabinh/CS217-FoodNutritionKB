@@ -16,16 +16,19 @@ RUNTIME_USER = "user_runtime"
 RUNTIME_SOURCE = {"id": "source_runtime", "title": "Hồ sơ do người dùng nhập lúc chạy", "kind": "runtime_input"}
 
 REQUIRED = ("age", "sex", "activity", "diet")
-OPTIONAL = ("name", "weight_kg", "height_cm", "goal", "allergies", "other_allergies", "avoid", "likes", "dislikes")
+OPTIONAL = ("name", "weight_kg", "height_cm", "goal", "goal_priority", "allergies", "other_allergies", "avoid", "likes", "dislikes")
 
 # Khoảng hợp lý để bắt lỗi gõ nhầm (ví dụ nhập mét thay vì cm); không phải tri thức dinh dưỡng.
 PLAUSIBLE = {"age": (None, 120, "tuổi"), "weight_kg": (25, 300, "kg"), "height_cm": (100, 250, "cm")}
 
 LABELS = {
     "sex": {"female": "Nữ", "male": "Nam", "unspecified": "Không muốn nêu"},
-    "activity": {"low": "Ít vận động", "moderate": "Vận động vừa", "high": "Vận động nhiều"},
+    "activity": {"low": "Nhẹ (nhân viên văn phòng, giáo viên, bán hàng)",
+                 "moderate": "Trung bình (sinh viên, công nhân, nông dân ngoài mùa vụ)",
+                 "high": "Nặng (vận động viên, thợ mỏ, nông dân mùa thu hoạch)"},
     "goal": {"none": "Không có mục tiêu riêng", "prefer_protein": "Tăng đạm", "prefer_fiber": "Tăng chất xơ",
              "prefer_calcium": "Tăng canxi", "lose_weight": "Giảm cân"},
+    "goal_priority": {"balanced": "Cân bằng với sở thích", "strict": "Ưu tiên tuyệt đối mục tiêu"},
 }
 
 
@@ -63,6 +66,7 @@ def form_options(kb: KnowledgeBase) -> dict:
         "sex": enum("sex", context["sex"]["enum"]),
         "activity": enum("activity", context["activity"]["enum"]),
         "goal": enum("goal", _attribute(kb, "nutrition_goal")["enum"]),
+        "goal_priority": enum("goal_priority", context["goal_priority"]["enum"]),
         "diet": entities("diet_pattern"),
         "allergies": entities("allergen"),
         "foods": [{"id": f["id"], "name": f["name"], "group": kb.name(kb.group_of(f["id"]))} for f in kb.items("food")],
@@ -124,13 +128,14 @@ def parse_profile(kb: KnowledgeBase, data: dict) -> Profile:
             errors.append({"field": name, "message": "bắt buộc phải nhập"})
 
     options = form_options(kb)
-    ids = {key: [x["id"] for x in options[key]] for key in ("sex", "activity", "goal", "diet", "allergies", "foods")}
+    ids = {key: [x["id"] for x in options[key]] for key in ("sex", "activity", "goal", "goal_priority", "diet", "allergies", "foods")}
     age = _number(errors, data, "age", integer=True, minimum=options["age_min"])
     weight, height = _number(errors, data, "weight_kg"), _number(errors, data, "height_cm")
     sex = _choice(errors, data, "sex", ids["sex"]) if data.get("sex") is not None else None
     activity = _choice(errors, data, "activity", ids["activity"]) if data.get("activity") is not None else None
     diet = _choice(errors, data, "diet", ids["diet"], "diet_") if data.get("diet") is not None else None
     goal = _choice(errors, data, "goal", ids["goal"], default="none")
+    priority = _choice(errors, data, "goal_priority", ids["goal_priority"], default="balanced")
     allergies = _ids(errors, data, "allergies", ids["allergies"], "allergen_")
     avoid = _ids(errors, data, "avoid", ids["foods"], "food_")
     likes = _ids(errors, data, "likes", ids["foods"], "food_") or []
@@ -167,12 +172,14 @@ def parse_profile(kb: KnowledgeBase, data: dict) -> Profile:
     if goal == "lose_weight" and (weight is None or height is None):
         warnings.append("Mục tiêu giảm cân cần cả cân nặng và chiều cao để tính BMI.")
 
-    context = {"age": age, "sex": sex, "activity": activity}
+    context = {"age": age, "sex": sex, "activity": activity, "goal_priority": priority}
+    if other:
+        context["other_allergies"] = ", ".join(other)
     context.update({k: v for k, v in (("weight_kg", weight), ("height_cm", height)) if v is not None})
     entity = {
         "id": RUNTIME_USER, "name": str(data.get("name") or "").strip() or "Bạn", "context": context,
         "nutrition_goal": goal,
-        "allergy_status": "unknown" if allergies is None or other else "complete",
+        "allergy_status": "unknown" if allergies is None else "complete",
         "avoid_status": "unknown" if avoid is None else "complete",
         "_meta": {"source_ids": [RUNTIME_SOURCE["id"]]},
     }

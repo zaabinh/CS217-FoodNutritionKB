@@ -21,7 +21,7 @@ from services.profile import ProfileError  # noqa: E402
 
 def print_options(options: dict) -> None:
     print(f"age: từ {options['age_min']}")
-    for key in ("sex", "activity", "goal", "diet", "allergies"):
+    for key in ("sex", "activity", "goal", "goal_priority", "diet", "allergies"):
         print(f"{key}: " + ", ".join(f"{x['id']} ({x['name']})" for x in options[key]))
     print("avoid, likes, dislikes: " + ", ".join(x["id"] for x in options["foods"]))
 
@@ -45,6 +45,8 @@ def print_recommendation(result: dict) -> None:
         print(f"  {item['rank']}. {item['name']} [{item['id']}]: {energy['value']:.0f} {energy['unit']}{ratio}")
         for reason in item["reasons"]:
             print(f"       {reason['rule_id']}: {reason['text']}")
+        if item["trade_off"]:
+            print(f"       {item['trade_off']['rule_id']}: {item['trade_off']['text']}")
     groups: dict[str, list[str]] = {}
     for item in result["excluded"]:
         why = f"{item['status_text']}: " + "; ".join(f"{r['text']} ({r['rule_id']})" for r in item["reasons"])

@@ -176,7 +176,8 @@ class GeneralizedNutrientGoal(unittest.TestCase):
             with self.subTest(goal=goal):
                 raw = base_raw()
                 set_user_goal(raw, uid, goal)
-                self.assertNotIn("R15", {r["id"] for r in raw["rules"]["rules"]})
+                handlers = [r["id"] for r in raw["rules"]["rules"] if goal in r["exec"]["then"].get("goals", {})]
+                self.assertEqual(handlers, ["R07"])
                 eng = engine_for(raw)
                 ranking = eng.rank(eng.infer(uid), [lower, higher])
                 self.assertEqual(ranking["order"], [higher, lower])
@@ -222,10 +223,14 @@ class EnergyAndWeightGoal(unittest.TestCase):
         return engine_for(raw).infer("user_minh").user_values
 
     def test_energy_table_boundaries(self):
-        self.assertEqual(self._values(age=20, activity="low")["energy_requirement"]["value"], 2600)
-        self.assertEqual(self._values(age=21, activity="low")["energy_requirement"]["value"], 2400)
-        self.assertEqual(self._values(age=90, activity="high")["energy_requirement"]["value"], 2400)
-        self.assertEqual(self._values(age=90, sex="female", activity="low")["energy_requirement"]["value"], 1600)
+        # Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016
+        for age, activity, sex, kcal in ((19, "low", "male", 2500), (20, "low", "male", 2200), (29, "high", "male", 2940),
+                                         (30, "high", "male", 2680), (49, "moderate", "female", 2010),
+                                         (50, "moderate", "female", 1980), (69, "low", "male", 2000),
+                                         (70, "low", "male", 1870), (90, "low", "female", 1550)):
+            with self.subTest(age=age, activity=activity, sex=sex):
+                values = self._values(age=age, activity=activity, sex=sex)
+                self.assertEqual(values["energy_requirement"]["value"], kcal)
 
     def test_every_adult_age_sex_activity_has_a_value(self):
         raw = base_raw()
@@ -243,7 +248,7 @@ class EnergyAndWeightGoal(unittest.TestCase):
 
     def test_weight_loss_target_never_below_floor(self):
         raw = base_raw()
-        user(raw, "user_an")["context"].update(age=80)        # EER 1600 -> 1600 - 500 < sàn 1200
+        user(raw, "user_an")["context"].update(age=80)        # 1550 - 500 < sàn 1200
         self.assertEqual(engine_for(raw).infer("user_an").user_values["energy_target"]["value"], 1200)
 
     def test_weight_loss_blocked_without_bmi_or_below_threshold(self):
