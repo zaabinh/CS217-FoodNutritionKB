@@ -2,7 +2,7 @@
 
 Các ca dưới đây bao phủ truy vấn, R01–R20, thiếu dữ liệu, bối cảnh ăn và ngoại lệ. Mã TC01–TC14 giữ nguyên mục đích của bộ cũ, chỉ đổi sang ID và số liệu của lần xây lại theo `data/pipeline.md`; TC15–TC24 bổ sung theo mục 9.2. `input` là đầu vào; `expected` là kết quả cần đạt; `rules` là các luật liên quan; `actual_result` do chương trình ghi.
 
-**Trạng thái chung: đã thực thi ngày 2026-12-19 — 18/18 PASS.** `actual_result` do `python tests/update_case_results.py` ghi tự động từ kết quả chương trình, không chép tay; `python -m unittest discover -s tests` chạy lại cùng các ca này.
+**Trạng thái chung: đã thực thi ngày 2026-12-19 — 24/24 PASS.** `actual_result` do `python tests/update_case_results.py` ghi tự động từ kết quả chương trình, không chép tay; `python -m unittest discover -s tests` chạy lại cùng các ca này.
 
 **Dữ liệu.** Các ca chạy trên fixture xác định `tests/fixture_kb.py` (không phải KB giao): Food lấy nguyên văn từ SOT02 (`tests/fixtures/sot02_subset.json`), món/bữa/thực đơn/hồ sơ tự viết để tái hiện ca biên. Kỳ vọng số được tính độc lập bằng tay từ số SOT02 (ví dụ đậu phụ 3025: 95 kcal, 10,9 g protein, 24 mg Ca/100 g; cà chua 4005: 20,2 kcal, 0,6 g, 12 mg), không lấy từ kết quả engine. Kiểm tra tích hợp trên KB thật nằm trong `tests/test_build_kb.py`.
 
@@ -505,6 +505,140 @@ Giới chưa rõ → không có nhu cầu năng lượng → R14 đồng hạng,
 }
 ```
 
+## TC15 — Trang công thức tự viết: hai tab trùng, JSON-LD hỏng, sản phẩm ngoài JSON-LD, slug có hậu tố
+
+`tests/fixtures/recipe_min.html` tự viết theo cấu trúc HTML đã quan sát (mục 3.2). Hai tab gram/muỗng ghép theo tên, không cộng đôi; tab gram được ưu tiên; dòng "Gia vị" và sản phẩm `li.giavi` vẫn được giữ; JSON-LD hỏng thì số suất lấy từ DOM.
+
+```json
+{
+  "id": "TC15",
+  "input": {"html": "tests/fixtures/recipe_min.html", "url": "https://monngonmoingay.com/mon-thu-nghiem-2/"},
+  "expected": {"names": ["Đậu phụ", "Cà chua", "Đường", "Gia vị", "Hạt nêm Thử Nghiệm®"],
+               "tomato_unit": "g", "tomato_alt_unit": "quả", "seasoning_items": ["Muối", "tiêu", "nước mắm"],
+               "product_kind": "product", "jsonld_broken": true, "servings": 2, "name": "Món thử nghiệm",
+               "canonical": "https://monngonmoingay.com/mon-thu-nghiem-2/"},
+  "rules": [],
+  "actual_result": {
+    "status": "PASS",
+    "run_on": "2026-12-19",
+    "command": "python tests/update_case_results.py",
+    "observed": {
+      "names": ["Đậu phụ", "Cà chua", "Đường", "Gia vị", "Hạt nêm Thử Nghiệm®"],
+      "tomato_unit": "g",
+      "tomato_alt_unit": "quả",
+      "seasoning_items": ["Muối", "tiêu", "nước mắm"],
+      "product_kind": "product",
+      "jsonld_broken": true,
+      "servings": 2,
+      "name": "Món thử nghiệm",
+      "canonical": "https://monngonmoingay.com/mon-thu-nghiem-2/"
+    }
+  }
+}
+```
+
+## TC16 — Nguyên liệu bắt buộc ngoài SOT02 làm hỏng cả món; cùng lỗi ở gia vị chỉ bỏ dòng
+
+Công thức tự viết (2 suất) đi qua `parse_line` thật và alias fixture (`tests/fixture_recipes.py`). Món bị loại hay review không để lại Food hay cạnh: tập mã dùng chỉ gồm mã của món được nhận.
+
+```json
+{
+  "id": "TC16",
+  "input": {
+    "base": ["Đậu phụ 200g", "Cà chua 100g", "Muối 5g"], "servings": 2,
+    "subcases": [
+      {"name": "ok", "lines": []},
+      {"name": "required_missing", "lines": ["Hành tím 20g"]},
+      {"name": "seasoning_missing", "lines": ["Nước mắm 1M"]},
+      {"name": "state", "replace": {"0": "Đậu hũ chiên 200g"}},
+      {"name": "range", "replace": {"0": "Đậu phụ 200-300g"}},
+      {"name": "servings", "servings": null}
+    ]
+  },
+  "expected": {
+    "status": {"ok": "accepted", "required_missing": "rejected", "seasoning_missing": "accepted", "state": "review",
+               "range": "review", "servings": "review"},
+    "blocking_codes": {"ok": [], "required_missing": ["not_in_sot02"], "seasoning_missing": [], "state": ["state_mismatch"],
+                       "range": ["missing_amount"], "servings": ["unknown_servings"]},
+    "ingredients_ok": {"3025": 200.0, "4005": 100.0},
+    "skipped_seasoning_missing": [["Muối", "not_in_sot02"], ["Nước mắm", "not_in_sot02"]],
+    "codes_used": ["3025", "4005"]
+  },
+  "rules": [],
+  "actual_result": {
+    "status": "PASS",
+    "run_on": "2026-12-19",
+    "command": "python tests/update_case_results.py",
+    "observed": {
+      "status": {
+        "ok": "accepted",
+        "required_missing": "rejected",
+        "seasoning_missing": "accepted",
+        "state": "review",
+        "range": "review",
+        "servings": "review"
+      },
+      "blocking_codes": {
+        "ok": [],
+        "required_missing": ["not_in_sot02"],
+        "seasoning_missing": [],
+        "state": ["state_mismatch"],
+        "range": ["missing_amount"],
+        "servings": ["unknown_servings"]
+      },
+      "ingredients_ok": {"3025": 200.0, "4005": 100.0},
+      "skipped_seasoning_missing": [["Muối", "not_in_sot02"], ["Nước mắm", "not_in_sot02"]],
+      "codes_used": ["3025", "4005"]
+    }
+  }
+}
+```
+
+## TC17 — Đổi đơn vị: kg, mg, phân số, M khác m, mL có và thiếu hệ số; ba người nấu theo tỷ lệ
+
+Hệ số `6002|m` = 4,5 g và `10001|ml` = 1,03 g là giá trị giả lập của fixture (không có trong dữ liệu giao) chỉ để kiểm logic hạng B; không có hệ số cho `M` nên "Dầu ăn 1M" vẫn thiếu quy đổi. Ba người ăn món 2 suất có 300 g thịt: nấu 450 g, mỗi người vẫn 150 g.
+
+```json
+{
+  "id": "TC17",
+  "input": {
+    "servings": 2,
+    "lines": [
+      {"line": "Thịt lợn nạc 0,3kg"},
+      {"line": "Gạo 1/2kg"},
+      {"line": "Vừng 2500mg"},
+      {"line": "Dầu ăn 1M", "conversions": true},
+      {"line": "Dầu ăn 2m", "conversions": true},
+      {"line": "Sữa tươi 200ml", "conversions": true},
+      {"line": "Sữa tươi 200ml", "conversions": false}
+    ],
+    "people_count": 3
+  },
+  "expected": {
+    "grams": [300.0, 500.0, 2.5, null, 9.0, 206.0, null],
+    "grades": ["A", "A", "A", null, "B", "B", null],
+    "issues": [[], [], [], ["missing_conversion"], [], [], ["missing_conversion"]],
+    "units_kept": ["kg", "kg", "mg", "M", "m", "ml", "ml"],
+    "prepare_g": 450.0, "per_person_g": 150.0,
+    "tolerance": 1e-9
+  },
+  "rules": ["R06"],
+  "actual_result": {
+    "status": "PASS",
+    "run_on": "2026-12-19",
+    "command": "python tests/update_case_results.py",
+    "observed": {
+      "grams": [300.0, 500.0, 2.5, null, 9.0, 206.0, null],
+      "grades": ["A", "A", "A", null, "B", "B", null],
+      "issues": [[], [], [], ["missing_conversion"], [], [], ["missing_conversion"]],
+      "units_kept": ["kg", "kg", "mg", "M", "m", "ml", "ml"],
+      "prepare_g": 450.0,
+      "per_person_g": 150.0
+    }
+  }
+}
+```
+
 ## TC18 — Bối cảnh ăn: thời điểm, kho nguyên liệu, số người
 
 Bữa trưa fx_m_l1 cho 3 người: cơm 100 × 2 × 3 / 1 = 600 g; đậu phụ 200 × 3 / 2 = 300 g; cà chua 100 × 3 / 2 + 150 × 3 / 2 = 375 g; rau muống 200 × 3 / 2 = 300 g; dầu 10 × 3 / 2 = 15 g.
@@ -594,6 +728,148 @@ Bữa trưa fx_m_l1 cho 3 người: cơm 100 × 2 × 3 / 1 = 600 g; đậu phụ
 }
 ```
 
+## TC20 — R16–R20, slot thiếu, sai thời điểm, món nhiều role, trùng món, thiếu bữa; quota thiếu và điều kiện dừng
+
+Phần luật chạy trên fixture (engine bỏ bước validator để thấy R16/R17 tự loại bữa; validator cũng phải bắt cùng lỗi). R20 đếm món lặp giữa ba bữa: fx_menu_ord lặp cơm và rau muống (2), fx_menu_mixed lặp canh cà chua (1), fx_menu_vegan và fx_menu_floss không lặp (0). R18 không có cấu hình có nguồn nên không chấm.
+
+Phần sinh bữa dùng 4 món tự viết, chỉ hợp diet thông thường: 1 staple, 2 main_dish, 1 porridge, không có món cho role tùy chọn. Tổ hợp duy nhất tính tay: MT01 cho 2 bữa trưa + 2 bữa tối, MT05 cho 1 bữa mỗi thời điểm, nên 1 sáng + 3 trưa + 3 tối = 7 bữa; vegan/lacto-ovo 0. Thực đơn thông thường: 1 × 3 × 3 = 9 bộ ba rồi dừng (quota 20).
+
+```json
+{
+  "id": "TC20",
+  "input": {
+    "user_id": "u_ord",
+    "missing_slot": {"meal_id": "fx_m_l2", "remove_dish": "fx_rice", "menu_id": "fx_menu_ord"},
+    "wrong_time": {"meal_id": "fx_m_l2", "meal_type": "breakfast"},
+    "multi_role_meal": "fx_m_d3",
+    "duplicate_dish": {"meal_id": "fx_m_l1", "dish_id": "fx_tofu_tomato", "role": "role_main_dish"},
+    "missing_meal": {"menu_id": "fx_menu_vegan", "remove_meal": "fx_m_d2"},
+    "generator": {"seed": 217, "dishes": [
+      {"id": "g_rice", "primary_role": "staple", "ingredients": {"1004": 100}},
+      {"id": "g_pork", "primary_role": "main_dish", "ingredients": {"7017": 300}},
+      {"id": "g_shrimp", "primary_role": "main_dish", "ingredients": {"8051": 200}},
+      {"id": "g_porridge", "primary_role": "porridge", "ingredients": {"1004": 50, "9001": 50}}
+    ], "diet": "diet_ordinary"}
+  },
+  "expected": {
+    "missing_slot": {"meal": "rejected", "reason": "template_structure_invalid", "menu": "rejected"},
+    "missing_slot_validator": "template_structure",
+    "wrong_time": {"meal": "rejected", "reason": "template_time_invalid"},
+    "wrong_time_validator": "template_time",
+    "multi_role_problems": [],
+    "duplicate_dish_detected": true,
+    "missing_meal_validator": "menu_meal_types",
+    "r20": {"fx_menu_vegan": 0, "fx_menu_ord": 2, "fx_menu_mixed": 1, "fx_menu_floss": 0},
+    "r18_in_criteria": false,
+    "generator": {"meals": 7, "by_time": {"breakfast": 1, "lunch": 3, "dinner": 3},
+                  "by_diet": {"diet_ordinary": 7}, "menus": 9, "repeatable": true, "unique_meals": true,
+                  "exhausted_reported": true, "structure_valid": true}
+  },
+  "rules": ["R16", "R17", "R18", "R20", "R02"],
+  "actual_result": {
+    "status": "PASS",
+    "run_on": "2026-12-19",
+    "command": "python tests/update_case_results.py",
+    "observed": {
+      "missing_slot": {"meal": "rejected", "reason": "template_structure_invalid", "menu": "rejected"},
+      "missing_slot_validator": ["template_structure"],
+      "wrong_time": {"meal": "rejected", "reason": "template_time_invalid"},
+      "wrong_time_validator": ["menu_meal_types", "template_time"],
+      "multi_role_problems": [],
+      "duplicate_dish_detected": true,
+      "missing_meal_validator": ["cardinality_violation", "menu_meal_types"],
+      "r20": {"fx_menu_vegan": 0, "fx_menu_ord": 2, "fx_menu_mixed": 1, "fx_menu_floss": 0},
+      "r18_in_criteria": false,
+      "generator": {
+        "meals": 7,
+        "by_time": {"breakfast": 1, "lunch": 3, "dinner": 3},
+        "by_diet": {"diet_ordinary": 7},
+        "menus": 9,
+        "repeatable": true,
+        "unique_meals": true,
+        "exhausted_reported": true,
+        "structure_valid": true
+      }
+    }
+  }
+}
+```
+
+## TC21 — 30 hồ sơ mới: 27 tổ hợp duy nhất, 3 ca biên, không ID cũ; kiểm tra bằng code; lặp lại được
+
+Ma trận do agent chính sinh (`scripts/generate_users.py`). Phần kiểm tra chạy trên một lượt hồ sơ tự viết cho ba ca biên (không gọi model trong test) và danh mục ID nhỏ; mỗi đột biến phải bị chặn đúng dòng. Ghép hai lần cùng đầu vào cho facts giống hệt.
+
+```json
+{
+  "id": "TC21",
+  "input": {
+    "old_ids": ["user_minh", "user_lan", "user_huy", "user_quang", "user_an", "user_tam", "user_vy"],
+    "catalog": {"allergens": ["allergen_milk", "allergen_egg", "allergen_soy", "allergen_peanut", "allergen_shellfish"],
+                "foods": [{"id": "food_8051", "allergens": ["allergen_shellfish"], "diets": ["diet_ordinary"]},
+                          {"id": "food_4005", "allergens": [], "diets": ["diet_ordinary", "diet_vegetarian", "diet_vegan"]}],
+                "dishes": [{"id": "dish_tom_rang", "allergens": ["allergen_shellfish"], "diets": ["diet_ordinary"]},
+                           {"id": "dish_canh_ca_chua", "allergens": [], "diets": ["diet_ordinary", "diet_vegetarian", "diet_vegan"]}]},
+    "batch": {
+      "profiles": [
+        {"id": "user_028", "name": "Lê Văn Biên", "profile": {"age": 41, "sex": "male", "activity": "active", "height_cm": 170, "weight_kg": 66},
+         "weight_goal": "maintain_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "complete"},
+        {"id": "user_029", "name": "Trần Thị Hai", "profile": {"age": 52, "sex": "female", "activity": "low", "weight_kg": 70},
+         "weight_goal": "lose_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "complete"},
+        {"id": "user_030", "name": "Phạm Ba", "profile": {"age": 63, "sex": "female", "activity": "inactive", "height_cm": 152, "weight_kg": 50},
+         "weight_goal": "maintain_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "complete", "avoid_status": "complete"}
+      ],
+      "edges": [
+        {"relation": "follows_diet", "subject_id": "user_028", "object_id": "diet_ordinary"},
+        {"relation": "allergic_to", "subject_id": "user_028", "object_id": "allergen_shellfish"},
+        {"relation": "prefers_dish", "subject_id": "user_028", "object_id": "dish_tom_rang", "preference": "like"},
+        {"relation": "follows_diet", "subject_id": "user_029", "object_id": "diet_ordinary"},
+        {"relation": "follows_diet", "subject_id": "user_030", "object_id": "diet_ordinary"},
+        {"relation": "prefers_food", "subject_id": "user_030", "object_id": "food_4005", "preference": "like"}
+      ]
+    },
+    "mutations": [
+      {"name": "goal_changed", "profile": "user_030", "set": {"nutrition_goal": "prefer_protein"}},
+      {"name": "unknown_dish", "edge": 2, "set": {"object_id": "dish_khong_co"}},
+      {"name": "context_in_profile", "profile": "user_029", "set_profile": {"meal_type": "lunch"}},
+      {"name": "edge1_without_conflict", "edge": 2, "set": {"object_id": "dish_canh_ca_chua"}},
+      {"name": "edge2_has_height", "profile": "user_029", "set_profile": {"height_cm": 160}},
+      {"name": "age_out_of_range", "profile": "user_030", "set_profile": {"age": 17}}
+    ]
+  },
+  "expected": {
+    "rows": 30, "unique_matrix_combos": 27, "edge_cases": ["user_028", "user_029", "user_030"],
+    "nutrition_goals": ["none", "prefer_calcium", "prefer_protein"], "old_ids_present": [],
+    "valid_batch_errors": {},
+    "mutation_flags": {"goal_changed": ["user_030"], "unknown_dish": ["user_028"], "context_in_profile": ["user_029"],
+                       "edge1_without_conflict": ["user_028"], "edge2_has_height": ["user_029"], "age_out_of_range": ["user_030"]},
+    "repeatable_facts": true
+  },
+  "rules": [],
+  "actual_result": {
+    "status": "PASS",
+    "run_on": "2026-12-19",
+    "command": "python tests/update_case_results.py",
+    "observed": {
+      "rows": 30,
+      "unique_matrix_combos": 27,
+      "edge_cases": ["user_028", "user_029", "user_030"],
+      "nutrition_goals": ["none", "prefer_calcium", "prefer_protein"],
+      "old_ids_present": [],
+      "valid_batch_errors": {},
+      "mutation_flags": {
+        "goal_changed": ["user_030"],
+        "unknown_dish": ["user_028"],
+        "context_in_profile": ["user_029"],
+        "edge1_without_conflict": ["user_028"],
+        "edge2_has_height": ["user_029"],
+        "age_out_of_range": ["user_030"]
+      },
+      "repeatable_facts": true
+    }
+  }
+}
+```
+
 ## TC22 — Nhu cầu chất (RDA, AMDR), null khác 0, không chấm lặp
 
 ```json
@@ -627,6 +903,67 @@ Bữa trưa fx_m_l1 cho 3 người: cơm 100 × 2 × 3 / 1 = 600 g; đậu phụ
       "null_menu_calcium_fraction": null,
       "ranking_criteria": ["R14", "R09", "R15", "R20"],
       "sources": {"protein_rda_g": "source_hc_macro", "calcium_rda_mg": "source_hc_elements"}
+    }
+  }
+}
+```
+
+## TC23 — Gia vị nêm: 5 g đường có mã, đường tùy khẩu vị, muối không mã, muỗng thiếu hệ số; đường caramel
+
+Cùng công thức hợp lệ (đậu phụ 200 g, cà chua 100 g, 2 suất). Chỉ trường hợp đầu thêm cạnh 12014 với 5 g. Năng lượng tăng 5 × 397,2 / 100 = 19,86 kcal cho cả công thức (spec ghi 19,85; giá trị SOT02 thật của 12014 là 397,2 kcal/100 g). Đường thắng nước màu là nguyên liệu bắt buộc, thiếu lượng thì review.
+
+```json
+{
+  "id": "TC23",
+  "input": {
+    "base": ["Đậu phụ 200g", "Cà chua 100g"], "servings": 2,
+    "subcases": [
+      {"name": "sugar_5g", "lines": ["Đường kính 5g"]},
+      {"name": "sugar_to_taste", "lines": ["Đường (tùy khẩu vị)"]},
+      {"name": "salt_5g", "lines": ["Muối 5g"]},
+      {"name": "sugar_spoon", "lines": ["Đường kính 1m"]},
+      {"name": "caramel", "lines": ["Đường kính"], "steps": ["Thắng đường thành nước màu rồi cho đậu phụ vào rim."]}
+    ]
+  },
+  "expected": {
+    "status": {"sugar_5g": "accepted", "sugar_to_taste": "accepted", "salt_5g": "accepted", "sugar_spoon": "accepted",
+               "caramel": "review"},
+    "added_edges": {"sugar_5g": {"12014": 5.0}, "sugar_to_taste": {}, "salt_5g": {}, "sugar_spoon": {}, "caramel": {}},
+    "skipped": {"sugar_5g": [], "sugar_to_taste": [["Đường", "no_amount"]], "salt_5g": [["Muối", "not_in_sot02"]],
+                "sugar_spoon": [["Đường kính", "missing_conversion"]], "caramel": []},
+    "energy_delta_kcal": {"sugar_5g": 19.86, "sugar_to_taste": 0.0, "salt_5g": 0.0, "sugar_spoon": 0.0},
+    "caramel_codes": ["missing_amount"],
+    "tolerance": 1e-6
+  },
+  "rules": ["R06"],
+  "actual_result": {
+    "status": "PASS",
+    "run_on": "2026-12-19",
+    "command": "python tests/update_case_results.py",
+    "observed": {
+      "status": {
+        "sugar_5g": "accepted",
+        "sugar_to_taste": "accepted",
+        "salt_5g": "accepted",
+        "sugar_spoon": "accepted",
+        "caramel": "review"
+      },
+      "added_edges": {
+        "sugar_5g": {"12014": 5.0},
+        "sugar_to_taste": {},
+        "salt_5g": {},
+        "sugar_spoon": {},
+        "caramel": {}
+      },
+      "skipped": {
+        "sugar_5g": [],
+        "sugar_to_taste": [["Đường", "no_amount"]],
+        "salt_5g": [["Muối", "not_in_sot02"]],
+        "sugar_spoon": [["Đường kính", "missing_conversion"]],
+        "caramel": []
+      },
+      "energy_delta_kcal": {"sugar_5g": 19.86, "sugar_to_taste": 0.0, "salt_5g": 0.0, "sugar_spoon": 0.0},
+      "caramel_codes": ["missing_amount"]
     }
   }
 }

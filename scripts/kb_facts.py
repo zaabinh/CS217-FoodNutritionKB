@@ -180,3 +180,60 @@ def write_kb(out_dir, facts):
 
 def slug(text):
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
+def dish_id(url):
+    """ID món từ slug URL chuẩn: .../ba-chi-chien-gion/ -> dish_ba_chi_chien_gion."""
+    return "dish_" + slug(url.rstrip("/").rsplit("/", 1)[-1])
+
+
+def assemble(foods, dishes, meals=(), menus=(), users=(), notes=()):
+    """facts.json của build thật từ các bước đã duyệt; chỉ thêm Food mà món nhận dùng (không Food mồ côi).
+
+    foods: build/sot02_index.json["foods"]; dishes: build/dishes.json["dishes"] (amount_g cho cả công thức);
+    meals/menus: build/meals_menus.json; users: curation/users_approved.json["profiles"] + ["edges"].
+    """
+    fb = FactsBuilder()
+    fb.add_catalogs()
+    for d in sorted(dishes, key=lambda x: x["id"]):
+        for code in sorted(d["ingredients"]):
+            fb.add_food(code, foods[code])
+        fb.add_entity("dish", {"id": d["id"], "name": d["name"], "servings": d["servings"], "recipe_status": "complete",
+                               "source_url": d["url"],
+                               "_meta": {"source_ids": ["source_sot01", "source_curation"], "grade": d["grade"],
+                                         "skipped_seasonings": d["skipped_seasonings"],
+                                         "excluded_components": d["excluded_components"],
+                                         "role_source": d["role_source"]}})
+        for code, g in sorted(d["ingredients"].items()):
+            fb.add_edge("uses_ingredient", d["id"], f"food_{code}",
+                        {"amount_g": round(g, 3), "unit": "g", "quantity_basis": "recipe_total"},
+                        ("source_sot01", "source_curation"))
+        roles = [d["primary_role"]] + [r for r in d.get("secondary_roles", []) if r != d["primary_role"]]
+        for i, role in enumerate(roles):
+            fb.add_edge("has_meal_role", d["id"], f"role_{role}", {"is_primary": i == 0}, ("source_design", "source_curation"))
+    for m in meals:
+        fb.add_entity("meal", {"id": m["id"], "name": m["name"], "meal_type": m["meal_type"],
+                               "_meta": {"source_ids": ["source_design"], "diet_group": m["diet_group"]}})
+        fb.add_edge("instantiates_template", m["id"], m["template"], sources=("source_design",))
+        for x in m["dishes"]:
+            fb.add_edge("contains_dish", m["id"], x["id"], {"servings": x["servings"], "assigned_role": x["role"]},
+                        ("source_design",))
+    for mn in menus:
+        fb.add_entity("menu", {"id": mn["id"], "name": mn["name"], "scope": "one_day",
+                               "_meta": {"source_ids": ["source_design"], "diet_group": mn["diet_group"]}})
+        for mid in mn["meals"]:
+            fb.add_edge("contains_meal", mn["id"], mid, sources=("source_design",))
+    for u in users:
+        fb.add_entity("user_profile", {k: u[k] for k in ("id", "name", "profile", "weight_goal", "nutrition_goal",
+                                                          "allergy_status", "avoid_status")}
+                      | {"_meta": {"source_ids": ["source_synthetic"], "case": u.get("case")}})
+        fb.add_edge("follows_diet", u["id"], u["diet"], sources=("source_synthetic",))
+        for a in u.get("allergies", []):
+            fb.add_edge("allergic_to", u["id"], a, sources=("source_synthetic",))
+        for f in u.get("avoids", []):
+            fb.add_edge("avoids_food", u["id"], f, sources=("source_synthetic",))
+        for f, pref in u.get("food_preferences", []):
+            fb.add_edge("prefers_food", u["id"], f, {"preference": pref}, ("source_synthetic",))
+        for d, pref in u.get("dish_preferences", []):
+            fb.add_edge("prefers_dish", u["id"], d, {"preference": pref}, ("source_synthetic",))
+    return fb.facts(list(notes))

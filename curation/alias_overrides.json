@@ -1,0 +1,10 @@
+{
+ "_meta": {"description": "Quyết định duyệt của agent chính cho tên tần suất cao, ghi đè đề xuất model; vẫn qua scripts/merge_aliases.py check().",
+           "reviewed_by": "main agent claude-opus-5-5", "reviewed_at": "2026-12-19"},
+ "overrides": {
+  "đường": {"match": "exact", "code": "12014", "candidates": ["12013", "12014"], "confidence": 0.85,
+            "evidence": "Tên chung 'đường' trong công thức là đường kính trắng (12014 Granulated sugar); đường nâu/vàng luôn được gọi rõ tên. 12013 'Đường cát' của SOT02 là đường thô nâu."},
+  "hành lá": {"match": "exact", "code": "4038", "candidates": [], "confidence": 0.9, "edible_as_listed": false,
+              "evidence": "Trùng tên SOT02 4038 Hành lá (hành hoa); chưa rõ lượng ghi đã bỏ rễ nên không coi là phần ăn được."}
+ }
+}

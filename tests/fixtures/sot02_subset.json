@@ -477,6 +477,34 @@
    "raw_extra": {
     "VITD": null
    }
+  },
+  "3020": {
+   "code": "3020",
+   "name_vi": "Vừng (đen, trắng)",
+   "name_en": "Sesame seeds, dried",
+   "group": "Legumes,nuts & seeds",
+   "sub_group": "Nuts,seeds,and unsweetened products",
+   "values": {
+    "ENERC": 568.4000000000001,
+    "PROTCNT": 20.1,
+    "FAT": 46.4,
+    "CHOCDF": 17.60000000000001,
+    "FIBC": 3.5,
+    "CA": 975.0,
+    "FE": 14.55,
+    "ZN": 7.75,
+    "VITA_RAE": 1.25,
+    "THIA": 0.791,
+    "RIBF": 0.247,
+    "NIA": 4.515,
+    "VITB6A": 0.79,
+    "DFE": 97.0,
+    "VITB12": 0.0,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
   }
  }
 }

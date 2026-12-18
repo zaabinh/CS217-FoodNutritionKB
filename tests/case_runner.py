@@ -8,8 +8,10 @@ from __future__ import annotations
 
 import copy
 import json
+import random
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -22,6 +24,14 @@ from fixture_kb import fixture_raw  # noqa: E402
 from kb_loader import KnowledgeBase  # noqa: E402
 from nutrition_needs import derive_nutrition_needs  # noqa: E402
 from validate_kb import errors_only, validate  # noqa: E402
+import build_dishes  # noqa: E402
+import generate_meals_menus  # noqa: E402
+import generate_users  # noqa: E402
+import kb_facts  # noqa: E402
+from meal_templates import structure_problems  # noqa: E402
+from crawl_sot01 import canonical_url  # noqa: E402
+from recipe_parser import parse_recipe  # noqa: E402
+from fixture_recipes import ALIASES, CONVERSIONS, make_recipe, sot02_foods  # noqa: E402
 
 CASES_MD = ROOT / "tests" / "test_cases.md"
 BLOCK = re.compile(r"```json\s*\n(.*?)\n```", re.S)
@@ -621,6 +631,226 @@ def tc24(case):
         problems.append("thiếu allergen_match")
     if exp["allergic_soup_detail"] not in actual["allergic_soup_details"]:
         problems.append("thiếu seasoning_allergen_unknown")
+    return actual, problems
+
+
+@runner("TC15")
+def tc15(case):
+    inp, exp = case["input"], case["expected"]
+    r = parse_recipe((ROOT / inp["html"]).read_text(encoding="utf-8"), inp["url"])
+    ing = r["ingredients"]
+    actual = {"names": [i["name"] for i in ing], "tomato_unit": ing[1]["amounts"][0]["unit"],
+              "tomato_alt_unit": ing[1].get("alt_tab", {}).get("amounts", [{}])[0].get("unit"),
+              "seasoning_items": ing[3]["items"], "product_kind": ing[4]["kind"],
+              "jsonld_broken": r["jsonld_error"] is not None, "servings": r["servings"], "name": r["name"],
+              "canonical": canonical_url(r["canonical"])}
+    problems = []
+    for k in exp:
+        check_equal(problems, k, actual[k], exp[k])
+    return actual, problems
+
+
+def _recipe_variant(inp, sub):
+    """Công thức TC16/TC23: dòng gốc, thay dòng theo chỉ số, thêm dòng, đổi số suất/bước làm."""
+    lines = list(inp["base"])
+    for i, line in sub.get("replace", {}).items():
+        lines[int(i)] = line
+    lines += sub.get("lines", [])
+    servings = sub.get("servings", inp["servings"])
+    return make_recipe(f"{inp.get('prefix', 'TC')} {sub['name']}", servings, lines, sub.get("steps", ()))
+
+
+def _build_status(recipes, conversions=None):
+    """Chạy build_dishes.build trên công thức fixture; trả {tên: (status, mã chặn, món nhận|None)}."""
+    accepted, review = build_dishes.build(recipes, ALIASES, sot02_foods(), {}, conversions)
+    by_url = {d["url"]: d for d in accepted}
+    rows = {r["url"]: r for r in review}
+    out = {}
+    for r in recipes:
+        row = rows.get(r["url"])
+        status = row["status"] if row else "accepted"
+        codes = sorted({i["code"] for i in (row["issues"] if row else []) if i["action"] != "skip_seasoning"})
+        out[r["name"].split(" ", 1)[1]] = (status, codes, by_url.get(r["url"]))
+    return out, accepted
+
+
+@runner("TC16")
+def tc16(case):
+    inp, exp = dict(case["input"], prefix="TC16"), case["expected"]
+    recipes = [_recipe_variant(inp, sub) for sub in inp["subcases"]]
+    result, accepted = _build_status(recipes)
+    actual = {"status": {k: v[0] for k, v in result.items()}, "blocking_codes": {k: v[1] for k, v in result.items()},
+              "ingredients_ok": result["ok"][2]["ingredients"] if result["ok"][2] else None,
+              "skipped_seasoning_missing": [[s["name"], s["reason"]] for s in
+                                            (result["seasoning_missing"][2] or {}).get("skipped_seasonings", [])],
+              "codes_used": sorted({c for d in accepted for c in d["ingredients"]})}
+    problems = []
+    for k in exp:
+        check_equal(problems, k, actual[k], exp[k])
+    return actual, problems
+
+
+@runner("TC17")
+def tc17(case):
+    inp, exp = case["input"], case["expected"]
+    foods = sot02_foods()
+    actual = {"grams": [], "grades": [], "issues": [], "units_kept": []}
+    for i, spec in enumerate(inp["lines"]):
+        r = make_recipe(f"TC17 {i}", inp["servings"], [spec["line"]])
+        res = build_dishes.evaluate(r, ALIASES, foods, CONVERSIONS if spec.get("conversions") else None)
+        actual["grams"].append(r6(next(iter(res["ingredients"].values()), None)))
+        actual["grades"].append(res["grade"])
+        actual["issues"].append(sorted({x["code"] for x in res["issues"]}))
+        actual["units_kept"].append(r["ingredients"][0]["amounts"][0]["unit"])
+    first = build_dishes.evaluate(make_recipe("TC17 people", inp["servings"], [inp["lines"][0]["line"]]), ALIASES, foods)
+    amount = first["ingredients"]["7017"]
+    actual["prepare_g"] = amount * inp["people_count"] / inp["servings"]
+    actual["per_person_g"] = amount / inp["servings"]
+    problems = []
+    for k in ("grades", "issues", "units_kept"):
+        check_equal(problems, k, actual[k], exp[k])
+    for i, (a, b) in enumerate(zip(actual["grams"], exp["grams"])):
+        check_close(problems, f"grams[{i}]", a, b, exp["tolerance"])
+    check_close(problems, "prepare_g", actual["prepare_g"], exp["prepare_g"], exp["tolerance"])
+    check_close(problems, "per_person_g", actual["per_person_g"], exp["per_person_g"], exp["tolerance"])
+    return actual, problems
+
+
+@runner("TC23")
+def tc23(case):
+    inp, exp = dict(case["input"], prefix="TC23"), case["expected"]
+    foods = sot02_foods()
+    base = build_dishes.evaluate(_recipe_variant(inp, {"name": "base"}), ALIASES, foods)
+
+    def kcal(ingredients):
+        return sum(g * foods[c]["values"]["ENERC"] / 100 for c, g in ingredients.items())
+
+    actual = {"status": {}, "added_edges": {}, "skipped": {}, "energy_delta_kcal": {}}
+    for sub in inp["subcases"]:
+        r = _recipe_variant(inp, sub)
+        res = build_dishes.evaluate(r, ALIASES, foods)
+        blocking = sorted({i["code"] for i in res["issues"]})
+        name = sub["name"]
+        actual["status"][name] = "accepted" if not blocking else "review"
+        actual["added_edges"][name] = {c: g for c, g in res["ingredients"].items() if c not in base["ingredients"]}
+        actual["skipped"][name] = [[s["name"], s["reason"]] for s in res["skipped"]]
+        if not blocking:
+            actual["energy_delta_kcal"][name] = r6(kcal(res["ingredients"]) - kcal(base["ingredients"]))
+        else:
+            actual["caramel_codes"] = blocking
+    problems = []
+    for k in ("status", "added_edges", "skipped", "caramel_codes"):
+        check_equal(problems, k, actual.get(k), exp[k])
+    for name, v in exp["energy_delta_kcal"].items():
+        check_close(problems, f"energy_delta {name}", actual["energy_delta_kcal"].get(name), v, exp["tolerance"])
+    return actual, problems
+
+
+@runner("TC20")
+def tc20(case):
+    inp, exp = case["input"], case["expected"]
+    uid, actual, problems = inp["user_id"], {}, []
+
+    def entity(raw, concept, eid):
+        return next(x for x in raw["facts"]["entities"][concept] if x["id"] == eid)
+
+    # R16: bỏ slot bắt buộc (staple) của bữa trưa MT01
+    spec = inp["missing_slot"]
+    raw = base_raw()
+    raw["facts"]["edges"].remove(find_edge(raw, "contains_dish", spec["meal_id"], spec["remove_dish"]))
+    res = Engine(KnowledgeBase(raw), validate_first=False).infer(uid)
+    actual["missing_slot"] = {"meal": res.status(spec["meal_id"]),
+                              "reason": (res.reasons(spec["meal_id"]) or [None])[0], "menu": res.status(spec["menu_id"])}
+    actual["missing_slot_validator"] = sorted({i.code for i in errors_only(validate(raw))})
+    # R17: bữa MT01 đặt vào bữa sáng
+    spec = inp["wrong_time"]
+    raw = base_raw()
+    entity(raw, "meal", spec["meal_id"])["meal_type"] = spec["meal_type"]
+    res = Engine(KnowledgeBase(raw), validate_first=False).infer(uid)
+    actual["wrong_time"] = {"meal": res.status(spec["meal_id"]), "reason": (res.reasons(spec["meal_id"]) or [None])[0]}
+    actual["wrong_time_validator"] = sorted({i.code for i in errors_only(validate(raw))})
+    # Món nhiều role (trứng: side_dish chính, main_dish phụ) giữ một slot hợp lệ; một món hai slot bị bắt
+    kb = KnowledgeBase(base_raw())
+    actual["multi_role_problems"] = structure_problems(kb, inp["multi_role_meal"])
+    spec = inp["duplicate_dish"]
+    raw = base_raw()
+    add_edge(raw, "contains_dish", spec["meal_id"], spec["dish_id"], {"servings": 1, "assigned_role": spec["role"]})
+    actual["duplicate_dish_detected"] = any("hai lần" in p for p in structure_problems(KnowledgeBase(raw), spec["meal_id"]))
+    spec = inp["missing_meal"]
+    raw = base_raw()
+    raw["facts"]["edges"].remove(find_edge(raw, "contains_meal", spec["menu_id"], spec["remove_meal"]))
+    actual["missing_meal_validator"] = sorted({i.code for i in errors_only(validate(raw))})
+    # R20 và R18 trong xếp hạng thực đơn
+    eng = engine_for(base_raw())
+    ranking = eng.rank(eng.infer(uid), list(exp["r20"]))
+    actual["r20"] = {m: ranking["scores"][m]["R20"]["value"] for m in exp["r20"] if m in ranking["scores"]}
+    actual["r18_in_criteria"] = "R18" in ranking["criteria"]
+    # Bộ sinh: quota thiếu và điều kiện dừng trên 4 món tự viết
+    g = inp["generator"]
+    dishes = [dict(d, secondary_roles=[]) for d in g["dishes"]]
+    diets_of = {d["id"]: {g["diet"]} for d in dishes}
+
+    def run():
+        rng = random.Random(g["seed"])
+        meals, mstats = generate_meals_menus.generate_meals(dishes, diets_of, rng)
+        menus, _ = generate_meals_menus.generate_menus(meals, dishes, sot02_foods(), diets_of, rng)
+        return meals, menus, mstats
+
+    meals, menus, mstats = run()
+    again = run()
+    tpl = generate_meals_menus.templates()
+    structure_ok = all(
+        {x["role"] for x in m["dishes"]} >= {f"role_{r}" for r in tpl[m["template"]]["required_roles"]}
+        and m["meal_type"] in tpl[m["template"]]["meal_times"] for m in meals)
+    actual["generator"] = {
+        "meals": len(meals), "by_time": dict(Counter(m["meal_type"] for m in meals)),
+        "by_diet": dict(Counter(m["diet_group"] for m in meals)), "menus": len(menus),
+        "repeatable": (meals, menus) == again[:2],
+        "unique_meals": len({(m["meal_type"], tuple(sorted(x["id"] for x in m["dishes"]))) for m in meals}) == len(meals),
+        "exhausted_reported": bool(mstats["exhausted_cells"]), "structure_valid": structure_ok}
+    for key in ("missing_slot", "wrong_time", "multi_role_problems", "duplicate_dish_detected", "r20", "r18_in_criteria",
+                "generator"):
+        check_equal(problems, key, actual[key], exp[key])
+    for key in ("missing_slot_validator", "wrong_time_validator", "missing_meal_validator"):
+        if exp[key] not in actual[key]:
+            problems.append(f"{key}: không thấy {exp[key]} trong {actual[key]}")
+    return actual, problems
+
+
+@runner("TC21")
+def tc21(case):
+    inp, exp = case["input"], case["expected"]
+    rows = generate_users.matrix()
+    combos = {(r["diet"], r["weight_goal"], r["nutrition_goal"]) for r in rows if r["case"] == "matrix"}
+    cat = {"allergens": [{"id": a} for a in inp["catalog"]["allergens"]], "foods": inp["catalog"]["foods"],
+           "dishes": inp["catalog"]["dishes"]}
+    edge_rows = rows[27:]
+    actual = {"rows": len(rows), "unique_matrix_combos": len(combos),
+              "edge_cases": [r["id"] for r in edge_rows],
+              "nutrition_goals": sorted({r["nutrition_goal"] for r in rows}),
+              "old_ids_present": sorted({r["id"] for r in rows} & set(inp["old_ids"])),
+              "valid_batch_errors": generate_users.check_batch(inp["batch"], edge_rows, cat),
+              "mutation_flags": {}}
+    for m in inp["mutations"]:
+        batch = copy.deepcopy(inp["batch"])
+        if "edge" in m:
+            batch["edges"][m["edge"]].update(m["set"])
+        else:
+            p = next(x for x in batch["profiles"] if x["id"] == m["profile"])
+            p.update(m.get("set", {}))
+            p["profile"].update(m.get("set_profile", {}))
+        actual["mutation_flags"][m["name"]] = sorted(generate_users.check_batch(batch, edge_rows, cat))
+    users = generate_users.to_users(inp["batch"], edge_rows)
+    foods = sot02_foods()
+    dish = {"id": "dish_tom_rang", "name": "Tôm rang", "url": "fixture://tom", "servings": 2, "grade": "A",
+            "ingredients": {"8051": 200.0}, "skipped_seasonings": [], "excluded_components": [],
+            "primary_role": "main_dish", "secondary_roles": [], "role_source": "fixture"}
+    dish2 = dict(dish, id="dish_canh_ca_chua", ingredients={"4005": 150.0}, primary_role="soup")
+    facts = [kb_facts.assemble(foods, [dish, dish2], users=users) for _ in range(2)]
+    actual["repeatable_facts"] = json.dumps(facts[0], sort_keys=True) == json.dumps(facts[1], sort_keys=True)
+    problems = []
+    for k in exp:
+        check_equal(problems, k, actual[k], exp[k])
     return actual, problems
 
 
