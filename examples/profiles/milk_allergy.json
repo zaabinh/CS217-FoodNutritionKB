@@ -1,0 +1,11 @@
+{
+  "name": "Nam",
+  "age": 21,
+  "sex": "male",
+  "activity": "moderate",
+  "diet": "ordinary",
+  "goal": "prefer_protein",
+  "allergies": ["milk"],
+  "avoid": [],
+  "likes": ["shrimp_cooked"]
+}
