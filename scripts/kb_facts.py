@@ -1,0 +1,182 @@
+"""Dựng facts.json theo schema mới: Food từ SOT02, danh mục, cạnh và nguồn.
+
+Dùng chung cho build thật (scripts/build_dishes.py, generate_*.py) và fixture kiểm thử,
+để hai nơi đi cùng một đường code. ID xác định: food_<mã>, nc_<mã>_<tagname>, cạnh đánh
+số tuần tự theo thứ tự thêm (đầu vào sắp xếp ổn định -> facts lặp lại được).
+
+Bằng chứng dị ứng/chế độ ăn của Food suy từ nhóm SOT02 và tên theo luật tường minh ở
+`food_attributes`; sản phẩm hỗn hợp (bánh, giò, xúc xích...) để unknown vì không biết thành phần.
+"""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCHEMA = ROOT / "schema"
+
+GROUP_MAP = {
+    "Grains & grain products": "group_starch",
+    "Starchy roots & other starchy plant foods": "group_starch",
+    "Legumes,nuts & seeds": "group_protein",
+    "Meat,fish & eggs": "group_protein",
+    "Vegetables": "group_vegetables",
+    "Fruits": "group_fruits",
+    "Dairy products": "group_dairy",
+    "Added fats": "group_fats_oils",
+    "Added sugars": "group_sugars_snacks",
+    "Sweetened snacks & desserts": "group_sugars_snacks",
+    "Savory snacks": "group_sugars_snacks",
+}
+ALL_DIETS = ["diet_ordinary", "diet_vegetarian", "diet_vegan"]
+# Thực phẩm chế biến nhiều thành phần: không đủ bằng chứng để kết luận dị ứng/chế độ ăn.
+MIXED_CODES = {"1009", "1011", "7063", "7064", "7069", "7070", "7071", "7074", "7077", "8055", "8059",
+               "12002", "12006", "12011"}
+SOY_CODES = {"3007", "3021", "3025", "3032"}
+PEANUT_CODES = {"3017", "11004"}
+SHELLFISH_CODES = {"8033", "8034", "8050", "8051", "8052", "8053"}
+EGG_CODES = {"9001", "9002", "9004", "9005", "9007", "9010"}
+
+
+def load_schema(name):
+    return json.loads((SCHEMA / name).read_text(encoding="utf-8"))
+
+
+def food_state(name_en):
+    """Trạng thái theo tên Anh của SOT02 (raw, dried, cooked...). Không suy từ tên Việt."""
+    n = name_en.lower()
+    for key, state in (("oil fried", "fried"), ("fried", "fried"), ("grilled", "grilled"), ("steamed", "steamed"),
+                       ("dried", "dried"), ("powder", "dried"), ("flour", "dried"), ("raw", "raw")):
+        if key in n:
+            return state
+    return "as_sold"
+
+
+def food_attributes(code, entry):
+    """(origin, allergen_ids, allergen_status, diet_ids, diet_status) theo luật tường minh.
+
+    origin: nhóm Meat,fish & eggs -> egg (mã trứng) / seafood (8xxx) / meat (7xxx); Dairy -> dairy; còn lại plant.
+    Dị ứng trong danh mục 5 tác nhân: sữa (nhóm Dairy), trứng, đậu nành, đậu phộng, giáp xác theo danh sách mã.
+    """
+    group = entry["group"]
+    if code in MIXED_CODES:
+        origin = "unknown"
+    elif group == "Meat,fish & eggs":
+        origin = "egg" if code in EGG_CODES else ("seafood" if code.startswith("8") else "meat")
+    elif group == "Dairy products":
+        origin = "dairy"
+    else:
+        origin = "plant"
+    allergens = []
+    if group == "Dairy products" and code != "10003":
+        allergens.append("allergen_milk")
+    if code in EGG_CODES:
+        allergens.append("allergen_egg")
+    if code in SOY_CODES:
+        allergens.append("allergen_soy")
+    if code in PEANUT_CODES:
+        allergens.append("allergen_peanut")
+    if code in SHELLFISH_CODES:
+        allergens.append("allergen_shellfish")
+    diets = {"plant": ALL_DIETS, "dairy": ["diet_ordinary", "diet_vegetarian"], "egg": ["diet_ordinary", "diet_vegetarian"],
+             "meat": ["diet_ordinary"], "seafood": ["diet_ordinary"], "unknown": ["diet_ordinary"]}[origin]
+    status = "unknown" if origin == "unknown" else "complete"
+    return origin, allergens, status, diets, status
+
+
+class FactsBuilder:
+    """Bộ gom thực thể và cạnh; ID cạnh tuần tự theo thứ tự thêm."""
+
+    def __init__(self):
+        self.entities = {k: [] for k in ("food", "food_group", "nutrient", "nutrient_content", "allergen", "dish", "meal",
+                                         "menu", "user_profile", "diet_pattern", "meal_role", "meal_template")}
+        self.edges, self.negative_edges = [], []
+        self._ids = set()
+        self.sources = load_schema("sources.json")["sources"]
+
+    def add_entity(self, concept, item):
+        if item["id"] in self._ids:
+            raise ValueError(f"ID trùng: {item['id']}")
+        self._ids.add(item["id"])
+        self.entities[concept].append(item)
+        return item
+
+    def has(self, eid):
+        return eid in self._ids
+
+    def add_edge(self, relation, s, o, attributes=None, sources=("source_design",), negative=False):
+        target = self.negative_edges if negative else self.edges
+        prefix = "negative_fact" if negative else "fact"
+        e = {"id": f"{prefix}_{len(target) + 1:05d}", "relation": relation, "subject_id": s, "object_id": o,
+             "attributes": attributes or {}, "_meta": {"source_ids": list(sources)}}
+        target.append(e)
+        return e
+
+    def add_catalogs(self):
+        """Nhóm, dị ứng, diet, role, template (+ REL14/REL15) và 16 nutrient."""
+        cat = load_schema("catalogs.json")
+        for concept in ("food_group", "allergen", "diet_pattern", "meal_role"):
+            for item in cat[concept]:
+                self.add_entity(concept, json.loads(json.dumps(item)))
+        for t in cat["meal_template"]:
+            item = {k: v for k, v in t.items() if k not in ("required_roles", "optional_roles")}
+            self.add_entity("meal_template", item)
+            for r in t["required_roles"]:
+                self.add_edge("requires_role", t["id"], f"role_{r}", {"min": 1, "max": 1})
+            for r in t["optional_roles"]:
+                self.add_edge("allows_role", t["id"], f"role_{r}", {"min": 0, "max": 1})
+        import sot02  # noqa: E402  (scripts/ đã có trong sys.path của người gọi)
+        for nid, tag, en, vi, unit, col in sot02.NUTRIENTS:
+            self.add_entity("nutrient", {"id": nid, "name": f"{vi} ({en})", "unit": unit, "tagname": tag,
+                                         "_meta": {"source_ids": ["source_sot02"], "column": col}})
+
+    def add_food(self, code, entry):
+        """Food + 16 nutrient_content + nhóm + dị ứng + diet (status complete: thiếu cạnh = false). Trả food_id."""
+        import sot02  # noqa: E402
+        fid = f"food_{code}"
+        if self.has(fid):
+            return fid
+        origin, allergens, a_status, diets, d_status = food_attributes(code, entry)
+        self.add_entity("food", {"id": fid, "name": entry["name_vi"], "sot02_code": code,
+                                 "food_state": food_state(entry["name_en"]), "origin": origin,
+                                 "allergen_status": a_status, "diet_status": d_status,
+                                 "_meta": {"source_ids": ["source_sot02", "source_design"], "name_en": entry["name_en"],
+                                           "sot02_group": entry["group"]}})
+        for nid, tag, _, _, _, col in sot02.NUTRIENTS:
+            value = entry["values"][tag]
+            nc_id = f"nc_{code}_{tag.lower()}"
+            self.add_entity("nutrient_content", {
+                "id": nc_id, "value": value, "basis_g": 100, "status": "known" if value is not None else "unknown",
+                "source_id": "source_sot02", "source_record_id": f"{code}:{col}" if value is not None else None})
+            self.add_edge("has_nutrient_content", fid, nc_id, sources=("source_sot02",))
+            self.add_edge("measures_nutrient", nc_id, nid, sources=("source_sot02",))
+        self.add_edge("belongs_to_group", fid, GROUP_MAP[entry["group"]], sources=("source_sot02", "source_design"))
+        for a in allergens:
+            self.add_edge("contains_allergen", fid, a, sources=("source_fda", "source_design"))
+        for d in diets:
+            self.add_edge("compatible_with_diet", fid, d, sources=("source_vegetarian", "source_vegan", "source_design"))
+        return fid
+
+    def facts(self, notes):
+        used = {sid for coll in (self.edges, self.negative_edges) for e in coll for sid in e["_meta"]["source_ids"]}
+        for items in self.entities.values():
+            for it in items:
+                used.update(it.get("_meta", {}).get("source_ids", []))
+                if "source_id" in it:
+                    used.add(it["source_id"])
+        return {"entities": self.entities, "edges": self.edges, "negative_edges": self.negative_edges,
+                "sources": self.sources, "notes": notes}
+
+
+def write_kb(out_dir, facts):
+    """Ghi bốn JSON (schema + facts) vào out_dir."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name in ("concepts.json", "relations.json", "rules.json"):
+        (out_dir / name).write_text((SCHEMA / name).read_text(encoding="utf-8"), encoding="utf-8")
+    (out_dir / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def slug(text):
+    return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")

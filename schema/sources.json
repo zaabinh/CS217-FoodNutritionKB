@@ -1,0 +1,165 @@
+{
+  "sources": [
+    {
+      "id": "source_th1",
+      "title": "TH1 Nhóm 1 - Các hệ cơ sở tri thức",
+      "kind": "user_document",
+      "locator": "CS117_BTTH1_Nhom01 (1).pdf; mục 1-8",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "source_th2",
+      "title": "Yêu cầu và phân công TH2",
+      "kind": "user_document",
+      "locator": "Văn bản do Bảo cung cấp; mục 3.1-3.4",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "source_slides",
+      "title": "6 ảnh mẫu và rubric TH2",
+      "kind": "user_document",
+      "locator": "Concepts, Relations, Rules, tổ chức/lưu trữ CSTT, rubric",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "source_fda",
+      "title": "FDA - Food Allergies: What You Need to Know",
+      "kind": "professional_guidance",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-allergies-what-you-need-know",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "source_vegetarian",
+      "title": "NHS - The vegetarian diet",
+      "kind": "professional_guidance",
+      "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegetarian-diet/",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "source_vegan",
+      "title": "NHS - The vegan diet",
+      "kind": "professional_guidance",
+      "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/the-vegan-diet/",
+      "retrieved_on": "2026-10-14"
+    },
+    {
+      "id": "source_dga_energy",
+      "title": "U.S. Department of Agriculture and U.S. Department of Health and Human Services. Dietary Guidelines for Americans, 2020–2025 — Appendix 2, Table A2-2: Estimated Calorie Needs per Day, by Age, Sex, and Physical Activity Level",
+      "kind": "professional_guidance",
+      "url": "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf",
+      "locator": "Appendix 2, tr. 140–141 (PDF tr. 153–154); bảng gốc dẫn IOM, Dietary Reference Intakes for Energy (2002). Sedentary/Moderately Active/Active theo chú thích a–c của bảng. Không áp dụng cho mang thai/cho con bú (Table A2-3).",
+      "retrieved_on": "2026-10-15",
+      "release": "9th edition, December 2020",
+      "note": "Đã có ấn bản 2025–2030; TODO: cần kiểm chứng ấn bản mới có bảng tương đương hay không trước khi thay số liệu."
+    },
+    {
+      "id": "source_dga_food_groups",
+      "title": "Dietary Guidelines for Americans, 2020–2025 — Executive Summary: core elements of a healthy dietary pattern",
+      "kind": "professional_guidance",
+      "url": "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf",
+      "locator": "Executive Summary, PDF tr. 12: Vegetables, Fruits, Grains, Dairy (kể cả sữa đậu nành tăng cường), Protein foods, Oils. Khoai tây thuộc starchy vegetables và bơ quả thuộc other vegetables (PDF tr. 41); bài xếp khoai tây vào group_starch và bơ quả vào group_fruits theo thiết kế nhóm.",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "source_aha_2013",
+      "title": "Jensen MD, et al. 2013 AHA/ACC/TOS Guideline for the Management of Overweight and Obesity in Adults. Circulation. 2014;129(25 Suppl 2):S102–S138",
+      "kind": "professional_guidance",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5819889/",
+      "locator": "Recommendation 3a: 1200–1500 kcal/d cho nữ, 1500–1800 kcal/d cho nam; hoặc thâm hụt 500 kcal/d hay 750 kcal/d. Đối tượng: người trưởng thành thừa cân/béo phì.",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "source_who_bmi",
+      "title": "WHO — Obesity and overweight (fact sheet)",
+      "kind": "professional_guidance",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+      "locator": "Người trưởng thành: thừa cân khi BMI ≥ 25, béo phì khi BMI ≥ 30; BMI = cân nặng (kg) / chiều cao² (m²). Ngưỡng cho người châu Á (23) chưa áp dụng; TODO: cần kiểm chứng nếu nhóm muốn đổi.",
+      "retrieved_on": "2026-10-15"
+    },
+    {
+      "id": "source_sot02",
+      "title": "SMILING D3.5-a — Food composition table for Vietnam (NIN & Wageningen University, 18/07/2013)",
+      "kind": "professional_dataset",
+      "url": "https://www.fao.org/food-composition/tables-and-databases/16/en",
+      "locator": "Workbook dự án data/xlsx/nutrition.xlsx, sheet 'WP3 FCT', dòng tiêu đề 2; CSV data/csv/nutrition_raw.csv. Trên 100 g phần ăn được; ENERGY dùng như kcal (đối chiếu Atwater).",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_sot01",
+      "title": "Món Ngon Mỗi Ngày (Ajinomoto Việt Nam) — trang công thức",
+      "kind": "recipe_website",
+      "url": "https://monngonmoingay.com/",
+      "locator": "Sitemap monan-sitemapN.xml; mỗi Dish lưu URL chuẩn trong source_url. Chỉ lưu dữ kiện (tên, số suất, lượng), không lưu quy trình.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_fao_conversion",
+      "title": "FAO/INFOODS Guidelines for Converting Units, Denominators and Expressions, v1.0",
+      "kind": "professional_guidance",
+      "url": "https://www.fao.org/fileadmin/templates/food_composition/documents/1nutrition/Conversion_Guidelines-V1.0.pdf",
+      "locator": "Bảng 4.1-1 hệ số Atwater; hệ số dụng cụ cụ thể cần bằng chứng riêng.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_fao_checking",
+      "title": "FAO/INFOODS Guidelines for Checking Food Composition Data Prior to Publication",
+      "kind": "professional_guidance",
+      "url": "https://www.fao.org/fileadmin/templates/food_composition/documents/Guidelines_data_checking_02.pdf",
+      "locator": "Mục 2.3: tính công thức, YF, RF.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_hc_eer",
+      "title": "Health Canada — DRI: Equations to estimate energy requirement (Adults 19+)",
+      "kind": "professional_guidance",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html",
+      "locator": "Adults 19 years and older; EER = a + b×tuổi + c×cao(cm) + d×nặng(kg).",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_nhlbi",
+      "title": "NHLBI — Managing Overweight and Obesity in Adults: Systematic Evidence Review",
+      "kind": "professional_guidance",
+      "url": "https://www.nhlbi.nih.gov/sites/default/files/media/docs/obesity-evidence-review.pdf",
+      "locator": "Bảng 3.1, ES1: khoảng năng lượng và mức thâm hụt là các lựa chọn, không phải công thức phổ quát.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_hc_macro",
+      "title": "Health Canada — Reference values for macronutrients",
+      "kind": "professional_guidance",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html",
+      "locator": "RDA protein 0,80 g/kg/ngày (≥19 tuổi); AMDR protein 10–35%, carbohydrate 45–65%, lipid 20–35%.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_hc_elements",
+      "title": "Health Canada — Reference values for elements",
+      "kind": "professional_guidance",
+      "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html",
+      "locator": "Bảng 1, canxi RDA: 1000 mg (19–50; nam 51–70), 1200 mg (nữ 51–70; ≥71).",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_design",
+      "title": "Các quyết định thiết kế của Nhóm 1 cho lần xây lại theo data/pipeline.md",
+      "kind": "project_design",
+      "locator": "schema/*.json; curation/*.json; CHECKPOINT.md mục Quyết định",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_curation",
+      "title": "Bảng alias, vai trò thành phần, gia vị và vai trò món (model con đề xuất, agent chính kiểm tra bằng code)",
+      "kind": "curated_mapping",
+      "locator": "curation/*.json",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_synthetic",
+      "title": "30 hồ sơ giả lập do model con sinh theo ma trận, agent chính kiểm tra",
+      "kind": "synthetic_input",
+      "locator": "curation/users_approved.json",
+      "retrieved_on": "2026-12-19"
+    }
+  ]
+}

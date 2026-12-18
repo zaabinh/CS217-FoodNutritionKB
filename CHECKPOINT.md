@@ -10,7 +10,7 @@
 | P1 | SOT02: chỉ mục 164 mã, 16 nutrient tagname, kiểm tra Atwater | PASSED |
 | P2 | SOT01: sitemap, crawler có cache/resume, parser DOM + JSON-LD, `build/recipes.jsonl` (TC15) | IN_PROGRESS (parser PASSED, crawl nền) |
 | P3 | Phân loại thành phần, alias/quy đổi đã duyệt, `build_dishes.py`, `build/review.jsonl` (TC16, TC17, TC23) | TODO |
-| P4 | Schema + engine + luật + validator: 16 chất, profile, weight_goal, context, EER, nhu cầu, R16–R20, REL13–REL17 (TC01–TC14, TC18, TC19, TC22, TC24) | IN_PROGRESS |
+| P4 | Schema + engine + luật + validator: 16 chất, profile, weight_goal, context, EER, nhu cầu, R16–R20, REL13–REL17 (TC01–TC14, TC18, TC19, TC22, TC24) | PASSED (engine/test); demo/package chuyển P7 |
 | P5 | Role, template, `generate_meals_menus.py` (TC20) | TODO |
 | P6 | 30 hồ sơ qua model con, `generate_users.py` (TC21) | TODO |
 | P7 | Lắp `build/kb`, validate, demo, package, tài liệu, FINAL_REPORT.md | TODO |
@@ -31,11 +31,15 @@
 - Quy đổi M/m, mL, quả/trái/củ: chưa có hệ số có nguồn đúng thực phẩm -> `missing_conversion` (không dùng 1 mL = 1 g). Thực tế chỉ có hạng A.
 - Schema mới đặt ở `schema/` (concepts, relations, rules, sources, catalogs); build ghép với facts sinh ra thành `build/kb/`. `kb/` cũ giữ nguyên tới khi thay thế.
 - Nhóm thực phẩm: thêm `group_sugars_snacks` cho Added sugars/snacks của SOT02 (không tính độ phủ R15).
+- Kiểm thử engine dùng fixture `tests/fixture_kb.py`: Food lấy nguyên số SOT02 (`tests/fixtures/sot02_subset.json`), món/bữa/hồ sơ tự viết (`source_synthetic`); không nhập vào KB giao. Kỳ vọng số tính tay từ SOT02, không lấy từ engine.
+- Mục tiêu giảm/tăng cân: mặc định không có mục tiêu kcal đã duyệt -> `energy_target=null` + R12R `requires_review`; `legacy_demo` = max(nhu cầu − 500, sàn theo giới); `approved_targets` truyền vào Engine (TC12/TC13 dùng giá trị fixture).
+- Diet/dị ứng của Food: `*_status=complete` và thiếu cạnh = false (không sinh cạnh phủ định); mã hỗn hợp (bánh, ruốc, xúc xích...) -> unknown.
 - Bối cảnh ăn không đổi trạng thái an toàn; lưu ở `InferenceResult.context_checks`, `rank()` trả `context_excluded` riêng.
 
 ## File đã thay đổi
 
 - P0: `.gitignore` (+`build/`), `CHECKPOINT.md`; chuyển pipeline PDF chưa commit sang `.tmp/legacy_pdf_pipeline/`.
+- P4: `schema/*` (mới, thay `kb/*.json` schema), `src/engine.py`, `src/rule_dsl.py`, `src/validate_kb.py`, `src/nutrition_needs.py`, `src/meal_templates.py`, `scripts/kb_facts.py`, `tests/fixture_kb.py`, `tests/fixtures/sot02_subset.json`, `tests/case_runner.py`, `tests/test_cases.md`, `tests/test_engine.py`, `tests/test_validate.py`.
 - P1/P2: `scripts/sot02.py`, `scripts/crawl_sot01.py`, `scripts/recipe_parser.py`, `scripts/prepare_data.py`, `tests/test_sources.py`, `tests/fixtures/recipe_min.html`.
 
 ## Kết quả test thực tế
@@ -44,6 +48,8 @@
 |---|---|---|
 | P0 baseline | `python -m unittest discover -s tests` | 65 OK |
 | P1/P2 | `python -m unittest tests.test_sources` | 18 OK (gồm TC15 parser, SOT02 thật 164 mã) |
+| P4 | `python -m unittest discover -s tests` | 94 OK (test_cases_md 19, test_engine 26, test_validate 31, test_sources 18) |
+| P4 | `python tests/update_case_results.py` | 18/18 PASS (TC01–TC14, TC18, TC19, TC22, TC24) |
 
 ## Thống kê dữ liệu so với mục tiêu
 
@@ -59,14 +65,15 @@
 ## Crawl
 
 <!-- crawl-status -->
-2026-12-18T18:06:51+00:00: 330 trang OK / 330 đã xét / 2490 URL sitemap; lỗi 0; trạng thái running
+2026-12-18T18:15:12+00:00: 580 trang OK / 580 đã xét / 2490 URL sitemap; lỗi 0; trạng thái running
 <!-- /crawl-status -->
 
 ## Vấn đề tồn đọng
 
+- `src/demo_queries.py`, `src/explain.py`, `src/package_kb.py`, `src/kb_loader.py` (KB_DIR=`kb/`) còn theo KB cũ; cập nhật ở P7 khi có `build/kb`.
 - SOT02 chỉ có 164 mã, không có muối, nước mắm, hành tím, hành tây, nấm, gừng, sả, ớt, nước. Dự kiến nhiều công thức bị loại vì nguyên liệu bắt buộc ngoài SOT02.
 
 ## Commit và bước tiếp theo
 
-- Commit: (chưa)
-- Tiếp theo: crawl nền tiếp tục (resume: `python scripts/crawl_sot01.py`); song song P4 (schema/engine đã viết, đang sửa test).
+- Commit: `5e43c41` (P0–P2); P4: xem `git log`
+- Tiếp theo: P3 (phân loại nguyên liệu bằng sub-agent, `build_dishes.py`, TC16/17/23) trên trang đã cache; crawl nền tiếp tục (resume: `python scripts/crawl_sot01.py`).

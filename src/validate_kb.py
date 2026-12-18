@@ -4,7 +4,9 @@ Kiểm tra theo chính đặc tả trong CSTT:
 - Concepts/Attributes (concepts.json): thuộc tính bắt buộc, kiểu, enum, const, minimum.
 - Relations (relations.json): domain/range, bội số, thuộc tính cạnh, phủ định hợp lệ.
 - Facts (facts.json): trùng ID, tham chiếu không tồn tại, khẳng định–phủ định mâu thuẫn,
-  nguồn được dẫn, bản ghi hàm lượng, mỗi Menu đủ một bữa sáng/trưa/tối.
+  nguồn được dẫn, bản ghi hàm lượng (16 chỉ số/Food), mỗi Menu đủ một bữa sáng/trưa/tối,
+  cấu trúc/thời điểm bữa theo template (R16/R17), đúng một role chính/món, Food không mồ côi,
+  metadata gia vị bỏ qua của Dish (pipeline 4.3).
 - Rules (rules.json): pha, loại, concept/relation/nguồn tham chiếu, cấu trúc exec.
 
 Chạy:  python src/validate_kb.py [--kb THU_MUC] [--json] [--strict]
@@ -22,7 +24,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from kb_loader import KB_DIR, KBLoadError, load_raw  # noqa: E402
+from kb_loader import KB_DIR, KBLoadError, KnowledgeBase, load_raw  # noqa: E402
+from meal_templates import structure_problems, time_problems  # noqa: E402
 from rule_dsl import RULE_KINDS, check_exec  # noqa: E402
 
 ERROR, WARNING = "error", "warning"
@@ -79,6 +82,8 @@ def _type_ok(value, expected) -> bool:
         return isinstance(value, bool)
     if expected == "enum":
         return isinstance(value, str)
+    if expected == "list":
+        return isinstance(value, list)
     return True
 
 
@@ -98,8 +103,14 @@ def _check_value(col, where, name, value, spec):
     if isinstance(value, (int, float)) and not isinstance(value, bool):
         if "minimum" in spec and value < spec["minimum"]:
             col.error("value_out_of_bounds", where, f"{name}={value} < {spec['minimum']}")
+        if "maximum" in spec and value > spec["maximum"]:
+            col.error("value_out_of_bounds", where, f"{name}={value} > {spec['maximum']}")
         if "exclusive_minimum" in spec and value <= spec["exclusive_minimum"]:
             col.error("value_out_of_bounds", where, f"{name}={value} phải > {spec['exclusive_minimum']}")
+    if expected == "list" and "items_enum" in spec:
+        for v in value:
+            if v not in spec["items_enum"]:
+                col.error("enum_violation", where, f"{name} chứa {v!r} không thuộc {spec['items_enum']}")
     if expected == "object" and "properties" in spec:
         for field in spec.get("required_fields", []):
             if field not in value:
@@ -284,6 +295,8 @@ def validate(raw: dict) -> list[Issue]:
         if len(ids) > 1:
             col.error("duplicate_nutrient_content", f"{food}/{nutrient}", f"nhiều bản ghi: {ids}")
 
+    _check_pipeline_facts(raw, facts, concepts, entity_concept, col)
+
     meal_type = {m["id"]: m.get("meal_type") for m in facts["entities"].get("meal", [])}
     menu_meals = defaultdict(list)
     for e in facts["edges"]:
@@ -340,6 +353,59 @@ def validate(raw: dict) -> list[Issue]:
             if rid not in rule_ids:
                 col.error("unknown_rule", f"concepts:{c['id']}", f"related_rule_ids có {rid!r} không tồn tại")
     return col.issues
+
+
+def _check_pipeline_facts(raw, facts, concepts, entity_concept, col):
+    """Ràng buộc của lần xây lại: tagname, role chính, slot, Food mồ côi, gia vị bỏ qua."""
+    tags = Counter(n.get("tagname") for n in facts["entities"].get("nutrient", []))
+    for tag, n in tags.items():
+        if n > 1:
+            col.error("duplicate_tagname", f"nutrient:{tag}", f"tagname xuất hiện {n} lần")
+    primary = Counter()
+    for e in facts["edges"]:
+        if e.get("relation") == "has_meal_role" and e.get("attributes", {}).get("is_primary") is True:
+            primary[e["subject_id"]] += 1
+        if e.get("relation") == "contains_dish":
+            role = e.get("attributes", {}).get("assigned_role")
+            if role is not None and entity_concept.get(role) != "meal_role":
+                col.error("dangling_reference", f"edges:{e.get('id')}", f"assigned_role={role!r} không phải meal_role")
+    for d in facts["entities"].get("dish", []):
+        if primary[d["id"]] != 1:
+            col.error("primary_role", f"dish:{d['id']}", f"cần đúng 1 cạnh has_meal_role is_primary=true, có {primary[d['id']]}")
+    used = {e["object_id"] for e in facts["edges"] if e.get("relation") == "uses_ingredient"}
+    for f in facts["entities"].get("food", []):
+        if f["id"] not in used:
+            col.error("orphan_food", f"food:{f['id']}", "Food không được món nào dùng (REL04)")
+    meta_spec = concepts.get("dish", {}).get("meta_schema", {}).get("skipped_seasonings")
+    if meta_spec:
+        for d in facts["entities"].get("dish", []):
+            for i, item in enumerate(d.get("_meta", {}).get("skipped_seasonings", [])):
+                where = f"dish:{d['id']}._meta.skipped_seasonings[{i}]"
+                missing = [k for k in meta_spec["item_required_fields"] if k not in item]
+                if missing:
+                    col.error("skipped_seasoning_invalid", where, f"thiếu {missing}")
+                    continue
+                if item["reason"] not in meta_spec["reason_enum"]:
+                    col.error("skipped_seasoning_invalid", where, f"reason={item['reason']!r} không hợp lệ")
+                for a in item["allergen_ids"]:
+                    if entity_concept.get(a) != "allergen":
+                        col.error("dangling_reference", where, f"allergen {a!r} không tồn tại")
+                for dp in item["diet_compatible"]:
+                    if entity_concept.get(dp) != "diet_pattern":
+                        col.error("dangling_reference", where, f"diet {dp!r} không tồn tại")
+                for key in ("allergen_status", "diet_status"):
+                    if item[key] not in ("complete", "unknown"):
+                        col.error("skipped_seasoning_invalid", where, f"{key}={item[key]!r} không hợp lệ")
+    if facts["entities"].get("meal"):
+        try:
+            kb = KnowledgeBase(raw)
+        except (KeyError, TypeError):
+            return  # cấu trúc hỏng đã được báo ở trên
+        for m in facts["entities"]["meal"]:
+            for problem in structure_problems(kb, m["id"]):
+                col.error("template_structure", f"meal:{m['id']}", problem)
+            for problem in time_problems(kb, m["id"]):
+                col.error("template_time", f"meal:{m['id']}", problem)
 
 
 def errors_only(issues: list[Issue]) -> list[Issue]:

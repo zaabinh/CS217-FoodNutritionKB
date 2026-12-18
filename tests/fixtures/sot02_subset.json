@@ -1,0 +1,482 @@
+{
+ "note": "Bản sao nguyên văn các dòng SOT02 (SMILING, data/csv/nutrition_raw.csv) dùng cho fixture kiểm thử; không phải dữ liệu KB giao.",
+ "sha256_of_source_csv": "a12d23e587acf77572bfff35a3183b85a1e6d0f642f806fe0e67ad73f03c367b",
+ "foods": {
+  "1004": {
+   "code": "1004",
+   "name_vi": "Gạo tẻ máy",
+   "name_en": "Ordinary polished rice, raw",
+   "group": "Grains & grain products",
+   "sub_group": "Refined grains and products, unenriched/unfortified",
+   "values": {
+    "ENERC": 344.20000000000005,
+    "PROTCNT": 7.9,
+    "FAT": 1.0,
+    "CHOCDF": 75.9,
+    "FIBC": 0.4,
+    "CA": 30.0,
+    "FE": 1.3,
+    "ZN": 1.5,
+    "VITA_RAE": 0.0,
+    "THIA": 0.1,
+    "RIBF": 0.03,
+    "NIA": 1.6,
+    "VITB6A": 0.145,
+    "DFE": 9.0,
+    "VITB12": 0.0,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "1020": {
+   "code": "1020",
+   "name_vi": "Bún",
+   "name_en": "Rice noodles, raw",
+   "group": "Grains & grain products",
+   "sub_group": "Refined grains and products, unenriched/unfortified",
+   "values": {
+    "ENERC": 109.60000000000001,
+    "PROTCNT": 1.7,
+    "FAT": 0.0,
+    "CHOCDF": 25.700000000000003,
+    "FIBC": 0.5,
+    "CA": 12.0,
+    "FE": 0.2,
+    "ZN": 0.25,
+    "VITA_RAE": 0.0,
+    "THIA": 0.04,
+    "RIBF": 0.01,
+    "NIA": 0.08,
+    "VITB6A": 0.006,
+    "DFE": 3.0,
+    "VITB12": 0.0,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "3017": {
+   "code": "3017",
+   "name_vi": "Lạc hạt",
+   "name_en": "Peanut, dried",
+   "group": "Legumes,nuts & seeds",
+   "sub_group": "Nuts,seeds,and unsweetened products",
+   "values": {
+    "ENERC": 572.5,
+    "PROTCNT": 27.5,
+    "FAT": 44.5,
+    "CHOCDF": 15.5,
+    "FIBC": 2.5,
+    "CA": 68.0,
+    "FE": 2.2,
+    "ZN": 1.9,
+    "VITA_RAE": 0.8333333333333334,
+    "THIA": 0.44,
+    "RIBF": 0.12,
+    "NIA": 16.0,
+    "VITB6A": 0.348,
+    "DFE": 240.0,
+    "VITB12": 0.0,
+    "VITC": 0.8
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "3025": {
+   "code": "3025",
+   "name_vi": "Đậu phụ",
+   "name_en": "Tofu, raw",
+   "group": "Legumes,nuts & seeds",
+   "sub_group": "Nuts,seeds,and unsweetened products",
+   "values": {
+    "ENERC": 94.99999999999996,
+    "PROTCNT": 10.9,
+    "FAT": 5.4,
+    "CHOCDF": 0.6999999999999886,
+    "FIBC": 0.4,
+    "CA": 24.0,
+    "FE": 2.2,
+    "ZN": 0.8,
+    "VITA_RAE": 0.0,
+    "THIA": 0.03,
+    "RIBF": 0.02,
+    "NIA": 0.4,
+    "VITB6A": 0.047,
+    "DFE": 15.0,
+    "VITB12": 0.0,
+    "VITC": 0.1
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "3032": {
+   "code": "3032",
+   "name_vi": "Sữa đậu nành",
+   "name_en": "Soybean milk",
+   "group": "Legumes,nuts & seeds",
+   "sub_group": "Nuts,seeds,and unsweetened products",
+   "values": {
+    "ENERC": 28.400000000000023,
+    "PROTCNT": 3.1,
+    "FAT": 1.6,
+    "CHOCDF": 0.400000000000006,
+    "FIBC": 0.1,
+    "CA": 18.0,
+    "FE": 0.23,
+    "ZN": 0.21,
+    "VITA_RAE": 0.0,
+    "THIA": 0.05,
+    "RIBF": 0.02,
+    "NIA": 0.14,
+    "VITB6A": 0.02,
+    "DFE": 16.0,
+    "VITB12": 0.0,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": 0.4
+   }
+  },
+  "4005": {
+   "code": "4005",
+   "name_vi": "Cà chua",
+   "name_en": "Tomato, raw",
+   "group": "Vegetables",
+   "sub_group": "Vitamin C-rich vegetables",
+   "values": {
+    "ENERC": 20.2,
+    "PROTCNT": 0.6,
+    "FAT": 0.2,
+    "CHOCDF": 4.0,
+    "FIBC": 0.8,
+    "CA": 12.0,
+    "FE": 0.9,
+    "ZN": 0.74,
+    "VITA_RAE": 37.416666666666664,
+    "THIA": 0.06,
+    "RIBF": 0.04,
+    "NIA": 0.5,
+    "VITB6A": 0.08,
+    "DFE": 15.0,
+    "VITB12": 0.0,
+    "VITC": 40.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "4083": {
+   "code": "4083",
+   "name_vi": "Rau muống",
+   "name_en": "Water spinach, raw",
+   "group": "Vegetables",
+   "sub_group": "Vitamin C-rich vegetables",
+   "values": {
+    "ENERC": 22.8,
+    "PROTCNT": 3.2,
+    "FAT": 0.0,
+    "CHOCDF": 2.5,
+    "FIBC": 1.0,
+    "CA": 100.0,
+    "FE": 1.4,
+    "ZN": 0.35,
+    "VITA_RAE": 466.4166666666667,
+    "THIA": 0.1,
+    "RIBF": 0.09,
+    "NIA": 0.7,
+    "VITB6A": 0.195,
+    "DFE": 194.0,
+    "VITB12": 0.0,
+    "VITC": 23.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "5007": {
+   "code": "5007",
+   "name_vi": "Chuối tiêu",
+   "name_en": "Banana, dwarf cavendish, ripe",
+   "group": "Fruits",
+   "sub_group": "Other fruit",
+   "values": {
+    "ENERC": 96.59999999999995,
+    "PROTCNT": 1.5,
+    "FAT": 0.2,
+    "CHOCDF": 22.19999999999999,
+    "FIBC": 0.8,
+    "CA": 8.0,
+    "FE": 0.6,
+    "ZN": 0.37,
+    "VITA_RAE": 3.75,
+    "THIA": 0.04,
+    "RIBF": 0.05,
+    "NIA": 0.7,
+    "VITB6A": 0.367,
+    "DFE": 20.0,
+    "VITB12": 0.0,
+    "VITC": 6.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "6002": {
+   "code": "6002",
+   "name_vi": "Dầu thảo mộc (Lạc, cám...)",
+   "name_en": "Vegetable oil, all type",
+   "group": "Added fats",
+   "sub_group": "Vegetable oil (unfortified)",
+   "values": {
+    "ENERC": 897.3000000000001,
+    "PROTCNT": 0.0,
+    "FAT": 99.7,
+    "CHOCDF": 0.0,
+    "FIBC": 0.0,
+    "CA": 0.0,
+    "FE": 0.0,
+    "ZN": 0.0,
+    "VITA_RAE": 0.0,
+    "THIA": 0.0,
+    "RIBF": 0.0,
+    "NIA": 0.0,
+    "VITB6A": 0.0,
+    "DFE": 0.0,
+    "VITB12": 0.0,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "7017": {
+   "code": "7017",
+   "name_vi": "Thịt lợn nạc",
+   "name_en": "Pork meat, lean, raw",
+   "group": "Meat,fish & eggs",
+   "sub_group": "Pork",
+   "values": {
+    "ENERC": 139.0,
+    "PROTCNT": 19.0,
+    "FAT": 7.0,
+    "CHOCDF": 0.0,
+    "FIBC": 0.0,
+    "CA": 6.7,
+    "FE": 0.96,
+    "ZN": 2.5,
+    "VITA_RAE": 2.0,
+    "THIA": 0.9,
+    "RIBF": 0.18,
+    "NIA": 4.4,
+    "VITB6A": 0.415,
+    "DFE": 5.0,
+    "VITB12": 0.84,
+    "VITC": 0.8
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "8051": {
+   "code": "8051",
+   "name_vi": "Tôm biển",
+   "name_en": "Shrimp, sea water, raw",
+   "group": "Meat,fish & eggs",
+   "sub_group": "Seafood",
+   "values": {
+    "ENERC": 82.09999999999991,
+    "PROTCNT": 17.6,
+    "FAT": 0.9,
+    "CHOCDF": 0.8999999999999773,
+    "FIBC": 0.0,
+    "CA": 79.0,
+    "FE": 1.6,
+    "ZN": 1.11,
+    "VITA_RAE": 20.416666666666668,
+    "THIA": 0.04,
+    "RIBF": 0.08,
+    "NIA": 2.3,
+    "VITB6A": 0.104,
+    "DFE": 3.0,
+    "VITB12": 1.16,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "8059": {
+   "code": "8059",
+   "name_vi": "Ruốc tôm",
+   "name_en": "Shrimp dried flour with fish sauce",
+   "group": "Meat,fish & eggs",
+   "sub_group": "Seafood",
+   "values": {
+    "ENERC": 304.70000000000005,
+    "PROTCNT": 65.5,
+    "FAT": 3.1,
+    "CHOCDF": 3.700000000000017,
+    "FIBC": 0.0,
+    "CA": null,
+    "FE": null,
+    "ZN": null,
+    "VITA_RAE": 0.0,
+    "THIA": null,
+    "RIBF": null,
+    "NIA": null,
+    "VITB6A": null,
+    "DFE": null,
+    "VITB12": null,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "9001": {
+   "code": "9001",
+   "name_vi": "Trứng gà",
+   "name_en": "Chicken egg, whole, raw",
+   "group": "Meat,fish & eggs",
+   "sub_group": "Eggs",
+   "values": {
+    "ENERC": 165.60000000000005,
+    "PROTCNT": 14.8,
+    "FAT": 11.6,
+    "CHOCDF": 0.5000000000000142,
+    "FIBC": 0.0,
+    "CA": 55.0,
+    "FE": 2.7,
+    "ZN": 0.9,
+    "VITA_RAE": 700.0,
+    "THIA": 0.16,
+    "RIBF": 0.31,
+    "NIA": 0.2,
+    "VITB6A": 0.143,
+    "DFE": 47.0,
+    "VITB12": 1.29,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": 0.88
+   }
+  },
+  "10001": {
+   "code": "10001",
+   "name_vi": "Sữa bò tươi",
+   "name_en": "Cow milk, fresh",
+   "group": "Dairy products",
+   "sub_group": "Fluid or powdered milk (non-fortified)",
+   "values": {
+    "ENERC": 74.39999999999993,
+    "PROTCNT": 3.9,
+    "FAT": 4.4,
+    "CHOCDF": 4.799999999999983,
+    "FIBC": 0.0,
+    "CA": 120.0,
+    "FE": 0.1,
+    "ZN": 0.4,
+    "VITA_RAE": 51.833333333333336,
+    "THIA": 0.05,
+    "RIBF": 0.19,
+    "NIA": 0.1,
+    "VITB6A": 0.036,
+    "DFE": 5.0,
+    "VITB12": 0.44,
+    "VITC": 1.0
+   },
+   "raw_extra": {
+    "VITD": 1.0
+   }
+  },
+  "12002": {
+   "code": "12002",
+   "name_vi": "Bánh bích quy",
+   "name_en": "Biscuits, all type",
+   "group": "Sweetened snacks & desserts",
+   "sub_group": "Sweet snack foods (candy and chocolate)",
+   "values": {
+    "ENERC": 376.09999999999997,
+    "PROTCNT": 8.8,
+    "FAT": 4.5,
+    "CHOCDF": 75.1,
+    "FIBC": 0.5,
+    "CA": 75.2,
+    "FE": 3.6,
+    "ZN": 0.48,
+    "VITA_RAE": 25.25,
+    "THIA": 0.4,
+    "RIBF": 0.26,
+    "NIA": 0.7,
+    "VITB6A": 0.047,
+    "DFE": 70.0,
+    "VITB12": 0.14,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  },
+  "12014": {
+   "code": "12014",
+   "name_vi": "Đường kính",
+   "name_en": "Granulated sugar",
+   "group": "Added sugars",
+   "sub_group": "Sugar (non-fortified)",
+   "values": {
+    "ENERC": 397.2,
+    "PROTCNT": 0.0,
+    "FAT": 0.0,
+    "CHOCDF": 99.3,
+    "FIBC": 0.0,
+    "CA": 0.4,
+    "FE": 0.06,
+    "ZN": 0.0,
+    "VITA_RAE": 0.0,
+    "THIA": 0.0,
+    "RIBF": 0.019,
+    "NIA": 0.0,
+    "VITB6A": 0.0,
+    "DFE": 0.0,
+    "VITB12": 0.0,
+    "VITC": 0.0
+   },
+   "raw_extra": {
+    "VITD": 0.0
+   }
+  },
+  "4034": {
+   "code": "4034",
+   "name_vi": "Gấc",
+   "name_en": "Gac fruit, whole, raw",
+   "group": "Vegetables",
+   "sub_group": "Vitamin A source other vegetables",
+   "values": {
+    "ENERC": 121.50000000000001,
+    "PROTCNT": 2.1,
+    "FAT": 7.9,
+    "CHOCDF": 10.5,
+    "FIBC": 1.8,
+    "CA": 56.0,
+    "FE": 1.2,
+    "ZN": null,
+    "VITA_RAE": 1926.25,
+    "THIA": null,
+    "RIBF": null,
+    "NIA": null,
+    "VITB6A": null,
+    "DFE": null,
+    "VITB12": null,
+    "VITC": 11.0
+   },
+   "raw_extra": {
+    "VITD": null
+   }
+  }
+ }
+}
