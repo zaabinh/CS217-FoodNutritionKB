@@ -163,6 +163,11 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   từ `curation/ambiguous_single_decisions.csv` (79 dòng đã duyệt / 521) -> **128 món** đủ nguyên liệu chính, P3 chặt 13.
   Chặn còn lại trên dòng chính: đơn vị không hệ số 4079 (4061|trái 438, sả cây 157, 4061|m 128, 4037|củ 114, dừa chén 94),
   chưa ghép 1843 (nước dùng, nấm đùi gà, chả lụa chay), có chữ số không đọc được 835, lượng chung 527. 398 món chỉ thiếu 1 dòng.
+- **Vòng 7 (19/12, người duyệt)**: hệ số theo tên (`key_regex`, khóa `<mã>|<đơn vị>|<regex>`): ớt sừng 45 g/trái
+  (SR Legacy FDC 170106, portion 86058); ớt hiểm và sả cây không có khẩu phần USDA phù hợp, vẫn chặn -> **148 món**, P3 chặt 15.
+  Crawl API công khai viendinhduong.vn vào `data/raw/viendinhduong/` (853 thực phẩm, 327 mã không có trong bảng 2007; 1092 món
+  chỉ có dinh dưỡng theo khẩu phần, không có nguyên liệu). Giá trị trên mã trùng khác bảng 2007 (năng lượng lệch 294/526):
+  là phiên bản khác, chưa dùng trong tính toán, đang đối chiếu tên chặn món với 327 mã mới để người duyệt.
 
 ## Commit và bước tiếp theo
 

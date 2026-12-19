@@ -1,7 +1,7 @@
 {
  "_meta": {
   "description": "Hệ số đổi đơn vị đã duyệt, khóa '<mã SOT02>|<đơn vị>', g_per_unit là gram phần ăn được trên một đơn vị. Model con đề xuất, scripts/merge_conversions.py đối chiếu nguồn.",
-  "entries": 116
+  "entries": 117
  },
  "conversions": {
   "10001|M": {
@@ -639,6 +639,16 @@
    "locator": "FDC 169250 'Lotus root, raw', food_portion 84525: 1 root (9-1/2\" long) = 115 g",
    "size_assumption": "only one whole-item measure in SR (1 root, 9-1/2\" long)",
    "evidence": "SR Legacy fdc 169250 'Lotus root, raw', portion '1 root (9-1/2\" long)' = 115 g. Same food, lotus root raw (củ sen).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4061|trái|^(trái )?ớt sừng": {
+   "g_per_unit": 45.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170106 'Peppers, hot chili, red, raw', food_portion 86058: 1 pepper = 45 g",
+   "size_assumption": "Một trái ớt sừng = 1 pepper 'Peppers, hot chili, red, raw'; USDA không ghi cỡ.",
+   "evidence": "Người duyệt nhận 45 g/trái cho ớt sừng (19/12/2026). Chỉ áp cho tên bắt đầu bằng 'ớt sừng'; ớt hiểm/ớt xiêm cùng mã 4061 nhỏ hơn nhiều nên không dùng hệ số này.",
    "status": "approved",
    "reviewed": "2026-12-19"
   },

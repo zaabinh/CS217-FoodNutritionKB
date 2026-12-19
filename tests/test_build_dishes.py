@@ -46,6 +46,14 @@ class ApprovedConversion(unittest.TestCase):
         res = build_dishes.evaluate(make_recipe("q", 2, ["Cà chua 2 quả"]), self.ALIASES, foods, self.CONV)
         self.assertEqual(res["ingredients"], {"4005": 246.0})
 
+    def test_name_specific_conversion_only_for_matching_names(self):
+        conv = {"4061|trái|^ớt sừng": {"g_per_unit": 45.0, "source_id": "s"}}
+        self.assertEqual(build_dishes.grams([{"value": 2, "unit": "trái"}], "4061", conv, "ớt sừng cắt sợi")[0], 90.0)
+        self.assertEqual(build_dishes.grams([{"value": 2, "unit": "trái"}], "4061", conv, "ớt hiểm")[1], "missing_conversion")
+        conv["4061|trái"] = {"g_per_unit": 9.0, "source_id": "s"}
+        self.assertEqual(build_dishes.grams([{"value": 1, "unit": "trái"}], "4061", conv, "ớt sừng")[0], 45.0)
+        self.assertEqual(build_dishes.grams([{"value": 1, "unit": "trái"}], "4061", conv, "ớt hiểm")[0], 9.0)
+
 
 class MergeConversionsCheck(unittest.TestCase):
     PORTIONS = {"9": {"id": "9", "fdc_id": "1", "amount": "1.0", "modifier": "medium", "gram_weight": "118.0"},
@@ -73,6 +81,11 @@ class MergeConversionsCheck(unittest.TestCase):
         key, e = self.sr(portion_id="7", amount=10, modifier="grapes", gram_weight=49.0)
         self.assertEqual((key, e["g_per_unit"]), ("5007|quả", 4.9))
         self.assertIsNone(self.sr(portion_id="7", amount=1, modifier="grapes", gram_weight=49.0)[0])
+
+    def test_key_regex_makes_name_specific_key(self):
+        self.assertEqual(self.sr(key_regex="^chuối tiêu")[0], "5007|quả|^chuối tiêu")
+        out = merge_conversions.spoons({"10001|ml|^sữa tươi": {"g_per_unit": 1.03, "source_id": "s", "locator": "x"}})
+        self.assertEqual(out, {})
 
     def test_spoons_derived_from_ml(self):
         out = merge_conversions.spoons({"10001|ml": {"g_per_unit": 1.03, "source_id": "s", "locator": "x"},

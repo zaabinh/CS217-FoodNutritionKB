@@ -5,6 +5,8 @@ Nguồn duy nhất được nhận:
   chuối 1 medium 118 g đã bóc vỏ, trứng 1 large 50 g không vỏ); khẩu phần đếm theo quả nguyên, chia cho amount
   (vd "10 grapes" 49 g -> 4,9 g/quả; người duyệt chấp nhận 19/12/2026).
 - ml/l: FAO/INFOODS Density Database v2.0 (g/mL); l = 1000 mL.
+- `key_regex` (tùy chọn): hệ số chỉ cho tên nguyên liệu khớp regex, khóa "<mã>|<đơn vị>|<regex>", thắng hệ số chung của mã
+  (vd ớt sừng 45 g/trái, khác ớt hiểm cùng mã 4061; người duyệt 19/12/2026).
 - M/m (muỗng canh/muỗng cà phê): suy từ hệ số ml đã duyệt, 1 M = 15 mL, 1 m = 5 mL (quyết định người duyệt 19/12/2026).
 Đề xuất đọc từ mọi `curation/proposals/conversions*.json` theo tên file; đề xuất nhận được ở file sau thắng file trước.
 Kiểm bằng code: mã có trong SOT02, đơn vị hợp lệ, fdc_id/portion_id/amount/modifier/gram_weight khớp đúng dòng CSV,
@@ -63,7 +65,7 @@ def check(p, codes, portions, foods, densities):
         if amount < 1 or amount != float(p.get("amount", -1)) or float(row["gram_weight"]) != float(p.get("gram_weight", -1)) \
                 or row["modifier"] != p.get("modifier"):
             return None, f"khác dòng CSV: {row['amount']} {row['modifier']} {row['gram_weight']} g"
-        return f"{code}|{unit}", {
+        return f"{code}|{unit}" + (f"|{p['key_regex']}" if p.get("key_regex") else ""), {
             "g_per_unit": round(float(row["gram_weight"]) / amount, 6), "basis": "edible_portion",
             "source_id": "source_usda_sr_legacy",
             "locator": f"FDC {row['fdc_id']} '{foods[row['fdc_id']]}', food_portion {row['id']}: "
@@ -83,8 +85,8 @@ def spoons(conversions):
     """Từ mỗi hệ số "<mã>|ml" đã duyệt suy ra "<mã>|M" (15 mL) và "<mã>|m" (5 mL), giữ nguồn mật độ."""
     out = {}
     for key, entry in conversions.items():
-        code, unit = key.split("|")
-        if unit != "ml":
+        code, unit, *named = key.split("|")
+        if unit != "ml" or named:
             continue
         for spoon, ml in SPOON_ML.items():
             out[f"{code}|{spoon}"] = {**entry, "g_per_unit": round(entry["g_per_unit"] * ml, 6),
@@ -105,12 +107,14 @@ def main():
         for p in json.loads(path.read_text(encoding="utf-8")):
             key, entry = check(p, codes, portions, foods, densities)
             if key is None:
-                rejects.append({"code": p.get("code"), "unit": p.get("unit"), "file": path.name, "reason": entry})
+                rejects.append({"code": p.get("code"), "unit": p.get("unit"), "key_regex": p.get("key_regex"),
+                                "file": path.name, "reason": entry})
                 continue
             entry.update(status="approved", reviewed=datetime.date.today().isoformat())
             conversions[key] = entry
     conversions = {**spoons(conversions), **conversions}
-    rejects = [r for r in rejects if f"{r['code']}|{r['unit']}" not in conversions]
+    rejects = [r for r in rejects if f"{r['code']}|{r['unit']}" + (f"|{r['key_regex']}" if r.get("key_regex") else "")
+               not in conversions]
     doc = {"_meta": {"description": "Hệ số đổi đơn vị đã duyệt, khóa '<mã SOT02>|<đơn vị>', g_per_unit là gram phần ăn "
                                     "được trên một đơn vị. Model con đề xuất, scripts/merge_conversions.py đối chiếu nguồn.",
                      "entries": len(conversions)},

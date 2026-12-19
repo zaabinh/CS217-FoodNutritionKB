@@ -9,7 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from zipfile import ZipFile
 
-from build_dishes import BUILD, CURATION, MASS, ROOT, components, key, resolve_role
+from build_dishes import BUILD, CURATION, MASS, ROOT, components, key, resolve_role, unit_conversion
 from sot02 import NUTRIENTS
 
 USDA_URL = "https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip"
@@ -151,7 +151,9 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
         ndb = sr_names.get(name) or sr_names.get(PREP.sub("", name))
         food = sr.get(ndb, {})
         row.update(sot02=code, ndb_no=ndb, usda_name=food.get("name"), has_amount=bool(c["amounts"]))
-        g, method = amount_grams(c["amounts"], conversions.get(code, {}), food.get("portions", {}))
+        convs = {a.get("unit"): unit_conversion(conversions, code, a.get("unit"), name) for a in c["amounts"]} if code else {}
+        approved = {unit: conv["g_per_unit"] for unit, conv in convs.items() if conv}
+        g, method = amount_grams(c["amounts"], approved, food.get("portions", {}))
         if g is not None and method == "mass" and a and not a.get("edible_as_listed"):
             # Gram ghi khi mua nhân tỷ lệ ăn được của nguồn dinh dưỡng chính (người duyệt 19/12/2026); thiếu tỷ lệ thì giữ giả định.
             ratio = local.get(code, {}).get("edible_portion_ratio") if code else food.get("edible_portion_ratio")
@@ -205,12 +207,10 @@ def main():
     alias_doc = read(CURATION / "ingredient_aliases.json")
     if alias_doc["_meta"]["source_sha256"] != index["meta"]["sha256"]:
         raise ValueError("Alias và SOT02 khác phiên bản")
-    local_names, conversions = defaultdict(list), defaultdict(dict)
+    local_names = defaultdict(list)
     for code, food in index["foods"].items():
         local_names[key(food["name_vi"])].append(code)
-    for pair, conv in read(CURATION / "conversions.json")["conversions"].items():
-        code, unit = pair.split("|")
-        conversions[code][unit] = conv["g_per_unit"]
+    conversions = read(CURATION / "conversions.json")["conversions"]
     cache = BUILD / "recipes.jsonl"
     recipes = [json.loads(line) for line in cache.read_text(encoding="utf-8").splitlines() if line]
     out = BUILD / "estimate"

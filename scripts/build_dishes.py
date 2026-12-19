@@ -83,7 +83,15 @@ def components(recipe: dict):
                    "pos": ln["pos"], "raw": ln["raw"], "kind": ln.get("kind", "line"), "note": ln.get("note")}
 
 
-def grams(amounts: list, code: str | None = None, conversions: dict | None = None):
+def unit_conversion(conversions: dict | None, code, unit, name: str = ""):
+    """Hệ số theo tên ("<mã>|<đơn vị>|<regex tên>") thắng hệ số chung "<mã>|<đơn vị>"."""
+    conversions = conversions or {}
+    prefix = f"{code}|{unit}|"
+    named = [c for k, c in conversions.items() if k.startswith(prefix) and re.search(k[len(prefix):], name)]
+    return named[0] if named else conversions.get(f"{code}|{unit}")
+
+
+def grams(amounts: list, code: str | None = None, conversions: dict | None = None, name: str = ""):
     """Đổi lượng ra gram phần ăn được.
 
     Trả (gram, None, nguồn_hệ_số) hoặc (None, lý do, set()); lý do: no_amount | range_amount | missing_conversion.
@@ -99,7 +107,7 @@ def grams(amounts: list, code: str | None = None, conversions: dict | None = Non
             return None, "range_amount", set()
         factor = MASS.get(a.get("unit"))
         if factor is None:
-            conv = (conversions or {}).get(f"{code}|{a.get('unit')}")
+            conv = unit_conversion(conversions, code, a.get("unit"), name)
             if conv is None:   # M/m, mL, trái, củ...: chưa có hệ số có nguồn đúng thực phẩm
                 return None, "missing_conversion", set()
             factor = conv["g_per_unit"]
@@ -180,7 +188,7 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
         if role == "discard":
             excluded.append({"name": comp["name"], "reason": alias.get("evidence") or "discard", "dom_pos": comp["pos"]})
             continue
-        g, why, used = grams(comp["amounts"], alias.get("code"), conversions)
+        g, why, used = grams(comp["amounts"], alias.get("code"), conversions, comp["key"])
         if alias.get("multi") and g is not None:
             g, why = None, "no_amount"   # lượng chung của nhiều nguyên liệu: không chia đều
         if role == "required" and why in ("no_amount", "range_amount") and is_cooking_oil(comp["key"], alias, foods):
