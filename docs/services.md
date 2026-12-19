@@ -10,6 +10,8 @@ flowchart LR
   KB[("kb/*.json<br/>chỉ đọc")] --> W
   W --> EN["engine.py<br/>suy diễn"]
   EN --> A["services/advisor.py<br/>gợi ý và giải thích"]
+  A --> MP["services/menu_planning.py<br/>lập thực đơn ba bữa"]
+  MP -- "thực đơn đề xuất" --> W
 ```
 
 ## Chạy thử
@@ -17,6 +19,7 @@ flowchart LR
 ```bash
 python src/consult.py examples/profiles/milk_allergy.json
 python src/consult.py examples/profiles/vegan_active.json --level menu --top 3
+python src/consult.py examples/profiles/gym.json --plan
 python src/consult.py examples/profiles/milk_allergy.json --explain dish_oat_milk
 python src/consult.py --options
 ```
@@ -70,7 +73,10 @@ except ProfileError as exc:
 | `advisor.options()` | Các lựa chọn cho form nhập |
 | `consultation.summary()` | Mục tiêu năng lượng, số lượng theo trạng thái, cảnh báo |
 | `consultation.recommend("dish", top=5)` | `items` (đã xếp hạng, kèm lý do; `trade_off` nói rõ cái giá khi món được xếp nhờ sở thích), `excluded` (bị loại, kèm lý do), `message` khi không có gì phù hợp |
+| `consultation.plan(top=3)` | Thực đơn ba bữa do máy lập: `status`, `message`, `plans` (bữa, món, khẩu phần, lý do, `notes`), `diagnosis` khi không đạt. Xem [meal_planning.md](meal_planning.md) |
 | `consultation.explain("dish_oat_milk")` | Trạng thái, lý do, đường lan truyền, dữ kiện đã dùng, dinh dưỡng |
+
+Thực đơn máy lập chỉ tồn tại trong phiên đó; muốn giải thích sâu thì gọi `consultation.planned.explain("menu_plan_1")` sau `plan()`.
 
 Mọi kết quả đều chuyển được sang JSON. Cấp gợi ý gồm `food`, `dish`, `meal`, `menu`. Giá trị dinh dưỡng chưa biết là `null` kèm tên thực phẩm thiếu số liệu, không thay bằng 0.
 
@@ -79,3 +85,4 @@ Mọi kết quả đều chuyển được sang JSON. Cấp gợi ý gồm `food
 - 7 hồ sơ mẫu trong KB, khi nhập lại qua lớp này, cho đúng trạng thái, thứ hạng và mục tiêu năng lượng như cũ.
 - CSTT gốc trong bộ nhớ và các tệp `kb/*.json` không thay đổi sau khi tư vấn; hai phiên không ảnh hưởng nhau.
 - 150 hồ sơ ngẫu nhiên: không gợi ý nào chứa chất dị ứng, thực phẩm cần tránh hoặc sai chế độ ăn, đối chiếu trực tiếp với dữ liệu thô.
+- Thực đơn máy lập cho 120 hồ sơ ngẫu nhiên: 0 vi phạm, không lặp món trong ngày, đúng món cho từng bữa; trạng thái khớp với năng lượng thật của thực đơn.

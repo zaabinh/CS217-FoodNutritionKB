@@ -592,12 +592,14 @@ class Engine:
             def score(item):
                 grams = {n: res.nutrients.get(item, {}).get(n) for n in then["factors"]}
                 if None in grams.values() or not any(grams.values()):
-                    return 0, {"balanced": 0, "of": len(grams), "shares": None, "outside": []}
+                    return 0, {"balanced": 0, "of": len(grams), "shares": None, "outside": [],
+                               "meaning": then.get("meaning")}
                 kcal = {n: g * then["factors"][n] for n, g in grams.items()}
                 shares = {n: k / sum(kcal.values()) for n, k in kcal.items()}
                 outside = [n for n, (low, high) in then["ranges"].items() if not low <= shares[n] <= high]
                 return len(shares) - len(outside), {
                     "balanced": len(shares) - len(outside), "of": len(shares), "outside": outside,
+                    "meaning": then.get("meaning"),
                     "shares": {n: round(v, 3) for n, v in shares.items()}, "ranges": then["ranges"]}
             return score
         if action == "group_coverage":
@@ -621,7 +623,7 @@ class Engine:
             return score
         return None
 
-    def _tolerance(self, rule, res, concept) -> float:
+    def tolerance(self, rule, res, concept) -> float:
         """Mức chênh được coi là ngang nhau; 0 khi luật không khai báo hoặc người dùng chọn strict."""
         then = rule["exec"]["then"]
         value = then.get("tolerance", {}).get(concept, 0)
@@ -672,7 +674,7 @@ class Engine:
             criteria.append(rule["id"])
             scores = {i: scorer(i) for i in eligible}
             exact = {i: s for i, (s, _) in scores.items()}
-            tolerance = self._tolerance(rule, res, concept)
+            tolerance = self.tolerance(rule, res, concept)
             for i, (_, info) in scores.items():
                 infos[i][rule["id"]] = info
             if tolerance:

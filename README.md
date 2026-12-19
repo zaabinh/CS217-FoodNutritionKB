@@ -20,7 +20,7 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [kb/concepts.json](kb/concepts.json) | 11 Concepts, mỗi Concept có 3–6 thuộc tính, kiểu và ràng buộc |
 | [kb/relations.json](kb/relations.json) | 13 Relations: cú pháp, miền, miền giá trị, bội số, ràng buộc |
 | [kb/facts.json](kb/facts.json) | `entities`, 597 `edges` khẳng định, 11 `negative_edges` phủ định và danh mục 17 `sources` |
-| [kb/rules.json](kb/rules.json) | 17 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên và thứ tự xử lý |
+| [kb/rules.json](kb/rules.json) | 18 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên, thứ tự xử lý và tri thức ghép món |
 | [docs/concepts.md](docs/concepts.md) | Bảng Concepts, Attributes và cách đọc Facts |
 | [docs/relations.md](docs/relations.md) | Bảng Relations, ràng buộc và sơ đồ tổng thể |
 | [docs/rules.md](docs/rules.md) | Bảng Rules và cách giải thích kết luận |
@@ -29,17 +29,18 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [src/](src) | `kb_loader.py` nạp CSTT, `validate_kb.py` kiểm tra, `engine.py` suy diễn tiến, `explain.py` giải thích, `demo_queries.py` CLI, `package_kb.py` đóng gói |
 | [tests/test_cases.md](tests/test_cases.md) | 14 ca kiểm thử: đầu vào, kỳ vọng, kết quả thực tế do chương trình ghi |
 | [src/services/](src/services) | Tư vấn cho hồ sơ nhập lúc chạy, xem [docs/services.md](docs/services.md); chạy thử bằng `src/consult.py` |
-| [tests/](tests) | 98 unit test |
+| [docs/meal_planning.md](docs/meal_planning.md) | Cách máy tự lập thực đơn ba bữa: tri thức, thuật giải, chẩn đoán khi không đạt |
+| [tests/](tests) | 126 unit test |
 
 Dữ liệu gồm **30 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 12 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 180 bản ghi hàm lượng: 179 giá trị đã biết và 1 giá trị `null`.
 
 Để dùng các tệp sẵn có, dữ liệu tương ứng `foods.json` và `dishes.json` trong phân công được lưu chung tại `facts.entities.food` và `facts.entities.dish`.
 
-R07 là luật ưu tiên dinh dưỡng tổng quát, nhận ba mục tiêu protein/chất xơ/canxi qua bảng ánh xạ. R15–R17 phục vụ lập thực đơn: phân loại mức năng lượng, ưu tiên thực đơn đủ năng lượng, cân đối đạm–béo–bột đường. Repo có 17 luật, R01–R17.
+R07 là luật ưu tiên dinh dưỡng tổng quát, nhận ba mục tiêu protein/chất xơ/canxi qua bảng ánh xạ. R15–R18 phục vụ lập thực đơn: phân loại mức năng lượng, ưu tiên thực đơn đủ năng lượng, cân đối đạm–béo–bột đường. Repo có 18 luật, R01–R18.
 
 ## Quy ước sử dụng
 
-- ID tiếng Anh `snake_case`; luật dùng mã `R01`–`R17`. Liên kết dùng `subject_id` và `object_id`.
+- ID tiếng Anh `snake_case`; luật dùng mã `R01`–`R18`. Liên kết dùng `subject_id` và `object_id`.
 - Dinh dưỡng theo 100 g phần ăn được, đúng `food_state`; đơn vị lấy từ Nutrient. Nguồn và ID bản ghi gốc được giữ để tra cứu.
 - Thiếu dữ liệu là `unknown`/`null`. Dị ứng, cần tránh và chế độ ăn được xét trước mục tiêu/sở thích.
 - Một nhóm chính/Food, một chế độ chính/User và ba bữa/Menu một ngày là lựa chọn thiết kế của nhóm.
@@ -74,7 +75,8 @@ python src/demo_queries.py check user_minh menu_ordinary          # trạng thá
 python src/demo_queries.py recommend user_an --level menu         # gợi ý thực đơn có xếp hạng
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/consult.py examples/profiles/milk_allergy.json   # tư vấn cho hồ sơ trong tệp JSON
-python -m unittest discover -s tests              # 98 test (hoặc: python -m pytest tests)
+python src/consult.py examples/profiles/gym.json --plan     # tự lập thực đơn ba bữa
+python -m unittest discover -s tests              # 126 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
 python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
 ```

@@ -7,7 +7,7 @@ Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, ki�
 ## 1. Nguyên tắc tổ chức
 
 - **Cơ sở tri thức** (dữ liệu + luật) nằm hoàn toàn trong `kb/*.json`. **Bộ máy suy diễn** (`src/*.py`) không chứa tên thực phẩm, tác nhân dị ứng, ngưỡng hay công thức nào của miền; mọi thứ đó được đọc từ JSON.
-- Mỗi luật đang dùng (R01–R17) có hai phần trong cùng một bản ghi của `rules.json`: phần đặc tả cho người đọc (`if_all`/`if_any`/`then`, nguồn) và phần thực thi `exec` cho máy. Thêm luật cùng loại chỉ cần thêm JSON.
+- Mỗi luật đang dùng (R01–R18) có hai phần trong cùng một bản ghi của `rules.json`: phần đặc tả cho người đọc (`if_all`/`if_any`/`then`, nguồn) và phần thực thi `exec` cho máy. Thêm luật cùng loại chỉ cần thêm JSON.
 - Chỉ dùng thư viện chuẩn Python (đã chạy trên Python 3.10), nên chạy được trên máy sạch không cần cài thêm gì.
 
 ## 2. Cấu trúc thư mục
@@ -18,7 +18,7 @@ CS217-FoodNutritionKB/
 │   ├── concepts.json           11 Concepts và Attributes (kiểu, enum, ràng buộc)
 │   ├── relations.json          13 Relations: domain/range, bội số, thuộc tính cạnh, chính sách phủ định
 │   ├── facts.json              thực thể, 597 cạnh khẳng định, 11 cạnh phủ định, 17 nguồn
-│   └── rules.json              17 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis
+│   └── rules.json              18 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis, planning
 ├── src/                        BỘ MÁY SUY DIỄN VÀ CÔNG CỤ
 │   ├── kb_loader.py            nạp 4 JSON, đánh chỉ mục, truy vấn quan hệ 3 giá trị
 │   ├── rule_dsl.py             đặc tả ngôn ngữ exec, bộ tính biểu thức an toàn, kiểm tra cấu trúc luật
@@ -95,9 +95,11 @@ Hàm lượng dinh dưỡng là thực thể `nutrient_content` (giá trị trê
 | `propagate_status` | propagation | R02 |
 | `aggregate_nutrients`, `lookup_table`, `energy_target`, `classify_ratio` | aggregation | R06, R10, R11, R15 |
 | `set_eligible` | eligibility | R09 |
-| `prefer_level`, `goal_metric`, `preference_score`, `group_coverage`, `macro_balance` | ranking | R16, R07, R13, R08, R14, R17 |
+| `prefer_level`, `goal_metric`, `preference_score`, `group_coverage`, `macro_balance` | ranking | R16, R18 và R17, R07, R13, R08, R14 |
 
-`goal_metric` nhận thêm `tolerance` (mức chênh được coi là ngang nhau, theo từng concept) và `exact_when` (điều kiện để mức chênh về 0); xem mục "Xếp hạng" trong [rules.md](rules.md).
+`goal_metric` nhận thêm `tolerance` (mức chênh được coi là ngang nhau, theo từng concept) và `exact_when` (điều kiện để mức chênh về 0); xem mục "Xếp hạng" trong [rules.md](rules.md). `macro_balance` có `meaning`: `recommended` (khoảng khuyến nghị, R17) hoặc `acceptable` (mức chấp nhận được, R18).
+
+Mục `planning` giữ tri thức ghép món thành bữa: vai trò bắt buộc và tùy chọn, số món tối đa, các mức khẩu phần. `validate_kb.py` kiểm tra vai trò có thật, khẩu phần và số món phải dương. Xem [meal_planning.md](meal_planning.md).
 
 `rule_dsl.check_exec` kiểm tra cấu trúc này (quan hệ, concept, hằng là ID có thật, biến đích đã được gán, hành động đúng pha...) như một phần của `validate_kb`.
 
@@ -111,7 +113,7 @@ flowchart LR
   C -- "hợp lệ" --> D["hard_constraints + propagation<br/>R01 R03 R04 R05 R12 + R02<br/>lặp tới điểm cố định"]
   D --> E["aggregation<br/>R06 R10 R11 R15"]
   E --> F["eligibility<br/>R09"]
-  F --> G["ranking khi truy vấn<br/>R16 → R07 R13 → R08 → R14 → R17 → ID"]
+  F --> G["ranking khi truy vấn<br/>R16 → R18 → R07 R13 → R08 → R14 → R17 → ID"]
   G --> H["explain: luật + Facts + đường lan truyền"]
 ```
 
@@ -197,7 +199,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 98 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 126 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```

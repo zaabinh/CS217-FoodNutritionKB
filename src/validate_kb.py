@@ -30,7 +30,7 @@ REQUIRED_SECTIONS = {
     "concepts": ["concepts"],
     "relations": ["relations"],
     "facts": ["entities", "edges", "negative_edges", "sources"],
-    "rules": ["rules", "evaluation_plan", "status_order"],
+    "rules": ["rules", "evaluation_plan", "status_order", "planning"],
 }
 ATWATER_TOLERANCE = (0.7, 1.4)  # chỉ cảnh báo, không chặn
 
@@ -125,6 +125,25 @@ def _check_source_ids(col, where, meta, sources):
     for sid in (meta or {}).get("source_ids", []):
         if sid not in sources:
             col.error("unknown_source", where, f"nguồn {sid!r} không có trong facts.sources")
+
+
+def _check_planning(raw, concepts, sources, col):
+    """Tri thức ghép món: vai trò phải có trong Dish.role, khẩu phần và số món phải dương."""
+    planning, where = raw["rules"]["planning"], "rules:planning"
+    roles = next((a.get("enum", []) for a in concepts.get("dish", {}).get("attributes", []) if a["name"] == "role"), [])
+    pattern = planning.get("meal_pattern", {})
+    for role in [pattern.get("required_role"), *pattern.get("optional_roles", [])]:
+        if role not in roles:
+            col.error("planning_invalid", where, f"vai trò {role!r} không thuộc {roles}")
+    for name in ("main", "other"):
+        sizes = planning.get("portions", {}).get(name)
+        if not sizes or any(isinstance(p, bool) or not isinstance(p, (int, float)) or p <= 0 for p in sizes):
+            col.error("planning_invalid", where, f"portions.{name} phải là danh sách số dương")
+    for name, value in (("meal_pattern.max_dishes", pattern.get("max_dishes")),
+                        ("min_different_dishes", planning.get("min_different_dishes"))):
+        if isinstance(value, bool) or not isinstance(value, int) or value < 1:
+            col.error("planning_invalid", where, f"{name} phải là số nguyên từ 1")
+    _check_source_ids(col, where, planning, sources)
 
 
 def validate(raw: dict) -> list[Issue]:
@@ -335,6 +354,7 @@ def validate(raw: dict) -> list[Issue]:
                 col.error("unknown_source", where, f"nguồn {sid!r} không có trong facts.sources")
         for problem in check_exec(rule, raw, phases):
             col.error("rule_invalid", where, problem)
+    _check_planning(raw, concepts, sources, col)
     for c in concepts.values():
         for rid in c.get("related_rule_ids", []):
             if rid not in rule_ids:

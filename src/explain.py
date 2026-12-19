@@ -166,7 +166,8 @@ def _criterion_text(kb, rule_id, info) -> str:
         if info["shares"] is None:
             return "chưa đủ số liệu để tính tỷ lệ chất"
         shares = ", ".join(f"{kb.name(n)} {v * 100:.0f}%" for n, v in info["shares"].items())
-        return f"{info['balanced']}/{info['of']} chất trong khoảng khuyến nghị ({shares})"
+        bounds = "mức chấp nhận được" if info.get("meaning") == "acceptable" else "khoảng khuyến nghị"
+        return f"{info['balanced']}/{info['of']} chất trong {bounds} ({shares})"
     if "covered" in info:
         missing = f", thiếu {', '.join(info['missing'])}" if info["missing"] else ""
         return f"phủ {info['value']}/{info['required']} nhóm{missing}"

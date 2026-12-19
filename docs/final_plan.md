@@ -99,7 +99,7 @@ Kết quả tách hai nhãn: **hợp lệ** (không vi phạm ràng buộc an to
 | R15, R16. Đủ năng lượng | Phân loại 90–110% mục tiêu; thực đơn đủ năng lượng xếp trước |
 | R17. Cân đối chất | Ưu tiên thực đơn trong khoảng đạm 13–20%, béo 20–25%, bột đường 55–65% năng lượng |
 
-Yêu cầu không lặp món trong ngày được đặt trong phần lập thực đơn ở PR 4.
+PR 4 thêm luật R18 (hạ hạng thực đơn lệch quá mức chấp nhận được về đạm–béo–bột đường) và mục `planning` (khuôn bữa ăn, khẩu phần, không lặp món trong ngày). Chi tiết: [meal_planning.md](meal_planning.md).
 
 ## 7. Lộ trình
 
@@ -108,7 +108,7 @@ Yêu cầu không lặp món trong ngày được đặt trong phần lập th�
 | 0 | `tbao`, `docs/final-plan` | Gộp luật R07–R08, tạo `develop`, đưa kế hoạch vào repo | `develop` có 14 luật, 68 test đạt | 18/12 |
 | 1 | `feature/data-import` | Nhập dataset vào KB; chỉnh theo định dạng thực tế khi có dữ liệu | Dataset vào được KB, 0 lỗi | khi có dataset |
 | 2 | `feature/runtime-profile` | Hồ sơ nhập lúc chạy, `src/services/` | Hồ sơ mới chạy được, `facts.json` không đổi | xong 18/12 |
-| 3 | `feature/planning-knowledge` | 9 dị nguyên, món hợp bữa nào, chuẩn năng lượng Việt Nam, mức ngang nhau 10%/5%, luật R15–R17, CI | Validator 0 lỗi; luật mới có test và nguồn | 19/12 |
+| 3 | `feature/planning-knowledge` | 9 dị nguyên, món hợp bữa nào, chuẩn năng lượng Việt Nam, mức ngang nhau 10%/5%, luật R15–R17, CI | Validator 0 lỗi; luật mới có test và nguồn | xong 19/12 |
 | 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | 21/12 |
 | 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích | Demo trọn luồng trên trình duyệt | 22/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | 22/12 |

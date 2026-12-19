@@ -59,12 +59,12 @@ $$
 |---|---|---|---|
 | `food` | food_state, origin, allergen_status, diet_status | `food_milk_whole` (dairy, complete/complete) | đối tượng chính của R01, R03–R05, R12; ứng viên cấp 1 |
 | `food_group` | name, criterion | `group_dairy` | phân loại; R14 đếm nhóm có mặt |
-| `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13, R17) |
+| `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13, R17, R18) |
 | `nutrient_content` | value, basis_g = 100, status, source_id, source_record_id | `nc_shrimp_cooked_fiber` (unknown, null) | số liệu đầu vào R06; `unknown` kích hoạt R05 |
 | `allergen` | name, description | `allergen_peanut` | vế trái R01; loại nhóm sữa trong R14 |
 | `dish` | servings, role, recipe_status | `dish_rice_chicken` (1 khẩu phần) | ứng viên cấp 2; R02 lan truyền, R06 tổng hợp |
 | `meal` | meal_type ∈ {breakfast, lunch, dinner} | `meal_ordinary_breakfast` | ứng viên cấp 3 |
-| `menu` | scope = one_day | `menu_ordinary` | ứng viên cấp 4; R11, R13–R17 |
+| `menu` | scope = one_day | `menu_ordinary` | ứng viên cấp 4; R11, R13–R18 |
 | `meal_slot` | meal_type ∈ {breakfast, lunch, dinner} | `slot_breakfast` | món hợp bữa nào; dùng khi lập thực đơn |
 | `user_profile` | context (age, sex, activity, weight_kg?, height_cm?), nutrition_goal, allergy_status, avoid_status | `user_minh`, `user_an` | chủ thể suy luận `?u` của mọi luật |
 | `diet_pattern` | policy_description, policy_status | `diet_vegan` | vế trái R03; `policy_status = unknown` kích hoạt R05 |
@@ -177,7 +177,7 @@ flowchart TB
   end
   H --> AG["aggregation: R06 tổng dinh dưỡng → R10 EER → R11 mục tiêu năng lượng → R15 mức năng lượng"]
   AG --> EL["eligibility: R09 eligible_in_model"]
-  EL --> RK["ranking: R16 đủ năng lượng → R07/R13 nhóm ngang nhau theo mục tiêu → R08 sở thích → R14 cân bằng nhóm → R17 cân đối chất → giá trị chính xác → ID"]
+  EL --> RK["ranking: R16 đủ năng lượng → R18 mức chấp nhận → R07/R13 nhóm ngang nhau theo mục tiêu → R08 sở thích → R14 cân bằng nhóm → R17 cân đối chất → giá trị chính xác → ID"]
 ```
 
 ### 5.3. Một chuỗi suy luận thật (TC03)
@@ -204,7 +204,7 @@ flowchart LR
 | R06 | Tính toán | `N(dish,n) = Σ amount_g · v(f,n)/100 ÷ servings`; `N(meal,n) = Σ servings · N(dish,n)`; `N(menu,n) = Σ N(meal,n)`; có đầu vào null → null | USDA: số liệu trên 100 g phần ăn được |
 | R07 | Ưu tiên / heuristic | `n = nutrient_of_goal(u.nutrition_goal) ∧ eligible(x,y) ∧ same_concept_and_basis(x,y) ∧ known(N(x,n),N(y,n)) ∧ N(x,n)>N(y,n) → x ≻ y`; `x ≈ y` nếu cùng nhóm: `N(·,n) ≥ (1 − ε)·N(đầu nhóm, n)`, ε = 10% (menu 5%), ε = 0 khi `strict` | Mục tiêu người dùng (TH1); ánh xạ và hướng so sánh trong exec.then.goals |
 | R08 | Ưu tiên / heuristic | `pref(u,x) = Σ_{f ∈ foods(x)} w(f)`, `w(like) = +1`, `w(dislike) = −1`, khác = 0 | Sở thích là ưu tiên mềm (TH2) |
-| R09 | Xác nhận | sau điểm cố định, không còn `rejected`/`requires_review` → `eligible_in_model`; thứ tự cuối: R16, R07/R13, R08, R14, R17, giá trị mục tiêu chính xác, ID | Thiết kế nhóm |
+| R09 | Xác nhận | sau điểm cố định, không còn `rejected`/`requires_review` → `eligible_in_model`; thứ tự cuối: R16, R18, R07/R13, R08, R14, R17, giá trị mục tiêu chính xác, ID | Thiết kế nhóm |
 | R10 | Tính toán | `EER(u) = T_6[u.sex, u.age, map(u.activity)]`, `map: low→nhẹ, moderate→trung bình, high→nặng` | Bộ Y tế 2016, Bảng 6 (tr. 34–35) |
 | R11 | Tính toán | `target(u) = max(EER − 500, 1200♀ / 1500♂)` nếu `lose_weight`, ngược lại `EER`; `ratio(u,m) = N(m,energy) / target(u)` | AHA/ACC/TOS 2013, Recommendation 3a |
 | R12 | Ràng buộc – chặn (an toàn) | `goal(u) = lose_weight ∧ (BMI(u) = null ∨ BMI(u) < 25 ∨ u.sex ∉ {female, male}) → requires_review` mọi food; `BMI = kg / m²` | WHO: thừa cân khi BMI ≥ 25; hướng dẫn giảm cân áp cho người thừa cân/béo phì |
@@ -213,8 +213,9 @@ flowchart LR
 | R15 | Tính toán | `level(u,m) = low` nếu `ratio < 0,9`; `adequate` nếu `0,9 ≤ ratio ≤ 1,1`; `high` nếu `ratio > 1,1` | Thiết kế nhóm |
 | R16 | Ưu tiên / heuristic | `level(u,x) = adequate ∧ level(u,y) ≠ adequate → x ≻ y` | Thiết kế nhóm |
 | R17 | Ưu tiên / heuristic | `bal(m) = |{n ∈ {đạm, béo, bột đường} : share(m,n) ∈ [a_n, b_n]}|`, `share(m,n) = k_n·N(m,n) / Σ k·N`, `k = 4/9/4` | Bộ Y tế 2016 (tr. 38, 44, 53) |
+| R18 | Ưu tiên / heuristic | như R17 với `[a_n, b_n]` là mức chấp nhận được: đạm [10%, 35%], béo [15%, 35%], bột đường ≥ 45%; xét trước R07/R13 | Trung tâm Dinh dưỡng TP.HCM (`source_meal_share`) |
 
-Tóm tắt phân loại: **ràng buộc loại bỏ** R01, R03, R04 (lan truyền bởi R02); **ràng buộc chặn kết luận** R05, R12; **xác nhận** R09; **tính toán** R06, R10, R11, R15; **ưu tiên/heuristic** R07, R08, R13, R14, R16, R17.
+Tóm tắt phân loại: **ràng buộc loại bỏ** R01, R03, R04 (lan truyền bởi R02); **ràng buộc chặn kết luận** R05, R12; **xác nhận** R09; **tính toán** R06, R10, R11, R15; **ưu tiên/heuristic** R07, R08, R13, R14, R16, R17, R18.
 
 R07 sử dụng ba ánh xạ prefer_protein → nutrient_protein, prefer_fiber → nutrient_fiber và prefer_calcium → nutrient_calcium; tất cả direction=desc. Đây là cấu hình luật, không thêm quan hệ lưu trữ. Xem [luật tổng quát R07](rules.md#luật-ưu-tiên-dinh-dưỡng-tổng-quát-r07).
 
