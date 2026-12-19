@@ -1,5 +1,18 @@
 # CHECKPOINT — Rebuild FoodNutritionKB theo `data/pipeline.md`
 
+## Đổi SOT02 sang BTP Việt Nam 2007 — 19/12/2026
+
+- Phase 1 PASSED: đọc PDF trang 1–20 và mẫu giữa/cuối, render kiểm tra; xem
+  [SOT02_AUDIT.md](docs/SOT02_AUDIT.md). PDF 567 trang, nhận diện 526 trang thực phẩm.
+- Baseline trước thay đổi: 106/106 unittest đạt, commit `a47b068`; giữ nguyên
+  `docs/CS217_KNOWLEDGE_BASE.md` và `kb/`.
+- Nguồn đúng được sao chép từ `data/pdf/` sang `data/raw/BangTPthucphamVN.pdf`;
+  SHA-256 `6c4838ba5623df6d62b2bf4ef1a82968bbfad8a10980247c32b7e60c0c9ca281`.
+- Nguồn và kết quả cũ lưu ở `data/archive/smiling_2013/`, có manifest SHA-256.
+- Phase 2 đang triển khai pypdf: tách glyph theo tọa độ/cột, xử lý TCVN3 và
+  text in đè; hai test PDF thật đã đạt. Không OCR hoặc thêm số liệu nguồn khác.
+- Các mục phía dưới là **baseline lịch sử SMILING**, chưa phải kết quả SOT02 mới.
+
 Đọc file này cùng `data/pipeline.md` để tiếp tục khi phiên bị gián đoạn. Cập nhật sau mỗi phase và mỗi batch crawl.
 
 ## Phase
