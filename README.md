@@ -38,7 +38,10 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**. Repo đang ở 
 - [x] Engine/schema/validator theo đặc tả mới, 24 ca kiểm thử trên fixture — PASS
 - [x] Crawler lịch sự có cache/resume, parser HTML + JSON-LD, chỉ mục SOT02
 - [x] Phân loại thành phần bằng model con + kiểm tra bằng code; `build_dishes.py`, `build/review.jsonl`
-- [ ] **Quota Dish/Meal/Menu: BLOCKED** — SOT02 thiếu nhiều nguyên liệu bắt buộc phổ biến và không có hệ số quy đổi muỗng/quả có nguồn, nên chưa công thức nào đạt đủ điều kiện (chi tiết trong FINAL_REPORT.md)
+- [x] Crawl đủ 2490/2490 URL SOT01, parse 2490 trang; 2085 alias nguyên liệu (2083 tên do 9 lượt model con đề xuất, đã kiểm bằng code, + 2 override có lý do)
+- [x] 30 hồ sơ mới (27 tổ hợp + 3 ca biên) do model con sinh, đạt kiểm tra bằng code ngay lượt đầu
+- [x] `build/kb`: validator 0 lỗi, 0 cảnh báo; dựng lại cho kết quả giống hệt từng byte
+- [ ] **Quota Dish/Meal/Menu: BLOCKED** — 0/2490 công thức hợp lệ: mọi công thức đều có nguyên liệu bắt buộc ngoài SOT02 (164 mã), thiếu lượng hoặc thiếu hệ số quy đổi có nguồn, nên 0 Dish, 0 Meal, 0 Menu (chi tiết trong FINAL_REPORT.md)
 - [ ] Thay `kb/` bằng bản dựng mới và đóng gói — chưa làm vì bản dựng chưa PASS
 
 ## Cách chạy

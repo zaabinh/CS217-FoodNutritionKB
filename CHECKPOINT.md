@@ -8,12 +8,12 @@
 |---|---|---|
 | P0 | Audit baseline, loại PDF, cất pipeline PDF cũ, khởi tạo `build/` | PASSED |
 | P1 | SOT02: chỉ mục 164 mã, 16 nutrient tagname, kiểm tra Atwater | PASSED |
-| P2 | SOT01: sitemap, crawler có cache/resume, parser DOM + JSON-LD, `build/recipes.jsonl` (TC15) | IN_PROGRESS (parser PASSED, crawl nền) |
-| P3 | Phân loại thành phần, alias/quy đổi đã duyệt, `build_dishes.py`, `build/review.jsonl` (TC16, TC17, TC23) | BLOCKED (code + test PASSED; dữ liệu: 0/633 công thức hợp lệ, xem Vấn đề tồn đọng) |
+| P2 | SOT01: sitemap, crawler có cache/resume, parser DOM + JSON-LD, `build/recipes.jsonl` (TC15) | PASSED (2490/2490 URL, 0 lỗi; 2490 trang parse; 5 html_changed, 68 thiếu khẩu phần -> review) |
+| P3 | Phân loại thành phần, alias/quy đổi đã duyệt, `build_dishes.py`, `build/review.jsonl` (TC16, TC17, TC23) | BLOCKED (code + test PASSED; dữ liệu: 0/2490 công thức hợp lệ, cận trên cũng là 0 — xem Vấn đề tồn đọng) |
 | P4 | Schema + engine + luật + validator: 16 chất, profile, weight_goal, context, EER, nhu cầu, R16–R20, REL13–REL17 (TC01–TC14, TC18, TC19, TC22, TC24) | PASSED (engine/test); demo/package chuyển P7 |
-| P5 | Role, template, `generate_meals_menus.py` (TC20) | IN_PROGRESS (code + TC20 PASSED; chưa có món để sinh bữa) |
-| P6 | 30 hồ sơ qua model con, `generate_users.py` (TC21) | IN_PROGRESS (code + TC21 PASSED; chưa gọi model: user_generation_pending) |
-| P7 | Lắp `build/kb`, validate, demo, package, tài liệu, FINAL_REPORT.md | TODO |
+| P5 | Role, template, `generate_meals_menus.py` (TC20) | BLOCKED (code + TC20 PASSED; chạy trên 0 món -> 0 bữa, 0 thực đơn, báo đủ ô quota thiếu) |
+| P6 | 30 hồ sơ qua model con, `generate_users.py` (TC21) | PASSED (3 lượt × 10 hồ sơ, đạt kiểm tra code lượt đầu, 0 lần sinh lại; user_028/user_030 hoãn phần cạnh cần Dish/Food) |
+| P7 | Lắp `build/kb`, validate, demo, package, tài liệu, FINAL_REPORT.md | PASSED phần khả thi (build/kb hợp lệ, lệnh mục 9.3 chạy trên bản cô lập, tái lập giống từng byte); BLOCKED: thay `kb/` + `package_kb.py` vì quota chưa đạt |
 
 ## Baseline (P0)
 
@@ -58,31 +58,37 @@
 | P4 | `python tests/update_case_results.py` | 18/18 PASS (TC01–TC14, TC18, TC19, TC22, TC24) |
 | P3/P5/P6 | `python -m unittest discover -s tests` | 100 OK |
 | P3/P5/P6 | `python tests/update_case_results.py` | 24/24 PASS (TC01–TC24) |
+| P7 | `python -m unittest discover -s tests -p "test_*.py"` | 105 OK (gồm test_build_kb trên build/kb) |
+| P7 (sau sửa `rank()` rỗng) | `python -m unittest discover -s tests -p "test_*.py"` | 106 OK |
+| P7 | `python tests/update_case_results.py` | 24/24 PASS; expected không đổi (diff rỗng) |
+| P7 bản cô lập (`kb/` = build/kb) | 6 lệnh mục 9.3 | validate 0 lỗi; unittest 106 OK, 1 skip (bản sao không có `data/` CSV); 24/24 PASS; `users` 30 dòng; `demo` exit 0 |
+| P7 | dựng lại cùng snapshot (build_dishes -> meals_menus -> users validate -> build_kb) | sha256 build/kb, dishes, meals_menus, users_approved giống hệt |
 
 ## Thống kê dữ liệu so với mục tiêu
 
 | Hạng mục | Hiện tại (build) | Mục tiêu |
 |---|---:|---:|
-| Food | 0 | theo món hợp lệ |
-| Nutrient | 16 (chỉ mục SOT02) | 16 |
-| Dish | 0 hợp lệ / 633 công thức đã xét (615 loại, 18 review) | 150 |
+| Food | 0 (chỉ mã được món hợp lệ dùng) | theo món hợp lệ |
+| Nutrient | 16 | 16 |
+| Dish | 0 hợp lệ / 2490 công thức (2381 loại, 109 review) | 150 |
 | Meal | 0 | 120 |
 | Menu | 0 | 30 |
-| UserProfile | 0 | 30 |
+| UserProfile | 30 (27 tổ hợp + 3 biên) | 30 |
 
 ## Crawl
 
 <!-- crawl-status -->
-2026-12-18T18:36:53+00:00: 1230 trang OK / 1230 đã xét / 2490 URL sitemap; lỗi 0; trạng thái running
+2026-12-18T19:18:55+00:00: 2490 trang OK / 2490 đã xét / 2490 URL sitemap; lỗi 0; trạng thái done
 <!-- /crawl-status -->
 
 ## Vấn đề tồn đọng
 
-- **BLOCKER dữ liệu P3 (633/2490 URL đã parse)**: 0 công thức hợp lệ. Mỗi công thức có trung vị ≥ 6 nguyên liệu bắt buộc bị chặn: `not_in_sot02` 2403 dòng (hành tây, hành tím, gừng, sả, ớt, bột năng, bột mì, cá ngoài bảng...), `missing_amount` 716 (dầu ăn chỉ ghi trong "Gia vị" không lượng: 406 công thức), `missing_conversion` 695 (muỗng/quả/củ; trứng, cà rốt, khoai còn vỏ không có tỷ lệ ăn được), `ambiguous_match` 618, `state_mismatch` 253. Chỉ 4 công thức có 1 lỗi chặn. Nguyên nhân là phạm vi SOT02 (164 mã) và quy tắc định lượng nghiêm ngặt của spec, không phải lỗi parser. Cách gỡ (ngoài phạm vi được phép tự làm): bổ sung mã SOT02/nguồn tỷ lệ ăn được và hệ số dụng cụ có nguồn, hoặc người duyệt nới quy tắc vai trò. Tiếp tục: xử lý đủ 2490 URL khi crawl xong (phân loại tên mới), báo BLOCKED kèm số liệu nếu vẫn thiếu.
-- `src/demo_queries.py`, `src/explain.py`, `src/package_kb.py`, `src/kb_loader.py` (KB_DIR=`kb/`) còn theo KB cũ; cập nhật ở P7 khi có `build/kb`.
-- SOT02 chỉ có 164 mã, không có muối, nước mắm, hành tím, hành tây, nấm, gừng, sả, ớt, nước. Dự kiến nhiều công thức bị loại vì nguyên liệu bắt buộc ngoài SOT02.
+- **BLOCKER dữ liệu P3 (2490/2490 URL)**: 0 công thức hợp lệ (2381 loại, 109 review). Dòng chặn: `not_in_sot02` 7822, `unclassified` 5120, `missing_amount` 2631, `missing_conversion` 2483, `ambiguous_match` 1643, `state_mismatch` 765, `unknown_servings` 68, `html_changed` 5, `no_required` 2. Nguyên liệu chặn nhiều nhất: dầu ăn 1538 (chủ yếu không ghi lượng), cà rốt 474, tỏi băm 469, hành tây 467, ớt sừng 374. **Cận trên = 0**: không công thức nào chỉ bị chặn bởi tên chưa phân loại (batch 8 đã phân loại đúng 32 tên của 8 công thức như vậy, cả 8 vẫn còn lỗi khác), nên phân loại nốt 5120 dòng không thể mở khóa món nào theo quy tắc hiện tại. Phân bố số lỗi chặn/công thức: 1 lỗi 7, 2 lỗi 20, 3 lỗi 28, 4 lỗi 131. Cách gỡ cần người quyết (ngoài quyền tự làm theo spec): bổ sung mã SOT02 hoặc nguồn tỷ lệ ăn được/hệ số dụng cụ có trích dẫn; hoặc người duyệt chấp nhận quy tắc lượng dầu chiên/xào.
+- P5 phụ thuộc P3: 0 món -> 0 bữa/thực đơn. Không trộn dữ liệu cũ, không thêm nguồn thứ ba.
+- P6: catalog chỉ có 5 Allergen (Food/Dish rỗng) nên không có cạnh sở thích/tránh; user_028 (thích món chứa dị nguyên) và user_030 (so ứng viên thiếu CA) ghi `deferred_edge_cases`, logic kiểm trên fixture (TC02/TC03, TC06/TC09). R12R/R13 duyệt theo từng Food nên chưa kích hoạt trên dữ liệu thật; kiểm bằng TC12/TC13. Khi có món, chạy lại `generate_users.py prompts` và sinh lại hồ sơ.
+- `kb/` cũ không được thay, `package_kb.py` không chạy (spec: chỉ khi bản dựng PASS). CLI mặc định vẫn đọc `kb/`; dùng `--kb build/kb`.
 
 ## Commit và bước tiếp theo
 
-- Commit: `5e43c41` (P0–P2); P4: xem `git log`
-- Tiếp theo: crawl nền xong -> `prepare_data.py` -> `build_dishes.py --export-unclassified` -> sub-agent phân loại tên mới -> `merge_aliases.py` -> `build_dishes.py`; song song P7 (loader/demo/package theo schema mới, `build_kb.py`, tài liệu).
+- Commit (local, không push): `5e43c41` P0–P2, `a24d17e` P4, `8a22043` P3/P5/P6 code, `2ad8c86` P7 build_kb/CLI, `1854b27` docs, `5549ef6` README, `c1c56f6` alias batch 8, `b0a95bf` sửa `rank()` rỗng, `7796453` 30 hồ sơ; commit cuối: xem `git log -1`.
+- Tiếp theo: chỉ khi có quyết định gỡ blocker P3 (thêm mã/nguồn quy đổi được duyệt) -> `merge_aliases.py` -> `build_dishes.py` -> `generate_meals_menus.py` -> `generate_users.py prompts` + sinh lại -> `build_kb.py`; PASS thì thay `kb/` và chạy `package_kb.py`.
