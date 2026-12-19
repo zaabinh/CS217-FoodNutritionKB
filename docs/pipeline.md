@@ -20,6 +20,7 @@ python scripts/prepare_data.py                # build/sot02_index.json (chỉ kh
 python scripts/build_dishes.py --export-unclassified build/unclassified.json
 #   -> sub-agent phân loại theo curation/CLASSIFY_INGREDIENTS.md với mã 2007, ghi curation/proposals/vn2007/ingredients_<k>.json
 python scripts/merge_aliases.py               # đề xuất 2013 -> chuyển tên trùng sang 2007 + đề xuất 2007 -> curation/ingredient_aliases.json
+python scripts/merge_conversions.py           # đề xuất hệ số củ/quả/trái (USDA SR Legacy) và ml/l (FAO/INFOODS Density DB) -> curation/conversions.json
 python scripts/build_dishes.py                # build/dishes.json, build/review.jsonl, build/dish_stats.json
 python scripts/generate_meals_menus.py        # build/meals_menus.json (seed 217)
 python scripts/generate_users.py prompts      # yêu cầu cho model con (3 lượt × 10 hồ sơ)

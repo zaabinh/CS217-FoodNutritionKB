@@ -36,6 +36,16 @@
   tỷ lệ ăn được hoặc gram/củ-quả), `ambiguous_match` 3459 (ớt sừng 372, hành tím 258, dầu điều 207). 15 công thức chỉ vướng
   định lượng, 61 chỉ vướng danh tính; 8 công thức còn 1 lỗi. Không còn đòn bẩy nào trong quyền tự làm theo spec.
 
+- **Quy đổi đơn vị + dầu ăn (19/12, yêu cầu người duyệt)**: sub-agent đề xuất 96 cặp (mã, đơn vị) từ USDA FDC SR Legacy
+  2018-04 (`food_portion.gram_weight`, phần ăn được, 1 đơn vị nguyên, chọn medium) và FAO/INFOODS Density DB v2.0;
+  `merge_conversions.py` đối chiếu từng số với CSV/xlsx -> 58 hệ số nhận (54 SR, 4 mật độ: sữa bò, sữa đậu nành, vang trắng,
+  dầu thực vật), 38 không có bằng chứng đúng thực phẩm (dưa leo, cà tím, chanh, gừng/tỏi nguyên củ, nước dừa...).
+  Dòng dùng hệ số -> hạng B, `_meta.source_ids` món ghi nguồn. Dầu nấu thiếu lượng không còn chặn: ghi vào gia vị bỏ qua.
+- **P3 vẫn BLOCKED: 0/2490** (1721 loại, 769 review). `missing_amount` 3518 -> 1715, `missing_conversion` 5016 -> 4488
+  (1835 là gram ghi khi mua với alias `edible_as_listed=false`: cà rốt 281, tôm sú 101, hành tây 92; còn lại M/m/chén/cây/miếng/con).
+  Thử trong bộ nhớ: coi mọi gram là phần ăn được chỉ cho 3 công thức -> chặn chính là danh tính (2125 công thức vướng
+  cả hai loại, 280 chỉ danh tính, 15 chỉ định lượng).
+
 - Các mục phía dưới là **baseline lịch sử SMILING**, chưa phải kết quả SOT02 mới.
 
 Đọc file này cùng `data/pipeline.md` để tiếp tục khi phiên bị gián đoạn. Cập nhật sau mỗi phase và mỗi batch crawl.

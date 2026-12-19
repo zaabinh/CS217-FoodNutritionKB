@@ -9,7 +9,8 @@ Ví dụ:
 
 Đầu vào: build/recipes.jsonl, build/sot02_index.json (prepare_data.py),
          curation/ingredient_aliases.json (vai trò + mã SOT02 đã duyệt),
-         curation/conversions.json (hệ số đổi đơn vị có nguồn, tùy chọn; hiện rỗng -> chỉ có hạng A),
+         curation/conversions.json (hệ số đã duyệt bởi merge_conversions.py: củ/quả/trái từ USDA SR Legacy,
+                                    ml/l từ FAO/INFOODS Density DB; dùng hệ số -> hạng B),
          curation/dish_roles.json (role bữa đã duyệt, tùy chọn; thiếu thì dùng luật tên món).
 Đầu ra:  build/dishes.json    (món nhận: nguyên liệu gram cả công thức, gia vị bỏ qua, role, hạng)
          build/review.jsonl   (mỗi công thức có vấn đề: mã, hành động, dòng nguồn)
@@ -17,8 +18,9 @@ Ví dụ:
 Mã thoát: 0; 3 nếu thiếu đầu vào.
 
 Quy ước quan trọng:
-- Không có hệ số quy đổi có nguồn cho M/m, mL, quả/trái/củ... -> `missing_conversion` (không dùng 1 mL = 1 g).
-- Lượng gram chỉ được coi là phần ăn được khi alias ghi `edible_as_listed=true`.
+- Đơn vị không có hệ số đã duyệt cho đúng mã (M/m, cây, chén...) -> `missing_conversion` (không dùng 1 mL = 1 g).
+- Lượng gram chỉ được coi là phần ăn được khi alias ghi `edible_as_listed=true` hoặc lượng đến từ hệ số đã duyệt.
+- Dầu nấu thiếu lượng (quyết định người duyệt 19/12/2026): không loại công thức, ghi vào gia vị bỏ qua.
 - Một lượng chung cho nhiều nguyên liệu ("Sả, hành, tỏi 30g") không bao giờ được chia đều.
 """
 from __future__ import annotations
@@ -83,24 +85,32 @@ def components(recipe: dict):
 def grams(amounts: list, code: str | None = None, conversions: dict | None = None):
     """Đổi lượng ra gram phần ăn được.
 
-    Trả (gram, None, dùng_hệ_số) hoặc (None, lý do, False); lý do: no_amount | range_amount | missing_conversion.
+    Trả (gram, None, nguồn_hệ_số) hoặc (None, lý do, set()); lý do: no_amount | range_amount | missing_conversion.
+    nguồn_hệ_số là tập source_id của các hệ số đã dùng (rỗng = chỉ đơn vị khối lượng, hạng A).
     g/kg/mg đổi trực tiếp. Đơn vị khác chỉ đổi khi `conversions["<mã>|<đơn vị>"]` đã duyệt có `g_per_unit`;
     khóa phân biệt "M" (muỗng canh) với "m" (muỗng cà phê). Không bao giờ coi 1 mL = 1 g.
     """
     if not amounts:
-        return None, "no_amount", False
-    total, used = 0.0, False
+        return None, "no_amount", set()
+    total, used = 0.0, set()
     for a in amounts:
         if a.get("value_max") is not None:
-            return None, "range_amount", False
+            return None, "range_amount", set()
         factor = MASS.get(a.get("unit"))
         if factor is None:
             conv = (conversions or {}).get(f"{code}|{a.get('unit')}")
             if conv is None:   # M/m, mL, trái, củ...: chưa có hệ số có nguồn đúng thực phẩm
-                return None, "missing_conversion", False
-            factor, used = conv["g_per_unit"], True
+                return None, "missing_conversion", set()
+            factor = conv["g_per_unit"]
+            used.add(conv["source_id"])
         total += a["value"] * factor
-    return (total, None, used) if total > 0 else (None, "no_amount", False)
+    return (total, None, used) if total > 0 else (None, "no_amount", set())
+
+
+def is_cooking_oil(key: str, alias: dict, foods: dict) -> bool:
+    """Dầu nấu: tên bắt đầu "dầu", hoặc mọi mã/ứng viên thuộc nhóm Added fats (vd "màu điều dầu"; không gồm "cá ngừ ngâm dầu")."""
+    codes = [alias["code"]] if alias.get("code") else alias.get("candidates") or []
+    return key.startswith("dầu") or (bool(codes) and all(foods.get(c, {}).get("group") == "Added fats" for c in codes))
 
 
 def steps_text(recipe: dict) -> str:
@@ -134,7 +144,7 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
     """
     issues, skipped, excluded = [], [], []
     amounts = defaultdict(float)
-    converted = False
+    converted = set()
 
     def issue(code, comp=None, detail=None):
         issues.append({"code": code, "action": ACTION[code], "pos": comp["pos"] if comp else None,
@@ -159,8 +169,12 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
         g, why, used = grams(comp["amounts"], alias.get("code"), conversions)
         if alias.get("multi") and g is not None:
             g, why = None, "no_amount"   # lượng chung của nhiều nguyên liệu: không chia đều
+        if role == "required" and why in ("no_amount", "range_amount") and is_cooking_oil(comp["key"], alias, foods):
+            # Quyết định người duyệt 19/12/2026: lượng dầu nấu theo thói quen -> không loại công thức, bỏ qua như gia vị.
+            role = "seasoning"
         match = alias["match"]
-        edible_ok = alias.get("edible_as_listed", False)
+        # Hệ số đã duyệt cho gram phần ăn được (SR: gram/đơn vị ăn được; chất lỏng: ăn được toàn bộ), chỉ khi không lẫn gram ghi sẵn.
+        edible_ok = alias.get("edible_as_listed", False) or bool(used and all(a.get("unit") not in MASS for a in comp["amounts"]))
         if role == "required":
             if match == "not_in_sot02":
                 issue("not_in_sot02", comp)
@@ -176,7 +190,7 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
                 issue("oil_absorption", comp, "chiên ngập dầu: không rõ lượng dầu hấp thụ")
             else:
                 amounts[alias["code"]] += g
-                converted = converted or used
+                converted |= used
             continue
         # Gia vị nêm (bảng 4.1): chỉ tính khi có lượng gram, khớp đúng một mã đúng trạng thái.
         if match == "exact" and g is not None and edible_ok:
@@ -193,7 +207,7 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
     if not amounts and not any(i["action"] != "skip_seasoning" for i in issues):
         issue("no_required")
     return {"issues": issues, "ingredients": dict(amounts), "skipped": skipped, "excluded": excluded,
-            "grade": ("B" if converted else "A") if amounts else None}
+            "grade": ("B" if converted else "A") if amounts else None, "conversion_sources": sorted(converted)}
 
 
 ROLE_RULES = [  # (tiền tố tên món, role chính). Luật tên món có trước; model chỉ duyệt các ca không khớp.
@@ -261,6 +275,7 @@ def build(recipes, aliases, foods, roles_override, conversions=None):
         accepted.append({"id": dish_id(canonical), "url": r["url"], "canonical": canonical, "name": r["name"], "servings": r["servings"],
                          "ingredients": res["ingredients"], "skipped_seasonings": res["skipped"],
                          "excluded_components": res["excluded"], "grade": res["grade"],
+                         "conversion_sources": res["conversion_sources"],
                          "primary_role": primary, "secondary_roles": override.get("secondary", []) if override else [],
                          "role_source": "curation" if override else "name_rule"})
     return accepted, review

@@ -13,7 +13,16 @@ Nếu giải quyết được, cận trên lạc quan là:
 | Hết lỗi danh tính | ≤ 390 |
 | Thêm tỷ lệ phần ăn được | ≤ 651 |
 
-Hai mức này chưa được xác minh. Chi tiết, nutrient mapping và bước tiếp theo: [CHECKPOINT.md](CHECKPOINT.md). Phần dưới là kết quả trên SMILING 2013.
+Hai mức này chưa được xác minh. Chi tiết, nutrient mapping và bước tiếp theo: [CHECKPOINT.md](CHECKPOINT.md).
+
+Sau khi phân loại lại 2352 tên theo mã 2007 và thêm việc quy đổi đơn vị, P3 vẫn ở **0/2490**. Phần quy đổi gồm 58 hệ số được kiểm bằng code:
+
+- 54 hệ số gram mỗi củ/quả/trái lấy từ USDA SR Legacy.
+- 4 hệ số mật độ cho mL/L lấy từ FAO/INFOODS.
+
+Dầu nấu thiếu lượng không còn làm loại công thức. Thử nghiệm cho thấy ngay cả khi coi mọi lượng gram là phần ăn được, cũng chỉ có 3 công thức hợp lệ. Vì vậy chặn chính vẫn là danh tính nguyên liệu: `ambiguous_match`, `not_in_sot02` và `unclassified`.
+
+Phần dưới là kết quả trên SMILING 2013.
 
 ## 1. Kết quả so với đích (mục 1)
 
@@ -25,7 +34,7 @@ Hai mức này chưa được xác minh. Chi tiết, nutrient mapping và bướ
 | Meal | 0 | 120 | −120 (45 ô template × thời điểm × diet đều trống) |
 | Menu | 0 | 30 (20/6/4) | −30 |
 | UserProfile | 30 (27 tổ hợp + 3 biên) | 30 | 0 |
-| Kiểm thử | 106 unit test OK; 24/24 ca đặc tả PASS | giữ suite cũ, mở rộng | — |
+| Kiểm thử | 121 unit test OK; 24/24 ca đặc tả PASS | giữ suite cũ, mở rộng | — |
 
 Validator trên `build/kb`: **0 lỗi, 0 cảnh báo** (79 thực thể, 66 cạnh). Dựng lại từ cùng snapshot cho `build/kb`, `dishes.json`, `meals_menus.json` và `users_approved.json` **giống hệt từng byte**.
 

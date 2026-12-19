@@ -207,7 +207,8 @@ def assemble(foods, dishes, meals=(), menus=(), users=(), notes=()):
             fb.add_food(code, foods[code])
         fb.add_entity("dish", {"id": d["id"], "name": d["name"], "servings": d["servings"], "recipe_status": "complete",
                                "source_url": d["url"],
-                               "_meta": {"source_ids": ["source_sot01", "source_curation"], "grade": d["grade"],
+                               "_meta": {"source_ids": ["source_sot01", "source_curation", *d.get("conversion_sources", [])],
+                                         "grade": d["grade"],
                                          "skipped_seasonings": d["skipped_seasonings"],
                                          "excluded_components": d["excluded_components"],
                                          "role_source": d["role_source"]}})
