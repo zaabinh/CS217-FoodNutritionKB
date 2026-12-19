@@ -7,7 +7,7 @@ Model chỉ đề xuất (pipeline.md 4.2.2); file này là bước duyệt bằ
 2. `remap()` sang BTP Việt Nam 2007: chỉ ghép tên Việt trùng chính xác và duy nhất; không fuzzy, không bỏ trạng thái
    (khô/chiên), không đổi vai trò; thương hiệu/nhiều thành phần không tự lấy mã. Chỉ đọc TÊN từ chỉ mục 2013.
 3. `curation/proposals/vn2007/ingredients_*.json` (mã 2007, cùng hướng dẫn CLASSIFY_INGREDIENTS.md): `check()` với
-   chỉ mục hiện hành, thắng kết quả bước 1–2; rồi `curation/alias_overrides_2007.json` hạ exact vào mã đang tranh chấp, rồi nâng các tên người duyệt đã nhận (`accept_single_candidate`).
+   chỉ mục hiện hành, thắng kết quả bước 1–2; rồi `curation/alias_overrides_2007.json` hạ exact vào mã đang tranh chấp, rồi nâng các tên người duyệt đã nhận (`accept_single_candidate`, rồi từng dòng `curation/ambiguous_single_decisions.csv`) và áp alias người duyệt chốt từng tên (`reviewer_aliases`).
 `check()`: enum vai trò/khớp/trạng thái, mã phải tồn tại, `exact` có đúng một mã; dị ứng/diet chỉ dùng ID catalog;
 hạ `exact` độ tin cậy < 0,8 -> ambiguous, thương hiệu -> not_in_sot02. Đề xuất sai bị từ chối (tên đó vẫn chưa phân loại).
 
@@ -21,6 +21,7 @@ Mã thoát: 0; 1 nếu không có đề xuất; 3 nếu thiếu chỉ mục.
 from __future__ import annotations
 
 import copy
+import csv
 import datetime
 import hashlib
 import json
@@ -192,6 +193,21 @@ def main():
     aliases.update(fresh)
     for k, entry in aliases.items():
         accept_reviewed(k, entry, decisions.get("accept_single_candidate", {}))
+    # Người duyệt chốt từng dòng của build/review/ambiguous_single.csv; reject thì giữ ambiguous (không tính).
+    review_csv = CURATION / "ambiguous_single_decisions.csv"
+    for row in csv.DictReader(review_csv.open(encoding="utf-8")) if review_csv.exists() else []:
+        entry = aliases.get(key(row["key"]))
+        if row["decision"] == "accept" and entry and entry["match"] == "ambiguous" \
+                and (entry.get("candidates") or []) == [row["code"]]:
+            entry.update(match="exact", code=row["code"], candidates=[])
+            entry.setdefault("review_notes", []).append("ambiguous_single_decisions.csv accept: " + row["evidence"])
+    for p in decisions.get("reviewer_aliases", []):   # alias người duyệt chốt cho từng tên: thắng mọi đề xuất
+        entry, notes = check(p, set(index["foods"]))
+        if entry is None:
+            rejects.append({"key": p.get("key"), "file": "alias_overrides_2007.json", "errors": notes})
+            continue
+        entry.update(proposal_file="alias_overrides_2007.json", source_edition="vietnam_fct_2007")
+        aliases[key(p["key"])] = entry
     guide = (CURATION / "CLASSIFY_INGREDIENTS.md").read_bytes()
     doc = {"_meta": {
         "description": "Vai trò và alias SOT02 của tên thành phần SOT01. Model con đề xuất theo "

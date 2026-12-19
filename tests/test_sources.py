@@ -108,6 +108,12 @@ class LineParser(unittest.TestCase):
         r = parse_line("Bánh mì 4 ổ trung bình")
         self.assertEqual((r["name"], r["size"]), ("Bánh mì", "trung bình"))
 
+    def test_standard_form_strips_bullet_and_trailing_punctuation(self):
+        for raw in ("Tôm sú: 100g.", "- Tôm sú 100g", "Tôm sú 100g;"):
+            r = parse_line(raw)
+            self.assertEqual((r["name"], r["amounts"][0]["value"], r["raw"]), ("Tôm sú", 100.0, raw.strip("- .;").strip()))
+        self.assertEqual(parse_line("Nước dừa 1,5 lít.")["amounts"][0]["value"], 1.5)
+
     def test_group_lines(self):
         self.assertEqual(parse_line("Gia vị: Dầu ăn, muối, đường")["items"], ["Dầu ăn", "muối", "đường"])
         self.assertEqual(parse_line("DỤNG CỤ: khuôn")["group"], "tool")

@@ -4,7 +4,7 @@
   "proposed_by": "sub-agent claude-opus-5-5",
   "guide_sha256": "b4b63c8458f182713a94f6a2cc03fced24383ec22ec08dd81f67d81093f5512f",
   "merged_at": "2026-12-19",
-  "entries": 5635,
+  "entries": 5638,
   "source_edition": "vietnam_fct_2007",
   "source_sha256": "94cd219348aeb557604e926fb157d5434211203830c2ec51e17f50d22251d512",
   "migration": "Tên trùng chính xác; chưa phân loại thêm tên còn thiếu; không tái dùng hàm lượng 2013"
@@ -394,11 +394,9 @@
   },
   "bông hẹ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4042"
-   ],
+   "match": "exact",
+   "code": "4042",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -410,10 +408,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Bông hẹ là ngồng hoa, khác bộ phận lá hẹ 4042",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bông hẹ -> 4042 HẸ LÁ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_0.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "dầu": {
@@ -666,12 +664,9 @@
   },
   "nấm đông cô": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4122",
-    "4123"
-   ],
+   "match": "exact",
+   "code": "4122",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -683,10 +678,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Nấm đông cô = nấm hương, không rõ khô 4122 hay tươi 4123",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm đông cô -> 4122 NẤM HƯƠNG KHÔ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_8.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đường bột": {
@@ -2136,11 +2131,9 @@
   },
   "bún tàu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "2015"
-   ],
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -2152,10 +2145,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Bún tàu (miến đậu xanh) gần 2015 MIẾN DONG nhưng khác nguyên liệu",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bún tàu -> 2015 MIẾN DONG",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_0.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "bơ xốt cà chua": {
@@ -4868,11 +4861,9 @@
   },
   "thịt ức gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -4884,7 +4875,9 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -5998,12 +5991,9 @@
   },
   "thịt bò phi lê": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7003",
-    "7005"
-   ],
+   "match": "exact",
+   "code": "7005",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -6013,10 +6003,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "thịt bò phi lê (thăn nạc) gần bò loại I 7003 hoặc thăn lưng nạc 7005",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt bò phi lê -> 7005 THỊT BÒ, LƯNG, NẠC",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_2.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt chuông xanh": {
@@ -6177,12 +6167,9 @@
   },
   "dừa tươi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "14006",
-    "3002"
-   ],
+   "match": "exact",
+   "code": "14006",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -6194,20 +6181,17 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Dừa tươi trái: dùng nước dừa 14006 hoặc cùi dừa non 3002",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: dừa tươi -> 14006 NƯỚC DỪA NON TƯƠI",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_3.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt nạc dăm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7017",
-    "7018"
-   ],
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -6217,10 +6201,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "nạc dăm: thịt lợn nạc 7017 hoặc nửa nạc nửa mỡ 7018",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nạc dăm -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_5.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "bột gạo": {
@@ -6338,12 +6322,9 @@
   },
   "xoài keo": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "5055",
-    "5033"
-   ],
+   "match": "exact",
+   "code": "5055",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -6355,10 +6336,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "xoài keo dùng chín 5055 hoặc xanh 5033; còn vỏ hạt",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: xoài keo -> 5055 XOÀI CHÍN",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_6.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cá basa phi lê": {
@@ -7531,11 +7512,9 @@
   },
   "đùi gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -7545,10 +7524,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "đùi gà là phần thịt gà; 7013 là thịt gà trung bình; còn xương",
-   "confidence": 0.7,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: đùi gà -> 7013 THỊT GÀ TA",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_6.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đậu bắp": {
@@ -9691,11 +9670,9 @@
   },
   "mỡ + tóp mỡ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6004"
-   ],
+   "match": "exact",
+   "code": "6004",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": true,
    "brand_product": false,
@@ -9707,7 +9684,9 @@
    "diet_status": "complete",
    "evidence": "gộp mỡ nước 6004 và tóp mỡ chung một lượng | SOT02 2007: đối chiếu tên Việt chính xác; None -> None",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: gộp mỡ nước 6004 và tóp mỡ chung một lượng | SOT02 2007: đối chiếu tên Việt chính xác; None -> None"
+   ],
    "proposal_file": "ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -11942,13 +11921,9 @@
   },
   "thịt xay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7016",
-    "7017",
-    "7018"
-   ],
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -11958,10 +11933,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Thịt xay không rõ loại/độ mỡ (thường thịt lợn)",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt xay -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_8.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cơm": {
@@ -12148,12 +12123,9 @@
   },
   "mỡ heo": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6004",
-    "7016"
-   ],
+   "match": "exact",
+   "code": "7016",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -12163,10 +12135,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "mỡ heo: mỡ lợn nước 6004 hoặc thịt lợn mỡ 7016",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: mỡ heo -> 7016 THỊT LỢN MỠ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_5.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "pate gan": {
@@ -13250,11 +13222,9 @@
   },
   "đùi gà góc tư": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -13266,7 +13236,9 @@
    "diet_status": "complete",
    "evidence": "Đùi gà góc tư còn xương, khác thịt gà trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà góc tư còn xương, khác thịt gà trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -17383,11 +17355,9 @@
   },
   "nấm mèo": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4121"
-   ],
+   "match": "exact",
+   "code": "4121",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -17399,10 +17369,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Nấm mèo = mộc nhĩ khô 4121 nhưng không rõ lượng khô hay đã ngâm",
-   "confidence": 0.7,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm mèo -> 4121 MỘC NHĨ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_7.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "gừng băm": {
@@ -17794,11 +17764,9 @@
   },
   "phô mai lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "10009"
-   ],
+   "match": "exact",
+   "code": "10009",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -17811,10 +17779,10 @@
     "diet_vegetarian"
    ],
    "diet_status": "complete",
-   "evidence": "phô mai lát (chế biến) gần pho mát 10009",
-   "confidence": 0.7,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: phô mai lát -> 10009 PHO MÁT",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_5.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt hiểm xanh": {
@@ -23000,11 +22968,9 @@
   },
   "ức gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -23014,10 +22980,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Ức gà khác thịt gà ta trung bình 7013",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: ức gà -> 7013 THỊT GÀ TA",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_0.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "muối": {
@@ -23673,11 +23639,9 @@
   },
   "thịt nguội": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7066"
-   ],
+   "match": "exact",
+   "code": "7066",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -23687,10 +23651,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "thịt nguội không rõ loại; gần 7066 DĂM BÔNG LỢN",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nguội -> 7066 DĂM BÔNG LỢN",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_1.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "bao tử cá basa": {
@@ -23843,12 +23807,9 @@
   },
   "thịt cua": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "8033",
-    "8034"
-   ],
+   "match": "exact",
+   "code": "8033",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -23860,10 +23821,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "thịt cua không rõ cua bể 8033 hay cua đồng 8034",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: thịt cua (đã tách) dùng cua bể 8033",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_2.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "tương bần": {
@@ -24136,12 +24097,9 @@
   },
   "tôm đông lạnh": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "8051",
-    "8052"
-   ],
+   "match": "exact",
+   "code": "8051",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -24153,10 +24111,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Tôm đông lạnh không rõ loại",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: tôm đông lạnh dùng tôm biển 8051",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_4.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "xốt mận": {
@@ -26933,11 +26891,9 @@
   },
   "mỡ có tóp mỡ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6004"
-   ],
+   "match": "exact",
+   "code": "6004",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -26949,17 +26905,17 @@
    "diet_status": "complete",
    "evidence": "Mỡ nước kèm tóp mỡ, gần mỡ lợn nước 6004",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Mỡ nước kèm tóp mỡ, gần mỡ lợn nước 6004"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
   "mỡ thịt cắt nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7016"
-   ],
+   "match": "exact",
+   "code": "7016",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -26971,7 +26927,9 @@
    "diet_status": "complete",
    "evidence": "Mỡ thịt (mỡ lợn sống) gần thịt lợn mỡ 7016",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Mỡ thịt (mỡ lợn sống) gần thịt lợn mỡ 7016"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -29096,12 +29054,9 @@
   },
   "bắp bò": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7003",
-    "7004"
-   ],
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -29111,20 +29066,17 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Bắp bò là thịt bò nạc; không rõ loại I 7003 hay II 7004",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bắp bò -> 7003 THỊT BÒ LOẠI I",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_4.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt bò xay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7003",
-    "7004"
-   ],
+   "match": "exact",
+   "code": "7004",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -29134,10 +29086,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "thịt bò xay không rõ loại I 7003 hay loại II 7004",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt bò xay -> 7004 THỊT BÒ LOẠI II",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_6.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cải bó xôi": {
@@ -29347,11 +29299,9 @@
   },
   "cá thác lác": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "8013"
-   ],
+   "match": "exact",
+   "code": "8013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -29361,10 +29311,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Cá thác lác có thể là 8013 CÁ LÁC, không chắc",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: cá thác lác -> 8013 CÁ LÁC",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_0.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hẹ lá": {
@@ -29411,12 +29361,9 @@
   },
   "thịt nạc dăm xay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7017",
-    "7018"
-   ],
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -29426,10 +29373,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Nạc dăm xay có lẫn mỡ, giữa 7017 và 7018",
-   "confidence": 0.7,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nạc dăm xay -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_7.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "boa rô phi": {
@@ -31822,11 +31769,9 @@
   },
   "fillet gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -31838,7 +31783,9 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -33545,11 +33492,9 @@
   },
   "thịt má đùi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -33561,7 +33506,9 @@
    "diet_status": "complete",
    "evidence": "Má đùi gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Má đùi gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -34695,12 +34642,9 @@
   },
   "nấm hương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4122",
-    "4123"
-   ],
+   "match": "exact",
+   "code": "4122",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -34712,20 +34656,17 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "nấm hương không rõ khô 4122 hay tươi 4123",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm hương -> 4122 NẤM HƯƠNG KHÔ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_2.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đầu hành lá": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037",
-    "4038"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -34737,10 +34678,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "đầu hành lá (phần củ trắng) nằm giữa hành củ tươi 4037 và hành lá 4038; còn rễ",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: đầu hành lá -> 4037 HÀNH CỦ TƯƠI",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_2.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành ngò": {
@@ -34837,12 +34778,9 @@
   },
   "tôm đất": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "8051",
-    "8052"
-   ],
+   "match": "exact",
+   "code": "8051",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -34854,10 +34792,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Tôm đất không rõ tôm biển 8051 hay tôm đồng 8052; còn vỏ",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: tôm đất (nước lợ/biển) dùng tôm biển 8051",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_8.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "củ cải trắng": {
@@ -37854,12 +37792,9 @@
   },
   "hạt sen": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4040",
-    "4041"
-   ],
+   "match": "exact",
+   "code": "4040",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -37871,10 +37806,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "hạt sen không rõ tươi 4040 hay khô 4041",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: hạt sen trong công thức lấy tim, luộc/nấu chín ngay: hạt sen tươi 4040",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_5.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hải sâm đông lạnh đã sơ chế 100g ngâm qua rượu": {
@@ -40281,11 +40216,9 @@
   },
   "giò sống": {
    "role": "required",
-   "match": "state_mismatch",
-   "code": null,
-   "candidates": [
-    "7069"
-   ],
+   "match": "exact",
+   "code": "7069",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40295,21 +40228,18 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "giò sống chưa hấp khác giò lụa đã hấp 7069",
-   "confidence": 0.8,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: giò sống (chả lụa sống) dùng giò lụa 7069",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_5.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt ba chỉ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7016",
-    "7018"
-   ],
-   "edible_as_listed": true,
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
    "allergen_ids": [],
@@ -40318,10 +40248,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Ba chỉ là thịt lợn có mỡ, không rõ 7016 hay nửa nạc nửa mỡ 7018",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: thịt ba chỉ dùng thịt lợn nửa nạc nửa mỡ 7018, như ba rọi",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_4.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ngũ vị hương": {
@@ -40529,12 +40459,9 @@
   },
   "dừa xiêm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "14006",
-    "3002"
-   ],
+   "match": "exact",
+   "code": "14006",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -40546,10 +40473,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Dừa xiêm nguyên trái: nước dừa non 14006 và/hoặc cùi non 3002",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: dừa xiêm -> 14006 NƯỚC DỪA NON TƯƠI",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_4.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "bí đỏ": {
@@ -40598,11 +40525,9 @@
   },
   "phô mai": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "10009"
-   ],
+   "match": "exact",
+   "code": "10009",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40615,20 +40540,17 @@
     "diet_vegetarian"
    ],
    "diet_status": "complete",
-   "evidence": "Phô mai chung (có loại tam giác chế biến) không chắc là pho mát béo 10009",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: phô mai -> 10009 PHO MÁT",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_8.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "bắp bò hoa": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7003",
-    "7004"
-   ],
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40638,10 +40560,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "bắp bò không có phần riêng; thịt bò loại I 7003/II 7004",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bắp bò hoa -> 7003 THỊT BÒ LOẠI I",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_5.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nấm kim châm": {
@@ -40668,11 +40590,9 @@
   },
   "bánh mì sandwich": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "1012"
-   ],
+   "match": "exact",
+   "code": "1012",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40682,10 +40602,10 @@
     "diet_ordinary"
    ],
    "diet_status": "unknown",
-   "evidence": "Bánh mì sandwich (bánh mì gối, có sữa/bơ) khác bánh mỳ 1012 kiểu Pháp",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bánh mì sandwich -> 1012 BÁNH MỲ",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_8.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cá hồi": {
@@ -43129,11 +43049,9 @@
   },
   "dâu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "5009"
-   ],
+   "match": "exact",
+   "code": "5009",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -43147,7 +43065,9 @@
    "diet_status": "complete",
    "evidence": "Dâu nhiều khả năng là dâu tây 5009 nhưng không chắc",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Dâu nhiều khả năng là dâu tây 5009 nhưng không chắc"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -46276,12 +46196,9 @@
   },
   "xà lách lolo": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4069",
-    "4090"
-   ],
+   "match": "exact",
+   "code": "4090",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -46293,10 +46210,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "xà lách lolo không rõ rau diếp 4069 hay rau sà lách 4090",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: xà lách lolo -> 4090 RAU SÀ LÁCH",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_2.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "dưa leo baby": {
@@ -47136,11 +47053,9 @@
   },
   "gà phi lê": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -47152,17 +47067,17 @@
    "diet_status": "complete",
    "evidence": "Gà phi lê khác thịt gà ta trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Gà phi lê khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
   "gà ác mổ kín, làm sạch": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -47174,7 +47089,9 @@
    "diet_status": "complete",
    "evidence": "Gà ác khác giống gà ta 7013; nguyên con",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Gà ác khác giống gà ta 7013; nguyên con"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -48094,13 +48011,9 @@
   },
   "thịt nạm bò": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7004",
-    "7003",
-    "7006"
-   ],
+   "match": "exact",
+   "code": "7004",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -48110,10 +48023,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Nạm bò không rõ tương ứng loại thịt bò nào",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: nạm bò (thịt có mỡ, gân) dùng thịt bò loại II 7004",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_0.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt xá xíu cắt hạt lựu nhỏ": {
@@ -48511,11 +48424,9 @@
   },
   "đùi gà góc tư lóc bỏ xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -48527,7 +48438,9 @@
    "diet_status": "complete",
    "evidence": "Đùi gà rút xương khác thịt gà ta trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà rút xương khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -49778,11 +49691,9 @@
   },
   "mỡ gáy cắt hạt lựu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7016"
-   ],
+   "match": "exact",
+   "code": "7016",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -49794,7 +49705,9 @@
    "diet_status": "complete",
    "evidence": "mỡ gáy là mỡ lưng gần như toàn mỡ; 7016 THỊT LỢN MỠ có cả nạc",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: mỡ gáy là mỡ lưng gần như toàn mỡ; 7016 THỊT LỢN MỠ có cả nạc"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -50381,11 +50294,9 @@
   },
   "thịt ức gà xay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -50397,7 +50308,9 @@
    "diet_status": "complete",
    "evidence": "ức gà xay khác thịt gà trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: ức gà xay khác thịt gà trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -50726,11 +50639,9 @@
   },
   "đùi gà gốc": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -50742,7 +50653,9 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà trung bình 7013; còn xương",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà trung bình 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -50864,11 +50777,9 @@
   },
   "ức gà có da": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -50880,7 +50791,9 @@
    "diet_status": "complete",
    "evidence": "ức gà có da khác thịt gà trung bình 7013",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: ức gà có da khác thịt gà trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -53674,29 +53587,24 @@
   },
   "đậu trắng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "3008",
-    "3025"
-   ],
+   "match": "exact",
+   "code": "3008",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
-   "allergen_ids": [
-    "allergen_soy"
-   ],
-   "allergen_status": "unknown",
+   "allergen_ids": [],
+   "allergen_status": "complete",
    "diet_compatible": [
     "diet_ordinary",
     "diet_vegetarian",
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "đậu trắng có thể là đậu trắng hạt 3008 hoặc đậu phụ trắng 3025 (ví dụ '1/2 miếng')",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: đậu trắng hạt 3008",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_10.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt chuông xanh, đỏ, vàng": {
@@ -57703,11 +57611,9 @@
   },
   "thịt gà băm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -57719,7 +57625,9 @@
    "diet_status": "complete",
    "evidence": "Thịt gà băm (đùi) so với thịt gà ta trung bình 7013, không rõ phần",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Thịt gà băm (đùi) so với thịt gà ta trung bình 7013, không rõ phần"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -59295,11 +59203,9 @@
   },
   "ức gà không da": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -59311,17 +59217,17 @@
    "diet_status": "complete",
    "evidence": "Ức gà không da so với thịt gà ta trung bình 7013, không có mã ức riêng",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà không da so với thịt gà ta trung bình 7013, không có mã ức riêng"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ức gà phi lê": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -59333,7 +59239,9 @@
    "diet_status": "complete",
    "evidence": "Ức gà phi lê so với thịt gà ta trung bình 7013",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà phi lê so với thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -68749,11 +68657,9 @@
   },
   "cách gà công nghiệp": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68765,7 +68671,9 @@
    "diet_status": "complete",
    "evidence": "gõ sai \"cánh gà\" công nghiệp, còn xương; chỉ có thịt gà ta 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: gõ sai \"cánh gà\" công nghiệp, còn xương; chỉ có thịt gà ta 7013"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -68793,11 +68701,9 @@
   },
   "cánh gà 120g: 4 cái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68809,17 +68715,17 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cánh gà 4 cánh": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68831,17 +68737,17 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cánh gà : 2 cánh": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68853,17 +68759,17 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cánh gà khúc giữa": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68875,17 +68781,17 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cánh gà: 4 cánh": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68897,17 +68803,17 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cánh gà: 4 cánh khoàng 600g": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68919,17 +68825,17 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "cánh gà: 8 cánh loại nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -68941,7 +68847,9 @@
    "diet_status": "complete",
    "evidence": "cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -73170,11 +73078,9 @@
   },
   "dầu ăn (hay mỡ gà)": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -73186,7 +73092,9 @@
    "diet_status": "unknown",
    "evidence": "chọn một: dầu ăn 6002 hoặc mỡ gà (không có mã)",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: chọn một: dầu ăn 6002 hoặc mỡ gà (không có mã)"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -73264,11 +73172,9 @@
   },
   "dầu ăn hạt nêm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": true,
    "brand_product": false,
@@ -73280,7 +73186,9 @@
    "diet_status": "unknown",
    "evidence": "mảnh gộp dầu ăn 6002 và hạt nêm (không có mã)",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: mảnh gộp dầu ăn 6002 và hạt nêm (không có mã)"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -74586,11 +74494,9 @@
   },
   "gà góc tư": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -74602,17 +74508,17 @@
    "diet_status": "complete",
    "evidence": "góc tư gà (đùi tỏi) còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: góc tư gà (đùi tỏi) còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "gà má đùi gà rút xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -74624,7 +74530,9 @@
    "diet_status": "complete",
    "evidence": "má đùi gà rút xương là phần thịt gà; 7013 là thịt gà trung bình",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: má đùi gà rút xương là phần thịt gà; 7013 là thịt gà trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -74798,11 +74706,9 @@
   },
   "gà đùi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -74814,7 +74720,9 @@
    "diet_status": "complete",
    "evidence": "đùi gà là một phần thịt gà; 7013 là thịt gà trung bình; còn xương",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà là một phần thịt gà; 7013 là thịt gà trung bình; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -83975,11 +83883,9 @@
   },
   "má đùi gà công nghiệp có xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -83991,17 +83897,17 @@
    "diet_status": "complete",
    "evidence": "Đùi gà công nghiệp có xương; 7013 là thịt gà ta trung bình",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà công nghiệp có xương; 7013 là thịt gà ta trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_15.json",
    "source_edition": "vietnam_fct_2007"
   },
   "má đùi gà: 2 miếng 400g": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -84013,7 +83919,9 @@
    "diet_status": "complete",
    "evidence": "Má đùi gà còn xương; 7013 là thịt gà ta trung bình",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Má đùi gà còn xương; 7013 là thịt gà ta trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_15.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -86170,11 +86078,9 @@
   },
   "mỡ gáy cắt hạt lựu nhỏ 2 ly 70g": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7016"
-   ],
+   "match": "exact",
+   "code": "7016",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -86186,7 +86092,9 @@
    "diet_status": "complete",
    "evidence": "Mỡ gáy sống gần thịt lợn mỡ 7016 nhưng béo hơn",
    "confidence": 0.55,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Mỡ gáy sống gần thịt lợn mỡ 7016 nhưng béo hơn"
+   ],
    "proposal_file": "vn2007/ingredients_15.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -87574,11 +87482,9 @@
   },
   "nho móng tay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "5037"
-   ],
+   "match": "exact",
+   "code": "5037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -87592,7 +87498,9 @@
    "diet_status": "complete",
    "evidence": "nho móng tay là giống nho ngọt, gần nho ngọt 5037 nhưng không chắc",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: nho móng tay là giống nho ngọt, gần nho ngọt 5037 nhưng không chắc"
+   ],
    "proposal_file": "vn2007/ingredients_16.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -89703,11 +89611,9 @@
   },
   "nấm các loại: linh chi nâu, nấm rơm búp, nấm đùi gà, nấm bào ngư, nấm kim châm mỗi loại": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4125"
-   ],
+   "match": "exact",
+   "code": "4125",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": true,
    "brand_product": false,
@@ -89721,17 +89627,17 @@
    "diet_status": "complete",
    "evidence": "gộp linh chi nâu, nấm rơm (4125), đùi gà, bào ngư, kim châm; chỉ nấm rơm có mã",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: gộp linh chi nâu, nấm rơm (4125), đùi gà, bào ngư, kim châm; chỉ nấm rơm có mã"
+   ],
    "proposal_file": "vn2007/ingredients_16.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nấm các loại: rơm, kim châm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4125"
-   ],
+   "match": "exact",
+   "code": "4125",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": true,
    "brand_product": false,
@@ -89745,7 +89651,9 @@
    "diet_status": "complete",
    "evidence": "gộp nấm rơm 4125 và nấm kim châm (không có) chung một lượng",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: gộp nấm rơm 4125 và nấm kim châm (không có) chung một lượng"
+   ],
    "proposal_file": "vn2007/ingredients_16.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -90681,11 +90589,9 @@
   },
   "nấm rơm, chả lụa chay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4125"
-   ],
+   "match": "exact",
+   "code": "4125",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": true,
    "brand_product": false,
@@ -90699,7 +90605,9 @@
    "diet_status": "unknown",
    "evidence": "gộp nấm rơm 4125 và chả lụa chay (sản phẩm chế biến, không có) chung một lượng",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: gộp nấm rơm 4125 và chả lụa chay (sản phẩm chế biến, không có) chung một lượng"
+   ],
    "proposal_file": "vn2007/ingredients_16.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -90730,11 +90638,9 @@
   },
   "nấm rơm, nấm đùi gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4125"
-   ],
+   "match": "exact",
+   "code": "4125",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": true,
    "brand_product": false,
@@ -90748,7 +90654,9 @@
    "diet_status": "complete",
    "evidence": "gộp nấm rơm 4125 và nấm đùi gà (không có) chung một lượng",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: gộp nấm rơm 4125 và nấm đùi gà (không có) chung một lượng"
+   ],
    "proposal_file": "vn2007/ingredients_16.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -91338,11 +91246,9 @@
   },
   "phi lê đùi gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -91354,7 +91260,9 @@
    "diet_status": "complete",
    "evidence": "phi lê đùi gà khác thịt gà ta trung bình 7013; tính theo cái",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: phi lê đùi gà khác thịt gà ta trung bình 7013; tính theo cái"
+   ],
    "proposal_file": "vn2007/ingredients_16.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -97554,11 +97462,9 @@
   },
   "thịt gà góc tư": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -97570,7 +97476,9 @@
    "diet_status": "complete",
    "evidence": "Gà góc tư (đùi tỏi) gần 7013 THỊT GÀ TA nhưng khác phần; còn xương",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Gà góc tư (đùi tỏi) gần 7013 THỊT GÀ TA nhưng khác phần; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -97598,11 +97506,9 @@
   },
   "thịt gà má đùi lọc xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -97614,17 +97520,17 @@
    "diet_status": "complete",
    "evidence": "Má đùi gà lọc xương gần 7013 THỊT GÀ TA (trung bình) nhưng khác phần",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Má đùi gà lọc xương gần 7013 THỊT GÀ TA (trung bình) nhưng khác phần"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt gà phi lê": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -97636,7 +97542,9 @@
    "diet_status": "complete",
    "evidence": "Gà phi lê (ức) gần 7013 THỊT GÀ TA nhưng khác phần",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Gà phi lê (ức) gần 7013 THỊT GÀ TA nhưng khác phần"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -97946,11 +97854,9 @@
   },
   "thịt má đùi gà bỏ xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -97962,17 +97868,17 @@
    "diet_status": "complete",
    "evidence": "Má đùi gà bỏ xương gần 7013 THỊT GÀ TA nhưng khác phần",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Má đùi gà bỏ xương gần 7013 THỊT GÀ TA nhưng khác phần"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt má đùi gà lóc xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -97984,7 +97890,9 @@
    "diet_status": "complete",
    "evidence": "Má đùi gà lóc xương gần 7013 THỊT GÀ TA nhưng khác phần",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Má đùi gà lóc xương gần 7013 THỊT GÀ TA nhưng khác phần"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -98527,11 +98435,9 @@
   },
   "thịt đùi gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -98543,17 +98449,17 @@
    "diet_status": "complete",
    "evidence": "Đùi gà gần 7013 THỊT GÀ TA nhưng khác phần; còn xương",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà gần 7013 THỊT GÀ TA nhưng khác phần; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt đùi gà không da, cắt sợi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -98565,17 +98471,17 @@
    "diet_status": "complete",
    "evidence": "Đùi gà không da gần 7013 THỊT GÀ TA nhưng khác phần",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà không da gần 7013 THỊT GÀ TA nhưng khác phần"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt đùi gà ta góc tư": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -98587,7 +98493,9 @@
    "diet_status": "complete",
    "evidence": "Đùi gà ta góc tư gần 7013 THỊT GÀ TA nhưng khác phần; còn xương",
    "confidence": 0.65,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà ta góc tư gần 7013 THỊT GÀ TA nhưng khác phần; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_17.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -98675,11 +98583,9 @@
   },
   "thịt ức gà 300g cắt hạt lựu 1cm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -98691,17 +98597,17 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_18.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt ức gà phi lê": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -98713,7 +98619,9 @@
    "diet_status": "complete",
    "evidence": "Ức gà phi lê khác thịt gà ta trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà phi lê khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_18.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -102553,11 +102461,9 @@
   },
   "tương ớt dầu ăn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": true,
    "brand_product": false,
@@ -102569,7 +102475,9 @@
    "diet_status": "unknown",
    "evidence": "Gộp tương ớt (xốt pha sẵn) và dầu ăn 6002 do mất xuống dòng",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Gộp tương ớt (xốt pha sẵn) và dầu ăn 6002 do mất xuống dòng"
+   ],
    "proposal_file": "vn2007/ingredients_18.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -106273,11 +106181,9 @@
   },
   "đùi dê": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7011"
-   ],
+   "match": "exact",
+   "code": "7011",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -106289,17 +106195,17 @@
    "diet_status": "complete",
    "evidence": "Đùi dê còn xương, da; 7011 là thịt dê nạc",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi dê còn xương, da; 7011 là thịt dê nạc"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đùi gà 1 cái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -106311,17 +106217,17 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013; còn xương",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đùi gà góc": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -106333,17 +106239,17 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013; còn xương",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đùi gà góc 4 2 cái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -106355,17 +106261,17 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013; còn xương",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đùi gà lóc bỏ xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -106377,17 +106283,17 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đùi gà rút xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -106399,7 +106305,9 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -106425,11 +106333,9 @@
   },
   "đùi gà tỏi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -106441,17 +106347,17 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013; còn xương",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "đùi tỏi gà: 600g chọn cái vừa": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -106463,7 +106369,9 @@
    "diet_status": "complete",
    "evidence": "đùi gà khác thịt gà ta trung bình 7013; còn xương",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: đùi gà khác thịt gà ta trung bình 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110684,11 +110592,9 @@
   },
   "ức gà file": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110700,17 +110606,17 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ức gà phi lê lớn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110722,17 +110628,17 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ức gà thái chỉ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110744,17 +110650,17 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ức gà: 1/2 cái 1 miếng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110766,7 +110672,9 @@
    "diet_status": "complete",
    "evidence": "Ức gà khác thịt gà ta trung bình 7013",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Ức gà khác thịt gà ta trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -119803,12 +119711,9 @@
   },
   "gạo nếp": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "1001",
-    "1002"
-   ],
+   "match": "exact",
+   "code": "1002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -119820,10 +119725,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "gạo nếp không rõ nếp cái 1001 hay nếp máy 1002",
-   "confidence": 0.7,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: gạo nếp thường dùng gạo nếp máy 1002",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_6.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "gừng gọt vỏ": {
@@ -121604,11 +121509,9 @@
   },
   "cánh gà": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -121620,7 +121523,9 @@
    "diet_status": "complete",
    "evidence": "Cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -121837,11 +121742,9 @@
   },
   "gà da giòn bình định": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -121853,7 +121756,9 @@
    "diet_status": "complete",
    "evidence": "Gà da giòn là giống gà khác gà ta 7013; còn xương",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Gà da giòn là giống gà khác gà ta 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -123237,11 +123142,9 @@
   },
   "đùi gà công nghiệp": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -123253,7 +123156,9 @@
    "diet_status": "complete",
    "evidence": "Đùi gà công nghiệp khác gà ta 7013; còn xương",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà công nghiệp khác gà ta 7013; còn xương"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -125817,11 +125722,9 @@
   },
   "cánh gà: 5 cánh": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -125833,7 +125736,9 @@
    "diet_status": "complete",
    "evidence": "Cánh gà còn xương, da, khác thịt gà trung bình 7013",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Cánh gà còn xương, da, khác thịt gà trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -126064,11 +125969,9 @@
   },
   "gà má đùi rút xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -126080,7 +125983,9 @@
    "diet_status": "complete",
    "evidence": "Đùi gà rút xương, khác thịt gà trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà rút xương, khác thịt gà trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -126972,11 +126877,9 @@
   },
   "thịt má đùi gà rút xương": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7013"
-   ],
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -126988,7 +126891,9 @@
    "diet_status": "complete",
    "evidence": "Đùi gà rút xương, khác thịt gà trung bình 7013",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "ambiguous_single_decisions.csv accept: Đùi gà rút xương, khác thịt gà trung bình 7013"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -127443,6 +127348,68 @@
    "confidence": 0.75,
    "review_notes": [],
    "proposal_file": "vn2007/ingredients_9.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "nạc cá lóc": {
+   "role": "required",
+   "match": "exact",
+   "code": "8022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá lóc = cá quả 8022, phần nạc",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "măng tươi luộc": {
+   "role": "required",
+   "match": "exact",
+   "code": "4053",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: măng tươi đã luộc dùng măng tre 4053 (trạng thái luộc xấp xỉ tươi)",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "cá chẻm": {
+   "role": "required",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá chẽm (Lates calcarifer) không có trong SOT02; USDA SR28 15091 sea bass",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   }
  }

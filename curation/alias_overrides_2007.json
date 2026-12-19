@@ -2,7 +2,8 @@
  "_meta": {
   "description": "Quyết định duyệt của agent chính cho đề xuất mã BTP 2007: mã có tên Việt/Anh mâu thuẫn hoặc các lượt model con bất đồng thì không nhận exact; đề xuất exact vào mã này bị hạ xuống ambiguous (giữ mã làm ứng viên). scripts/merge_aliases.py áp sau curation/proposals/vn2007/.",
   "decided": "2026-12-19",
-  "accept_description": "accept_single_candidate: tên ambiguous có đúng một ứng viên là mã này và khớp key_regex được nâng thành exact theo quyết định người duyệt; áp sau demote_exact_codes."
+  "accept_description": "accept_single_candidate: tên ambiguous có đúng một ứng viên là mã này và khớp key_regex được nâng thành exact theo quyết định người duyệt; áp sau demote_exact_codes.",
+  "reviewer_aliases_description": "Alias người duyệt chốt từng tên (qua check() của merge_aliases), thắng mọi đề xuất."
  },
  "demote_exact_codes": {
   "4061": "ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
@@ -33,5 +34,713 @@
    "key_regex": "^(củ |đầu )?hành (tím|củ)",
    "reason": "Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
   }
- }
+ },
+ "reviewer_aliases": [
+  {
+   "key": "thịt cua",
+   "role": "required",
+   "match": "exact",
+   "code": "8033",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_shellfish"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: thịt cua (đã tách) dùng cua bể 8033",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nạm bò",
+   "role": "required",
+   "match": "exact",
+   "code": "7004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: nạm bò (thịt có mỡ, gân) dùng thịt bò loại II 7004",
+   "confidence": 1.0
+  },
+  {
+   "key": "gạo nếp",
+   "role": "required",
+   "match": "exact",
+   "code": "1002",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: gạo nếp thường dùng gạo nếp máy 1002",
+   "confidence": 1.0
+  },
+  {
+   "key": "nạc cá lóc",
+   "role": "required",
+   "match": "exact",
+   "code": "8022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá lóc = cá quả 8022, phần nạc",
+   "confidence": 1.0
+  },
+  {
+   "key": "hạt sen",
+   "role": "required",
+   "match": "exact",
+   "code": "4040",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: hạt sen trong công thức lấy tim, luộc/nấu chín ngay: hạt sen tươi 4040",
+   "confidence": 1.0
+  },
+  {
+   "key": "măng tươi luộc",
+   "role": "required",
+   "match": "exact",
+   "code": "4053",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: măng tươi đã luộc dùng măng tre 4053 (trạng thái luộc xấp xỉ tươi)",
+   "confidence": 1.0
+  },
+  {
+   "key": "tôm đất",
+   "role": "required",
+   "match": "exact",
+   "code": "8051",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_shellfish"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: tôm đất (nước lợ/biển) dùng tôm biển 8051",
+   "confidence": 1.0
+  },
+  {
+   "key": "đậu trắng",
+   "role": "required",
+   "match": "exact",
+   "code": "3008",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: đậu trắng hạt 3008",
+   "confidence": 1.0
+  },
+  {
+   "key": "tôm đông lạnh",
+   "role": "required",
+   "match": "exact",
+   "code": "8051",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_shellfish"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: tôm đông lạnh dùng tôm biển 8051",
+   "confidence": 1.0
+  },
+  {
+   "key": "giò sống",
+   "role": "required",
+   "match": "exact",
+   "code": "7069",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: giò sống (chả lụa sống) dùng giò lụa 7069",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt ba chỉ",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: thịt ba chỉ dùng thịt lợn nửa nạc nửa mỡ 7018, như ba rọi",
+   "confidence": 1.0
+  },
+  {
+   "key": "cá chẻm",
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "multi": false,
+   "brand_product": false,
+   "role": "required",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá chẽm (Lates calcarifer) không có trong SOT02; USDA SR28 15091 sea bass",
+   "confidence": 1.0
+  },
+  {
+   "key": "nấm mèo",
+   "role": "required",
+   "match": "exact",
+   "code": "4121",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm mèo -> 4121 MỘC NHĨ",
+   "confidence": 1.0
+  },
+  {
+   "key": "nấm hương",
+   "role": "required",
+   "match": "exact",
+   "code": "4122",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm hương -> 4122 NẤM HƯƠNG KHÔ",
+   "confidence": 1.0
+  },
+  {
+   "key": "nấm đông cô",
+   "role": "required",
+   "match": "exact",
+   "code": "4122",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm đông cô -> 4122 NẤM HƯƠNG KHÔ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò phi lê",
+   "role": "required",
+   "match": "exact",
+   "code": "7005",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt bò phi lê -> 7005 THỊT BÒ, LƯNG, NẠC",
+   "confidence": 1.0
+  },
+  {
+   "key": "dừa tươi",
+   "role": "required",
+   "match": "exact",
+   "code": "14006",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: dừa tươi -> 14006 NƯỚC DỪA NON TƯƠI",
+   "confidence": 1.0
+  },
+  {
+   "key": "dừa xiêm",
+   "role": "required",
+   "match": "exact",
+   "code": "14006",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: dừa xiêm -> 14006 NƯỚC DỪA NON TƯƠI",
+   "confidence": 1.0
+  },
+  {
+   "key": "đầu hành lá",
+   "role": "required",
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: đầu hành lá -> 4037 HÀNH CỦ TƯƠI",
+   "confidence": 1.0
+  },
+  {
+   "key": "bông hẹ",
+   "role": "required",
+   "match": "exact",
+   "code": "4042",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bông hẹ -> 4042 HẸ LÁ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nạc dăm",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nạc dăm -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nạc dăm xay",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nạc dăm xay -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt xay",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt xay -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "cá thác lác",
+   "role": "required",
+   "match": "exact",
+   "code": "8013",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: cá thác lác -> 8013 CÁ LÁC",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nguội",
+   "role": "required",
+   "match": "exact",
+   "code": "7066",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nguội -> 7066 DĂM BÔNG LỢN",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò xay",
+   "role": "required",
+   "match": "exact",
+   "code": "7004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt bò xay -> 7004 THỊT BÒ LOẠI II",
+   "confidence": 1.0
+  },
+  {
+   "key": "bắp bò",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bắp bò -> 7003 THỊT BÒ LOẠI I",
+   "confidence": 1.0
+  },
+  {
+   "key": "bắp bò hoa",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bắp bò hoa -> 7003 THỊT BÒ LOẠI I",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỡ heo",
+   "role": "required",
+   "match": "exact",
+   "code": "7016",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: mỡ heo -> 7016 THỊT LỢN MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "phô mai",
+   "role": "required",
+   "match": "exact",
+   "code": "10009",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_milk"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: phô mai -> 10009 PHO MÁT",
+   "confidence": 1.0
+  },
+  {
+   "key": "phô mai lát",
+   "role": "required",
+   "match": "exact",
+   "code": "10009",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_milk"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: phô mai lát -> 10009 PHO MÁT",
+   "confidence": 1.0
+  },
+  {
+   "key": "bánh mì sandwich",
+   "role": "required",
+   "match": "exact",
+   "code": "1012",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "unknown",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bánh mì sandwich -> 1012 BÁNH MỲ",
+   "confidence": 1.0
+  },
+  {
+   "key": "đùi gà",
+   "role": "required",
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: đùi gà -> 7013 THỊT GÀ TA",
+   "confidence": 1.0
+  },
+  {
+   "key": "ức gà",
+   "role": "required",
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: ức gà -> 7013 THỊT GÀ TA",
+   "confidence": 1.0
+  },
+  {
+   "key": "xà lách lolo",
+   "role": "required",
+   "match": "exact",
+   "code": "4090",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: xà lách lolo -> 4090 RAU SÀ LÁCH",
+   "confidence": 1.0
+  },
+  {
+   "key": "xoài keo",
+   "role": "required",
+   "match": "exact",
+   "code": "5055",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: xoài keo -> 5055 XOÀI CHÍN",
+   "confidence": 1.0
+  },
+  {
+   "key": "bún tàu",
+   "role": "required",
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bún tàu -> 2015 MIẾN DONG",
+   "confidence": 1.0
+  }
+ ]
 }

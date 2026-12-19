@@ -143,6 +143,8 @@ def parse_line(raw):
     text = norm_space(raw)
     for k, v in FRACTIONS.items():
         text = text.replace(k, v)
+    # Dạng chuẩn "<tên> <lượng>": bỏ gạch đầu dòng và dấu câu thừa cuối dòng ("- Tôm sú: 100g." -> "Tôm sú: 100g").
+    text = re.sub(r"^[-–•*+]\s*", "", text).rstrip(" .;,")
     out = {"raw": text, "name": text, "note": None, "amounts": [], "size": None, "group": None, "items": []}
     # Nhãn nhóm: "Gia vị:", "ĂN KÈM:", "RAU NÊM:", "DỤNG CỤ:" và tiêu đề viết hoa như "NHÂN", "VỎ BÁNH".
     m = re.match(r"^(?P<label>[^:\d]{2,25}?)\s*:\s*(?P<rest>.*)$", text)

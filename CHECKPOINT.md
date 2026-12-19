@@ -159,6 +159,10 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   lượng thuộc 4 nhóm (danh sách ghép, sản phẩm liên kết, danh sách "Gia vị", ăn kèm/rau nêm/dụng cụ) -> **89 món**.
   Chặn còn lại trên dòng chính: đơn vị không hệ số 4071 (ớt sừng/ớt hiểm theo trái, nước dừa, sả cây), chưa ghép thực phẩm
   2385 (giò sống 150), dòng có chữ số nhưng không đọc được lượng 895, lượng chung 527 (hành tỏi băm 283).
+- **Vòng 6 (19/12, người duyệt)**: bỏ dấu câu cuối dòng khi tách; 37 alias chốt từng tên (`reviewer_aliases`) và 77 accept
+  từ `curation/ambiguous_single_decisions.csv` (79 dòng đã duyệt / 521) -> **128 món** đủ nguyên liệu chính, P3 chặt 13.
+  Chặn còn lại trên dòng chính: đơn vị không hệ số 4079 (4061|trái 438, sả cây 157, 4061|m 128, 4037|củ 114, dừa chén 94),
+  chưa ghép 1843 (nước dùng, nấm đùi gà, chả lụa chay), có chữ số không đọc được 835, lượng chung 527. 398 món chỉ thiếu 1 dòng.
 
 ## Commit và bước tiếp theo
 
