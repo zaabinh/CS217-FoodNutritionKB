@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 ZIP_NAME = "CS217_TH2_Nhom1_KnowledgeBase.zip"
 # Không kèm build/ (cache HTML, recipes.jsonl), data/, PDF hay dữ liệu test trong kb/.
-INCLUDE = ["README.md", "FINAL_REPORT.md", "kb/*.json", "schema/*.json", "docs/*.md", "src/*.py", "scripts/*.py",
+INCLUDE = ["README.md", "docs/reports/*.md", "kb/*.json", "schema/*.json", "docs/kb/*.md", "src/*.py", "scripts/*.py",
            "curation/*.json", "curation/*.md", "curation/proposals/*.json", "tests/*.py", "tests/*.md",
            "tests/fixtures/*"]
 STEPS = [

@@ -2,7 +2,7 @@
 
 # Relations
 
-Nguồn: [schema/relations.json](../schema/relations.json). Bội số đọc theo `objects_per_subject` / `subjects_per_object`.
+Nguồn: [schema/relations.json](../../schema/relations.json). Bội số đọc theo `objects_per_subject` / `subjects_per_object`.
 
 | Mã | Chữ ký | Bội số | Thuộc tính cạnh | Ý nghĩa và ràng buộc |
 |---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 # Concepts và Attributes
 
-`*` = bắt buộc. Cú pháp và ví dụ lấy nguyên từ [schema/concepts.json](../schema/concepts.json).
+`*` = bắt buộc. Cú pháp và ví dụ lấy nguyên từ [schema/concepts.json](../../schema/concepts.json).
 
 | Concept | Ý nghĩa | Thuộc tính | Luật liên quan |
 |---|---|---|---|

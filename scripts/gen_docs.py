@@ -1,7 +1,7 @@
-"""Sinh bảng tài liệu docs/{concepts,relations,rules,sources}.md từ schema/*.json để tài liệu không lệch JSON.
+"""Sinh bảng tài liệu docs/kb/{concepts,relations,rules,sources}.md từ schema/*.json để tài liệu không lệch JSON.
 
-Ví dụ:  python scripts/gen_docs.py          # ghi đè 4 tệp docs; không có tham số; mã thoát 0
-Phần mô tả tay (mô hình, cách tổ chức) nằm ở docs/model.md, docs/kb_organization.md và docs/pipeline.md.
+Ví dụ:  python scripts/gen_docs.py          # ghi đè 4 tệp docs/kb/; không có tham số; mã thoát 0
+Phần mô tả tay (mô hình, cách tổ chức) nằm ở docs/kb/model.md, docs/kb/kb_organization.md; cách chạy pipeline ở README.md.
 """
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SCHEMA, DOCS = ROOT / "schema", ROOT / "docs"
+SCHEMA, DOCS = ROOT / "schema", ROOT / "docs" / "kb"
 HEADER = "<!-- Sinh tự động bởi scripts/gen_docs.py từ schema/*.json; sửa JSON rồi chạy lại, không sửa tay. -->\n\n"
 
 
@@ -36,7 +36,7 @@ def attr_text(a):
 def concepts():
     doc = load("concepts.json")
     lines = [HEADER, "# Concepts và Attributes\n\n`*` = bắt buộc. Cú pháp và ví dụ lấy nguyên từ "
-             "[schema/concepts.json](../schema/concepts.json).\n\n| Concept | Ý nghĩa | Thuộc tính | Luật liên quan |\n|---|---|---|---|\n"]
+             "[schema/concepts.json](../../schema/concepts.json).\n\n| Concept | Ý nghĩa | Thuộc tính | Luật liên quan |\n|---|---|---|---|\n"]
     for c in doc["concepts"]:
         attrs = "<br>".join(cell(attr_text(a)) for a in c["attributes"])
         lines.append(f"| `{c['id']}` ({cell(c['display_name'])}) | {cell(c['description'])} | {attrs} | "
@@ -46,7 +46,7 @@ def concepts():
 
 def relations():
     doc = load("relations.json")
-    lines = [HEADER, "# Relations\n\nNguồn: [schema/relations.json](../schema/relations.json). Bội số đọc theo "
+    lines = [HEADER, "# Relations\n\nNguồn: [schema/relations.json](../../schema/relations.json). Bội số đọc theo "
              "`objects_per_subject` / `subjects_per_object`.\n\n| Mã | Chữ ký | Bội số | Thuộc tính cạnh | Ý nghĩa và ràng buộc |\n|---|---|---|---|---|\n"]
     for r in doc["relations"]:
         card = r.get("cardinality", {})
@@ -59,7 +59,7 @@ def relations():
 
 def rules():
     doc = load("rules.json")
-    lines = [HEADER, "# Rules IF–THEN\n\nNguồn: [schema/rules.json](../schema/rules.json). `hard` = ràng buộc, "
+    lines = [HEADER, "# Rules IF–THEN\n\nNguồn: [schema/rules.json](../../schema/rules.json). `hard` = ràng buộc, "
              "`soft` = tiêu chí xếp hạng, `calculation` = tính toán. THEN tóm tắt từ `exec.then` (hành động, giá trị, lý do).\n\n"
              "## Thứ tự xử lý\n\n"]
     for step in doc["evaluation_plan"]:
@@ -77,7 +77,7 @@ def rules():
 
 def sources():
     doc = load("sources.json")
-    lines = [HEADER, "# Nguồn\n\nNguồn: [schema/sources.json](../schema/sources.json). Mỗi Fact/Rule ghi `source_ids`.\n\n"
+    lines = [HEADER, "# Nguồn\n\nNguồn: [schema/sources.json](../../schema/sources.json). Mỗi Fact/Rule ghi `source_ids`.\n\n"
              "| ID | Tiêu đề | Loại | Vị trí / phạm vi | URL | Ngày truy xuất |\n|---|---|---|---|---|---|\n"]
     for s in doc["sources"]:
         lines.append(f"| `{s['id']}` | {cell(s.get('title', ''))} | {s.get('kind', '')} | {cell(s.get('locator', ''))} | "
@@ -88,7 +88,7 @@ def sources():
 def main():
     for name, fn in (("concepts.md", concepts), ("relations.md", relations), ("rules.md", rules), ("sources.md", sources)):
         (DOCS / name).write_text(fn(), encoding="utf-8")
-        print(f"đã ghi docs/{name}")
+        print(f"đã ghi docs/kb/{name}")
     return 0
 
 

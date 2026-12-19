@@ -2,7 +2,7 @@
 
 # Nguồn
 
-Nguồn: [schema/sources.json](../schema/sources.json). Mỗi Fact/Rule ghi `source_ids`.
+Nguồn: [schema/sources.json](../../schema/sources.json). Mỗi Fact/Rule ghi `source_ids`.
 
 | ID | Tiêu đề | Loại | Vị trí / phạm vi | URL | Ngày truy xuất |
 |---|---|---|---|---|---|
@@ -26,6 +26,8 @@ Nguồn: [schema/sources.json](../schema/sources.json). Mỗi Fact/Rule ghi `sou
 | `source_nhlbi` | NHLBI — Managing Overweight and Obesity in Adults: Systematic Evidence Review | professional_guidance | Bảng 3.1, ES1: khoảng năng lượng và mức thâm hụt là các lựa chọn, không phải công thức phổ quát. | https://www.nhlbi.nih.gov/sites/default/files/media/docs/obesity-evidence-review.pdf | 2026-12-19 |
 | `source_hc_macro` | Health Canada — Reference values for macronutrients | professional_guidance | RDA protein 0,80 g/kg/ngày (≥19 tuổi); AMDR protein 10–35%, carbohydrate 45–65%, lipid 20–35%. | https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-macronutrients.html | 2026-12-19 |
 | `source_hc_elements` | Health Canada — Reference values for elements | professional_guidance | Bảng 1, canxi RDA: 1000 mg (19–50; nam 51–70), 1200 mg (nữ 51–70; ≥71). | https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html | 2026-12-19 |
-| `source_design` | Các quyết định thiết kế của Nhóm 1 cho lần xây lại theo data/pipeline.md | project_design | schema/*.json; curation/*.json; CHECKPOINT.md mục Quyết định | — | 2026-12-19 |
+| `source_design` | Các quyết định thiết kế của Nhóm 1 cho lần xây lại theo data/pipeline.md | project_design | schema/*.json; curation/*.json; docs/reports/CHECKPOINT.md mục Quyết định | — | 2026-12-19 |
 | `source_curation` | Bảng alias, vai trò thành phần, gia vị và vai trò món (model con đề xuất, agent chính kiểm tra bằng code) | curated_mapping | curation/*.json | — | 2026-12-19 |
 | `source_synthetic` | 30 hồ sơ giả lập do model con sinh theo ma trận, agent chính kiểm tra | synthetic_input | curation/users_approved.json | — | 2026-12-19 |
+| `source_vdd` | Cơ sở dữ liệu thành phần thực phẩm và giá trị dinh dưỡng món ăn trực tuyến, Viện Dinh dưỡng (viendinhduong.vn) | professional_dataset | API công khai /api/fe/foodNatunal/getPageFoodData (853 thực phẩm) và /api/fe/tool/getPageFoodData (1092 món, dinh dưỡng theo khẩu phần); chỉ dùng 327 mã không có trong BTP 2007, chỉ tên người duyệt nhận (curation/vdd_aliases.csv). Trên 100 g phần ăn được. | https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham | 2026-12-19 |
+| `source_usda_sr28` | USDA National Nutrient Database for Standard Reference, Release 28 (ASCII) | professional_dataset | sr28asc.zip (SHA-256 8308fd1d…), FOOD_DES/NUT_DATA/WEIGHT; bảng đối chiếu curation/usda_sr28_estimate.csv. Dùng cho thực phẩm thiếu trong nguồn Việt Nam và chỉ số còn thiếu. | https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip | 2026-12-19 |

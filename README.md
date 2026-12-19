@@ -1,8 +1,205 @@
-# Hệ thống tư vấn dinh dưỡng và gợi ý thực đơn
+# Hệ thống tư vấn dinh dưỡng và gợi ý thực đơn (CS217)
 
-Bài thực hành 2 — Nhóm 1, môn Các hệ cơ sở tri thức (CS217.R11).
+Bài thực hành Nhóm 1, môn Các hệ cơ sở tri thức (CS217.R11). Repo dựng một cơ sở tri thức (KB) theo mô hình
+Concepts–Attributes–Relations–Facts–Rules: món ăn lấy từ công thức monngonmoingay.com (SOT01), dinh dưỡng thực phẩm
+lấy từ Bảng thành phần thực phẩm Việt Nam 2007 (SOT02), CSDL Viện Dinh dưỡng và USDA. Từ đó sinh bữa, thực đơn và hồ sơ
+giả lập, rồi engine suy diễn (luật R01–R20) gợi ý món theo dị ứng, chế độ ăn và mục tiêu. **File này là hướng dẫn chạy
+duy nhất.** Đặc tả gốc nằm ở `data/pipeline.md` (không commit).
 
-## Thành viên và phân công
+```mermaid
+flowchart LR
+  subgraph P0[P0 Nguồn: data/raw/]
+    A[monngonmoingay.com<br/>công thức]
+    B[Viện Dinh dưỡng<br/>thực phẩm + món ăn]
+    C[BTP Việt Nam 2007<br/>PDF]
+    D[USDA SR28, SR Legacy,<br/>FAO Density]
+  end
+  subgraph P1[P1 Tham chiếu]
+    R[Recipe Dataset]
+    F[Food Nutrition Reference]
+    N[Dish Nutrition Reference]
+  end
+  A --> R
+  B --> F
+  B --> N
+  C --> F
+  D --> F
+  R --> P2[P2 Duyệt<br/>curation/ + build/review/]
+  F --> P2
+  P2 --> P3[P3 Recipe Nutrition Calculation<br/>build/estimate/]
+  F --> P3
+  P3 --> P4[P4 Unified Dish KB<br/>món + bữa + thực đơn + hồ sơ<br/>build/v1/kb/]
+  N -. đối chiếu .-> P4
+```
+
+## Cài đặt
+
+- Python 3.10 trở lên (đã chạy với 3.13). Engine và pipeline chỉ dùng thư viện chuẩn, trừ hai gói của
+  `requirements-data.txt` (pypdf để trích PDF, openpyxl để đọc xlsx FAO). Cài vào thư mục riêng:
+  `pip install --target .tmp/pdf_libs -r requirements-data.txt`. `run_pipeline.py` tự thêm `.tmp/pdf_libs` vào `PYTHONPATH`.
+- `data/`, `build/`, `notebooks/` bị gitignore (dữ liệu crawl không được phát hành). Người mới cần có các tệp sau:
+
+| Tệp | Lấy ở đâu | Đặt vào |
+|---|---|---|
+| USDA SR28 ASCII | tải tay: https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip (`estimate_dishes.py` kiểm SHA-256 `8308fd1d224ef1e5331093748007180da01a7ac713cbac6a1f5bc2a03e1ee70a`) | `data/raw/sr28asc.zip` |
+| USDA SR Legacy CSV (April 2018) | tải tay: https://fdc.nal.usda.gov/download-datasets (`FoodData_Central_sr_legacy_food_csv_2018-04.zip`), giải nén | `data/raw/usda_sr_legacy/FoodData_Central_sr_legacy_food_csv_2018-04/` |
+| FAO/INFOODS Density DB v2.0 | tải tay: https://www.fao.org/infoods/infoods/tables-and-databases/faoinfoods-databases/en/ | `data/raw/fao_density/density_DB_v2_0_final-1__1_.xlsx` |
+| BTP Việt Nam 2007 (PDF, Viện Dinh dưỡng, NXB Y học) | bản PDF của nhóm | `data/raw/BangTPthucphamVN.pdf` |
+| Bảng SMILING 2013 lưu trữ (`merge_aliases.py` cần để chuyển alias cũ) | xin bản sao từ thành viên nhóm | `data/archive/smiling_2013/` |
+| Công thức monngonmoingay, CSDL Viện Dinh dưỡng | `run_pipeline.py fetch` (crawl) | `data/raw/monngonmoingay/`, `data/raw/viendinhduong/` |
+
+Trích BTP 2007 một lần (ra `data/nutrition_raw.csv`, `nutrient_mapping.csv`, `nutrition_extra.csv`):
+
+```bash
+python scripts/extract_vietnam_fct.py      # PDF -> data/raw/BangTPthucphamVN.json
+python scripts/normalize_vietnam_fct.py    # -> data/nutrition_raw.csv, nutrient_mapping.csv, nutrition_extra.csv
+python scripts/validate_nutrition.py       # -> build/nutrition_validation.json; prepare chỉ chạy khi PASS
+```
+
+Nếu xóa `build/` thì chạy lại `validate_nutrition.py` trước `prepare`.
+
+## Chạy pipeline
+
+Một lệnh điều phối: `python scripts/run_pipeline.py <stage>`. Mỗi bước in một dòng tóm tắt, log đầy đủ ở
+`build/logs/<script>.log` (ghi đè mỗi lần chạy). Pipeline dừng ở bước lỗi đầu tiên và trả mã thoát của bước đó.
+
+```bash
+python scripts/run_pipeline.py all             # prepare -> curate -> compute -> kb (không cần mạng)
+python scripts/run_pipeline.py --from compute  # chạy từ compute tới kb
+python scripts/run_pipeline.py curate          # chỉ một stage
+python scripts/run_pipeline.py fetch           # crawl lại nguồn: cần mạng, chậm (nhiều giờ cho 2.490 món)
+python scripts/run_pipeline.py add <url> [<url>...]   # thêm món mới, xem mục dưới
+```
+
+| Stage | Script (theo thứ tự) | Đầu ra |
+|---|---|---|
+| `fetch` (P0) | `crawl_sot01.py`, `crawl_vdd.py` | `data/raw/monngonmoingay/{urls.json, index.jsonl, crawl_state.json, html/}`, `data/raw/viendinhduong/{foods,dishes,food_categories,regions}.json` |
+| `prepare` (P1) | `prepare_data.py` | `build/recipes.jsonl`, `build/sot02_index.json`, `build/source_stats.json` |
+| `curate` (P2) | `merge_aliases.py`, `merge_conversions.py` | `curation/ingredient_aliases.json`, `curation/conversions.json`, `build/alias_rejects.json`, `build/conversion_rejects.json` |
+| `compute` (P3) | `build_dishes.py`, `estimate_dishes.py`, `export_references.py`, `review_queue.py` | `build/dishes.json` (P3 chặt), `build/estimate/`, `build/reference/`, `build/review/` |
+| `kb` (P4) | `estimate_to_kb.py`, `generate_meals_menus.py --work build/v1`, `build_kb.py --work build/v1` | `build/v1/dishes.json`, `build/v1/meals_menus.json`, `build/v1/kb/*.json`, `build/v1/kb/csv/*.csv`, `build/v1/build_report.json` |
+
+`all` không gồm `fetch`. Crawler lịch sự: một luồng; monngonmoingay nghỉ ≥ 2 giây giữa hai lần gọi, timeout 15 giây,
+thử lại 2 lần, tôn trọng `Retry-After`, dừng khi gặp 403 hoặc 429 liên tiếp; có cache và resume, dừng giữa chừng rồi
+chạy lại được. Điều khoản monngonmoingay cấm sao chép nội dung, nên HTML và `recipes.jsonl` chỉ nằm trong `data/raw/`
+và `build/`. KB chỉ lưu dữ kiện (tên món, URL, mã thực phẩm, gram), không lưu văn bản công thức.
+
+Bữa và thực đơn (`generate_meals_menus.py`, seed 217) ghép món theo 6 mẫu bữa MT01–MT06 × thời điểm × chế độ ăn. Món hợp
+chế độ ăn nào do chính engine suy ra (R02, R03, R05), món `requires_review` không dùng. Hồ sơ người dùng (`curation/users_approved.json`) đã duyệt và không nằm trong `all`. Chỉ chạy
+`python scripts/generate_users.py prompts` rồi `validate` khi cần sinh lại hồ sơ.
+
+## Thêm món mới
+
+1. `python scripts/run_pipeline.py add https://monngonmoingay.com/<slug>/`. Lệnh crawl đúng các URL đó, chạy
+   `prepare` và `compute`, rồi in từng món (đủ hay chưa đủ nguyên liệu chính, tính được bao nhiêu dòng), các tên
+   nguyên liệu chưa ghép nguồn, các cặp (mã, đơn vị) thiếu hệ số, và đường dẫn ba hàng đợi
+   `build/review/{unresolved_names,unit_blockers,passed_dishes}.csv`.
+2. Với tên chưa ghép, chọn một trong hai cách:
+   - Cho sub-agent đề xuất theo `curation/CLASSIFY_INGREDIENTS.md`. Danh sách đầu vào lấy bằng
+     `python scripts/build_dishes.py --export-unclassified build/unclassified.json`. Đề xuất ghi vào
+     `curation/proposals/vn2007/ingredients_<k>.json`. Model chỉ đề xuất, còn `merge_aliases.py` kiểm từng đề xuất.
+   - Hoặc ghi quyết định thẳng vào tệp `curation/` theo bảng dưới.
+3. Với đơn vị thiếu hệ số, thêm đề xuất `curation/proposals/conversions_<n>.json` có nguồn (SR Legacy `fdc_id` +
+   `portion_id`, hoặc dòng FAO Density). Hệ số chỉ đúng cho một số tên trong cùng mã thì thêm `key_regex`. Ví dụ ớt sừng
+   45 g/trái dùng `"key_regex": "^(trái )?ớt sừng"` trên mã 4061, vì ớt hiểm cùng mã nhỏ hơn nhiều.
+4. `python scripts/run_pipeline.py all`.
+5. Kiểm tra món có trong `build/review/passed_dishes.csv` (món `main_complete`). Xem `build/v1/build_report.json`
+   (`status`, `quota`, `role_quota`, `validator`). Cột `decision (accept/reject)` của các hàng đợi được giữ qua các lần
+   chạy theo khóa, để ghi chú khi duyệt. Quyết định chỉ có hiệu lực khi được ghi vào `curation/`.
+
+| Loại quyết định | Tệp trong `curation/` | Đọc bởi |
+|---|---|---|
+| Alias một tên → mã BTP 2007 (vai trò, dị nguyên, diet, `edible_as_listed`) | `alias_overrides_2007.json` → `reviewer_aliases` | `merge_aliases.py` |
+| Nhận/loại ứng viên duy nhất của tên `ambiguous` | `ambiguous_single_decisions.csv` (`key, decision, code, name_vi, evidence`) | `merge_aliases.py` |
+| Luật theo mã: hạ `exact` (`demote_exact_codes`), nhận ứng viên duy nhất theo regex (`accept_single_candidate`) | `alias_overrides_2007.json` | `merge_aliases.py` |
+| Đề xuất phân loại của sub-agent | `proposals/vn2007/ingredients_<k>.json` | `merge_aliases.py` |
+| Tên → mã mới của CSDL Viện Dinh dưỡng (không có trong bảng 2007) | `vdd_aliases.csv` (`key, decision, vdd_code, vdd_name_vi, evidence`) | `estimate_dishes.py` |
+| Tên → bản ghi USDA SR28 (khi không có ở hai nguồn Việt Nam) | `usda_sr28_estimate.csv` (`ndb_no, ingredient_keys` nối bằng `\|`) | `estimate_dishes.py`, `export_references.py`, `estimate_to_kb.py` |
+| Hệ số đơn vị → gram (khóa `<mã>\|<đơn vị>` hoặc `<mã>\|<đơn vị>\|<regex>`) | `proposals/conversions*.json` → sinh `conversions.json` | `merge_conversions.py` |
+| Hồ sơ người dùng đã duyệt | `users_approved.json` | `build_kb.py` |
+
+`ingredient_aliases.json` và `conversions.json` do script sinh ra, không sửa tay. Tham chiếu để tra mã khi duyệt:
+`build/reference/foods.csv` (942 thực phẩm của cả ba nguồn, 16 chỉ số, cột `source`) và `build/reference/vdd_dishes.csv`
+(1.092 món của Viện, dinh dưỡng theo khẩu phần, chỉ để đối chiếu).
+
+## Đầu ra
+
+| Đường dẫn | Nội dung |
+|---|---|
+| `build/v1/kb/{concepts,relations,rules,facts}.json` | KB V1 (JSON). Truy vấn: `python src/demo_queries.py --kb build/v1/kb demo` |
+| `build/v1/kb/csv/*.csv` | KB V1 dạng bảng: `food`, `nutrient_content`, `dish`, `meal`, `menu`, `user_profile`, `edges`... |
+| `build/v1/build_report.json`, `build/v1/dish_stats.json` | Trạng thái PASS/BLOCKED, quota, lỗi validator, nguồn thực phẩm |
+| `build/reference/` | Food Nutrition Reference (`foods.csv`), Dish Nutrition Reference (`vdd_dishes.csv`) |
+| `build/review/` | Hàng đợi duyệt. `ambiguous_single.csv` và `vdd_candidates.csv` đã duyệt xong, không sinh lại |
+| `build/estimate/` | Kết quả tính: `per_gram.csv`, `dishes.csv`, `dishes.jsonl` (từng dòng nguyên liệu, nguồn, lý do bỏ), `stats.json` |
+| `build/dishes.json`, `build/dish_stats.json` | Chỉ số P3 chặt theo đặc tả, để đối chiếu |
+| `build/logs/` | Log từng script của lần chạy gần nhất |
+
+`kb/` là KB cũ (TH2). Nó chỉ được thay bằng `build/v1/kb` và `src/package_kb.py` chỉ được chạy khi `build_report.json`
+có `status: PASS`. CSV của KB do `build_kb.py` sinh ở `build/v1/kb/csv/`. `notebooks/` chỉ để audit tùy ý: ô ghi
+`data/audit_csv/` trong `notebooks/audit.ipynb` là cách cũ, pipeline không dùng.
+
+## Chính sách tính dinh dưỡng
+
+- Thứ tự nguồn: SOT02 BTP 2007 → mã mới của CSDL Viện Dinh dưỡng (chỉ tên được nhận trong `vdd_aliases.csv`) →
+  USDA SR28 cho chỉ số còn thiếu. Trên 526 mã trùng, CSDL Viện là phiên bản khác (năng lượng lệch 294/526), nên không
+  thay bảng 2007.
+- Đổi 1 mL = 1 g, 1 L = 1.000 g. Đơn vị gia dụng dùng khẩu lượng đúng thực phẩm trong SR28 rồi đến hệ số đã duyệt.
+- Gram ghi khi mua (alias `edible_as_listed=false`) nhân tỷ lệ ăn được đúng một lần: `edible_portion_ratio` của SOT02,
+  hoặc `1 − Refuse/100` của SR28 khi chỉ ghép USDA. Khẩu lượng theo quả/muỗng đã là phần ăn được nên không nhân.
+- Chọn món `main_complete`: có ít nhất một nguyên liệu chính tính được. Mọi dòng chính còn lại phải tính được, hoặc
+  thiếu lượng thuộc một trong 4 nhóm được cho qua: danh sách ghép, sản phẩm liên kết, danh sách "Gia vị",
+  ăn kèm/rau nêm/dụng cụ. Dòng gia vị nêm không chặn.
+- Không chia lượng ghi chung, không tự cấp lượng mặc định, không tự chọn mã khi danh tính còn mâu thuẫn.
+- Chỉ số thiếu: trong KB là `null` (status `unknown`), không gán 0. Trong `build/estimate/per_gram.csv`, ô thiếu của bản ghi
+  USDA gán 0 kèm cờ ghi rõ chỉ số bị ảnh hưởng.
+- Chi tiết và số liệu độ phủ: [docs/reports/P3_USDA_ESTIMATE.md](docs/reports/P3_USDA_ESTIMATE.md). Luật suy diễn
+  R01–R20: [docs/kb/rules.md](docs/kb/rules.md). Mô hình: [docs/kb/model.md](docs/kb/model.md).
+
+## Trạng thái hiện tại (20/12/2026)
+
+KB V1: **BLOCKED** theo quota, validator 0 lỗi và 7 cảnh báo (Atwater). Có 2.490 công thức, 164 món `main_complete`,
+157 món hợp lệ (6 món thiếu số suất). Đã chọn 87/150 món, 47/120 bữa, 20/30 thực đơn (đều `diet_ordinary`), 30/30 hồ sơ,
+127 thực phẩm. Lý do chặn:
+
+- SOT01 không có công thức cơm trắng, nên vai trò `staple` = 0 và không có bữa mẫu MT01.
+- `noodle_dish` = 0 (chặn bởi dòng "hành tỏi băm" dùng chung một lượng), `dessert` = 0, `beverage` = 0.
+- Còn thiếu `vegetable_dish` 15, `rice_plate` 9, `porridge` 3, `side_dish` 2, `light_dish` 1.
+
+Lịch sử từng vòng và các quyết định: [docs/reports/](docs/reports/) ([CHECKPOINT.md](docs/reports/CHECKPOINT.md),
+[FINAL_REPORT.md](docs/reports/FINAL_REPORT.md)).
+
+## Kiểm thử và truy vấn
+
+```bash
+cd tests && PYTHONIOENCODING=utf-8 PYTHONPATH=../.tmp/pdf_libs python -m unittest discover -s .
+python tests/update_case_results.py            # chạy TC01–TC24, ghi actual_result vào tests/test_cases.md
+python src/validate_kb.py --kb build/v1/kb
+python src/demo_queries.py --kb build/v1/kb recommend user_001 --level meal --meal-type lunch --people 3
+```
+
+Test chạy trên fixture (`tests/fixture_kb.py`, `tests/fixtures/`) và không gọi website hay model.
+`tests/test_build_kb.py` kiểm bản dựng chặt `build/kb` (`python scripts/build_kb.py`), tự bỏ qua khi chưa có.
+Sau khi sửa `schema/*.json`, chạy `python scripts/gen_docs.py` để sinh lại
+`docs/kb/{concepts,relations,rules,sources}.md`.
+
+## Cấu trúc thư mục
+
+```
+scripts/      pipeline; run_pipeline.py là lệnh điều phối
+src/          engine suy diễn, validator, truy vấn demo, đóng gói (package_kb.py)
+schema/       12 Concepts, 17 Relations, luật R01–R20 + R12R, nguồn, danh mục
+curation/     mọi quyết định duyệt (tracked): alias, hệ số, nguồn phụ, hồ sơ, đề xuất của sub-agent
+tests/        unit test, TC01–TC24 (test_cases.md), fixture
+docs/kb/      tài liệu KB: concepts/relations/rules/sources (gen_docs.py sinh), model.md, kb_organization.md
+docs/reports/ lịch sử tiến độ và báo cáo: CHECKPOINT, FINAL_REPORT, P3_USDA_ESTIMATE, P3_SOT02_COMPARISON, SOT02_AUDIT
+kb/           KB cũ (TH2), chỉ thay khi build PASS
+data/         (gitignore) raw/ nguồn P0, bảng BTP 2007 đã trích, archive/smiling_2013, pipeline.md (đặc tả gốc)
+build/        (gitignore) mọi thứ sinh lại được: reference/, review/, estimate/, v1/, logs/
+notebooks/    (gitignore) notebook audit tùy ý
+```
+
+## Thành viên
 
 | Thành viên | MSSV | Phần phụ trách |
 |---|---|---|
@@ -10,54 +207,5 @@ Bài thực hành 2 — Nhóm 1, môn Các hệ cơ sở tri thức (CS217.R11).
 | Nguyễn Thái Bảo | 24520173 | Relations, ràng buộc, sơ đồ và tích hợp báo cáo |
 | Võ Hoài Chiều | 24520220 | Mô hình biểu diễn và Rules IF–THEN |
 | Bùi Huy Chương (Karry) | 24520230 | Python nạp/kiểm tra/truy vấn, kiểm thử và đóng gói |
-
-## Mô hình và các tệp
-
-Mô hình **Concepts–Attributes–Relations–Facts–Rules**. Repo đang ở giai đoạn **dựng lại CSTT theo `data/pipeline.md`**: Food lấy từ Bảng thành phần thực phẩm Việt Nam 2007 (SOT02, 526 thực phẩm, trích từ PDF; 16 chỉ số), món ăn từ công thức monngonmoingay.com (SOT01), 30 hồ sơ mới do model con sinh. Trạng thái từng phase, quyết định và số liệu: [CHECKPOINT.md](CHECKPOINT.md); kết quả cuối: [FINAL_REPORT.md](FINAL_REPORT.md).
-
-| Tệp | Nội dung |
-|---|---|
-| [schema/](schema) | Schema mới: 12 Concepts, 17 Relations (REL01–REL17), 21 luật (R01–R20, R12R), 21 nguồn, danh mục (nhóm, dị nguyên, diet, 12 meal role, 6 meal template) |
-| `build/kb/` (không commit) | Bốn JSON của bản dựng mới do `scripts/build_kb.py` ghép; báo cáo `build/build_report.json` (PASS/BLOCKED) |
-| [kb/](kb) | CSTT **cũ** (TH2, USDA, 7 hồ sơ). Chỉ được thay bằng `build/kb` khi bản dựng PASS; không tương thích schema/engine mới |
-| [curation/](curation) | Đầu vào đã duyệt: hướng dẫn phân loại, đề xuất của model con, `ingredient_aliases.json` (2.053 tên), quyết định duyệt |
-| [scripts/](scripts) | Pipeline: crawl, parse, SOT02, `build_dishes`, `merge_aliases`, `generate_meals_menus`, `generate_users`, `build_kb`, `gen_docs` |
-| [src/](src) | `kb_loader.py`, `validate_kb.py`, `engine.py` (suy diễn tiến, bối cảnh ăn, EER, R16–R20), `nutrition_needs.py`, `meal_templates.py`, `explain.py`, `demo_queries.py`, `package_kb.py` |
-| [docs/](docs) | [pipeline.md](docs/pipeline.md) (quy trình, quyết định), bảng sinh tự động [concepts](docs/concepts.md), [relations](docs/relations.md), [rules](docs/rules.md), [sources](docs/sources.md); [model.md](docs/model.md), [kb_organization.md](docs/kb_organization.md) |
-| [tests/](tests) | [test_cases.md](tests/test_cases.md) TC01–TC24 (mỗi ca một hàm chạy, chạy trên fixture SOT02), unit test engine/validator/parser, tích hợp `build/kb` |
-
-## Quy ước sử dụng
-
-- ID: `food_<mã SOT02>`, `nc_<mã>_<tagname>`, `dish_<slug URL>`, `meal_<thời điểm>_<nnn>`, `menu_<diet>_<nn>`, `user_001`–`user_030`; luật `R01`–`R20`.
-- Dinh dưỡng theo 100 g phần ăn được; ô trống SOT02 là `null`, không bao giờ thành 0. `uses_ingredient.amount_g` là gram cả công thức, `dish.servings` là số suất gốc.
-- Dị ứng, cần tránh, chế độ ăn (kể cả gia vị bị bỏ qua khi tính lượng) được xét trước mục tiêu và sở thích. Bối cảnh ăn `{meal_type, available_ingredients, people_count}` chỉ là tham số truy vấn.
-- Hồ sơ là giả lập; `eligible_in_model` nghĩa là đạt các điều kiện đã mô hình hóa.
-
-## Trạng thái triển khai (bản dựng lại)
-
-- [x] Engine/schema/validator theo đặc tả mới, 24 ca kiểm thử trên fixture — PASS
-- [x] Crawler lịch sự có cache/resume, parser HTML + JSON-LD, chỉ mục SOT02
-- [x] Phân loại thành phần bằng model con + kiểm tra bằng code; `build_dishes.py`, `build/review.jsonl`
-- [x] Crawl đủ 2490/2490 URL SOT01, parse 2490 trang; 2085 alias nguyên liệu (2083 tên do 9 lượt model con đề xuất, đã kiểm bằng code, + 2 override có lý do)
-- [x] 30 hồ sơ mới (27 tổ hợp + 3 ca biên) do model con sinh, đạt kiểm tra bằng code ngay lượt đầu
-- [x] `build/kb`: validator 0 lỗi, 0 cảnh báo; dựng lại cho kết quả giống hệt từng byte
-- [ ] **Quota Dish/Meal/Menu: BLOCKED** — 0/2490 công thức hợp lệ: sau khi đổi SOT02 sang BTP 2007 vẫn 0: alias chưa được phân loại lại theo mã 2007 (1300 tên còn `not_in_sot02` từ bảng 2013), thiếu lượng hoặc thiếu hệ số quy đổi có nguồn, nên 0 Dish, 0 Meal, 0 Menu (chi tiết trong FINAL_REPORT.md)
-- [ ] Thay `kb/` bằng bản dựng mới và đóng gói — chưa làm vì bản dựng chưa PASS
-
-## Cách chạy
-
-Cần Python 3.10 trở lên; không cần cài thêm thư viện. Chạy tại thư mục gốc của repo:
-
-```bash
-python -m unittest discover -s tests              # toàn bộ test (fixture, không gọi web/model)
-python tests/update_case_results.py               # chạy TC01–TC24, ghi actual_result vào tests/test_cases.md
-python scripts/build_kb.py                        # ghép build/kb từ các bước đã chạy (xem docs/pipeline.md)
-python src/validate_kb.py --kb build/kb
-python src/demo_queries.py --kb build/kb users
-python src/demo_queries.py --kb build/kb demo
-python src/demo_queries.py --kb build/kb recommend user_001 --level meal --meal-type lunch --people 3 --available food_1004
-```
-
-Toàn bộ pipeline (crawl → món → bữa/thực đơn → hồ sơ → KB) và cách thêm dữ liệu: [docs/pipeline.md](docs/pipeline.md). Thêm `--json` vào các lệnh `demo_queries.py` để nhận kết quả JSON.
 
 > Kết quả chỉ mang tính tham khảo trong phạm vi tri thức đã mô hình hóa, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.

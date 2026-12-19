@@ -2,7 +2,7 @@
 
 # Rules IF–THEN
 
-Nguồn: [schema/rules.json](../schema/rules.json). `hard` = ràng buộc, `soft` = tiêu chí xếp hạng, `calculation` = tính toán. THEN tóm tắt từ `exec.then` (hành động, giá trị, lý do).
+Nguồn: [schema/rules.json](../../schema/rules.json). `hard` = ràng buộc, `soft` = tiêu chí xếp hạng, `calculation` = tính toán. THEN tóm tắt từ `exec.then` (hành động, giá trị, lý do).
 
 ## Thứ tự xử lý
 

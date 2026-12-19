@@ -1,6 +1,6 @@
 # FINAL REPORT — Dựng lại FoodNutritionKB theo `data/pipeline.md`
 
-**Thử nghiệm SOT02 + USDA SR28.** Khi bỏ chặn theo dòng, 2.369/2.490 món có ước tính theo gram; **148 món đủ nguyên liệu chính** (`main_complete`). Sau khi nhân tỷ lệ ăn được cho gram ghi khi mua, áp các alias người duyệt và hệ số ớt sừng 45 g/trái (19/12), P3 chính thức có **15 món đạt** (49 mã SOT02), còn xa quota 150. [Báo cáo thử nghiệm](docs/P3_USDA_ESTIMATE.md)
+**Thử nghiệm SOT02 + USDA SR28.** Khi bỏ chặn theo dòng, 2.369/2.490 món có ước tính theo gram; **148 món đủ nguyên liệu chính** (`main_complete`). Sau khi nhân tỷ lệ ăn được cho gram ghi khi mua, áp các alias người duyệt và hệ số ớt sừng 45 g/trái (19/12), P3 chính thức có **15 món đạt** (49 mã SOT02), còn xa quota 150. [Báo cáo thử nghiệm](P3_USDA_ESTIMATE.md)
 
 **Trạng thái bản dựng: `BLOCKED`** (dish, meal, menu). Engine, luật, validator, pipeline và 30 hồ sơ đã xong và đạt kiểm thử. Quota món không đạt được từ hai nguồn được phép, nên `kb/` cũ **không** bị thay và `package_kb.py` **không** chạy (mục 9.3). Bản dựng riêng: `build/kb/`, báo cáo máy: `build/build_report.json`. Chi tiết từng phase: [CHECKPOINT.md](CHECKPOINT.md).
 
@@ -145,4 +145,4 @@ Các bước dưới đây cần nhóm quyết định trước, vì nằm ngoà
 2. Sau đó chạy lần lượt: `merge_aliases.py` → `build_dishes.py` → `generate_meals_menus.py` → `generate_users.py prompts` → sinh lại hồ sơ có sở thích Food/Dish (hoàn tất user_028 và user_030) → `generate_users.py validate` → `build_kb.py`.
 3. Khi bản dựng PASS: thay `kb/` bằng `build/kb`, chạy 6 lệnh mục 9.3 và `python src/package_kb.py`, rồi kiểm tra gói không kèm cache, PDF hay fixture.
 
-Cách chạy lại toàn bộ pipeline: [docs/pipeline.md](docs/pipeline.md).
+Cách chạy lại toàn bộ pipeline: [README.md](../../README.md).

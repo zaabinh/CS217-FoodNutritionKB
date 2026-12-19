@@ -160,7 +160,7 @@
       "id": "source_design",
       "title": "Các quyết định thiết kế của Nhóm 1 cho lần xây lại theo data/pipeline.md",
       "kind": "project_design",
-      "locator": "schema/*.json; curation/*.json; CHECKPOINT.md mục Quyết định",
+      "locator": "schema/*.json; curation/*.json; docs/reports/CHECKPOINT.md mục Quyết định",
       "retrieved_on": "2026-12-19"
     },
     {

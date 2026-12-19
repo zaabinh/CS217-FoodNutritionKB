@@ -1,11 +1,11 @@
 # CHECKPOINT — Rebuild FoodNutritionKB theo `data/pipeline.md`
 
-Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 công thức. Có 2.315 món tính được ít nhất một dòng và 13 món tính được đủ nguyên liệu bắt buộc. Kết quả ở `build/estimate/`. [Phương pháp, mức độ phủ và cách chạy lại](docs/P3_USDA_ESTIMATE.md)
+Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 công thức. Có 2.315 món tính được ít nhất một dòng và 13 món tính được đủ nguyên liệu bắt buộc. Kết quả ở `build/estimate/`. [Phương pháp, mức độ phủ và cách chạy lại](P3_USDA_ESTIMATE.md)
 
 ## Đổi SOT02 sang BTP Việt Nam 2007 — 19/12/2026
 
 - Phase 1 PASSED: đọc PDF trang 1–20 và mẫu giữa/cuối, render kiểm tra; xem
-  [SOT02_AUDIT.md](docs/SOT02_AUDIT.md). PDF 567 trang, nhận diện 526 trang thực phẩm.
+  [SOT02_AUDIT.md](SOT02_AUDIT.md). PDF 567 trang, nhận diện 526 trang thực phẩm.
 - Baseline trước thay đổi: 106/106 unittest đạt, commit `a47b068`; giữ nguyên
   `docs/CS217_KNOWLEDGE_BASE.md` và `kb/`.
 - Nguồn đúng được sao chép từ `data/pdf/` sang `data/raw/BangTPthucphamVN.pdf`;
@@ -16,7 +16,7 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
 - Refactor `31ae408`: `remap_sot02_aliases.py` gộp vào `merge_aliases.py` (dựng lại alias từ đề xuất -> chuyển tên
   trùng sang 2007 -> nhận đề xuất mã 2007 ở `curation/proposals/vn2007/`; kết quả giống hệt bản remap cũ);
   `render_nutrition_audit.py` -> `validate_nutrition.py --render`; bỏ `compare_sot02.py` (một lần, kết quả ở
-  `docs/P3_SOT02_COMPARISON.md`). Test PDF bỏ qua có lý do khi pypdf khác bản ghim.
+  `docs/reports/P3_SOT02_COMPARISON.md`). Test PDF bỏ qua có lý do khi pypdf khác bản ghim.
 - **P3 trên SOT02 2007: vẫn BLOCKED, 0/2490 công thức hợp lệ** (2413 loại, 77 review). Dòng chặn: `not_in_sot02` 8399,
   `unclassified` 5120, `missing_conversion` 3246 (1169 thiếu tỷ lệ ăn được), `ambiguous_match` 1643, `missing_amount` 1252,
   `state_mismatch` 765. Nguyên nhân chính: 1300 alias vẫn `not_in_sot02` mang từ bảng 2013 (chỉ chuyển tên trùng
@@ -153,7 +153,7 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   hành tím, 6002 cho dầu điều (`alias_overrides_2007.json` `accept_single_candidate`); gram ghi khi mua với
   `edible_as_listed=false` nhân `edible_portion_ratio` SOT02 một lần (`build_dishes.edible_grams`; ước tính SR28 dùng
   FOOD_DES Refuse khi chỉ ghép USDA). **P3 chính thức: 9/2490 món đạt** (36 mã), BLOCKED theo quota 150.
-  Ước tính theo gram: 2316 món, 2531 dòng dùng tỷ lệ ăn được (`docs/P3_USDA_ESTIMATE.md`).
+  Ước tính theo gram: 2316 món, 2531 dòng dùng tỷ lệ ăn được (`docs/reports/P3_USDA_ESTIMATE.md`).
 
 - **Vòng 5 (19/12, người duyệt)**: chọn món theo `estimate_dishes.main_complete`: đủ nguyên liệu chính, cho qua dòng thiếu
   lượng thuộc 4 nhóm (danh sách ghép, sản phẩm liên kết, danh sách "Gia vị", ăn kèm/rau nêm/dụng cụ) -> **89 món**.
@@ -176,6 +176,10 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   `build/v1/kb/`). 157 món hợp lệ (6 thiếu số suất), chọn theo quota vai trò 87 món, 47 bữa, 20 thực đơn (đều ordinary),
   127 thực phẩm (SOT02 + CSDL Viện + USDA), validator 0 lỗi / 7 cảnh báo Atwater. BLOCKED: SOT01 không có công thức cơm
   trắng (staple = 0 nên không có bữa mt01), món sợi 0 (chặn bởi hành tỏi băm dùng chung lượng), tráng miệng 0, đồ uống 0.
+- **Vòng 10 (20/12)**: chốt pipeline: một lệnh `scripts/run_pipeline.py` (stage fetch/prepare/curate/compute/kb/all,
+  `--from`, `add <url>`); nguồn thô P0 gom về `data/raw/` (monngonmoingay/, viendinhduong/, usda_sr_legacy/, fao_density/,
+  sr28asc.zip); script mới `review_queue.py` (hàng đợi `build/review/`), `export_references.py` (`build/reference/`),
+  `crawl_vdd.py`; README là hướng dẫn chạy duy nhất, tài liệu chuyển vào `docs/kb/` và `docs/reports/`; dọn file nháp cũ.
 
 ## Commit và bước tiếp theo
 
