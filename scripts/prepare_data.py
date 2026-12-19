@@ -4,9 +4,9 @@ Ví dụ:
     python scripts/prepare_data.py            # đọc SOT02 + mọi trang đã cache
     python scripts/prepare_data.py --sot02-only
 
-Đầu vào: data/nutrition_raw.csv hoặc data/csv/nutrition_raw.csv (SOT02),
+Đầu vào: data/nutrition_raw.csv (BTP Việt Nam 2007, đã validate),
          build/urls.json + build/cache/ (do crawl_sot01.py tạo).
-Đầu ra:  build/sot02_index.json  (164 mã, metadata nguồn, kiểm tra Atwater)
+Đầu ra:  build/sot02_index.json  (526 mã, metadata nguồn, kiểm tra Atwater)
          build/recipes.jsonl     (một dòng/URL: dữ kiện, không lưu quy trình làm tri thức KB)
          build/source_stats.json (thống kê nguồn)
 Mã thoát: 0 thành công; 3 thiếu SOT02 (`missing_sot02`).
@@ -48,12 +48,17 @@ def main(argv=None):
     BUILD.mkdir(exist_ok=True)
     path = sot02.find_csv()
     if path is None:
-        print("missing_sot02: không thấy data/nutrition_raw.csv hoặc data/csv/nutrition_raw.csv", file=sys.stderr)
+        print("missing_sot02: chạy extract_vietnam_fct.py, normalize_vietnam_fct.py và validate_nutrition.py", file=sys.stderr)
+        return 3
+    report_path = BUILD / "nutrition_validation.json"
+    report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.exists() else {}
+    if report.get("status") != "PASS" or report.get("csv_sha256") != hashlib.sha256(path.read_bytes()).hexdigest():
+        print("SOT02 chưa vượt validation cho đúng bản CSV; chạy validate_nutrition.py trước", file=sys.stderr)
         return 3
     index = sot02.load_index(path)
     (BUILD / "sot02_index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"SOT02: {len(index['foods'])} mã, sha256={index['meta']['sha256'][:12]}…, "
-          f"Atwater lệch >0.5: {len(index['meta']['atwater_outliers'])}")
+          f"Atwater cảnh báo: {len(index['meta']['atwater_outliers'])}")
     if args.sot02_only:
         return 0
     recipes = build_recipes()

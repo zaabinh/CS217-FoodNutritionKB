@@ -59,6 +59,13 @@ def food_attributes(code, entry):
     origin: nhóm Meat,fish & eggs -> egg (mã trứng) / seafood (8xxx) / meat (7xxx); Dairy -> dairy; còn lại plant.
     Dị ứng trong danh mục 5 tác nhân: sữa (nhóm Dairy), trứng, đậu nành, đậu phộng, giáp xác theo danh sách mã.
     """
+    if entry.get("source_edition") == "vietnam_fct_2007":
+        # Bảng dinh dưỡng không phải bằng chứng hoàn chỉnh dị ứng/diet; không tái dùng danh sách mã 2013.
+        group_number = entry["source_group"]
+        origin = {1: "plant", 2: "plant", 3: "plant", 4: "plant", 5: "plant",
+                  7: "meat", 8: "seafood", 9: "egg", 10: "dairy"}.get(group_number, "unknown")
+        diets = {"plant": ALL_DIETS, "egg": ALL_DIETS[:2], "dairy": ALL_DIETS[:2]}.get(origin, ["diet_ordinary"])
+        return origin, [], "unknown", diets, "unknown"
     group = entry["group"]
     if code in MIXED_CODES:
         origin = "unknown"

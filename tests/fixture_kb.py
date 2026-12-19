@@ -1,6 +1,7 @@
 """Fixture CSTT nhỏ, xác định, cho kiểm thử logic (pipeline mục 9.1–9.2). KHÔNG nhập vào bản giao.
 
-Food lấy nguyên văn từ SOT02 (tests/fixtures/sot02_subset.json) qua cùng FactsBuilder của build
+Food dùng snapshot hồi quy SMILING đã đóng băng (tests/fixtures/archive/smiling_regression.json),
+không phải SOT02 hiện hành. Dùng cùng FactsBuilder của build
 thật. Món/bữa/thực đơn/hồ sơ là dữ liệu tự viết để tái hiện ca biên; ID mang tiền tố `fx_`/`u_`.
 Kỳ vọng trong test được tính độc lập từ số SOT02, không lấy từ kết quả engine.
 """
@@ -17,7 +18,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from kb_facts import FactsBuilder, load_schema  # noqa: E402
 
-SUBSET = json.loads((ROOT / "tests" / "fixtures" / "sot02_subset.json").read_text(encoding="utf-8"))["foods"]
+SUBSET = json.loads((ROOT / "tests" / "fixtures" / "archive" / "smiling_regression.json").read_text(encoding="utf-8"))["foods"]
 
 FISH_SAUCE = {"name": "Nước mắm", "reason": "no_amount", "dom_pos": 7, "allergen_ids": [], "allergen_status": "complete",
               "diet_compatible": ["diet_ordinary"], "diet_status": "complete",
@@ -123,6 +124,9 @@ USERS = [
 def build_fixture_raw() -> dict:
     """Trả raw dict {concepts, relations, rules, facts} của fixture (mỗi lần gọi là bản mới)."""
     fb = FactsBuilder()
+    next(s for s in fb.sources if s["id"] == "source_sot02").update(
+        title="Snapshot hồi quy SMILING 2013, chỉ dùng test, không phải SOT02 hiện hành",
+        locator="tests/fixtures/archive/smiling_regression.json")
     fb.add_catalogs()
     for did, name, servings, ingredients, roles, skipped in DISHES:
         for code, _ in ingredients:

@@ -1,0 +1,2 @@
+# Trích PDF SOT02; runtime suy diễn vẫn chỉ dùng thư viện chuẩn.
+pypdf==7.4.1

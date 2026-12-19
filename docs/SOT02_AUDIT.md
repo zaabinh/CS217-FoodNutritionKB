@@ -25,7 +25,7 @@ lịch sử, nguồn tham khảo, phương pháp, quy ước, danh sách nhóm 1
   STT sách liên tục 1–526. Mã năm 2000 trong danh mục không thay mã năm 2007.
 - Mỗi trang có hai nửa bảng độc lập, mỗi nửa gồm tên chất, đơn vị, giá trị, TLTK.
   Đọc theo **cột vật lý**, không coi cả hàng ngang là một chất. Năng lượng có
-  hai dòng kcal/kJ; một số nhãn acid béo xuống hai dòng.
+  hai dòng kcal/kJ nên 86 thành phần tạo **87 dòng số/trang**; một số nhãn acid béo xuống hai dòng.
 - Nhóm 1–14 lần lượt công bố: 23, 26, 33, 126, 56, 14, 82, 59, 11, 9, 21,
   27, 23, 16 thực phẩm. Cộng đúng 526. Không tạo thêm dòng để bù số lượng.
 

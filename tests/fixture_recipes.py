@@ -53,4 +53,4 @@ def make_recipe(name, servings, lines, steps=(), url=None):
 
 def sot02_foods():
     """Các mã SOT02 thật trong tests/fixtures/sot02_subset.json (thêm mã cần cho TC17)."""
-    return json.loads((ROOT / "tests" / "fixtures" / "sot02_subset.json").read_text(encoding="utf-8"))["foods"]
+    return json.loads((ROOT / "tests" / "fixtures" / "archive" / "smiling_regression.json").read_text(encoding="utf-8"))["foods"]

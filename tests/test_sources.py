@@ -12,11 +12,10 @@ import sot02  # noqa: E402
 from crawl_sot01 import canonical_url, monan_sitemaps, recipe_urls_from_sitemap  # noqa: E402
 from recipe_parser import parse_line, parse_recipe  # noqa: E402
 
-HEADER = ("Code,FOOD_NAME_ENGLISH,FOOD_NAME_LOCAL,FOOD_GROUP,FOOD_SUB_GROUP,ENERGY,PROTCNT(g),WATER(g),FAT(g),CHOCDF(g),"
-          "FIBC(g),Ash(g),CA(mg),FE(mg),ZN(mg),VITC(mg),THIA(mg),RIBF(mg),NIA(mg),VITB6A(mg),DFE(mcg),VITB12(mcg),"
-          "VITA(mcg),VITA_RAE(mcg),VITD(mcg)")
-ROW_TOFU = "3025,\"Tofu, raw\",Đậu phụ,\"Legumes,nuts & seeds\",x,95,10.9,83.8,5.4,0.7,0.4,1.3,24,2.2,0.8,0,0.04,0.02,0.2,0.07,15,0,0,0,"
-ROW_GAP = "8059,Shrimp flour,Ruốc tôm,\"Meat,fish & eggs\",x,300,40,10,5,10,0,20,,,,0,,,,,,,0,0,"
+HEADER = ("food_code,food_name_vi,food_name_en,food_group,food_state,refuse_percent,edible_portion_ratio,source_page,source_id,"
+          "ENERC,PROTCNT,FAT,CHOCDF,FIBC,CA,FE,ZN,VITA_RAE,THIA,RIBF,NIA,VITB6A,DFE,VITB12,VITC")
+ROW_RICE = '1001,GẠO NẾP CÁI,"Glutinous rice, milled",01 - Ngũ cốc,as_sold,0,1,14,source_sot02,344,8.6,1.5,75.1,,32,1.2,2.2,0,0.14,0.06,2.4,,,,0'
+ROW_GAP = '1002,Tên thử,Test,01 - Ngũ cốc,as_sold,0,1,15,source_sot02,300,40,5,10,,,,,0,,,,,,,0'
 
 
 def write_csv(rows):
@@ -37,38 +36,38 @@ class Sot02Index(unittest.TestCase):
             sot02.ROOT = orig
 
     def test_codes_are_strings_and_16_tagnames(self):
-        idx = self.load([ROW_TOFU])
-        self.assertEqual(list(idx["foods"]), ["3025"])
+        idx = self.load([ROW_RICE])
+        self.assertEqual(list(idx["foods"]), ["1001"])
         self.assertEqual(len(idx["nutrients"]), 16)
         self.assertEqual(len({n["tagname"] for n in idx["nutrients"]}), 16)
-        self.assertEqual(idx["foods"]["3025"]["values"]["PROTCNT"], 10.9)
+        self.assertEqual(idx["foods"]["1001"]["values"]["PROTCNT"], 8.6)
         units = {n["tagname"]: n["unit"] for n in idx["nutrients"]}
         self.assertEqual((units["VITA_RAE"], units["DFE"], units["VITB12"]), ("µg RAE", "µg DFE", "µg"))
 
     def test_blank_is_null_and_zero_stays_zero(self):
-        v = self.load([ROW_GAP])["foods"]["8059"]["values"]
+        v = self.load([ROW_GAP])["foods"]["1002"]["values"]
         self.assertIsNone(v["CA"])
         self.assertEqual(v["VITC"], 0.0)
 
     def test_duplicate_code_rejected(self):
         with self.assertRaises(ValueError):
-            self.load([ROW_TOFU, ROW_TOFU])
+            self.load([ROW_RICE, ROW_RICE])
 
-    def test_atwater_check_flags_without_overwriting(self):
-        bad = ROW_TOFU.replace(",95,", ",150,")
-        idx = self.load([bad])
-        self.assertEqual(idx["meta"]["atwater_outliers"], ["3025"])
-        self.assertEqual(idx["foods"]["3025"]["values"]["ENERC"], 150.0)
+    def test_invalid_numeric_value_rejected(self):
+        for bad in ("NaN", "inf", "-1"):
+            with self.assertRaises(ValueError):
+                self.load([ROW_RICE.replace(",344,", f",{bad},")])
 
     def test_real_sot02_matches_reviewed_statistics(self):
-        """Khi có CSV thật (data/ gitignore): 164 mã, Atwater đạt cả 164 dòng."""
+        """Khi có CSV thật (data/ gitignore): đủ 526 mã mới, không lấy CSV cũ dự phòng."""
         path = sot02.find_csv()
         if path is None:
             self.skipTest("missing_sot02: data/ không có trong bản sao này")
         idx = sot02.load_index(path)
-        self.assertEqual(len(idx["foods"]), 164)
-        self.assertEqual(idx["meta"]["atwater_outliers"], [])
-        self.assertEqual(idx["meta"]["coverage"]["ENERC"], 164)
+        self.assertEqual(len(idx["foods"]), 526)
+        self.assertEqual(idx["meta"]["coverage"]["ENERC"], 526)
+        self.assertEqual(idx["foods"]["1001"]["source_page"], 14)
+        self.assertIsNone(idx["foods"]["1001"]["values"]["DFE"])
 
 
 class Sitemap(unittest.TestCase):

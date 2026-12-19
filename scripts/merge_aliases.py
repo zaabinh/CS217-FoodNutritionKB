@@ -73,7 +73,11 @@ def check(p: dict, codes: set) -> tuple[dict | None, list[str]]:
 
 
 def main():
-    codes = set(json.loads((ROOT / "build" / "sot02_index.json").read_text(encoding="utf-8"))["foods"])
+    index = json.loads((ROOT / "build" / "sot02_index.json").read_text(encoding="utf-8"))
+    if index["meta"].get("date") == "2007":
+        print("Các proposals hiện có thuộc SOT02 2013; dùng remap_sot02_aliases.py và duyệt theo bảng 2007.", file=sys.stderr)
+        return 3
+    codes = set(index["foods"])
     files = sorted((CURATION / "proposals").glob("ingredients_*.json"))
     if not files:
         print("không có đề xuất trong curation/proposals/", file=sys.stderr)

@@ -172,7 +172,7 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
                 issue("missing_amount", comp, why)
             elif why == "missing_conversion" or not edible_ok:
                 issue("missing_conversion", comp, "edible_portion" if why is None else comp["amounts"])
-            elif alias["code"] == "6002" and deep_fry:
+            elif foods[alias["code"]]["group"] == "Added fats" and deep_fry:
                 issue("oil_absorption", comp, "chiên ngập dầu: không rõ lượng dầu hấp thụ")
             else:
                 amounts[alias["code"]] += g
@@ -293,8 +293,13 @@ def main(argv=None):
         print("thiếu build/recipes.jsonl hoặc build/sot02_index.json: chạy prepare_data.py trước", file=sys.stderr)
         return 3
     recipes = [json.loads(x) for x in (BUILD / "recipes.jsonl").read_text(encoding="utf-8").splitlines() if x]
-    foods = json.loads((BUILD / "sot02_index.json").read_text(encoding="utf-8"))["foods"]
-    aliases = load_json(CURATION / "ingredient_aliases.json", {"aliases": {}})["aliases"]
+    index = json.loads((BUILD / "sot02_index.json").read_text(encoding="utf-8"))
+    foods = index["foods"]
+    alias_doc = load_json(CURATION / "ingredient_aliases.json", {"aliases": {}})
+    if index["meta"].get("date") == "2007" and alias_doc.get("_meta", {}).get("source_sha256") != index["meta"]["sha256"]:
+        print("Alias chưa đối chiếu đúng phiên bản SOT02 2007; chạy remap_sot02_aliases.py", file=sys.stderr)
+        return 3
+    aliases = alias_doc["aliases"]
     roles_override = load_json(CURATION / "dish_roles.json", {"dishes": {}})["dishes"]
     conversions = load_json(CURATION / "conversions.json", {"conversions": {}})["conversions"]
     if args.export_unclassified:

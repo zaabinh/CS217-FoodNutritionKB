@@ -42,7 +42,7 @@ def main():
     users_doc = read(ROOT / "curation" / "users_approved.json")
     users = users_doc["users"] if users_doc else []
     facts = assemble(foods["foods"], dishes_doc["dishes"], mm["meals"], mm["menus"], users,
-                     notes=["Dựng từ SOT01 (monngonmoingay.com) + SOT02 (SMILING Vietnam FCT) theo data/pipeline.md."])
+                     notes=["Dựng từ SOT01 (monngonmoingay.com) + SOT02 (BTP Việt Nam 2007) theo data/pipeline.md."])
     write_kb(BUILD / "kb", facts)
     raw = load_raw(BUILD / "kb")
     issues = validate(raw)
