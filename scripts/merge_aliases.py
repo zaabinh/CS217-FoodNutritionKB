@@ -218,7 +218,12 @@ def main():
         "source_edition": "vietnam_fct_2007", "source_sha256": index["meta"]["sha256"],
         "migration": "Tên trùng chính xác; chưa phân loại thêm tên còn thiếu; không tái dùng hàm lượng 2013"},
         "aliases": aliases}
-    (CURATION / "ingredient_aliases.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out = CURATION / "ingredient_aliases.json"
+    prev = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None
+    if prev and prev["_meta"] | {"merged_at": None} == doc["_meta"] | {"merged_at": None} \
+            and prev["aliases"] == json.loads(json.dumps(aliases, ensure_ascii=False)):
+        doc["_meta"]["merged_at"] = prev["_meta"]["merged_at"]   # không đổi thì giữ ngày: chạy lại không tạo diff
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "build" / "alias_rejects.json").write_text(json.dumps(rejects, ensure_ascii=False, indent=1), encoding="utf-8")
     (ROOT / "build" / "sot02_alias_migration.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n",
                                                                 encoding="utf-8")

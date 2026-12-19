@@ -5,7 +5,7 @@ Ví dụ:
     python scripts/prepare_data.py --sot02-only
 
 Đầu vào: data/nutrition_raw.csv (BTP Việt Nam 2007, đã validate),
-         build/urls.json + build/cache/ (do crawl_sot01.py tạo).
+         data/raw/monngonmoingay/{index.jsonl, html/} (do crawl_sot01.py tạo).
 Đầu ra:  build/sot02_index.json  (526 mã, metadata nguồn, kiểm tra Atwater)
          build/recipes.jsonl     (một dòng/URL: dữ kiện, không lưu quy trình làm tri thức KB)
          build/source_stats.json (thống kê nguồn)
@@ -19,8 +19,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sot02  # noqa: E402
-from crawl_sot01 import BUILD, cache_path, load_index  # noqa: E402
+from crawl_sot01 import ROOT, cache_path, load_index  # noqa: E402
 from recipe_parser import parse_recipe  # noqa: E402
+
+BUILD = ROOT / "build"
 
 
 def build_recipes():

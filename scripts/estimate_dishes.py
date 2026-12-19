@@ -211,6 +211,8 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd
             row["skip"] = method
             if method == "missing_amount":
                 row["missing_amount_category"] = missing_amount_category(c)
+            elif method == "unknown_unit":   # cho review_queue.py gom cặp (mã, đơn vị) thiếu hệ số
+                row["units"] = [a.get("unit") for a in c["amounts"]]
         elif not code and not ndb:
             row["skip"] = "unresolved_food"
         else:
@@ -309,7 +311,7 @@ def main():
              "skip_reasons": Counter(r["skip"] for d in dishes for r in d["ingredients"] if "skip" in r),
              "sr28_foods_in_crosswalk": len(sr), "usda_sha256": SR28_SHA,
              "recipe_sha256": hashlib.sha256(cache.read_bytes()).hexdigest()}
-    print(json.dumps(stats, indent=2))
+    print(json.dumps(stats, ensure_ascii=False))
     (out / "stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
 
 

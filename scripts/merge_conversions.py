@@ -15,7 +15,7 @@ mật độ khớp đúng dòng xlsx, confidence >= 0.8. Đề xuất sai hoặc
 
 Ví dụ:
     python scripts/merge_conversions.py
-Đầu vào: curation/proposals/conversions*.json, build/sot02_index.json, data/raw/usda_sr_legacy/…, data/xlsx/density_DB_v2_0_final-1__1_.xlsx
+Đầu vào: curation/proposals/conversions*.json, build/sot02_index.json, data/raw/usda_sr_legacy/…, data/raw/fao_density/density_DB_v2_0_final-1__1_.xlsx
 Đầu ra: curation/conversions.json, build/conversion_rejects.json. Mã thoát: 0; 3 thiếu đầu vào.
 Cần openpyxl (requirements-data.txt) để đọc xlsx.
 """
@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SR = ROOT / "data" / "raw" / "usda_sr_legacy" / "FoodData_Central_sr_legacy_food_csv_2018-04"
-DENSITY = ROOT / "data" / "xlsx" / "density_DB_v2_0_final-1__1_.xlsx"
+DENSITY = ROOT / "data" / "raw" / "fao_density" / "density_DB_v2_0_final-1__1_.xlsx"
 COUNT_UNITS, VOLUME_UNITS = {"củ", "quả", "trái"}, {"ml": 1.0, "l": 1000.0}
 SPOON_ML = {"M": 15.0, "m": 5.0}
 MIN_CONFIDENCE = 0.8
@@ -113,13 +113,19 @@ def main():
             entry.update(status="approved", reviewed=datetime.date.today().isoformat())
             conversions[key] = entry
     conversions = {**spoons(conversions), **conversions}
+    out = ROOT / "curation" / "conversions.json"
+    previous = json.loads(out.read_text(encoding="utf-8"))["conversions"] if out.exists() else {}
+    for k, entry in conversions.items():   # hệ số không đổi giữ ngày duyệt cũ: chạy lại không tạo diff
+        prev = previous.get(k)
+        if prev and {**prev, "reviewed": entry["reviewed"]} == json.loads(json.dumps(entry, ensure_ascii=False)):
+            entry["reviewed"] = prev["reviewed"]
     rejects = [r for r in rejects if f"{r['code']}|{r['unit']}" + (f"|{r['key_regex']}" if r.get("key_regex") else "")
                not in conversions]
     doc = {"_meta": {"description": "Hệ số đổi đơn vị đã duyệt, khóa '<mã SOT02>|<đơn vị>', g_per_unit là gram phần ăn "
                                     "được trên một đơn vị. Model con đề xuất, scripts/merge_conversions.py đối chiếu nguồn.",
                      "entries": len(conversions)},
            "conversions": dict(sorted(conversions.items()))}
-    (ROOT / "curation" / "conversions.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    out.write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "build" / "conversion_rejects.json").write_text(json.dumps(rejects, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"nhận {len(conversions)}, từ chối/không có bằng chứng {len(rejects)}")
     return 0

@@ -4,7 +4,7 @@ Ví dụ:
     python scripts/build_kb.py            # ghi build/kb/*.json và build/build_report.json
 
 Đầu vào: build/sot02_index.json, build/dishes.json, build/meals_menus.json, curation/users_approved.json (nếu có),
-         build/dish_stats.json, build/source_stats.json, build/crawl_state.json.
+         build/dish_stats.json, build/source_stats.json, data/raw/monngonmoingay/crawl_state.json.
          --work build/v1: đọc dishes.json/meals_menus.json/dish_stats.json của KB V1 (estimate_to_kb.py).
 Đầu ra:  <work>/kb/{concepts,relations,rules,facts}.json, <work>/kb/csv/*.csv; <work>/build_report.json gồm trạng thái PASS/BLOCKED và
          các số liệu mục 9.3 (URL đã xét, công thức hợp lệ, mã dùng, nguyên liệu gây loại, tỷ lệ thiếu theo chất,
@@ -74,7 +74,7 @@ def main(argv=None):
         "entities": counts,
         "quota": quota_gap,
         "role_quota": dish_stats.get("quota"),
-        "crawl": read(BUILD / "crawl_state.json"),
+        "crawl": read(ROOT / "data" / "raw" / "monngonmoingay" / "crawl_state.json"),
         "sources": read(BUILD / "source_stats.json"),
         "recipes": {k: dish_stats.get(k) for k in ("recipes", "valid", "selected", "status", "issues")},
         "top_blocking_ingredients": dish_stats.get("top_blocking_ingredients"),

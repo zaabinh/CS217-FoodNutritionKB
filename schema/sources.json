@@ -121,7 +121,7 @@
       "title": "FAO/INFOODS Density Database, version 2.0",
       "kind": "professional_dataset",
       "url": "https://www.fao.org/infoods/infoods/tables-and-databases/faoinfoods-databases/en/",
-      "locator": "data/xlsx/density_DB_v2_0_final-1__1_.xlsx, sheet 'Density DB', cột 'Density in g/ml'. Chỉ dùng đổi mL sang gram.",
+      "locator": "data/raw/fao_density/density_DB_v2_0_final-1__1_.xlsx, sheet 'Density DB', cột 'Density in g/ml'. Chỉ dùng đổi mL sang gram.",
       "retrieved_on": "2026-12-19"
     },
     {

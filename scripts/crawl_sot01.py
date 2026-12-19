@@ -1,17 +1,18 @@
 """Crawl lịch sự các trang công thức Món Ngon Mỗi Ngày (SOT01) vào cache cục bộ.
 
-Chỉ tải HTML về `build/cache/html/` (gitignore, không phát hành). Việc đọc
+Chỉ tải HTML về `data/raw/monngonmoingay/html/` (gitignore, không phát hành). Việc đọc
 dữ kiện nằm ở `recipe_parser.py`. Chạy lại sẽ bỏ qua URL đã có trong cache,
 nên có thể dừng/tiếp tục bất cứ lúc nào.
 
 Ví dụ:
     python scripts/crawl_sot01.py --limit 30        # chạy thử 30 URL
     python scripts/crawl_sot01.py                    # duyệt toàn bộ sitemap món
+    python scripts/crawl_sot01.py --url https://monngonmoingay.com/canh-chua-ca-loc/   # thêm đúng món này
 
-Đầu vào: https://monngonmoingay.com/sitemap_index.xml (lọc monan-sitemapN.xml).
-Đầu ra: build/urls.json, build/cache/html/<sha1(url)>.html, build/cache/index.jsonl,
-        build/crawl_state.json và khối crawl-status trong CHECKPOINT.md.
-Mã thoát: 0 xong/hết giới hạn, 2 bị từ chối (403 hoặc 429 liên tiếp).
+Đầu vào: https://monngonmoingay.com/sitemap_index.xml (lọc monan-sitemapN.xml), hoặc các URL của `--url`
+         (chuẩn hóa như sitemap, thêm vào urls.json, bỏ qua URL đã cache; không đọc sitemap).
+Đầu ra: data/raw/monngonmoingay/{urls.json, html/<sha1(url)>.html, index.jsonl, crawl_state.json}.
+Mã thoát: 0 xong/hết giới hạn, 1 URL `--url` ngoài monngonmoingay.com, 2 bị từ chối (403 hoặc 429 liên tiếp).
 
 Quy tắc (pipeline mục 3.1): một worker, cách nhau >= 2 s, timeout 15 s, thử lại
 tối đa 2 lần với lỗi tạm thời, tôn trọng Retry-After.
@@ -30,9 +31,11 @@ from pathlib import Path
 from urllib.parse import urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-BUILD = ROOT / "build"
-CACHE = BUILD / "cache" / "html"
-INDEX = BUILD / "cache" / "index.jsonl"
+RAW = ROOT / "data" / "raw" / "monngonmoingay"
+CACHE = RAW / "html"
+INDEX = RAW / "index.jsonl"
+URLS = RAW / "urls.json"
+STATE = RAW / "crawl_state.json"
 HOST = "monngonmoingay.com"
 SITEMAP_INDEX = f"https://{HOST}/sitemap_index.xml"
 SM_NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -118,29 +121,43 @@ def load_index():
 
 
 def write_status(summary):
-    """Lưu checkpoint crawl ra build/crawl_state.json và khối crawl-status trong CHECKPOINT.md."""
-    (BUILD / "crawl_state.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
-    cp = ROOT / "CHECKPOINT.md"
-    if cp.exists():
-        text = cp.read_text(encoding="utf-8")
-        line = (f"{summary['updated']}: {summary['fetched_ok']} trang OK / {summary['seen']} đã xét / "
-                f"{summary['total_urls']} URL sitemap; lỗi {summary['errors']}; trạng thái {summary['status']}")
-        text = re.sub(r"(<!-- crawl-status -->\n).*?(\n<!-- /crawl-status -->)", lambda m: m.group(1) + line + m.group(2),
-                      text, flags=re.S)
-        cp.write_text(text, encoding="utf-8")
+    """Lưu checkpoint crawl ra data/raw/monngonmoingay/crawl_state.json."""
+    STATE.write_text(json.dumps(summary, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def add_urls(urls, given):
+    """Chuẩn hóa URL `--url`, gộp vào danh sách đã có (sắp xếp, không trùng). Trả (danh sách mới, URL đã chuẩn hóa).
+
+    Ném ValueError nếu có URL ngoài host hoặc là trang danh mục/trang chủ.
+    """
+    norm = [canonical_url(u) for u in given]
+    bad = [u for u, c in zip(given, norm) if c is None or urlsplit(c).path == "/" or urlsplit(c).path.startswith("/mon-an/")]
+    if bad:
+        raise ValueError(f"không phải trang công thức {HOST}: {bad}")
+    return sorted(set(urls) | set(norm)), list(dict.fromkeys(norm))
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--limit", type=int, default=None, help="Số URL tối đa xét trong lần chạy (mặc định: tất cả)")
     ap.add_argument("--batch", type=int, default=25, help="Lưu checkpoint sau mỗi N URL")
+    ap.add_argument("--url", action="append", default=[], help="Chỉ crawl URL công thức này (lặp lại được)")
     args = ap.parse_args(argv)
     CACHE.mkdir(parents=True, exist_ok=True)
     state = {"next_ok": 0.0, "n429": 0}
 
-    urls_file = BUILD / "urls.json"
-    if urls_file.exists():
-        urls = json.loads(urls_file.read_text(encoding="utf-8"))["urls"]
+    given = []
+    if args.url:
+        doc = json.loads(URLS.read_text(encoding="utf-8")) if URLS.exists() else {"sitemaps": [], "urls": []}
+        try:
+            doc["urls"], given = add_urls(doc["urls"], args.url)
+        except ValueError as e:
+            print(e, file=sys.stderr)
+            return 1
+        URLS.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+        urls = doc["urls"]
+    elif URLS.exists():
+        urls = json.loads(URLS.read_text(encoding="utf-8"))["urls"]
     else:
         _, idx = fetch(SITEMAP_INDEX, state)
         sitemaps = monan_sitemaps(idx)
@@ -150,11 +167,14 @@ def main(argv=None):
             if status == 200:
                 urls.update(recipe_urls_from_sitemap(text))
         urls = sorted(urls)  # thứ tự ổn định để resume và chọn món theo URL
-        urls_file.write_text(json.dumps({"sitemaps": sitemaps, "fetched_at": now(), "urls": urls},
+        URLS.write_text(json.dumps({"sitemaps": sitemaps, "fetched_at": now(), "urls": urls},
                                         ensure_ascii=False, indent=1), encoding="utf-8")
 
     done = load_index()
-    todo = [u for u in urls if u not in done]
+    if given:   # chỉ các URL được chỉ định; thử lại cả URL trước đó lỗi
+        todo = [u for u in given if done.get(u, {}).get("status") != 200 or not cache_path(u).exists()]
+    else:
+        todo = [u for u in urls if u not in done]
     if args.limit is not None:
         todo = todo[: args.limit]
     summary = {"total_urls": len(urls), "seen": len(done), "errors": sum(1 for r in done.values() if r["status"] != 200),
@@ -181,6 +201,9 @@ def main(argv=None):
         except Refused as e:
             summary["status"] = f"refused: {e}"
             code = 2
+    done = load_index()   # đếm lại theo bản ghi mới nhất: URL thử lại thành công không còn tính là lỗi
+    summary.update(seen=len(done), errors=sum(1 for r in done.values() if r["status"] != 200),
+                   fetched_ok=sum(1 for r in done.values() if r["status"] == 200))
     if code == 0:
         summary["status"] = "done" if summary["seen"] >= len(urls) else "partial (limit)"
     summary["updated"] = now()
