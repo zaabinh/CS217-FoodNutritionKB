@@ -4,3 +4,4 @@ __pycache__/
 dist/
 data/raw/
 .env
+.streamlit/secrets.toml

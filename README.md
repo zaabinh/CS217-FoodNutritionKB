@@ -30,7 +30,8 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [tests/test_cases.md](tests/test_cases.md) | 14 ca kiểm thử: đầu vào, kỳ vọng, kết quả thực tế do chương trình ghi |
 | [src/services/](src/services) | Tư vấn cho hồ sơ nhập lúc chạy, xem [docs/services.md](docs/services.md); chạy thử bằng `src/consult.py` |
 | [docs/meal_planning.md](docs/meal_planning.md) | Cách máy tự lập thực đơn ba bữa: tri thức, thuật giải, chẩn đoán khi không đạt |
-| [tests/](tests) | 126 unit test |
+| [src/ui/](src/ui), `streamlit_app.py` | Giao diện web, xem [docs/ui.md](docs/ui.md) |
+| [tests/](tests) | 143 unit test |
 
 Dữ liệu gồm **30 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 12 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 180 bản ghi hàm lượng: 179 giá trị đã biết và 1 giá trị `null`.
 
@@ -64,7 +65,14 @@ JSON là dữ liệu và đặc tả; mỗi luật có thêm trường `exec` đ
 
 ## Cách chạy
 
-Cần Python 3.10 trở lên; không cần cài thêm thư viện. Chạy tại thư mục gốc của repo:
+Giao diện web (cần cài Streamlit):
+
+```bash
+pip install -r requirements-ui.txt
+streamlit run streamlit_app.py
+```
+
+Phần lõi chỉ cần Python 3.10 trở lên, không cài thêm thư viện. Chạy tại thư mục gốc của repo:
 
 ```bash
 python src/validate_kb.py                         # kiểm tra CSTT: 0 lỗi -> HỢP LỆ
@@ -76,7 +84,7 @@ python src/demo_queries.py recommend user_an --level menu         # gợi ý th�
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/consult.py examples/profiles/milk_allergy.json   # tư vấn cho hồ sơ trong tệp JSON
 python src/consult.py examples/profiles/gym.json --plan     # tự lập thực đơn ba bữa
-python -m unittest discover -s tests              # 126 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests              # 143 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
 python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
 ```

@@ -109,7 +109,7 @@ PR 4 thêm luật R18 (hạ hạng thực đơn lệch quá mức chấp nhận 
 | 1 | `feature/data-import` | Nhập dataset vào KB; chỉnh theo định dạng thực tế khi có dữ liệu | Dataset vào được KB, 0 lỗi | khi có dataset |
 | 2 | `feature/runtime-profile` | Hồ sơ nhập lúc chạy, `src/services/` | Hồ sơ mới chạy được, `facts.json` không đổi | xong 18/12 |
 | 3 | `feature/planning-knowledge` | 9 dị nguyên, món hợp bữa nào, chuẩn năng lượng Việt Nam, mức ngang nhau 10%/5%, luật R15–R17, CI | Validator 0 lỗi; luật mới có test và nguồn | xong 19/12 |
-| 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | 21/12 |
+| 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | xong 19/12 |
 | 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích | Demo trọn luồng trên trình duyệt | 22/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | 22/12 |
 | 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 23/12 |
