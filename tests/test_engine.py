@@ -118,6 +118,15 @@ class ConflictsAndRanking(unittest.TestCase):
         with self.assertRaises(ValueError):
             eng.rank(res, ["fx_rice", "fx_menu_ord"])
 
+    def test_ranking_empty_candidates(self):
+        # CSTT BLOCKED chưa có Menu: xếp hạng rỗng, không lỗi; thiếu cả concept thì vẫn báo lỗi.
+        eng = engine_for(base_raw())
+        res = eng.infer("u_ord")
+        ranking = eng.rank(res, [], concept="menu")
+        self.assertEqual((ranking["concept"], ranking["order"], ranking["excluded"]), ("menu", [], []))
+        with self.assertRaises(ValueError):
+            eng.rank(res, [])
+
     def test_ranking_keeps_excluded_out_with_reasons(self):
         eng = engine_for(base_raw())
         ranking = eng.rank(eng.infer("u_milk"), concept="menu")

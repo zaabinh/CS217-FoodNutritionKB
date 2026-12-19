@@ -846,7 +846,8 @@ class Engine:
         kb = self.kb
         if item_ids is None:
             item_ids = [x["id"] for x in kb.items(concept)]
-        concepts = {kb.concept_of.get(i) for i in item_ids}
+        # Danh sách rỗng (CSTT chưa có ứng viên) vẫn hợp lệ nếu đã nêu concept: trả xếp hạng rỗng.
+        concepts = {kb.concept_of.get(i) for i in item_ids} or {concept}
         if len(concepts) != 1 or None in concepts:
             raise ValueError(f"chỉ so sánh ứng viên cùng một concept đã khai báo, nhận {sorted(map(str, concepts))}")
         concept = concepts.pop()
