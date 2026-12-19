@@ -1,0 +1,48 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from estimate_dishes import CURATION, ROOT, amount_grams, estimate, load_usda, nutrient_profile
+
+
+class EstimateTests(unittest.TestCase):
+    def test_mass_volume_and_food_specific_portion(self):
+        def amount(value, unit):
+            return {"value": value, "unit": unit}
+
+        portions = {"m": 4.2, "M": 12.6}
+        self.assertEqual(amount_grams([amount(2, "M")], {}, portions)[0], 25.2)
+        self.assertEqual(amount_grams([amount(2, "m")], {}, portions)[0], 8.4)
+        self.assertEqual(amount_grams([amount(0.5, "l"), amount(2, "ml")], {}, {})[0], 502)
+        for a in [[], [amount(1, "gói")], [dict(amount(1, "g"), value_max=2)]]:
+            self.assertIsNone(amount_grams(a, {}, {})[0])
+
+    def test_source_priority_and_missing_values(self):
+        local = {"CA": 0, "THIA": None, "DFE": None}
+        values, zeroed, supplemented = nutrient_profile(local, {"CA": 10, "THIA": 2})
+        self.assertEqual((values["CA"], values["THIA"], values["DFE"]), (0, 2, 0))
+        self.assertIn("DFE", zeroed)
+        self.assertEqual(supplemented, ["THIA"])
+        self.assertIsNone(nutrient_profile(local, None)[0]["DFE"])
+
+    def test_recipe_with_unmatched_food_keeps_only_counted_mass(self):
+        recipe = {"url": "example", "ingredients": [
+            {"name": name, "pos": n, "raw": name, "amounts": [{"value": 20, "unit": "g"}]}
+            for n, name in enumerate(["tỏi", "hỗn hợp"])
+        ]}
+        dish = estimate(recipe, {}, {}, {}, {"tỏi": "11215"},
+                        {"11215": {"values": {"ENERC": 149}, "name": "Garlic, raw"}}, {})
+        self.assertEqual((dish["counted"], dish["listed"], dish["counted_grams"]), (1, 2, 20))
+        self.assertEqual(dish["totals"]["ENERC"], 29.8)
+        self.assertEqual(dish["per_100g_counted"]["ENERC"], 149)
+        self.assertEqual(dish["ingredients"][1]["skip"], "unresolved_food")
+        self.assertFalse(dish["all_quantified"])
+
+    @unittest.skipUnless((ROOT / "data/raw/sr28asc.zip").exists(), "cần USDA SR28")
+    def test_seven_reference_foods(self):
+        names, foods = load_usda(ROOT / "data/raw/sr28asc.zip", CURATION / "usda_sr28_estimate.csv")
+        for name, unit, weight in [("đường", "m", 4.2), ("tỏi", "tép", 3), ("gừng", "m", 2),
+                                   ("mè", "M", 9), ("mật ong", "M", 21), ("sữa đặc", "M", 306/16),
+                                   ("hành lá", "M", 6)]:
+            self.assertEqual(foods[names[name]]["portions"][unit], weight)

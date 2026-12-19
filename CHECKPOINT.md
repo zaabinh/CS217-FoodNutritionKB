@@ -1,5 +1,7 @@
 # CHECKPOINT — Rebuild FoodNutritionKB theo `data/pipeline.md`
 
+Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 công thức. Có 2.315 món tính được ít nhất một dòng và 13 món tính được đủ nguyên liệu bắt buộc. Kết quả ở `build/estimate/`. [Phương pháp, mức độ phủ và cách chạy lại](docs/P3_USDA_ESTIMATE.md)
+
 ## Đổi SOT02 sang BTP Việt Nam 2007 — 19/12/2026
 
 - Phase 1 PASSED: đọc PDF trang 1–20 và mẫu giữa/cuối, render kiểm tra; xem

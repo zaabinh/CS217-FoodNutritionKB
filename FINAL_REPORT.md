@@ -1,5 +1,7 @@
 # FINAL REPORT — Dựng lại FoodNutritionKB theo `data/pipeline.md`
 
+**Thử nghiệm SOT02 + USDA SR28.** Khi bỏ chặn theo dòng, 2.315/2.490 món có ước tính theo gram. 86 món tính được mọi dòng có ghi định lượng. P3 chính thức vẫn có 0 món đạt. [Báo cáo thử nghiệm](docs/P3_USDA_ESTIMATE.md)
+
 **Trạng thái bản dựng: `BLOCKED`** (dish, meal, menu). Engine, luật, validator, pipeline và 30 hồ sơ đã xong và đạt kiểm thử. Quota món không đạt được từ hai nguồn được phép, nên `kb/` cũ **không** bị thay và `package_kb.py` **không** chạy (mục 9.3). Bản dựng riêng: `build/kb/`, báo cáo máy: `build/build_report.json`. Chi tiết từng phase: [CHECKPOINT.md](CHECKPOINT.md).
 
 ## Cập nhật 19/12/2026: SOT02 đổi sang BTP Việt Nam 2007
