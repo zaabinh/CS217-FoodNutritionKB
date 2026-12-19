@@ -133,7 +133,7 @@ class ExportPathGuard(unittest.TestCase):
         outside = tempfile.gettempdir() + "/unclassified.json"
         with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as cm:
             build_dishes.main(["--export-unclassified", outside])
-        self.assertEqual(cm.exception.code, 2)
+        self.assertIn("--export-unclassified", str(cm.exception.code))
 
 
 if __name__ == "__main__":

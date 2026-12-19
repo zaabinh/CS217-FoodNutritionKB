@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -331,10 +332,16 @@ def main(argv=None):
     ap.add_argument("--export-unclassified", metavar="PATH", help="ghi tên thành phần chưa có alias kèm ngữ cảnh")
     args = ap.parse_args(argv)
     if args.export_unclassified:
-        export = Path(args.export_unclassified).resolve()   # chặn path traversal: chỉ ghi trong repo
-        if not export.is_relative_to(ROOT):
-            ap.error(f"--export-unclassified phải nằm trong {ROOT}")
-        args.export_unclassified = export
+        base = os.path.realpath(ROOT)   # chặn path traversal: chỉ ghi trong repo
+        export = os.path.realpath(args.export_unclassified)
+        try:
+            inside = os.path.commonpath((base, export)) == base
+        except ValueError:   # khác ổ đĩa trên Windows
+            inside = False
+        if not inside:
+            raise SystemExit(f"--export-unclassified phải nằm trong {base}")
+    else:
+        export = None
     if not (BUILD / "recipes.jsonl").exists() or not (BUILD / "sot02_index.json").exists():
         print("thiếu build/recipes.jsonl hoặc build/sot02_index.json: chạy prepare_data.py trước", file=sys.stderr)
         return 3
@@ -348,7 +355,7 @@ def main(argv=None):
     aliases = alias_doc["aliases"]
     roles_override = load_json(CURATION / "dish_roles.json", {"dishes": {}})["dishes"]
     conversions = load_json(CURATION / "conversions.json", {"conversions": {}})["conversions"]
-    if args.export_unclassified:
+    if export:
         todo = defaultdict(lambda: {"count": 0, "examples": []})
         for r in recipes:
             for c in components(r):
@@ -359,8 +366,8 @@ def main(argv=None):
                 if len(t["examples"]) < 3:
                     t["examples"].append({"raw": c["raw"], "group": c["group"], "kind": c["kind"], "dish": r.get("name")})
         out = [{"key": k, **v} for k, v in sorted(todo.items(), key=lambda kv: (-kv[1]["count"], kv[0]))]
-        Path(args.export_unclassified).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-        print(f"{len(out)} tên chưa phân loại -> {args.export_unclassified}")
+        Path(export).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(f"{len(out)} tên chưa phân loại -> {export}")
         return 0
     accepted, review = build(recipes, aliases, foods, roles_override, conversions)
     chosen = select(accepted, foods)

@@ -7,6 +7,7 @@ Cần pypdf==7.4.1. Lưu plain/layout, tọa độ, font, ô bảng và SHA-256 
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -101,6 +102,19 @@ def extract_page(page, number):
             "spans": spans, "numeric_glyphs": glyphs, "table": table}
 
 
+def inside_repo(user_path, flag):
+    """Path tuyệt đối của user_path nếu nằm trong repo; ngoài repo thì thoát (chặn path traversal)."""
+    base = os.path.realpath(ROOT)
+    path = os.path.realpath(user_path)
+    try:
+        inside = os.path.commonpath((base, path)) == base
+    except ValueError:   # khác ổ đĩa trên Windows
+        inside = False
+    if not inside:
+        raise SystemExit(f"{flag} phải nằm trong {base}")
+    return Path(path)
+
+
 def main():
     """Đọc đường dẫn CLI, trích toàn bộ trang và ghi JSON ổn định; lỗi thì không ghi đích."""
     from pypdf import PdfReader, __version__
@@ -108,25 +122,22 @@ def main():
     parser.add_argument("--input", type=Path, default=ROOT / "data/raw/BangTPthucphamVN.pdf")
     parser.add_argument("--output", type=Path, default=ROOT / "data/raw/BangTPthucphamVN.json")
     args = parser.parse_args()
-    for name in ("input", "output"):
-        path = getattr(args, name).resolve()   # chặn path traversal: chỉ đọc/ghi trong repo
-        if not path.is_relative_to(ROOT):
-            parser.error(f"--{name.replace('_', '-')} phải nằm trong {ROOT}")
-        setattr(args, name, path)
-    reader = PdfReader(args.input)
+    input_path = inside_repo(args.input, "--input")
+    output_path = inside_repo(args.output, "--output")
+    reader = PdfReader(input_path)
     pages = []
     for i, page in enumerate(reader.pages, 1):
         pages.append(extract_page(page, i))
         if i % 50 == 0:
             print(f"{i}/{len(reader.pages)}", flush=True)
-    result = {"source_id": "source_sot02", "source_file": args.input.name,
-              "sha256": hashlib.sha256(args.input.read_bytes()).hexdigest(),
+    result = {"source_id": "source_sot02", "source_file": input_path.name,
+              "sha256": hashlib.sha256(input_path.read_bytes()).hexdigest(),
               "pypdf_version": __version__, "pages": pages}
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    temporary = args.output.with_suffix(".json.tmp")
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = output_path.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    temporary.replace(args.output)
-    print(f"{len(pages)} trang -> {args.output}")
+    temporary.replace(output_path)
+    print(f"{len(pages)} trang -> {output_path}")
 
 
 if __name__ == "__main__":
