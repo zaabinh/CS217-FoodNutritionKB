@@ -1,6 +1,7 @@
 """Kiểm thử giao diện: đổi câu trả lời thành hồ sơ, hình vẽ món, và đi hết luồng bằng AppTest của Streamlit."""
 import importlib.util
 import json
+import logging
 import re
 import unittest
 import xml.etree.ElementTree as ET
@@ -16,6 +17,8 @@ from ui.plate import BY_GROUP, FORMS, look_of, plate_svg
 ADVISOR = Advisor()
 SAMPLES = sorted((ROOT / "examples" / "profiles").glob("*.json"))
 HAS_STREAMLIT = importlib.util.find_spec("streamlit") is not None
+# Streamlit nhắc "missing ScriptRunContext" mỗi khi giao diện được gọi ngoài `streamlit run`; trong test thì vô hại
+logging.getLogger("streamlit.runtime.scriptrunner_utils.script_run_context").disabled = True
 
 
 def answers(**changes):
@@ -137,7 +140,7 @@ class Flow(unittest.TestCase):
         app.pills(key="w_avoid_mode").set_value("none").run()
         self.assertIn("Còn 8 trong 12 món", self.html(app))
         app = self.ok(self.press(app, "Tiếp tục"))
-        app.pills(key="w_goal").set_value("prefer_protein").run()
+        app.pills(key="w_goal").set_value("build_muscle").run()
         self.assertIn("Nhiều đạm nhất", self.html(app))
         app = self.ok(self.press(app, "Lập thực đơn"))
         self.assertIn("Bữa sáng", self.html(app))
@@ -169,6 +172,29 @@ class Flow(unittest.TestCase):
         app = self.ok(self.press(app, "Bỏ khỏi danh sách tránh"))
         self.assertEqual((app.session_state["answers"]["avoid"], app.session_state["answers"]["avoid_mode"]), ([], "none"))
         self.assertIn("nằm trong mức đủ", self.html(app))
+
+    def test_page_says_whose_measurements_were_used(self):
+        model = self.results()
+        self.assertIn("người mẫu của Bộ Y tế: nam 20–29 tuổi, 61,1 kg", self.html(model))
+        app = self.ok(self.press(model, "Nhập cân nặng và chiều cao để tính riêng"))
+        self.assertEqual(app.session_state["step"], 0)
+        own = self.html(self.results(weight_kg=71.0, height_cm=175.0))
+        self.assertIn("Tính theo số đo của bạn: 71 kg, 175 cm", own)
+        self.assertNotIn("người mẫu", own)
+
+    def test_goal_blocked_by_bmi_offers_another_goal(self):
+        for goal, weight in (("lose_weight", 60.0), ("gain_weight", 80.0)):
+            app = self.results(goal=goal, weight_kg=weight, height_cm=170.0)
+            self.assertIn("Chưa lập được thực đơn: BMI", self.html(app))
+            self.assertEqual(self.ok(self.press(app, "Chọn mục tiêu khác")).session_state["step"], 2)
+
+    def test_every_goal_opens(self):
+        goals = [x["id"] for x in ADVISOR.options()["goal"] if x["id"] not in state.REPLACED]
+        self.assertEqual(len(goals), 7)
+        for goal in goals:
+            for step in (2, 3):
+                with self.subTest(goal, step=step):
+                    self.open(answers=answers(goal=goal, weight_kg=60.0, height_cm=170.0), step=step, nudge=[], logic=True)
 
     def test_reasoning_is_shown_only_when_asked(self):
         app = self.results()

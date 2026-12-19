@@ -33,11 +33,10 @@ def plan(profile: dict) -> tuple[dict, Consultation]:
     return _plan(json.dumps(profile, sort_keys=True))
 
 
-def goal_nutrient(consultation: Consultation) -> str | None:
-    """Chất mà mục tiêu của người dùng muốn tăng, theo R07; None nếu không có."""
+def goal_spec(consultation: Consultation) -> tuple[str | None, str | None]:
+    """(chất, desc hoặc asc) mà mục tiêu của người dùng nhắm tới, theo R07 và R13; (None, None) nếu không có."""
     goal = consultation.profile.entity["nutrition_goal"]
     for _, goals in consultation.engine.goal_specs():
-        spec = goals.get(goal, {})
-        if spec.get("direction") == "desc":
-            return spec["nutrient"].removeprefix("nutrient_")
-    return None
+        if goal in goals:
+            return goals[goal]["nutrient"].removeprefix("nutrient_"), goals[goal]["direction"]
+    return None, None

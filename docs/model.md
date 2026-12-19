@@ -57,9 +57,9 @@ $$
 
 | Concept (C) | Thuộc tính chính (A) | Ví dụ Facts (F) | Vai trò trong luật (R) |
 |---|---|---|---|
-| `food` | food_state, origin, allergen_status, diet_status | `food_milk_whole` (dairy, complete/complete) | đối tượng chính của R01, R03–R05, R12; ứng viên cấp 1 |
+| `food` | food_state, origin, allergen_status, diet_status | `food_milk_whole` (dairy, complete/complete) | đối tượng chính của R01, R03–R05, R12, R21; ứng viên cấp 1 |
 | `food_group` | name, criterion | `group_dairy` | phân loại; R14 đếm nhóm có mặt |
-| `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13, R17, R18) |
+| `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13, R17, R18, R20) |
 | `nutrient_content` | value, basis_g = 100, status, source_id, source_record_id | `nc_shrimp_cooked_fiber` (unknown, null) | số liệu đầu vào R06; `unknown` kích hoạt R05 |
 | `allergen` | name, description | `allergen_peanut` | vế trái R01; loại nhóm sữa trong R14 |
 | `dish` | servings, role, recipe_status | `dish_rice_chicken` (1 khẩu phần) | ứng viên cấp 2; R02 lan truyền, R06 tổng hợp |
@@ -172,10 +172,11 @@ flowchart TB
     R04["R04 cần tránh"] --> RJ
     R05["R05 thiếu dữ liệu"] --> RV(("requires_review"))
     R12["R12 giảm cân chưa xác nhận"] --> RV
+    R21["R21 tăng cân khi đã thừa cân"] --> RV
     RJ --> R02["R02 lan truyền food → dish → meal → menu"]
     RV --> R02
   end
-  H --> AG["aggregation: R06 tổng dinh dưỡng → R10 EER → R11 mục tiêu năng lượng → R15 mức năng lượng"]
+  H --> AG["aggregation: R06 tổng dinh dưỡng → R19 theo số đo, thiếu thì R10 theo bảng → R11 mục tiêu năng lượng → R20 khoảng đạm → R15 mức năng lượng"]
   AG --> EL["eligibility: R09 eligible_in_model"]
   EL --> RK["ranking: R16 đủ năng lượng → R18 mức chấp nhận → R07/R13 nhóm ngang nhau theo mục tiêu → R08 sở thích → R14 cân bằng nhóm → R17 cân đối chất → giá trị chính xác → ID"]
 ```
@@ -205,19 +206,22 @@ flowchart LR
 | R07 | Ưu tiên / heuristic | `n = nutrient_of_goal(u.nutrition_goal) ∧ eligible(x,y) ∧ same_concept_and_basis(x,y) ∧ known(N(x,n),N(y,n)) ∧ N(x,n)>N(y,n) → x ≻ y`; `x ≈ y` nếu cùng nhóm: `N(·,n) ≥ (1 − ε)·N(đầu nhóm, n)`, ε = 10% (menu 5%), ε = 0 khi `strict` | Mục tiêu người dùng (TH1); ánh xạ và hướng so sánh trong exec.then.goals |
 | R08 | Ưu tiên / heuristic | `pref(u,x) = Σ_{f ∈ foods(x)} w(f)`, `w(like) = +1`, `w(dislike) = −1`, khác = 0 | Sở thích là ưu tiên mềm (TH2) |
 | R09 | Xác nhận | sau điểm cố định, không còn `rejected`/`requires_review` → `eligible_in_model`; thứ tự cuối: R16, R18, R07/R13, R08, R14, R17, giá trị mục tiêu chính xác, ID | Thiết kế nhóm |
-| R10 | Tính toán | `EER(u) = T_6[u.sex, u.age, map(u.activity)]`, `map: low→nhẹ, moderate→trung bình, high→nặng` | Bộ Y tế 2016, Bảng 6 (tr. 34–35) |
-| R11 | Tính toán | `target(u) = max(EER − 500, 1200♀ / 1500♂)` nếu `lose_weight`, ngược lại `EER`; `ratio(u,m) = N(m,energy) / target(u)` | AHA/ACC/TOS 2013, Recommendation 3a |
-| R12 | Ràng buộc – chặn (an toàn) | `goal(u) = lose_weight ∧ (BMI(u) = null ∨ BMI(u) < 25 ∨ u.sex ∉ {female, male}) → requires_review` mọi food; `BMI = kg / m²` | WHO: thừa cân khi BMI ≥ 25; hướng dẫn giảm cân áp cho người thừa cân/béo phì |
+| R10 | Tính toán (mặc định) | khi R19 không kết luận: `EER(u) = T_6[u.sex, u.age, map(u.activity)]`, `map: low→nhẹ, moderate→trung bình, high→nặng` | Bộ Y tế 2016, Bảng 6 (tr. 34–35) |
+| R11 | Tính toán | `target(u) = max(EER − 500, 1200♀ / 1500♂)` nếu `lose_weight`; `EER + 400` nếu `gain_weight`; ngược lại `EER`; `ratio(u,m) = N(m,energy) / target(u)` | AHA/ACC/TOS 2013, Recommendation 3a; NHS |
+| R12 | Ràng buộc – chặn (an toàn) | `goal(u) = lose_weight ∧ (BMI(u) = null ∨ BMI(u) < 23 ∨ u.sex ∉ {female, male}) → requires_review` mọi food; `BMI = kg / m²` | Bộ Y tế 2022 (QĐ 2892): thừa cân khi BMI ≥ 23; hướng dẫn giảm cân áp cho người thừa cân/béo phì |
 | R13 | Ưu tiên / heuristic | `goal(u) = lose_weight`: Menu `x ≻ y` nếu `|N(x,E) − target| < |N(y,E) − target|`; cấp khác `x ≻ y` nếu `N(x,E) < N(y,E)` | AHA/ACC/TOS 2013 (thâm hụt năng lượng); thiết kế nhóm |
 | R14 | Ưu tiên / heuristic | `cov(u,m) = |{g ∈ G(u) : ∃f ∈ foods(m), belongs_to_group(f,g)}|`, `G(u)` = 6 nhóm, bỏ `group_dairy` nếu thuần chay hoặc dị ứng sữa | DGA 2020–2025: các thành phần cốt lõi của chế độ ăn lành mạnh |
 | R15 | Tính toán | `level(u,m) = low` nếu `ratio < 0,9`; `adequate` nếu `0,9 ≤ ratio ≤ 1,1`; `high` nếu `ratio > 1,1` | Thiết kế nhóm |
 | R16 | Ưu tiên / heuristic | `level(u,x) = adequate ∧ level(u,y) ≠ adequate → x ≻ y` | Thiết kế nhóm |
 | R17 | Ưu tiên / heuristic | `bal(m) = |{n ∈ {đạm, béo, bột đường} : share(m,n) ∈ [a_n, b_n]}|`, `share(m,n) = k_n·N(m,n) / Σ k·N`, `k = 4/9/4` | Bộ Y tế 2016 (tr. 38, 44, 53) |
 | R18 | Ưu tiên / heuristic | như R17 với `[a_n, b_n]` là mức chấp nhận được: đạm [10%, 35%], béo [15%, 35%], bột đường ≥ 45%; xét trước R07/R13 | Trung tâm Dinh dưỡng TP.HCM (`source_meal_share`) |
+| R19 | Tính toán | `EER(u) = (10·kg + 6,25·cm − 5·tuổi + s) × PAL[tuổi, activity]`, `s = +5♂ / −161♀` | Mifflin–St Jeor 1990; hệ số PAL: Bộ Y tế 2016, Bảng 4 |
+| R20 | Tính toán | `goal(u) = build_muscle → protein_range(u) = [1,4·w, 2,0·w]`, `w` = cân nặng của u, nếu thiếu thì của người mẫu | ISSN 2017; Bộ Y tế 2016, Bảng 2 |
+| R21 | Ràng buộc – chặn (an toàn) | `goal(u) = gain_weight ∧ (BMI(u) = null ∨ BMI(u) ≥ 23 ∨ u.sex ∉ {female, male}) → requires_review` mọi food | Bộ Y tế 2022 (QĐ 2892) |
 
-Tóm tắt phân loại: **ràng buộc loại bỏ** R01, R03, R04 (lan truyền bởi R02); **ràng buộc chặn kết luận** R05, R12; **xác nhận** R09; **tính toán** R06, R10, R11, R15; **ưu tiên/heuristic** R07, R08, R13, R14, R16, R17, R18.
+Tóm tắt phân loại: **ràng buộc loại bỏ** R01, R03, R04 (lan truyền bởi R02); **ràng buộc chặn kết luận** R05, R12, R21; **xác nhận** R09; **tính toán** R06, R10, R11, R15, R19, R20; **ưu tiên/heuristic** R07, R08, R13, R14, R16, R17, R18.
 
-R07 sử dụng ba ánh xạ prefer_protein → nutrient_protein, prefer_fiber → nutrient_fiber và prefer_calcium → nutrient_calcium; tất cả direction=desc. Đây là cấu hình luật, không thêm quan hệ lưu trữ. Xem [luật tổng quát R07](rules.md#luật-ưu-tiên-dinh-dưỡng-tổng-quát-r07).
+R07 sử dụng ba ánh xạ prefer_protein → nutrient_protein, prefer_fiber → nutrient_fiber và prefer_calcium → nutrient_calcium; tất cả direction=desc. Hai mục tiêu build_muscle và prefer_low_fat ở cấp Menu so theo khoảng cần đạt thay vì nhiều hơn hoặc ít hơn. Đây là cấu hình luật, không thêm quan hệ lưu trữ. Xem [luật tổng quát R07](rules.md#luật-ưu-tiên-dinh-dưỡng-tổng-quát-r07).
 
 ## 7. Ví dụ minh họa bằng dữ liệu thật
 
@@ -242,14 +246,14 @@ Tương tự, `food_whole_wheat_bread` có `allergen_status = unknown`, nên v�
 
 Ngược lại, `menu_milk_free` có chất xơ `null` vì `nc_shrimp_cooked_fiber` chưa có giá trị; protein và năng lượng vẫn tính được (77.84 g; 1334.3 kcal).
 
-**7.4. Năng lượng và giảm cân (R10–R13).**
+**7.4. Năng lượng và giảm cân (R10–R13, R19).**
 - `user_an`: nữ, 35 tuổi, vận động low, 72 kg, 158 cm, mục tiêu `lose_weight`.
-  - R10: hàng nữ 30–49, hoạt động nhẹ → EER 1730 kcal/ngày.
-  - R11: mục tiêu = max(1730 − 500, 1200) = 1230.
-  - R12: BMI = 72 / 1,58² = 28,84 ≥ 25 nên không chặn.
-  - R15, R16: `menu_vegetarian` (100%), `menu_vegan` (98%), `menu_milk_free` (108%) đủ năng lượng nên xếp trước `menu_ordinary` (117%) và `menu_vegan_peanut_free` (84%).
-  - R13: `menu_vegetarian` (1233.55 kcal, lệch 3.55) và `menu_vegan` (1199.5, lệch 30.5) chênh trong 5% mục tiêu nên ngang nhau; R14 xếp `menu_vegetarian` trước vì phủ 6/6 nhóm. `menu_milk_free` (1334.3, lệch 104.3) ở nhóm sau.
-- `user_tam`: BMI = 58 / 1,72² = 19,61 < 25, nên R12 chuyển mọi ứng viên sang `requires_review`.
+  - R19: có cân nặng và chiều cao nên tính riêng: (720 + 987,5 − 175 − 161) × 1,5 → EER 2060 kcal/ngày. Không có số đo thì R10 tra bảng được 1730.
+  - R11: mục tiêu = max(2060 − 500, 1200) = 1560.
+  - R12: BMI = 72 / 1,58² = 28,84 ≥ 23 nên không chặn.
+  - R15, R16: chỉ `menu_ordinary` (92%) đủ năng lượng nên đứng đầu.
+  - R13: `menu_milk_free` (1334.3 kcal, lệch 225.7) xếp kế tiếp. `menu_vegetarian` (lệch 326.45) và `menu_vegan` (lệch 360.5) chênh trong 5% mục tiêu nên ngang nhau; R14 xếp `menu_vegetarian` trước vì phủ 6/6 nhóm.
+- `user_tam`: BMI = 58 / 1,72² = 19,61 < 23, nên R12 chuyển mọi ứng viên sang `requires_review`.
 
 **7.5. Cân bằng nhóm (R14).** `user_huy` (mục tiêu `none`, ghét đậu hũ) có hai thực đơn đủ điều kiện, cùng điểm sở thích −1. R14 xếp `menu_vegetarian` (phủ 6/6 nhóm) trước `menu_vegan_peanut_free` (5/6, thiếu `group_dairy`). Với `user_quang` (thuần chay), `group_dairy` bị bỏ khỏi tập cần phủ, nên `menu_vegan_peanut_free` đạt 5/5.
 

@@ -1,7 +1,7 @@
 """Các khối HTML của giao diện. Hàm ở đây nhận dữ liệu và trả về chuỗi, không gọi Streamlit."""
 from __future__ import annotations
 
-from ui.fmt import NUTRIENT, esc, listing, num, percent, plain, portion, sentence, short
+from ui.fmt import NUTRIENT, derivation, esc, listing, num, percent, plain, portion, sentence, short
 from ui.plate import image, plate_svg
 
 SLOTS = {"breakfast": "sun", "lunch": "tomato", "dinner": "taro"}
@@ -20,7 +20,7 @@ def logo() -> str:
 
 
 # ----- các bước hỏi --------------------------------------------------------------------
-def energy_panel(levels: list[dict], chosen: str | None, undisclosed: bool = False) -> str:
+def energy_panel(levels: list[dict], chosen: str | None, undisclosed: bool = False, basis: str = "", own: bool = False) -> str:
     """Nhu cầu năng lượng theo ba mức vận động; levels: [{id, name, value}]."""
     if not levels:
         text = ("Không có giới tính thì chưa ước tính được năng lượng. Bạn vẫn nhận được thực đơn, chỉ là không biết đã đủ hay chưa."
@@ -32,7 +32,8 @@ def energy_panel(levels: list[dict], chosen: str | None, undisclosed: bool = Fal
             '<h3>Vận động nhiều hay ít?</h3><p>Cùng tuổi và giới tính, nhu cầu thay đổi theo mức vận động.</p>')
     bars = "".join(f'<li class="{"on" if x["id"] == chosen else ""}"><span>{esc(x["name"])}</span>'
                    f'<i style="width:{x["value"] / top * 100:.0f}%"></i><b>{num(x["value"])}</b></li>' for x in levels)
-    return f'<div class="side sun">{head}<ul class="bars">{bars}</ul><p class="note">Theo nhu cầu khuyến nghị của Bộ Y tế, 2016.</p></div>'
+    note = esc(plain(basis)) + ("" if own else " Nhập cân nặng và chiều cao để tính riêng cho bạn.")
+    return f'<div class="side sun">{head}<ul class="bars">{bars}</ul><p class="note">{note}</p></div>'
 
 
 def table_panel(dishes: list[dict], causes: dict[str, int]) -> str:
@@ -66,7 +67,7 @@ def dish_line(dish: dict) -> str:
     return f'<p class="line">{portion(dish["portion"])}, {num(dish["energy"])} kcal</p>'
 
 
-def energy_scale(plan: dict, band=(0.9, 1.1)) -> str:
+def energy_scale(plan: dict, own: bool, band=(0.9, 1.1)) -> str:
     """Ba bữa cộng lại so với nhu cầu; vùng sáng là 90–110%."""
     target, total = plan["energy_target"], plan["nutrients"]["energy"]["value"]
     if not target:
@@ -76,7 +77,7 @@ def energy_scale(plan: dict, band=(0.9, 1.1)) -> str:
     low, high = (b / top * 100 for b in band)
     inside = band[0] <= plan["energy_ratio"] <= band[1]
     verdict = "nằm trong mức đủ" if inside else "thấp hơn mức đủ" if plan["energy_ratio"] < band[0] else "cao hơn mức đủ"
-    return (f'<div class="scale"><p><b>{num(total)}</b> trong {num(target)} kcal bạn cần, {verdict} '
+    return (f'<div class="scale"><p><b>{num(total)}</b> trong {num(target)} kcal {"bạn" if own else "người mẫu"} cần, {verdict} '
             f'({percent(band[0])} đến {percent(band[1])})</p><div class="track">'
             f'<u style="left:{low:.2f}%;width:{high - low:.2f}%"></u>{parts}<s style="left:{100 / top:.2f}%"></s></div></div>')
 
@@ -93,14 +94,24 @@ def macro_bars(macros: list[dict]) -> str:
     return f'<div class="facts"><h3>Cân đối chất</h3><ul class="macros">{"".join(rows)}</ul></div>'
 
 
-def why_plan(plan: dict, goal: str, goal_nutrient: str | None) -> str:
-    lines = []
-    if goal_nutrient:
-        cell = plan["nutrients"][goal_nutrient]
-        lines.append(f"Cả ngày có {num(cell['value'])} {cell['unit']} {NUTRIENT[goal_nutrient].lower()}, chất bạn muốn tăng.")
-    if goal == "lose_weight" and plan["energy_target"]:
-        gap = abs(plan["nutrients"]["energy"]["value"] - plan["energy_target"])
-        lines.append(f"Lệch {num(gap)} kcal so với mức giảm cân an toàn cho bạn.")
+def goal_line(goal: dict | None, name: str) -> str | None:
+    """Một câu về mức đạt mục tiêu của thực đơn, theo cách luật so sánh mục tiêu đó."""
+    if not goal or goal["value"] is None:
+        return None
+    what = NUTRIENT[goal["nutrient"]]
+    if "low" in goal:
+        by_share = "share" in goal
+        value, scale, unit = (goal["share"], 100, "% năng lượng") if by_share else (goal["value"], 1, f" {goal['unit']}")
+        place = "nằm trong" if not goal["distance"] else "thấp hơn" if value < goal["low"] else "cao hơn"
+        wanted = f"{num(goal['low'] * scale)}–{num(goal['high'] * scale)}{unit}"
+        return f"{what} {num(value * scale)}{unit}, {place} khoảng {wanted} cần cho mục tiêu {name}."
+    if goal.get("target"):
+        return f"Lệch {num(goal['distance'])} kcal so với mức {num(goal['target'])} kcal cho mục tiêu {name}."
+    return f"Cả ngày có {num(goal['value'])} {goal['unit']} {what.lower()}, chất bạn muốn tăng." if "direction" in goal else None
+
+
+def why_plan(plan: dict, goal_name: str) -> str:
+    lines = [x for x in [goal_line(plan["goal"], goal_name)] if x]
     if plan["likes"]:
         lines.append(f"Có thứ bạn thích: {listing(map(short, plan['likes']))}.")
     if plan["dislikes"]:
@@ -116,10 +127,24 @@ def why_plan(plan: dict, goal: str, goal_nutrient: str | None) -> str:
     return f'<div class="facts"><h3>Vì sao là thực đơn này</h3><ul class="reasons">{"".join(f"<li>{esc(x)}</li>" for x in lines)}{notes}</ul></div>'
 
 
-def logic_panel(result: dict, plans: list[dict], rules: list[tuple[str, str]], counts: tuple[int, int]) -> str:
+def needs(values: dict) -> str:
+    """Từng bước tính nhu cầu: mã luật, kết quả và phép tính."""
+    names = {"energy_requirement": "Nhu cầu năng lượng", "energy_target": "Mức cần đạt", "protein_range": "Đạm cần đạt"}
+    rows = ""
+    for key, name in names.items():
+        info = values.get(key)
+        if info and info["value"] is not None:
+            value = info["value"]
+            shown = f"{num(value['low'])}–{num(value['high'])}" if isinstance(value, dict) else num(value)
+            rows += (f'<li><code>{info["rule_id"]}</code><b>{name}: {shown} {esc(info["unit"])}</b>'
+                     f'<span>{esc(derivation(info["detail"]))}</span></li>')
+    return f'<ul class="needs">{rows}</ul>' if rows else ""
+
+
+def logic_panel(result: dict, plans: list[dict], rules: list[tuple[str, str]], counts: tuple[int, int], values: dict) -> str:
     """Phần dành cho người muốn xem suy luận: số liệu tìm kiếm và bảng so ba thực đơn theo từng luật."""
     search, (usable, total) = result["search"], counts
-    steps = [(f"{total} món", "trong cơ sở tri thức"), (f"{usable} món", "qua các luật R01–R05, R12"),
+    steps = [(f"{total} món", "trong cơ sở tri thức"), (f"{usable} món", "qua các luật R01–R05, R12, R21"),
              (f"{num(search['combinations_checked'])} cách ghép", "được xét khi tìm kiếm"),
              (f"{search['verified_by_engine']} thực đơn", "chạy lại qua bộ luật"), (f"{len(plans)} thực đơn", "khác nhau, đưa cho bạn")]
     flow = "".join(f"<li><b>{a}</b>{b}</li>" for a, b in steps)
@@ -130,7 +155,7 @@ def logic_panel(result: dict, plans: list[dict], rules: list[tuple[str, str]], c
         body += (f'<tr><th><code>{rule}</code>{esc(name)}</th>'
                  + "".join(f"<td>{esc(sentence(c).rstrip('.')) if c else NOTHING.get(rule, 'Không ảnh hưởng')}</td>" for c in cells) + "</tr>")
     ties = "".join(f" {esc(p['name'])} {esc(plain(p['trade_off']['text']))}." for p in plans if p["trade_off"])
-    return (f'<div class="logic"><h3>Hệ thống đã suy luận thế nào</h3><ol class="flow">{flow}</ol>'
+    return (f'<div class="logic"><h3>Hệ thống đã suy luận thế nào</h3>{needs(values)}<ol class="flow">{flow}</ol>'
             f'<p>Các thực đơn được so lần lượt từ luật trên xuống, dừng ở luật đầu tiên phân định được.{ties}</p>'
             f'<div class="scroll"><table><thead><tr><th>Luật xếp hạng</th>{head}</tr></thead><tbody>{body}</tbody></table></div></div>')
 
@@ -170,6 +195,8 @@ def trace(detail: dict) -> str:
 
 
 def diagnosis(result: dict) -> str:
+    if result["diagnosis"]["common_cause"]:
+        return f'<div class="alert"><p>{esc(result["message"])}</p></div>'
     rows = "".join(f"<li><b>{esc(s['name'])}</b> còn {s['usable']} trong {s['total']} món"
                    + "".join(f"<span>{len(b['dishes'])} món {esc(b['cause'])}</span>" for b in s["blocked"]) + "</li>"
                    for s in result["diagnosis"]["slots"])

@@ -43,7 +43,7 @@ FastAPI được bỏ nhưng phần xử lý nằm riêng trong `src/services/`,
 
 | Kế hoạch cũ | Bản này | Lý do |
 |---|---|---|
-| Ghép món với khẩu phần cố định | Khẩu phần 1 / 1,5 / 2 do máy chọn | Với 1 phần mỗi món và tối đa 6 món, 3 trong 5 hồ sơ có món hợp lệ không tổ hợp nào đạt 90–110% năng lượng |
+| Ghép món với khẩu phần cố định | Khẩu phần 1 / 1,5 / 2 / 2,5 do máy chọn | Với 1 phần mỗi món và tối đa 6 món, 3 trong 5 hồ sơ có món hợp lệ không tổ hợp nào đạt 90–110% năng lượng |
 | Xếp hạng theo protein, chất xơ, canxi | Xét đủ năng lượng trước, rồi mới tới mục tiêu | Chỉ tối đa protein thì `user_minh` nhận 4.754 kcal, mục tiêu là 2.800 |
 | Chuẩn năng lượng của Mỹ (DGA) | Chuẩn khuyến nghị của Việt Nam | Đúng đối tượng; nam 25 tuổi vận động vừa: 2.570 so với 2.800 kcal |
 | Thêm tối đa 8 món, sửa `facts.json` bằng tay | 150 món, nhập bằng JSON gọn, script sinh Facts | 150 món và khoảng 100 nguyên liệu thành hơn 3.000 bản ghi, sửa tay dễ sai |
@@ -101,6 +101,15 @@ Kết quả tách hai nhãn: **hợp lệ** (không vi phạm ràng buộc an to
 
 PR 4 thêm luật R18 (hạ hạng thực đơn lệch quá mức chấp nhận được về đạm–béo–bột đường) và mục `planning` (khuôn bữa ăn, khẩu phần, không lặp món trong ngày). Chi tiết: [meal_planning.md](meal_planning.md).
 
+PR 5 thêm ba luật và ba mục tiêu sau khi dùng thử giao diện:
+
+| Tri thức | Cách biểu diễn |
+|---|---|
+| R19. Năng lượng theo số đo | Công thức Mifflin–St Jeor nhân hệ số vận động của Bộ Y tế; thiếu cân nặng hoặc chiều cao thì R10 tra bảng như cũ |
+| R20. Đạm khi tăng cơ | 1,4–2,0 g cho mỗi kg cân nặng, thay cho "càng nhiều càng tốt" |
+| R12, R21. Cổng BMI | Ngưỡng 23 của Bộ Y tế: dưới 23 không giảm cân, từ 23 không tăng cân |
+| Mục tiêu mới | Tăng cân, tăng cơ, ăn ít béo |
+
 ## 7. Lộ trình
 
 | PR | Nhánh | Nội dung | Xong khi | Hạn |
@@ -110,7 +119,7 @@ PR 4 thêm luật R18 (hạ hạng thực đơn lệch quá mức chấp nhận 
 | 2 | `feature/runtime-profile` | Hồ sơ nhập lúc chạy, `src/services/` | Hồ sơ mới chạy được, `facts.json` không đổi | xong 18/12 |
 | 3 | `feature/planning-knowledge` | 9 dị nguyên, món hợp bữa nào, chuẩn năng lượng Việt Nam, mức ngang nhau 10%/5%, luật R15–R17, CI | Validator 0 lỗi; luật mới có test và nguồn | xong 19/12 |
 | 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | xong 19/12 |
-| 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích | Demo trọn luồng trên trình duyệt | 22/12 |
+| 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích; nhu cầu theo số đo, ba mục tiêu mới | Demo trọn luồng trên trình duyệt | 22/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | 22/12 |
 | 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 23/12 |
 | 8 | `feature/evaluation` | Golden cases, so sánh ba phương pháp | Bảng và biểu đồ kết quả | 23/12 |

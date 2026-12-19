@@ -11,6 +11,7 @@ h1,h2,h3,h4{letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
 [data-testid="stHtml"] li{margin:0}
 [data-testid="stHtml"] img{display:block;width:100%;height:auto;max-width:none}
 :focus-visible{outline:3px solid var(--leaf)!important;outline-offset:2px}
+input:focus-visible{outline:none!important}        /* ô nhập đã có viền xanh riêng của Streamlit */
 
 .brand{display:flex;align-items:center;gap:.6rem;font:800 1.5rem/1 "Bricolage Grotesque",sans-serif;white-space:nowrap}
 [data-testid="stHtml"] .brand img{width:2.4rem}
@@ -29,7 +30,7 @@ h1,h2,h3,h4{letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
 [data-testid="stButtonGroup"] button:hover{border-color:var(--leaf)}
 [data-testid="stButtonGroup"] button:is([data-selected="true"],[data-testid$="Active"]){background:var(--leaf)!important;border-color:var(--leaf)!important;color:#fff!important}
 /* thẻ hai dòng cho các câu chọn một */
-.st-key-w_goal [data-testid="stButtonGroup"]>div{grid-template-columns:repeat(6,1fr)!important} .st-key-w_goal [data-testid="stButtonGroup"] button{grid-column:span 2} .st-key-w_goal [data-testid="stButtonGroup"] button:nth-child(-n+2){grid-column:span 3}
+.st-key-w_goal [data-testid="stButtonGroup"]>div{grid-template-columns:repeat(6,1fr)!important} .st-key-w_goal [data-testid="stButtonGroup"] button{grid-column:span 2} .st-key-w_goal [data-testid="stButtonGroup"] button:first-child{grid-column:span 6}
 :is(.st-key-w_activity,.st-key-w_diet,.st-key-w_goal) [data-testid="stButtonGroup"]>div{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;width:100%}
 :is(.st-key-w_activity,.st-key-w_diet,.st-key-w_goal) [data-testid="stButtonGroup"] button{border-radius:20px;padding:.8rem 1rem;align-items:flex-start;text-align:left;width:100%;height:100%;max-width:none}
 :is(.st-key-w_activity,.st-key-w_diet,.st-key-w_goal) [data-testid="stButtonGroup"] button :is(div,span){justify-content:flex-start;white-space:normal;max-width:none;width:100%}
@@ -54,6 +55,8 @@ h1,h2,h3,h4{letter-spacing:-.015em;color:var(--ink);text-wrap:balance}
 .top3{display:grid;gap:1rem} .top3 li{display:grid;grid-template-columns:7rem 1fr;align-items:center;gap:1.2rem} .top3 b{display:block;font:700 1.25rem/1.2 "Bricolage Grotesque",sans-serif}
 
 /* kết quả */
+[class*="st-key-basis_"]{border-radius:18px;padding:.55rem 1.1rem;background:#fff} .st-key-basis_model{background:#FFE7B0}
+[class*="st-key-basis_"] p{font-weight:600} [class*="st-key-basis_"] button p{text-decoration:underline;text-underline-offset:.2em}
 .title h1{font:800 3.2rem/1.05 "Bricolage Grotesque",sans-serif;letter-spacing:-.025em} .title p{color:var(--soft);font-size:1.05rem;margin-top:.5rem!important}
 .st-key-day [data-testid="stHorizontalBlock"]{align-items:stretch;border-radius:36px;overflow:hidden}
 [class*="st-key-meal_"]{padding:1.7rem 1.6rem 1.8rem;gap:.15rem;height:100%}
@@ -89,6 +92,7 @@ i.sun{background:var(--sun)} i.tomato{background:var(--tomato)} i.taro{backgroun
 .logic{background:var(--ink);color:#E9F5E1;border-radius:36px;padding:2rem;margin-top:1rem} .logic h3{font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#fff;margin-bottom:1rem} .logic.small{padding:1.5rem;border-radius:24px}
 .logic code{background:var(--sun);color:var(--sun-ink);font:700 .85rem "Be Vietnam Pro",sans-serif;padding:.1rem .5rem;border-radius:8px;margin-right:.6rem}
 .flow{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin-bottom:1.3rem!important} .flow li{background:#24452F;padding:.9rem 1rem;font-size:.92rem} .flow li:first-child{border-radius:20px 0 0 20px} .flow li:last-child{border-radius:0 20px 20px 0} .flow b{display:block;color:#fff;font:800 1.25rem/1.2 "Bricolage Grotesque",sans-serif}
+.needs{display:grid;gap:.5rem;margin-bottom:1.3rem!important} .needs b{color:#fff;margin-right:.7rem} .needs span{color:#B9D2C0}
 .scroll{overflow-x:auto;margin-top:1rem} .logic table{width:100%;border-collapse:collapse;font-size:.94rem} .logic :is(th,td){text-align:left;vertical-align:top;padding:.7rem .8rem .7rem 0;border:0;border-top:1px solid #3A5C46;color:inherit} .logic thead th{border:0;color:#fff} .logic tbody th{font-weight:600;width:30%}
 .trace{display:grid;gap:1rem} .path{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0} .path span{background:#24452F;border-radius:10px;padding:.2rem .7rem} .path span+span:before{content:"thuộc ";color:#9DBBA6} .premises{color:#B9D2C0;font-size:.88rem} .premises li{overflow-wrap:anywhere}
 

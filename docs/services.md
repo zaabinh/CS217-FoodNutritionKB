@@ -32,7 +32,7 @@ python src/consult.py --options
 {
   "name": "Nam", "age": 21, "sex": "male", "activity": "moderate",
   "weight_kg": 60, "height_cm": 170,
-  "diet": "ordinary", "goal": "prefer_protein",
+  "diet": "ordinary", "goal": "build_muscle",
   "allergies": ["milk"], "avoid": [], "likes": ["shrimp_cooked"], "dislikes": []
 }
 ```
@@ -43,9 +43,9 @@ python src/consult.py --options
 | `sex` | có | `female`, `male`, `unspecified` (khi đó không ước tính được năng lượng) |
 | `activity` | có | `low` (nhẹ: ngồi gần như cả ngày), `moderate` (trung bình: đi lại nhiều hoặc tập đều), `high` (nặng: dùng sức nhiều gần như mỗi ngày). Ba mức theo Bộ Y tế 2016; lời mô tả và ví dụ trên giao diện do nhóm viết lại |
 | `diet` | có | `ordinary`, `vegetarian`, `vegan` |
-| `goal` | | `none` (mặc định), `prefer_protein`, `prefer_fiber`, `prefer_calcium`, `lose_weight` |
+| `goal` | | `none` (mặc định), `lose_weight`, `gain_weight`, `build_muscle`, `prefer_low_fat`, `prefer_fiber`, `prefer_calcium`; `prefer_protein` còn dùng được nhưng giao diện thay bằng `build_muscle` |
 | `goal_priority` | | `balanced` (mặc định): món kém không quá 10% về mục tiêu (thực đơn 5%) được coi là ngang nhau, khi đó sở thích quyết định; `strict`: xếp đúng theo mục tiêu |
-| `weight_kg`, `height_cm` | | Cần khi mục tiêu là `lose_weight` |
+| `weight_kg`, `height_cm` | | Có cả hai thì năng lượng tính theo số đo của người dùng (R19), thiếu thì theo người mẫu của Bộ Y tế (R10). Bắt buộc với `lose_weight`, `gain_weight` |
 | `allergies` | | Danh sách dị nguyên, `[]` hoặc `null` |
 | `other_allergies` | | Dị ứng ngoài danh mục, ghi bằng chữ |
 | `avoid` | | Danh sách thực phẩm cần tránh, `[]` hoặc `null` |
@@ -71,7 +71,7 @@ except ProfileError as exc:
 | Lời gọi | Trả về |
 |---|---|
 | `advisor.options()` | Các lựa chọn cho form nhập |
-| `consultation.summary()` | Mục tiêu năng lượng, số lượng theo trạng thái, cảnh báo |
+| `consultation.summary()` | Mục tiêu năng lượng, `basis` (tính theo số đo của ai, kèm một câu để hiển thị), số lượng theo trạng thái, cảnh báo |
 | `consultation.recommend("dish", top=5)` | `items` (đã xếp hạng, kèm lý do; `trade_off` nói rõ cái giá khi món được xếp nhờ sở thích), `excluded` (bị loại, kèm lý do), `message` khi không có gì phù hợp |
 | `consultation.plan(top=3)` | Thực đơn ba bữa do máy lập: `status`, `message`, `plans` (bữa, món, khẩu phần, lý do, `notes`, các số liệu `likes`, `dislikes`, `groups`, `macros`), `diagnosis` khi không đạt. Xem [meal_planning.md](meal_planning.md) |
 | `consultation.explain("dish_oat_milk")` | Trạng thái, lý do, đường lan truyền, dữ kiện đã dùng, dinh dưỡng |

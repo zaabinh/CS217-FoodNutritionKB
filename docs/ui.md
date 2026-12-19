@@ -9,12 +9,14 @@ Giao diện chỉ hiển thị. Mọi kết luận đi qua [lớp dịch vụ](s
 
 ## Luồng sử dụng
 
-1. **Về bạn**: tuổi, giới tính, mức vận động. Bên phải hiện nhu cầu năng lượng theo từng mức vận động.
+1. **Về bạn**: tuổi, giới tính, mức vận động, cân nặng và chiều cao (không bắt buộc). Bên phải hiện nhu cầu năng lượng theo từng mức vận động.
 2. **Dị ứng**: kiểu ăn, dị ứng, món cần tránh. Bên phải là bàn ăn gồm mọi món trong CSTT; món bị luật loại sẽ mờ đi ngay khi trả lời.
 3. **Mục tiêu**: mục tiêu, món thích và không thích. Bên phải là ba món đứng đầu.
 4. **Kết quả**: ba thực đơn, mỗi bữa một khối màu có bề ngang theo phần năng lượng của bữa đó; trang *Tất cả món* có cả món bị loại kèm lý do.
 
-Công tắc **Xem suy luận** hiện mã luật, bảng so ba thực đơn theo từng luật, và đường lan truyền khi mở một món.
+Trang kết quả luôn ghi thực đơn **tính theo số đo của bạn** hay **theo người mẫu của Bộ Y tế**; trường hợp sau có nút quay lại nhập số đo.
+
+Công tắc **Xem suy luận** hiện mã luật, cách tính nhu cầu năng lượng, bảng so ba thực đơn theo từng luật, và đường lan truyền khi mở một món.
 
 "Mình chưa chắc" ở câu dị ứng được gửi thành `null`, khác với "Không dị ứng" là `[]`. Khi đó R05 không cho kết luận món nào là phù hợp.
 

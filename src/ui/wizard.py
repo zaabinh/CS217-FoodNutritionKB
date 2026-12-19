@@ -7,21 +7,22 @@ from pathlib import Path
 import streamlit as st
 
 from engine import ELIGIBLE
-from services.profile import PLAUSIBLE
+from services.profile import NEEDS_BMI, PLAUSIBLE
 from ui import blocks, data, state
-from ui.fmt import NUTRIENT, num, plain
+from ui.fmt import NUTRIENT, num
 
 SAMPLES = Path(__file__).resolve().parents[2] / "examples" / "profiles"
-SAMPLE_NOTE = {"gym": "vận động nhiều, tăng đạm", "milk_allergy": "dị ứng sữa", "vegan_active": "thuần chay, ít món",
+SAMPLE_NOTE = {"gym": "vận động nhiều, tăng cơ", "milk_allergy": "dị ứng sữa", "vegan_active": "thuần chay, ít món",
                "weight_loss": "giảm cân", "undeclared_allergy": "chưa khai dị ứng"}
 ACTIVITY = {"low": ("Nhẹ", "Ngồi gần như cả ngày", "văn phòng, giáo viên, bán hàng"),
             "moderate": ("Vừa", "Đi lại nhiều hoặc tập đều trong tuần", "sinh viên, phục vụ, thợ xây"),
             "high": ("Nặng", "Dùng sức nhiều gần như mỗi ngày", "lao động chân tay nặng nhọc, vận động viên")}
 DIET = {"diet_ordinary": ("Bình thường", "không kiêng nhóm nào"),
         "diet_vegetarian": ("Ăn chay", "có trứng và sữa"), "diet_vegan": ("Thuần chay", "chỉ món từ thực vật")}
-GOAL = {"none": ("Ăn cân bằng", "không cần tăng hay giảm gì"), "lose_weight": ("Giảm cân", "ăn ít hơn nhu cầu một mức an toàn"),
-        "prefer_protein": ("Tăng đạm", "tập luyện, giữ cơ"), "prefer_fiber": ("Tăng chất xơ", "no lâu, tốt cho tiêu hóa"),
-        "prefer_calcium": ("Tăng canxi", "xương và răng")}
+GOAL = {"none": ("Ăn cân bằng", "không cần tăng hay giảm gì"), "lose_weight": ("Giảm cân", "ăn ít hơn nhu cầu 500 kcal"),
+        "gain_weight": ("Tăng cân", "ăn nhiều hơn nhu cầu 400 kcal"), "build_muscle": ("Tăng cơ", "đạm vừa đủ theo cân nặng"),
+        "prefer_low_fat": ("Ăn ít béo", "béo chiếm 15–20% năng lượng"), "prefer_fiber": ("Tăng chất xơ", "nhiều rau, đậu, trái cây"),
+        "prefer_calcium": ("Tăng canxi", "cho xương và răng")}
 
 
 def field(name: str) -> str:
@@ -68,7 +69,9 @@ def choices(label: str, name: str, options: dict, **kwargs):
         if isinstance(options[key], str):
             return options[key]
         title, hint, *example = options[key]
-        return f"**{title}** {hint}" + "".join(f" *{x}*" for x in example)
+        # dấu cách không ngắt giữ tên nghề ngắn nằm trọn một dòng
+        jobs = [job.replace(" ", "\u00a0") if len(job) <= 12 else job for x in example for job in x.split(", ")]
+        return f"**{title}** {hint}" + (f" *{', '.join(jobs)}*" if jobs else "")
 
     st.pills(label, list(options), key=field(name), on_change=save, args=(name,), format_func=text, **kwargs)
 
@@ -88,7 +91,7 @@ def about_you(options: dict) -> None:
 
 
 def body_size(required: bool) -> None:
-    hint = "Cần để tính BMI" if required else "Chỉ cần khi muốn giảm cân"
+    hint = "Cần để tính BMI" if required else "Nhập để tính riêng cho bạn"
     for column, name, label, step in zip(st.columns(2), ("weight_kg", "height_cm"), ("Cân nặng", "Chiều cao"), (0.5, 1.0)):
         low, high, unit = PLAUSIBLE[name]
         column.number_input(f"{label} ({unit})", float(low), float(high), value=None, step=step, format="%g", key=field(name),
@@ -121,10 +124,10 @@ def foods(label: str, name: str, options: dict) -> None:
 def goals(options: dict) -> None:
     answers = st.session_state.answers
     st.header("Bạn muốn ăn để làm gì?", anchor=False)
-    choices("Mục tiêu", "goal", {x["id"]: GOAL.get(x["id"], x["name"]) for x in sorted(options["goal"], key=lambda x: list(GOAL).index(x["id"]))},
-            required=True)
-    if answers["goal"] == "lose_weight":
-        body_size(required=True)
+    names = {x["id"]: x["name"] for x in options["goal"] if x["id"] not in state.REPLACED}
+    choices("Mục tiêu", "goal", {k: GOAL.get(k, names[k]) for k in sorted(names, key=lambda k: [*GOAL, k].index(k))}, required=True)
+    if answers["goal"] in NEEDS_BMI or answers["goal"] == "build_muscle":
+        body_size(required=answers["goal"] in NEEDS_BMI)
     foods("Thích ăn", "likes", options)
     foods("Không thích lắm", "dislikes", options)
     both = set(answers["likes"]) & set(answers["dislikes"])
@@ -138,11 +141,12 @@ def goals(options: dict) -> None:
 def energy_side(answers: dict) -> str:
     if answers["age"] is None or answers["sex"] in (None, "unspecified"):
         return blocks.energy_panel([], None, undisclosed=answers["sex"] == "unspecified")
-    levels = []
+    levels, basis = [], None
     for level, (name, *_) in ACTIVITY.items():
-        summary = data.consult({**state.draft_profile({**answers, "activity": level, "goal": "none"})}).summary()
+        summary = data.consult(state.draft_profile({**answers, "activity": level, "goal": "none"})).summary()
         levels.append({"id": level, "name": name, "value": summary["energy"]["energy_target"]["value"]})
-    return blocks.energy_panel(levels, answers["activity"])
+        basis = summary["basis"]
+    return blocks.energy_panel(levels, answers["activity"], basis=basis["text"], own=basis["kind"] == "own")
 
 
 def table_side(answers: dict) -> str:
@@ -160,14 +164,14 @@ def goal_side(answers: dict) -> str:
     likes = [f for f in answers["likes"] if f not in answers["dislikes"]]
     ready = {**answers, "likes": likes, "goal": "none" if state.missing(answers, 2) else answers["goal"]}
     consultation = data.consult(state.draft_profile(ready))
-    nutrient = data.goal_nutrient(consultation) or "energy"
+    wanted, direction = data.goal_spec(consultation)
+    nutrient = wanted or "energy"
     ranking = consultation.recommend("dish", top=3)
     items = [{"name": x["name"], "svg": blocks.dish_plate(consultation.kb, x["id"], .7, title=False),
               "figure": f"{num(x['nutrients'][nutrient]['value'])} {x['nutrients'][nutrient]['unit']} "
                         f"{NUTRIENT[nutrient].lower()} mỗi phần" + (", có món bạn thích" if x["likes"] else "")}
              for x in ranking["items"]]
-    titles = {"none": "Vài món hợp với bạn", "lose_weight": "Ít năng lượng nhất"}
-    title = titles.get(ready["goal"], f"Nhiều {plain(NUTRIENT[nutrient]).lower()} nhất")
+    title = f"{'Nhiều' if direction == 'desc' else 'Ít'} {NUTRIENT[nutrient].lower()} nhất" if wanted else "Vài món hợp với bạn"
     return blocks.goal_panel(title, items, ranking["message"])
 
 

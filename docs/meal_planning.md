@@ -14,7 +14,7 @@ flowchart LR
   H["Hồ sơ"] --> E1["Engine<br/>loại món vi phạm"]
   E1 --> S["search.py<br/>ghép món → bữa → ngày"]
   S -->|"tối đa 40 thực đơn"| F["Facts tạm thời<br/>menu, meal, contains_*"]
-  F --> E2["Engine chạy lại R01–R18<br/>kiểm chứng, xếp hạng"]
+  F --> E2["Engine chạy lại R01–R21<br/>kiểm chứng, xếp hạng"]
   E2 --> D["Chọn 3 thực đơn khác nhau<br/>kèm giải thích"]
 ```
 
@@ -32,10 +32,11 @@ Mọi con số nằm trong `kb/`, mã nguồn chỉ đọc ra.
 |---|---|
 | Món hợp bữa nào; mỗi bữa chính chiếm 25–40% năng lượng ngày | `suitable_for`, `meal_slot` |
 | Một bữa có 1 món chính và tối đa 2 món kèm khác vai trò | `rules.json`, mục `planning.meal_pattern` |
-| Khẩu phần món chính 1, 1,5 hoặc 2; món kèm 1 | `planning.portions` |
+| Khẩu phần món chính 1, 1,5, 2 hoặc 2,5; món kèm 1 | `planning.portions` |
 | Hai thực đơn đề xuất khác nhau ít nhất 2 món (thiếu món thì nới còn 1) | `planning.min_different_dishes` |
 | Đủ năng lượng là 90–110% mục tiêu | R15, R16 |
 | Mức chấp nhận được: đạm 10–35%, béo 15–35%, bột đường từ 45% năng lượng | R18 |
+| Năng lượng và lượng đạm cần đạt theo số đo của người dùng hoặc người mẫu | R19, R10, R11, R20 |
 | Mục tiêu, mức ngang nhau, sở thích, nhóm thực phẩm, khoảng khuyến nghị | R07/R13, R08, R14, R17 |
 
 **Vì sao cần R18.** Thử trên KB giả 160 món với mục tiêu đạm được ưu tiên tuyệt đối: bỏ R18 thì có trường hợp thực đơn đứng đầu lấy 36% năng lượng từ đạm và chỉ 39% từ bột đường. R18 đứng trước mục tiêu nên thực đơn lệch quá mức bị xếp xuống; trong phạm vi chấp nhận được thì mục tiêu của người dùng vẫn quyết định.
@@ -64,6 +65,6 @@ Chẩn đoán đếm số món bị loại theo từng nguyên nhân. Hệ thố
 
 ## Giới hạn
 
-- Cả khẩu phần món được nhân 1–2 lần, chưa chỉnh lượng từng nguyên liệu.
+- Cả khẩu phần món được nhân 1–2,5 lần, chưa chỉnh lượng từng nguyên liệu. Món hiện có chỉ khoảng 280–450 kcal một phần, nên người cần trên 3.000 kcal phải dùng tới 2,5 phần.
 - Với 12 món hiện có, thực đơn còn ít lựa chọn và lượng đạm thường cao hơn mức khuyến nghị 13–20%. Kết quả sẽ tốt hơn khi có dataset.
 - Chưa tính bữa phụ, giá tiền, thời gian nấu và thực đơn nhiều ngày.

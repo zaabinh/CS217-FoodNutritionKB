@@ -5,10 +5,13 @@ giữ riêng trong ``answers`` và nạp lại khi người dùng quay về bư�
 """
 from __future__ import annotations
 
+from services.profile import NEEDS_BMI
+
 EMPTY = {"name": "", "age": None, "sex": None, "activity": None, "weight_kg": None, "height_cm": None,
          "diet": None, "allergy": [], "other_allergies": "", "avoid_mode": None, "avoid": [],
          "goal": "none", "strict": False, "likes": [], "dislikes": []}
 NONE, OTHER, UNSURE = "none", "other", "unsure"
+REPLACED = {"prefer_protein": "build_muscle"}      # mục tiêu cũ còn trong CSTT; form chỉ đưa mục tiêu thay thế
 STEPS = ("Về bạn", "Dị ứng", "Mục tiêu")
 
 
@@ -34,7 +37,7 @@ def missing(answers: dict, step: int) -> list[str]:
             gaps.append("tên chất dị ứng khác")
         if a["avoid_mode"] is None or (a["avoid_mode"] == "some" and not a["avoid"]):
             gaps.append("món cần tránh")
-    elif a["goal"] == "lose_weight":
+    elif a["goal"] in NEEDS_BMI:
         gaps = [label for key, label in (("weight_kg", "cân nặng"), ("height_cm", "chiều cao")) if a[key] is None]
     return gaps
 
@@ -75,6 +78,7 @@ def from_profile(data: dict) -> dict:
         a["other_allergies"] = data["other_allergies"]
     a["avoid"] = full("food_", data.get("avoid"))
     a["avoid_mode"] = None if data.get("avoid") is None else "some" if a["avoid"] else "none"
-    a["goal"], a["strict"] = data.get("goal", "none"), data.get("goal_priority") == "strict"
+    goal = data.get("goal", "none")
+    a["goal"], a["strict"] = REPLACED.get(goal, goal), data.get("goal_priority") == "strict"
     a["likes"], a["dislikes"] = full("food_", data.get("likes")), full("food_", data.get("dislikes"))
     return a

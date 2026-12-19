@@ -13,8 +13,11 @@ from ui.fmt import NUTRIENT, esc, num, percent, plain, sentence
 PAGE = 24          # số món hiện mỗi lần ở danh sách món
 
 
-def edit() -> None:
-    st.session_state.step, st.session_state.nudge = 0, []
+FIX = {"R12": (2, "Chọn mục tiêu khác"), "R21": (2, "Chọn mục tiêu khác"), "R05": (1, "Bổ sung dị ứng và món cần tránh")}
+
+
+def edit(step: int = 0) -> None:
+    st.session_state.step, st.session_state.nudge = step, []
 
 
 def stop_avoiding(food: str) -> None:
@@ -73,6 +76,16 @@ def day_strip(plan: dict, consultation) -> None:
                     st.html(blocks.dish_line(dish))
 
 
+def basis_strip(basis: dict) -> None:
+    """Nói rõ kết quả tính theo số đo của người dùng hay theo người mẫu."""
+    own = basis["kind"] == "own"
+    with st.container(key=f"basis_{'own' if own else 'model'}", horizontal=True, vertical_alignment="center"):
+        st.html(f"<p>{esc(plain(basis['text']))}</p>")
+        if basis["kind"] == "reference":
+            names = {"weight_kg": "cân nặng", "height_cm": "chiều cao"}
+            st.button(f"Nhập {' và '.join(names[k] for k in basis['missing'])} để tính riêng", on_click=edit, type="tertiary")
+
+
 def usable_counts(consultation) -> tuple[int, int]:
     dishes = consultation.kb.items("dish")
     return sum(consultation.result.status(d["id"]) == ELIGIBLE for d in dishes), len(dishes)
@@ -84,11 +97,16 @@ def ranking_rules(consultation, plans: list[dict]) -> list[tuple[str, str]]:
     return [(rule, rule_name(consultation.kb, rule)) for rule in criteria]
 
 
-def menu_view(profile: dict, consultation) -> None:
+def menu_view(profile: dict, consultation, goal_name: str) -> None:
+    basis = consultation.basis()
+    basis_strip(basis)
     with st.spinner("Đang ghép thực đơn"):
         result, planned = data.plan(profile)
     if result["diagnosis"]:
         st.html(blocks.diagnosis(result))
+        if result["diagnosis"]["common_cause"] in FIX:
+            step, label = FIX[result["diagnosis"]["common_cause"]]
+            st.button(label, type="primary", on_click=edit, args=(step,))
         for tip in result["diagnosis"]["suggestions"]:
             with st.container(key=f"tip_{tip['food']}", horizontal=True, vertical_alignment="center"):
                 st.html(f"<p>{esc(tip['text'])}</p>")
@@ -101,13 +119,13 @@ def menu_view(profile: dict, consultation) -> None:
                       key=f"plan_{abs(hash(str(profile)))}", label_visibility="collapsed")
     plan = next((p for p in plans if p["id"] == picked), plans[0])
     day_strip(plan, planned)
-    st.html(blocks.energy_scale(plan))
+    st.html(blocks.energy_scale(plan, basis["kind"] == "own"))
     left, right = st.columns(2, gap="large")
-    nutrient = data.goal_nutrient(consultation)
-    left.html(blocks.why_plan(plan, profile["goal"], nutrient))
+    left.html(blocks.why_plan(plan, goal_name))
     right.html(blocks.macro_bars(plan["macros"]))
     if st.session_state.logic:
-        st.html(blocks.logic_panel(result, plans, ranking_rules(planned, plans), usable_counts(consultation)))
+        st.html(blocks.logic_panel(result, plans, ranking_rules(planned, plans), usable_counts(consultation),
+                                   consultation.result.user_values))
 
 
 # ----- danh sách món --------------------------------------------------------------------------
@@ -139,7 +157,7 @@ def figure(item: dict, nutrient: str | None) -> str:
         return sentence("; ".join(dict.fromkeys(plain(r["summary"]) for r in item["reasons"])))
     cells = item["nutrients"]
     text = f"{num(cells['energy']['value'])} kcal"
-    return text + (f", {num(cells[nutrient]['value'])} {cells[nutrient]['unit']} {NUTRIENT[nutrient].lower()}" if nutrient else "")
+    return text + (f", {num(cells[nutrient]['value'])} {cells[nutrient]['unit']} {NUTRIENT[nutrient].lower()}" if nutrient not in (None, "energy") else "")
 
 
 # ----- khung chung ------------------------------------------------------------------------------
@@ -166,7 +184,7 @@ def render() -> None:
     for warning in consultation.summary()["warnings"]:
         st.html(f'<p class="warnline">{esc(warning)}</p>')
     if view == "dishes":
-        dishes_view(consultation, data.goal_nutrient(consultation))
+        dishes_view(consultation, data.goal_spec(consultation)[0])
     else:
-        menu_view(profile, consultation)
+        menu_view(profile, consultation, next(x["name"].lower() for x in options["goal"] if x["id"] == answers["goal"]))
     st.html(f'<p class="foot">{esc(NOTICE)}</p>')

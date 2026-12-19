@@ -39,6 +39,18 @@ def plain(text: str) -> str:
     return re.sub(r"(\d)\.(\d)", r"\1,\2", text)
 
 
+_DETAIL = ((r"hàng male", "bảng Bộ Y tế, nam"), (r"hàng female", "bảng Bộ Y tế, nữ"), (r"cột light", "hoạt động nhẹ"),
+           (r"cột moderate", "hoạt động vừa"), (r"cột heavy", "hoạt động nặng"), (r"energy_requirement", "nhu cầu ở trên"),
+           (r" (cho|\()? ?mục tiêu [a-z_]+\)?", ""))
+
+
+def derivation(detail: str) -> str:
+    """Cách tính do engine ghi lại, đổi mã trong CSTT thành lời."""
+    for pattern, text in _DETAIL:
+        detail = re.sub(pattern, text, detail)
+    return plain(detail)
+
+
 def sentence(text: str) -> str:
     text = text.strip().rstrip(".")
     return text[:1].upper() + text[1:] + "." if text else ""
@@ -50,4 +62,4 @@ def listing(names, limit: int = 3) -> str:
     return ", ".join(names[:limit]) + more
 
 
-__all__ = ["NUTRIENT", "esc", "listing", "num", "percent", "plain", "portion", "sentence", "short"]
+__all__ = ["NUTRIENT", "derivation", "esc", "listing", "num", "percent", "plain", "portion", "sentence", "short"]

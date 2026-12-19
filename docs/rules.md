@@ -1,6 +1,6 @@
 # Rules IF–THEN
 
-[rules.json](../kb/rules.json) chứa 18 đặc tả khai báo (R10–R14 cho năng lượng, giảm cân và cân bằng nhóm; R15–R18 cho việc lập thực đơn). `if_all` nghĩa là thỏa tất cả điều kiện; `if_any` nghĩa là thỏa ít nhất một; `then` mô tả kết luận/hành động. Mỗi luật có thêm trường `exec` để [src/engine.py](../src/engine.py) thực thi; cú pháp `exec` xem [kb_organization.md](kb_organization.md).
+[rules.json](../kb/rules.json) chứa 21 đặc tả khai báo (R10–R14 cho năng lượng, giảm cân và cân bằng nhóm; R15–R18 cho việc lập thực đơn; R19–R21 cho số đo của từng người và mục tiêu tăng cơ, tăng cân). `if_all` nghĩa là thỏa tất cả điều kiện; `if_any` nghĩa là thỏa ít nhất một; `then` mô tả kết luận/hành động. Mỗi luật có thêm trường `exec` để [src/engine.py](../src/engine.py) thực thi; cú pháp `exec` xem [kb_organization.md](kb_organization.md).
 
 ## Bảng Rules
 
@@ -17,26 +17,33 @@
 | R07 | soft / 20 | Mục tiêu ánh xạ tới chất dinh dưỡng n; x,y cùng Concept, đủ điều kiện, cùng cơ sở tính; N(x,n), N(y,n) đều known và N(x,n)>N(y,n). | Ưu tiên x hơn y theo chất n. Chênh không quá 10% (Menu 5%) so với ứng viên đầu nhóm thì coi là ngang nhau, trừ khi người dùng chọn `strict`. | user_profile, food, dish, meal, menu, nutrient, nutrient_content | REL02, REL03, REL04, REL09, REL10 | source_th1, source_design |
 | R08 | soft / 10 | Ứng viên đủ điều kiện; không có mục tiêu hoặc đồng hạng mục tiêu. | Tính +1/thích, −1/không thích, 0/chưa khai báo; mỗi Food tính một lần. | user_profile, food, dish, meal, menu | REL12, REL04, REL09, REL10 | source_th2, source_design |
 | R09 | hard / 80 | Cấu trúc hợp lệ, đủ dữ liệu và kiểm tra cứng/lan truyền đã ổn định, không rejected/requires_review. | eligible_in_model; thứ tự cuối: xem "Xếp hạng" bên dưới. | user_profile, food, dish, meal, menu | REL04, REL09, REL10, REL07, REL08 | source_th2, source_design |
-| R10 | calculation / 65 | Biết tuổi, giới (female/male) và mức vận động của người dùng. | energy_requirement (kcal/ngày) tra Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016; low/moderate/high = hoạt động thể lực nhẹ/trung bình/nặng; giới chưa rõ → null. | user_profile | — | source_vn_rda_2016 |
-| R11 | calculation / 60 | Đã có energy_requirement (R10). | energy_target = max(EER − 500, sàn 1200 nữ/1500 nam) nếu lose_weight, ngược lại = EER; Menu: tỷ lệ năng lượng/mục tiêu (để hiển thị và cho R15). | user_profile, menu, nutrient | REL02, REL03, REL04, REL09, REL10 | source_aha_2013, source_design |
-| R12 | hard / 90 | Mục tiêu lose_weight và (thiếu cân nặng/chiều cao, hoặc BMI < 25, hoặc giới chưa rõ). | requires_review mọi food (R02 lan truyền); lý do weight_loss_not_supported kèm BMI hoặc trường thiếu. | user_profile, food | — | source_who_bmi, source_aha_2013, source_design |
-| R13 | soft / 20 | Mục tiêu lose_weight; hai ứng viên cùng cấp, đủ điều kiện, cùng cơ sở tính. | Menu: ưu tiên năng lượng gần energy_target hơn; Food/Dish/Meal: ưu tiên năng lượng thấp hơn. Mức ngang nhau như R07. | user_profile, food, dish, meal, menu, nutrient, nutrient_content | REL02, REL03, REL04, REL09, REL10 | source_aha_2013, source_design |
+| R10 | calculation / 65 | R19 chưa cho kết quả; biết tuổi, giới (female/male) và mức vận động của người dùng. | energy_requirement (kcal/ngày) của người mẫu: tra Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016; low/moderate/high = hoạt động thể lực nhẹ/trung bình/nặng; giới chưa rõ → null. | user_profile | — | source_vn_rda_2016 |
+| R11 | calculation / 60 | Đã có energy_requirement (R19 hoặc R10). | energy_target = max(EER − 500, sàn 1200 nữ/1500 nam) nếu lose_weight, EER + 400 nếu gain_weight, còn lại = EER; Menu: tỷ lệ năng lượng/mục tiêu (để hiển thị và cho R15). | user_profile, menu, nutrient | REL02, REL03, REL04, REL09, REL10 | source_aha_2013, source_nhs_weight_gain, source_design |
+| R12 | hard / 90 | Mục tiêu lose_weight và (thiếu cân nặng/chiều cao, hoặc BMI < 23, hoặc giới chưa rõ). | requires_review mọi food (R02 lan truyền); lý do weight_loss_not_supported kèm BMI hoặc trường thiếu. | user_profile, food | — | source_byt_obesity_2022, source_aha_2013, source_design |
+| R13 | soft / 20 | Mục tiêu lose_weight hoặc gain_weight; hai ứng viên cùng cấp, đủ điều kiện, cùng cơ sở tính. | Menu: ưu tiên năng lượng gần energy_target hơn; Food/Dish/Meal: ưu tiên năng lượng thấp hơn khi giảm cân, cao hơn khi tăng cân. Mức ngang nhau như R07. | user_profile, food, dish, meal, menu, nutrient, nutrient_content | REL02, REL03, REL04, REL09, REL10 | source_aha_2013, source_design |
 | R14 | soft / 5 | Hai Menu đủ điều kiện, đồng hạng mục tiêu và sở thích. | Ưu tiên Menu phủ nhiều nhóm hơn trong 6 nhóm; bỏ group_dairy khi thuần chay hoặc dị ứng sữa; ghi nhóm thiếu. | user_profile, menu, food, food_group, diet_pattern, allergen | REL01, REL04, REL09, REL10, REL07, REL06 | source_dga_food_groups, source_design |
 | R15 | calculation / 55 | Đã có tỷ lệ năng lượng của Menu (R11). | energy_level: `low` nếu < 90%, `adequate` nếu 90–110%, `high` nếu > 110%. Là nhãn dinh dưỡng, không đổi trạng thái hợp lệ. | user_profile, menu | — | source_design |
 | R16 | soft / 30 | Hai Menu đủ điều kiện, chỉ một Menu có energy_level = adequate. | Ưu tiên Menu đủ năng lượng, xét trước cả mục tiêu. | menu | — | source_design |
 | R17 | soft / 4 | Hai Menu ngang nhau theo R16, R07/R13, R08 và R14. | Ưu tiên Menu có nhiều chất trong khoảng khuyến nghị hơn: đạm 13–20%, béo 20–25%, bột đường 55–65% năng lượng; chất ngoài khoảng thì cảnh báo. | menu, nutrient | REL02, REL03, REL04, REL09, REL10 | source_vn_rda_2016, source_design |
 | R18 | soft / 25 | Hai Menu ngang nhau theo R16. | Ưu tiên Menu có nhiều chất trong mức chấp nhận được hơn: đạm 10–35%, béo 15–35%, bột đường từ 45% năng lượng. Xét trước mục tiêu để không chọn thực đơn lệch quá mức. | menu, nutrient | REL02, REL03, REL04, REL09, REL10 | source_meal_share, source_design |
+| R19 | calculation / 66 | Biết cân nặng, chiều cao, tuổi, giới (female/male) và mức vận động. | energy_requirement theo số đo của người dùng, xét trước R10. | user_profile | — | source_mifflin_1990, source_vn_rda_2016 |
+| R20 | calculation / 58 | Mục tiêu build_muscle; có cân nặng của người dùng, nếu không thì lấy của người mẫu. | protein_range = 1,4–2,0 g đạm cho mỗi kg cân nặng mỗi ngày. | user_profile, nutrient | — | source_issn_2017, source_vn_rda_2016, source_design |
+| R21 | hard / 90 | Mục tiêu gain_weight và (thiếu cân nặng/chiều cao, hoặc BMI ≥ 23, hoặc giới chưa rõ). | requires_review mọi food (R02 lan truyền); lý do weight_gain_not_supported. | user_profile, food | — | source_byt_obesity_2022, source_design |
 
 
 ## Luật ưu tiên dinh dưỡng tổng quát R07
 
-Repo có 18 luật đánh số liên tục từ R01 đến R18. nutrient_of_goal là phép tra cấu hình trong `exec.then.goals`.
+Repo có 21 luật đánh số liên tục từ R01 đến R21. nutrient_of_goal là phép tra cấu hình trong `exec.then.goals`.
 
 | nutrition_goal | Chất dinh dưỡng n | Hướng so sánh |
 |---|---|---|
 | prefer_protein | nutrient_protein | desc: hàm lượng cao hơn |
 | prefer_fiber | nutrient_fiber | desc: hàm lượng cao hơn |
 | prefer_calcium | nutrient_calcium | desc: hàm lượng cao hơn |
+| build_muscle | nutrient_protein | Menu: nằm trong protein_range (R20); cấp khác: hàm lượng cao hơn |
+| prefer_low_fat | nutrient_lipid | Menu: chất béo chiếm 15–20% năng lượng; cấp khác: hàm lượng thấp hơn |
+
+`build_muscle` thay `prefer_protein` trên giao diện. "Càng nhiều đạm càng tốt" khiến thực đơn đứng đầu của hồ sơ 71 kg có 184 g đạm, tức 2,6 g/kg, vượt khoảng 1,4–2,0 g/kg. `prefer_protein` được giữ cho các hồ sơ mẫu và ca kiểm thử cũ. Chất xơ và canxi vẫn xếp theo lượng nhiều hơn.
 
 IF mục tiêu của người dùng ánh xạ tới n; hai ứng viên cùng Concept, đủ điều kiện, cùng cơ sở tính; cả hai giá trị đã biết và N(x,n)>N(y,n), THEN ưu tiên x hơn y. R05 vẫn chặn khi thiếu chất cần so; luật cứng vẫn được xét trước.
 
@@ -50,7 +57,7 @@ Không chạy đơn thuần theo số mã hoặc priority toàn cục: R09 xác 
 
 Chỉ so ứng viên cùng Concept: Food/100 g, Dish/khẩu phần, Meal/toàn bữa, Menu/toàn ngày. R07 là so sánh tương đối theo mục tiêu đã chọn.
 
-R10, R11, R15 chạy ở pha aggregation sau R06 (priority 65, 60, 55); R12 thuộc pha ràng buộc cứng như R05.
+R19, R10, R11, R20, R15 chạy ở pha aggregation sau R06 (priority 66, 65, 60, 58, 55); R12 và R21 thuộc pha ràng buộc cứng như R05.
 
 ### Xếp hạng
 
@@ -77,11 +84,13 @@ Mức 10% và 5% là **lựa chọn thiết kế**, khai báo ở `exec.then.tol
 
 Giá trị cần dùng chưa biết thì kết quả chất đó là `null` kèm danh sách đầu vào thiếu. Không thay `null` bằng 0.
 
-## Công thức R10–R18
+## Công thức R10–R21
 
-- R10: `energy_requirement(u)` = ô của Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016 ứng với giới, nhóm tuổi và mức vận động của `u`. Ví dụ `user_an` (nữ, 35 tuổi, low) → hàng nữ 30–49, hoạt động nhẹ → 1730 kcal/ngày.
-- R11: `lose_weight` → `energy_target = max(energy_requirement − 500, 1200 nữ | 1500 nam)`; mục tiêu khác → `energy_target = energy_requirement`. `energy_ratio(menu) = năng lượng menu / energy_target`. Ví dụ `user_an`: max(1730 − 500, 1200) = 1230.
-- R12: `BMI = weight_kg / (height_cm / 100)²`; ngưỡng 25 là tham số trong `exec`, có thể đổi mà không sửa mã.
+- R19: `REE = 10 × weight_kg + 6,25 × height_cm − 5 × age + 5 (nam) | − 161 (nữ)`; `energy_requirement = REE × hệ số hoạt động` (Bảng 4 của nguồn Bộ Y tế: 1,5/1,75/2,0 ở tuổi 20–69), làm tròn tới 10. Ví dụ `user_an` (nữ, 35 tuổi, 72 kg, 158 cm, low): 1371,5 × 1,5 → 2060.
+- R19 và R10 là cặp luật ưu tiên – mặc định: có số đo thì tính riêng, thiếu thì dùng người mẫu. Kết quả luôn kèm `basis` là `own` hoặc `reference` để giao diện nói rõ.
+- R10: `energy_requirement(u)` = ô của Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016 ứng với giới, nhóm tuổi và mức vận động của `u`. Ví dụ `user_minh` (nam, 25 tuổi, moderate, không có số đo) → hàng nam 20–29, hoạt động trung bình → 2570 kcal/ngày.
+- R11: `lose_weight` → `energy_target = max(energy_requirement − 500, 1200 nữ | 1500 nam)`; `gain_weight` → `energy_requirement + 400`; mục tiêu khác → `energy_target = energy_requirement`. `energy_ratio(menu) = năng lượng menu / energy_target`. Ví dụ `user_an`: max(2060 − 500, 1200) = 1560.
+- R12: `BMI = weight_kg / (height_cm / 100)²`; ngưỡng 23 là mức thừa cân cho người châu Á trong hướng dẫn của Bộ Y tế (Quyết định 2892/QĐ-BYT, 2022), khai báo trong `exec`. R21 dùng cùng ngưỡng theo chiều ngược lại. BMI không phân biệt cơ và mỡ nên chỉ dùng làm cổng an toàn.
 - R13: điểm Menu = `−|năng lượng − energy_target|`; điểm Food/Dish/Meal = `−năng lượng`; điểm lớn hơn xếp trước.
 - R14: điểm = số nhóm cần phủ có mặt trong các food của Menu.
 - R15: `energy_level(menu)` theo `energy_ratio`: < 0,9 → low; 0,9–1,1 → adequate; > 1,1 → high.
