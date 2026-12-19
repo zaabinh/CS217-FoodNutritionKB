@@ -32,6 +32,7 @@ def print_summary(summary: dict) -> None:
     target = summary["energy"].get("energy_target", {})
     value = "chưa xác định" if target.get("value") is None else f"{target['value']} {target['unit']}"
     print(f"Mục tiêu năng lượng ước tính: {value}")
+    print(summary["basis"]["text"])
     for warning in summary["warnings"]:
         print(f"Lưu ý: {warning}")
 
@@ -64,7 +65,7 @@ def print_diagnosis(diagnosis: dict) -> None:
         for group in slot["blocked"]:
             print(f"      {len(group['dishes'])} món: {group['cause']} ({group['rule_id']})")
     for suggestion in diagnosis["suggestions"]:
-        print(f"  Gợi ý: {suggestion}")
+        print(f"  Gợi ý: {suggestion['text']}")
 
 
 def print_recommendation(result: dict) -> None:

@@ -49,7 +49,10 @@ class Wishes:
     target: float | None                        # năng lượng cả ngày; None khi không ước tính được
     band: tuple = (0.9, 1.1)                    # khoảng được coi là đủ năng lượng
     tolerance: float = 0.0                      # chênh dưới mức này về mục tiêu thì coi là ngang nhau
-    closest: bool = False                       # mục tiêu là sát mức năng lượng (giảm cân)
+    aim: str = "more"                           # more: càng nhiều càng tốt; energy: sát mức năng lượng;
+                                                # range: lượng chất trong khoảng; share: tỷ lệ năng lượng trong khoảng
+    goal_range: tuple = (0.0, 0.0)              # khoảng cần đạt của range, share
+    goal_macro: int = 0                         # share: vị trí của chất trong macros
     macro_ranges: tuple = ()                    # khoảng khuyến nghị của từng chất, cùng thứ tự với macros
     macro_limits: tuple = ()                    # mức tối thiểu, tối đa chấp nhận được
 
@@ -85,24 +88,31 @@ def macro_shares(combo: Combo) -> tuple:
     return tuple(m / total for m in combo.macros) if total else ()
 
 
+def shortfall(c: Combo, wishes: Wishes, best: float, final: bool) -> float:
+    """Phương án còn cách mục tiêu bao xa, tính theo tỷ lệ; 0 là đạt.
+
+    Khi chưa ghép đủ ba bữa, lượng chất được quy về cả ngày theo phần năng lượng đã có.
+    """
+    if wishes.aim == "energy":
+        return abs(c.energy - wishes.target) / wishes.target if final and wishes.target else 0.0
+    if wishes.aim == "more":
+        return (best - c.goal) / best if best else 0.0
+    low, high = wishes.goal_range
+    if wishes.aim == "share":
+        shares = macro_shares(c)
+        value = shares[wishes.goal_macro] if shares else 0.0
+    else:
+        value = c.goal if final or not wishes.target or not c.energy else c.goal * wishes.target / c.energy
+    return max(low - value, value - high, 0.0) / low if low else 0.0
+
+
 def quality(wishes: Wishes, best: float, final: bool) -> Callable[[Combo], tuple]:
     """Khóa xếp phương án, lớn hơn là tốt hơn; cùng thứ tự ưu tiên với các luật xếp hạng."""
-    step = wishes.tolerance
-
     def key(c: Combo) -> tuple:
-        shares = macro_shares(c)
-        acceptable = within(shares, wishes.macro_limits)
-        goal = c.goal
-        if wishes.closest:
-            goal = -abs(c.energy - wishes.target) / wishes.target if final and wishes.target else 0.0
-        if not step:
-            tier = goal
-        elif wishes.closest:
-            tier = int(goal / step)
-        else:
-            tier = -int((best - goal) / (step * best)) if best else 0
-        return (acceptable, tier, bits(c.likes) - bits(c.dislikes), bits(c.groups),
-                within(shares, wishes.macro_ranges), goal)
+        shares, gap = macro_shares(c), shortfall(c, wishes, best, final)
+        tier = -int(gap / wishes.tolerance) if wishes.tolerance else -gap
+        return (within(shares, wishes.macro_limits), tier, bits(c.likes) - bits(c.dislikes), bits(c.groups),
+                within(shares, wishes.macro_ranges), -gap)
     return key
 
 

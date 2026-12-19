@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Cài Streamlit
+        run: pip install -r requirements-ui.txt
       - name: Kiểm tra CSTT
         run: python src/validate_kb.py
       - name: Unit test

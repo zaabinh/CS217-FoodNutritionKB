@@ -222,11 +222,11 @@
       "phase": "ranking",
       "priority": 20,
       "kind": "soft",
-      "if_all": ["u.nutrition_goal ánh xạ tới chất dinh dưỡng n trong exec.then.goals", "R09 cho phép hai ứng viên x, y cùng concept và cùng cơ sở so sánh tương ứng", "N(x,n) và N(y,n) đều known; N(x,n)>N(y,n)", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
+      "if_all": ["u.nutrition_goal ánh xạ tới chất dinh dưỡng n trong exec.then.goals", "R09 cho phép hai ứng viên x, y cùng concept và cùng cơ sở so sánh tương ứng", "N(x,n) và N(y,n) đều known; N(x,n)>N(y,n), riêng prefer_low_fat là N(x,n)<N(y,n)", "Với Menu: build_muscle coi đạm trong protein_range (R20) là đạt; prefer_low_fat coi lipid chiếm 15–20% năng lượng là đạt; chưa đạt thì Menu gần khoảng hơn xếp trước", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
       "then": {"action": "prefer_candidate", "preferred": "x", "over": "y", "reason": "higher_selected_nutrient_at_same_basis"},
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu", "nutrient", "nutrient_content"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
-      "source_ids": ["source_th1", "source_design"],
+      "source_ids": ["source_th1", "source_issn_2017", "source_meal_share", "source_design"],
       "exec": {
         "then": {
           "action": "goal_metric",
@@ -235,7 +235,24 @@
           "goals": {
             "prefer_protein": {"nutrient": "nutrient_protein", "direction": "desc"},
             "prefer_fiber": {"nutrient": "nutrient_fiber", "direction": "desc"},
-            "prefer_calcium": {"nutrient": "nutrient_calcium", "direction": "desc"}
+            "prefer_calcium": {"nutrient": "nutrient_calcium", "direction": "desc"},
+            "build_muscle": {
+              "nutrient": "nutrient_protein",
+              "direction": "desc",
+              "by_concept": {"menu": {"mode": "within", "target": "protein_range"}}
+            },
+            "prefer_low_fat": {
+              "nutrient": "nutrient_lipid",
+              "direction": "asc",
+              "by_concept": {
+                "menu": {
+                  "mode": "share_within",
+                  "factors": {"nutrient_protein": 4, "nutrient_lipid": 9, "nutrient_carbohydrate": 4},
+                  "low": 0.15,
+                  "high": 0.2
+                }
+              }
+            }
           }
         }
       }
@@ -299,12 +316,13 @@
       "phase": "aggregation",
       "priority": 65,
       "kind": "calculation",
-      "if_all": ["u.context có age, sex thuộc {female, male} và activity", "Có hàng của Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016, ứng với giới và tuổi của u"],
+      "if_all": ["R19 chưa cho kết quả, tức thiếu cân nặng hoặc chiều cao", "u.context có age, sex thuộc {female, male} và activity", "Có hàng của Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016, ứng với giới và tuổi của u"],
       "then": {
         "action": "lookup_energy_requirement",
         "target": "user u",
         "output": "energy_requirement (kcal/ngày)",
         "mapping": "activity low/moderate/high = hoạt động thể lực nhẹ/trung bình/nặng theo Bảng 5 của nguồn",
+        "basis": "Người mẫu của nguồn (Bảng 2), không phải số đo của u",
         "on_missing": "null; không đoán khi sex = unspecified"
       },
       "concept_ids": ["user_profile"],
@@ -315,6 +333,7 @@
           "action": "lookup_table",
           "output": "energy_requirement",
           "unit": "kcal/ngày",
+          "basis": "reference",
           "inputs": {"sex": "?u.context.sex", "age": "?u.context.age", "activity": "?u.context.activity"},
           "columns": ["sex", "age_min", "age_max", "light", "moderate", "heavy"],
           "match": [
@@ -346,23 +365,26 @@
       "phase": "aggregation",
       "priority": 60,
       "kind": "calculation",
-      "if_all": ["R10 đã cho energy_requirement(u)", "Nếu u.nutrition_goal = lose_weight thì đã biết giới tính để chọn mức sàn"],
+      "if_all": ["R19 hoặc R10 đã cho energy_requirement(u)", "Nếu u.nutrition_goal = lose_weight thì đã biết giới tính để chọn mức sàn"],
       "then": {
         "action": "calculate_energy_target",
         "target": "user u và từng menu",
-        "formula": "lose_weight: energy_target = max(energy_requirement − 500, 1200 nếu nữ / 1500 nếu nam); mục tiêu khác: energy_target = energy_requirement. Menu: energy_ratio = năng lượng Menu (R06) / energy_target.",
+        "formula": "lose_weight: energy_target = max(energy_requirement − 500, 1200 nếu nữ / 1500 nếu nam); gain_weight: energy_target = energy_requirement + 400; mục tiêu khác: energy_target = energy_requirement. Menu: energy_ratio = năng lượng Menu (R06) / energy_target.",
         "use": "Hiển thị, dùng cho R13 và R15; không đổi trạng thái ứng viên. Không thay thế chỉ định của chuyên gia."
       },
       "concept_ids": ["user_profile", "menu", "nutrient"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
-      "source_ids": ["source_aha_2013", "source_design"],
+      "source_ids": ["source_aha_2013", "source_nhs_weight_gain", "source_design"],
       "exec": {
         "then": {
           "action": "energy_target",
           "requirement": "energy_requirement",
           "output": "energy_target",
           "unit": "kcal/ngày",
-          "adjustments": {"lose_weight": {"deficit_kcal": 500, "floor_kcal_by_sex": {"female": 1200, "male": 1500}}},
+          "adjustments": {
+            "lose_weight": {"change_kcal": -500, "floor_kcal_by_sex": {"female": 1200, "male": 1500}},
+            "gain_weight": {"change_kcal": 400}
+          },
           "ratio": {"concept": "menu", "nutrient": "nutrient_energy", "output": "energy_ratio"}
         }
       }
@@ -374,7 +396,7 @@
       "priority": 90,
       "kind": "hard",
       "if_all": ["u.nutrition_goal = lose_weight"],
-      "if_any": ["Thiếu cân nặng hoặc chiều cao nên chưa tính được BMI", "HOẶC BMI = cân nặng (kg) / chiều cao² (m²) < 25, dưới ngưỡng thừa cân của WHO", "HOẶC giới tính chưa xác định nên không ước tính được năng lượng"],
+      "if_any": ["Thiếu cân nặng hoặc chiều cao nên chưa tính được BMI", "HOẶC BMI = cân nặng (kg) / chiều cao² (m²) < 23, dưới ngưỡng thừa cân của Bộ Y tế cho người Việt Nam", "HOẶC giới tính chưa xác định nên không ước tính được năng lượng"],
       "then": {
         "action": "set_status_unless_rejected",
         "target": "mọi food của u; R02 lan truyền lên dish/meal/menu",
@@ -384,7 +406,7 @@
       },
       "concept_ids": ["user_profile", "food"],
       "relation_names": [],
-      "source_ids": ["source_who_bmi", "source_aha_2013", "source_design"],
+      "source_ids": ["source_byt_obesity_2022", "source_aha_2013", "source_design"],
       "exec": {
         "when": [{"attr": "?u.nutrition_goal", "op": "eq", "value": "lose_weight"}],
         "when_any": [
@@ -400,7 +422,7 @@
             "detail": "bmi_below_threshold",
             "target": "?f",
             "when": [
-              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "lt", "value": 25},
+              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "lt", "value": 23},
               {"each": "food", "var": "?f"}
             ]
           },
@@ -422,15 +444,15 @@
     },
     {
       "id": "R13",
-      "name": "Ưu tiên năng lượng phù hợp mục tiêu giảm cân",
+      "name": "Ưu tiên năng lượng phù hợp mục tiêu giảm cân, tăng cân",
       "phase": "ranking",
       "priority": 20,
       "kind": "soft",
-      "if_all": ["u.nutrition_goal = lose_weight", "R09 cho phép hai ứng viên cùng concept và cùng cơ sở so sánh tương ứng", "Năng lượng của các ứng viên đều known", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
+      "if_all": ["u.nutrition_goal = lose_weight hoặc gain_weight", "R09 cho phép hai ứng viên cùng concept và cùng cơ sở so sánh tương ứng", "Năng lượng của các ứng viên đều known", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
       "then": {
         "action": "prefer_candidate",
-        "preferred": "Menu: |năng lượng − energy_target (R11)| nhỏ hơn; Food/Dish/Meal: năng lượng thấp hơn ở cùng cơ sở",
-        "reason": "energy_closer_to_target / lower_energy_at_same_basis"
+        "preferred": "Menu: |năng lượng − energy_target (R11)| nhỏ hơn; Food/Dish/Meal: năng lượng thấp hơn khi giảm cân, cao hơn khi tăng cân, ở cùng cơ sở",
+        "reason": "energy_closer_to_target / suitable_energy_at_same_basis"
       },
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu", "nutrient", "nutrient_content"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
@@ -444,6 +466,11 @@
             "lose_weight": {
               "nutrient": "nutrient_energy",
               "direction": "asc",
+              "by_concept": {"menu": {"mode": "closest_to", "target": "energy_target"}}
+            },
+            "gain_weight": {
+              "nutrient": "nutrient_energy",
+              "direction": "desc",
               "by_concept": {"menu": {"mode": "closest_to", "target": "energy_target"}}
             }
           }
@@ -606,6 +633,141 @@
           }
         }
       }
+    },
+    {
+      "id": "R19",
+      "name": "Tính nhu cầu năng lượng theo số đo của người dùng",
+      "phase": "aggregation",
+      "priority": 66,
+      "kind": "calculation",
+      "if_all": ["u.context có weight_kg, height_cm, age, activity và sex thuộc {female, male}"],
+      "then": {
+        "action": "calculate_energy_requirement",
+        "target": "user u",
+        "output": "energy_requirement (kcal/ngày), làm tròn tới 10",
+        "formula": "REE = 10 × cân nặng (kg) + 6,25 × chiều cao (cm) − 5 × tuổi + 5 (nam) hoặc − 161 (nữ); energy_requirement = REE × hệ số hoạt động thể lực (Bảng 4 của nguồn Bộ Y tế)",
+        "on_missing": "Không kết luận; R10 tra bảng theo người mẫu"
+      },
+      "concept_ids": ["user_profile"],
+      "relation_names": [],
+      "source_ids": ["source_mifflin_1990", "source_vn_rda_2016"],
+      "exec": {
+        "then": {
+          "action": "energy_from_body",
+          "output": "energy_requirement",
+          "unit": "kcal/ngày",
+          "basis": "own",
+          "round_to": 10,
+          "coefficients": {"weight_kg": 10, "height_cm": 6.25, "age": -5},
+          "constant_by_sex": {"male": 5, "female": -161},
+          "activity_factors": {
+            "columns": ["age_min", "age_max", "low", "moderate", "high"],
+            "rows": [
+              [15, 19, 1.55, 1.75, 1.95],
+              [20, 29, 1.5, 1.75, 2],
+              [30, 49, 1.5, 1.75, 2],
+              [50, 69, 1.5, 1.75, 2],
+              [70, null, 1.45, 1.7, 1.95]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "name": "Khoảng đạm cần đạt theo cân nặng khi tăng cơ",
+      "phase": "aggregation",
+      "priority": 58,
+      "kind": "calculation",
+      "if_all": ["u.nutrition_goal = build_muscle", "Có weight_kg của u; nếu không thì lấy cân nặng của người mẫu cùng giới, nhóm tuổi (Bảng 2 của nguồn Bộ Y tế)"],
+      "then": {
+        "action": "calculate_nutrient_range",
+        "target": "user u",
+        "output": "protein_range (g/ngày)",
+        "formula": "từ 1,4 × cân nặng đến 2,0 × cân nặng",
+        "use": "R07 dùng để xếp hạng Menu; không loại ứng viên."
+      },
+      "concept_ids": ["user_profile", "nutrient"],
+      "relation_names": [],
+      "source_ids": ["source_issn_2017", "source_vn_rda_2016", "source_design"],
+      "exec": {
+        "then": {
+          "action": "range_per_body_weight",
+          "goals": ["build_muscle"],
+          "output": "protein_range",
+          "unit": "g/ngày",
+          "low": 1.4,
+          "high": 2,
+          "reference_body": {
+            "columns": ["sex", "age_min", "age_max", "weight_kg", "height_cm"],
+            "rows": [
+              ["male", 15, 19, 59.5, 171.1],
+              ["male", 20, 29, 61.1, 170.6],
+              ["male", 30, 49, 60.2, 169.3],
+              ["male", 50, 69, 61.8, 167.6],
+              ["male", 70, null, 60, 165.1],
+              ["female", 15, 19, 53.6, 162.1],
+              ["female", 20, 29, 53, 158.8],
+              ["female", 30, 49, 53.1, 158.5],
+              ["female", 50, 69, 54.7, 157.6],
+              ["female", 70, null, 51.8, 153.4]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "R21",
+      "name": "Chặn mục tiêu tăng cân khi đã thừa cân",
+      "phase": "hard_constraints",
+      "priority": 90,
+      "kind": "hard",
+      "if_all": ["u.nutrition_goal = gain_weight"],
+      "if_any": ["Thiếu cân nặng hoặc chiều cao nên chưa tính được BMI", "HOẶC BMI = cân nặng (kg) / chiều cao² (m²) ≥ 23, đã thừa cân theo Bộ Y tế", "HOẶC giới tính chưa xác định nên không ước tính được năng lượng"],
+      "then": {
+        "action": "set_status_unless_rejected",
+        "target": "mọi food của u; R02 lan truyền lên dish/meal/menu",
+        "value": "requires_review",
+        "reason": "weight_gain_not_supported",
+        "trace": "Ghi BMI đã tính hoặc thuộc tính còn thiếu; khuyến nghị hỏi chuyên gia."
+      },
+      "concept_ids": ["user_profile", "food"],
+      "relation_names": [],
+      "source_ids": ["source_byt_obesity_2022", "source_design"],
+      "exec": {
+        "when": [{"attr": "?u.nutrition_goal", "op": "eq", "value": "gain_weight"}],
+        "when_any": [
+          {
+            "detail": "bmi_unknown",
+            "target": "?f",
+            "when": [
+              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "missing"},
+              {"each": "food", "var": "?f"}
+            ]
+          },
+          {
+            "detail": "bmi_already_overweight",
+            "target": "?f",
+            "when": [
+              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "ge", "value": 23},
+              {"each": "food", "var": "?f"}
+            ]
+          },
+          {
+            "detail": "sex_unspecified",
+            "target": "?f",
+            "when": [
+              {"attr": "?u.context.sex", "op": "not_in", "value": ["female", "male"]},
+              {"each": "food", "var": "?f"}
+            ]
+          }
+        ],
+        "then": {
+          "action": "set_status_unless_rejected",
+          "value": "requires_review",
+          "reason": "weight_gain_not_supported"
+        }
+      }
     }
   ],
   "evaluation_plan": ["validate_structure", "hard_constraints + propagation until fixed point", "aggregation", "eligibility", "ranking"],
@@ -618,7 +780,7 @@
       "optional_roles": ["side", "soup", "dessert", "drink"],
       "max_dishes": 3
     },
-    "portions": {"main": [1, 1.5, 2], "other": [1]},
+    "portions": {"main": [1, 1.5, 2, 2.5], "other": [1]},
     "min_different_dishes": 2,
     "source_ids": ["source_design"]
   },

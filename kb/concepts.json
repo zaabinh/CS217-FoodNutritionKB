@@ -15,7 +15,7 @@
         {"name": "diet_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
       ],
       "example_id": "food_rice_cooked",
-      "related_rule_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R12", "R13", "R14"],
+      "related_rule_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R12", "R13", "R14", "R21"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -50,7 +50,7 @@
         {"name": "usda_nutrient_id", "type": "integer", "required": true, "minimum": 1}
       ],
       "example_id": "nutrient_protein",
-      "related_rule_ids": ["R06", "R07", "R11", "R13", "R17", "R18"],
+      "related_rule_ids": ["R06", "R07", "R11", "R13", "R17", "R18", "R20"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -174,12 +174,12 @@
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
         {"name": "context", "type": "object", "required": true, "properties": {"age": {"type": "integer", "minimum": 18}, "sex": {"type": "string", "enum": ["female", "male", "unspecified"]}, "activity": {"type": "string", "enum": ["low", "moderate", "high"]}, "weight_kg": {"type": "number", "exclusive_minimum": 0, "unit": "kg"}, "height_cm": {"type": "number", "exclusive_minimum": 0, "unit": "cm"}, "goal_priority": {"type": "string", "enum": ["balanced", "strict"]}, "other_allergies": {"type": "string"}}, "required_fields": ["age", "sex", "activity"]},
-        {"name": "nutrition_goal", "type": "string", "required": true, "enum": ["prefer_protein", "prefer_fiber", "prefer_calcium", "none", "lose_weight"]},
+        {"name": "nutrition_goal", "type": "string", "required": true, "enum": ["prefer_protein", "prefer_fiber", "prefer_calcium", "none", "lose_weight", "gain_weight", "build_muscle", "prefer_low_fat"]},
         {"name": "allergy_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
         {"name": "avoid_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
       ],
       "example_id": "user_minh",
-      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15"],
+      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R20", "R21"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }

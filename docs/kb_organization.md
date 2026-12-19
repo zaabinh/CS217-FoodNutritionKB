@@ -7,7 +7,7 @@ Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, ki�
 ## 1. Nguyên tắc tổ chức
 
 - **Cơ sở tri thức** (dữ liệu + luật) nằm hoàn toàn trong `kb/*.json`. **Bộ máy suy diễn** (`src/*.py`) không chứa tên thực phẩm, tác nhân dị ứng, ngưỡng hay công thức nào của miền; mọi thứ đó được đọc từ JSON.
-- Mỗi luật đang dùng (R01–R18) có hai phần trong cùng một bản ghi của `rules.json`: phần đặc tả cho người đọc (`if_all`/`if_any`/`then`, nguồn) và phần thực thi `exec` cho máy. Thêm luật cùng loại chỉ cần thêm JSON.
+- Mỗi luật đang dùng (R01–R21) có hai phần trong cùng một bản ghi của `rules.json`: phần đặc tả cho người đọc (`if_all`/`if_any`/`then`, nguồn) và phần thực thi `exec` cho máy. Thêm luật cùng loại chỉ cần thêm JSON.
 - Chỉ dùng thư viện chuẩn Python (đã chạy trên Python 3.10), nên chạy được trên máy sạch không cần cài thêm gì.
 
 ## 2. Cấu trúc thư mục
@@ -17,8 +17,8 @@ CS217-FoodNutritionKB/
 ├── kb/                         CƠ SỞ TRI THỨC (dữ liệu + luật)
 │   ├── concepts.json           11 Concepts và Attributes (kiểu, enum, ràng buộc)
 │   ├── relations.json          13 Relations: domain/range, bội số, thuộc tính cạnh, chính sách phủ định
-│   ├── facts.json              thực thể, 597 cạnh khẳng định, 11 cạnh phủ định, 17 nguồn
-│   └── rules.json              18 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis, planning
+│   ├── facts.json              thực thể, 597 cạnh khẳng định, 11 cạnh phủ định, 21 nguồn
+│   └── rules.json              21 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis, planning
 ├── src/                        BỘ MÁY SUY DIỄN VÀ CÔNG CỤ
 │   ├── kb_loader.py            nạp 4 JSON, đánh chỉ mục, truy vấn quan hệ 3 giá trị
 │   ├── rule_dsl.py             đặc tả ngôn ngữ exec, bộ tính biểu thức an toàn, kiểm tra cấu trúc luật
@@ -91,13 +91,13 @@ Hàm lượng dinh dưỡng là thực thể `nutrient_content` (giá trị trê
 
 | Hành động (`then.action`) | Pha | Dùng ở |
 |---|---|---|
-| `set_status`, `set_status_unless_rejected` | hard_constraints | R01, R03, R04, R05, R12 |
+| `set_status`, `set_status_unless_rejected` | hard_constraints | R01, R03, R04, R05, R12, R21 |
 | `propagate_status` | propagation | R02 |
-| `aggregate_nutrients`, `lookup_table`, `energy_target`, `classify_ratio` | aggregation | R06, R10, R11, R15 |
+| `aggregate_nutrients`, `energy_from_body`, `lookup_table`, `energy_target`, `range_per_body_weight`, `classify_ratio` | aggregation | R06, R19, R10, R11, R20, R15 |
 | `set_eligible` | eligibility | R09 |
 | `prefer_level`, `goal_metric`, `preference_score`, `group_coverage`, `macro_balance` | ranking | R16, R18 và R17, R07, R13, R08, R14 |
 
-`goal_metric` nhận thêm `tolerance` (mức chênh được coi là ngang nhau, theo từng concept) và `exact_when` (điều kiện để mức chênh về 0); xem mục "Xếp hạng" trong [rules.md](rules.md). `macro_balance` có `meaning`: `recommended` (khoảng khuyến nghị, R17) hoặc `acceptable` (mức chấp nhận được, R18).
+`goal_metric` nhận thêm `tolerance` (mức chênh được coi là ngang nhau, theo từng concept) và `exact_when` (điều kiện để mức chênh về 0). Với `by_concept`, một mục tiêu có thể so theo cách riêng ở từng cấp: `closest_to` (sát một giá trị đã suy ra), `within` (trong khoảng đã suy ra), `share_within` (tỷ lệ năng lượng của chất nằm trong khoảng); xem mục "Xếp hạng" trong [rules.md](rules.md). `macro_balance` có `meaning`: `recommended` (khoảng khuyến nghị, R17) hoặc `acceptable` (mức chấp nhận được, R18).
 
 Mục `planning` giữ tri thức ghép món thành bữa: vai trò bắt buộc và tùy chọn, số món tối đa, các mức khẩu phần. `validate_kb.py` kiểm tra vai trò có thật, khẩu phần và số món phải dương. Xem [meal_planning.md](meal_planning.md).
 
@@ -110,8 +110,8 @@ flowchart LR
   A["kb/*.json"] --> B["kb_loader: nạp + chỉ mục"]
   B --> C{"validate_kb"}
   C -- "có lỗi" --> X["Dừng: KBValidationError, không suy diễn"]
-  C -- "hợp lệ" --> D["hard_constraints + propagation<br/>R01 R03 R04 R05 R12 + R02<br/>lặp tới điểm cố định"]
-  D --> E["aggregation<br/>R06 R10 R11 R15"]
+  C -- "hợp lệ" --> D["hard_constraints + propagation<br/>R01 R03 R04 R05 R12 R21 + R02<br/>lặp tới điểm cố định"]
+  D --> E["aggregation<br/>R06 R19 R10 R11 R20 R15"]
   E --> F["eligibility<br/>R09"]
   F --> G["ranking khi truy vấn<br/>R16 → R18 → R07 R13 → R08 → R14 → R17 → ID"]
   G --> H["explain: luật + Facts + đường lan truyền"]
@@ -176,7 +176,7 @@ Engine gọi validator trước khi suy diễn và từ chối chạy nếu còn
 **Thêm luật mới bằng JSON** (không sửa engine), ví dụ loại cả một nhóm thực phẩm:
 
 ```json
-{"id": "R18", "name": "Loại thực phẩm thuộc nhóm chất béo", "phase": "hard_constraints", "priority": 100,
+{"id": "R22", "name": "Loại thực phẩm thuộc nhóm chất béo", "phase": "hard_constraints", "priority": 100,
  "kind": "hard", "if_all": ["belongs_to_group(f, group_fats_oils)"], "then": {"action": "set_status"},
  "concept_ids": ["food", "food_group"], "relation_names": ["belongs_to_group"], "source_ids": ["source_design"],
  "exec": {"when": [{"rel": "belongs_to_group", "args": ["?f", "group_fats_oils"]}],
@@ -199,7 +199,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 126 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 159 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```
@@ -207,6 +207,6 @@ python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_Knowle
 ## 9. Giới hạn
 
 - `eligible_in_model` chỉ nghĩa là đạt các ràng buộc đã mô hình hóa (9 tác nhân dị ứng, 3 chế độ ăn, danh sách tránh); chưa xét nhãn sản phẩm, nhiễm chéo hay bệnh lý.
-- R10 dùng Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016 (Quyết định 2615/QĐ-BYT), áp cho người trưởng thành không mang thai/cho con bú; đây là mức trung bình theo nhóm tuổi, giới và mức vận động, chưa tính theo cân nặng từng người. R11–R13 chỉ xếp hạng các thực đơn mẫu, không phải phác đồ giảm cân; R12 chuyển mọi hồ sơ giảm cân chưa xác nhận thừa cân (BMI ≥ 25) sang "cần xem xét".
+- Có cân nặng và chiều cao thì R19 ước tính năng lượng theo công thức Mifflin–St Jeor; công thức này không lập riêng cho người Việt Nam và có sai số với từng người. Thiếu số đo thì R10 dùng Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016 (Quyết định 2615/QĐ-BYT), áp cho người trưởng thành không mang thai/cho con bú; đây là mức của người mẫu theo nhóm tuổi, giới và mức vận động. R11–R13 chỉ xếp hạng các thực đơn mẫu, không phải phác đồ giảm cân; R12 chuyển mọi hồ sơ giảm cân chưa xác nhận thừa cân (BMI ≥ 23) sang "cần xem xét", R21 làm tương tự khi người đã thừa cân muốn tăng cân.
 - Các thực đơn mẫu chỉ cung cấp khoảng 1035–1439 kcal/ngày, thấp hơn nhu cầu ước tính của đa số hồ sơ (R11 hiển thị tỷ lệ đáp ứng); chúng minh họa cấu trúc, không phải thực đơn khuyến nghị.
 - Nhóm thực phẩm của bài là thiết kế riêng: khoai tây thuộc `group_starch` và bơ quả thuộc `group_fruits`, trong khi DGA xếp hai loại này vào rau; bơ sữa nằm trong `group_fats_oils`.

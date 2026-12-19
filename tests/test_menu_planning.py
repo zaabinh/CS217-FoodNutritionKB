@@ -44,7 +44,8 @@ def random_profile(rnd, foods, allergens):
     return {"age": rnd.randint(18, 85), "sex": rnd.choice(["male", "female"]),
             "activity": rnd.choice(["low", "moderate", "high"]), "weight_kg": rnd.randint(45, 95), "height_cm": 165,
             "diet": rnd.choice(["ordinary", "vegetarian", "vegan"]),
-            "goal": rnd.choice(["none", "prefer_protein", "prefer_fiber", "prefer_calcium", "lose_weight"]),
+            "goal": rnd.choice(["none", "prefer_protein", "prefer_fiber", "prefer_calcium", "lose_weight", "gain_weight",
+                                "build_muscle", "prefer_low_fat"]),
             "allergies": rnd.sample(allergens, rnd.randint(0, 2)), "avoid": avoid,
             "likes": tastes[:2], "dislikes": tastes[2:]}
 
@@ -83,7 +84,7 @@ class EveryPlan(unittest.TestCase):
                 self.assertTrue(1 <= len(roles) <= 3 and len(set(roles)) == len(roles), roles)
                 for dish in meal["dishes"]:
                     self.assertIn(f"slot_{meal['slot']}", linked("suitable_for", dish["id"]))
-                    self.assertIn(dish["portion"], (1, 1.5, 2) if dish["role"] == "main" else (1,))
+                    self.assertIn(dish["portion"], (1, 1.5, 2, 2.5) if dish["role"] == "main" else (1,))
                 if "main" not in roles:
                     self.assertTrue(any(note.startswith(f"{meal['name']} không có món chính") for note in plan["notes"]))
 
@@ -234,7 +235,9 @@ class NoSolution(unittest.TestCase):
         result = ADVISOR.consult({**VEGAN, "allergies": ["sesame"], "avoid": ["peanut_roasted"]}).plan()
         self.assertEqual(result["status"], "energy_not_met")
         self.assertEqual(len(result["diagnosis"]["suggestions"]), 1)
-        self.assertIn("Đậu phộng", result["diagnosis"]["suggestions"][0])
+        suggestion = result["diagnosis"]["suggestions"][0]
+        self.assertEqual(suggestion["food"], "food_peanut_roasted")
+        self.assertGreater(suggestion["energy_ratio"], result["diagnosis"]["best_energy_ratio"])
 
     def test_allergy_is_never_suggested_to_be_relaxed(self):
         allergic = ADVISOR.consult({**VEGAN, "allergies": ["peanut"], "avoid": ["peanut_roasted"]}).plan()

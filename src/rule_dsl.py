@@ -41,6 +41,8 @@ ACTIONS = {
     "propagate_status": ({"propagation"}, ("via",)),
     "aggregate_nutrients": ({"aggregation"}, ("steps",)),
     "lookup_table": ({"aggregation"}, ("output", "inputs", "columns", "rows", "match", "select")),
+    "energy_from_body": ({"aggregation"}, ("output", "coefficients", "constant_by_sex", "activity_factors")),
+    "range_per_body_weight": ({"aggregation"}, ("goals", "output", "low", "high", "reference_body")),
     "energy_target": ({"aggregation"}, ("requirement", "output")),
     "classify_ratio": ({"aggregation"}, ("concept", "input", "output", "bands")),
     "set_eligible": ({"eligibility"}, ("value", "reason", "concepts")),
@@ -254,6 +256,26 @@ def _check_level_source(then, raw, problems):
         problems.append(f"prefer_level: không có luật nào sinh {then.get('input')!r} với nhãn {then.get('preferred')!r}")
 
 
+def _goal_mode_problems(mode: dict, nutrient: str) -> list[str]:
+    """closest_to: sát một giá trị; within: trong một khoảng suy ra được; share_within: trong khoảng tỷ lệ năng lượng."""
+    kind = mode.get("mode")
+    if kind in ("closest_to", "within"):
+        return [] if mode.get("target") else ["thiếu target"]
+    if kind != "share_within":
+        return [f"mode {kind!r} không được hỗ trợ"]
+    problems = [] if nutrient in mode.get("factors", {}) else ["factors phải có chất của mục tiêu"]
+    if not 0 <= mode.get("low", -1) < mode.get("high", -1) <= 1:
+        problems.append("cần 0 ≤ low < high ≤ 1")
+    return problems
+
+
+def _age_table_problems(table: dict, name: str) -> list[str]:
+    columns, rows = table.get("columns", []), table.get("rows", [])
+    if not rows or not {"age_min", "age_max"} <= set(columns):
+        return [f"{name}: cần cột age_min, age_max và ít nhất một hàng"]
+    return [f"{name}.rows[{i}]: cần {len(columns)} cột" for i, row in enumerate(rows) if len(row) != len(columns)]
+
+
 def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
     """Trả về danh sách mô tả lỗi của trường exec trong một luật."""
     ctx = _Ctx(raw)
@@ -321,8 +343,9 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
             if spec.get("direction") not in ("desc", "asc"):
                 problems.append(f"goals.{goal}: direction phải là desc/asc")
             for concept, mode in spec.get("by_concept", {}).items():
-                if concept not in ctx.concepts or mode.get("mode") != "closest_to":
-                    problems.append(f"goals.{goal}.by_concept.{concept}: chỉ hỗ trợ mode closest_to cho concept có thật")
+                if concept not in ctx.concepts:
+                    problems.append(f"goals.{goal}.by_concept: concept {concept!r} không tồn tại")
+                problems += [f"goals.{goal}.by_concept.{concept}: {p}" for p in _goal_mode_problems(mode, spec.get("nutrient"))]
     elif action == "preference_score":
         rel = ctx.relations.get(then.get("relation"))
         if rel is None or then.get("attribute") not in rel.get("edge_attributes", {}):
@@ -350,6 +373,17 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
         for col in select.get("map", {}).values():
             if col not in columns:
                 problems.append(f"select.map: cột {col!r} không có trong columns")
+    elif action == "energy_from_body":
+        problems += _age_table_problems(then.get("activity_factors", {}), "activity_factors")
+    elif action == "range_per_body_weight":
+        problems += _age_table_problems(then.get("reference_body", {}), "reference_body")
+        if not 0 < then.get("low", 0) < then.get("high", 0):
+            problems.append("range_per_body_weight: cần 0 < low < high")
+        problems += [f"goals: mục tiêu {g!r} không có trong enum nutrition_goal" for g in then.get("goals", []) if g not in ctx.goals]
+    elif action == "energy_target":
+        for goal, adjust in then.get("adjustments", {}).items():
+            if goal not in ctx.goals or not isinstance(adjust.get("change_kcal"), (int, float)):
+                problems.append(f"adjustments.{goal}: cần mục tiêu có thật và change_kcal là số")
     elif action == "classify_ratio":
         if then.get("concept") not in ctx.concepts:
             problems.append(f"classify_ratio: concept {then.get('concept')!r} không tồn tại")

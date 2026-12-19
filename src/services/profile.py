@@ -21,13 +21,15 @@ OPTIONAL = ("name", "weight_kg", "height_cm", "goal", "goal_priority", "allergie
 # Khoảng hợp lý để bắt lỗi gõ nhầm (ví dụ nhập mét thay vì cm); không phải tri thức dinh dưỡng.
 PLAUSIBLE = {"age": (None, 120, "tuổi"), "weight_kg": (25, 300, "kg"), "height_cm": (100, 250, "cm")}
 
+NEEDS_BMI = ("lose_weight", "gain_weight")            # mục tiêu bị chặn nếu chưa biết BMI (R12, R21)
 LABELS = {
     "sex": {"female": "Nữ", "male": "Nam", "unspecified": "Không muốn nêu"},
     "activity": {"low": "Nhẹ (nhân viên văn phòng, giáo viên, bán hàng)",
-                 "moderate": "Trung bình (sinh viên, công nhân, nông dân ngoài mùa vụ)",
-                 "high": "Nặng (vận động viên, thợ mỏ, nông dân mùa thu hoạch)"},
+                 "moderate": "Vừa (sinh viên, phục vụ, thợ xây)",
+                 "high": "Nặng (lao động chân tay nặng nhọc, vận động viên)"},
     "goal": {"none": "Không có mục tiêu riêng", "prefer_protein": "Tăng đạm", "prefer_fiber": "Tăng chất xơ",
-             "prefer_calcium": "Tăng canxi", "lose_weight": "Giảm cân"},
+             "prefer_calcium": "Tăng canxi", "lose_weight": "Giảm cân", "gain_weight": "Tăng cân",
+             "build_muscle": "Tăng cơ", "prefer_low_fat": "Ăn ít béo"},
     "goal_priority": {"balanced": "Cân bằng với sở thích", "strict": "Ưu tiên tuyệt đối mục tiêu"},
 }
 
@@ -169,7 +171,7 @@ def _read_fields(kb: KnowledgeBase, data: dict) -> dict:
 def _warnings(kb: KnowledgeBase, v: dict) -> list[str]:
     """Những điều người dùng nên biết dù hồ sơ hợp lệ."""
     clash = [f for f in v["likes"] if f in (v["avoid"] or [])]
-    no_bmi = v["goal"] == "lose_weight" and (v["weight_kg"] is None or v["height_cm"] is None)
+    no_bmi = v["goal"] in NEEDS_BMI and (v["weight_kg"] is None or v["height_cm"] is None)
     notes = [
         (v["allergies"] is None, "Chưa khai báo dị ứng nên hệ thống không kết luận món nào là phù hợp. "
                                  "Nếu không dị ứng chất nào, hãy xác nhận điều đó."),
@@ -179,7 +181,7 @@ def _warnings(kb: KnowledgeBase, v: dict) -> list[str]:
                              "Nếu không cần tránh gì, hãy xác nhận điều đó."),
         (clash, f"{', '.join(map(kb.name, clash))} vừa nằm trong mục thích vừa trong mục cần tránh; hệ thống ưu tiên tránh."),
         (v["sex"] == "unspecified", "Chưa có giới tính nên không ước tính được nhu cầu năng lượng."),
-        (no_bmi, "Mục tiêu giảm cân cần cả cân nặng và chiều cao để tính BMI."),
+        (no_bmi, "Mục tiêu giảm cân và tăng cân cần cả cân nặng và chiều cao để tính BMI."),
     ]
     return [text for applies, text in notes if applies]
 

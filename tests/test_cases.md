@@ -1,8 +1,8 @@
 # Test cases
 
-14 ca dưới đây bao phủ truy vấn, các luật R01–R14, thiếu dữ liệu và ngoại lệ (TC11–TC14 cho R10–R14; R15–R18 và mức ngang nhau có kiểm thử riêng trong `test_planning_rules.py`). Kỳ vọng của TC11 và TC13 được tính lại ngày 2026-12-18 khi R10 chuyển sang bảng năng lượng của Việt Nam. `input` là đầu vào; `expected` là kết quả cần đạt; `rules` là các luật liên quan; `actual_result` sẽ được điền sau khi chạy.
+14 ca dưới đây bao phủ truy vấn, các luật R01–R14, thiếu dữ liệu và ngoại lệ (TC11–TC14 cho R10–R14; R15–R21 và mức ngang nhau có kiểm thử riêng trong `test_planning_rules.py`, `test_personal_needs.py`). Kỳ vọng của TC11 và TC13 được tính lại ngày 2026-12-18 khi R10 chuyển sang bảng năng lượng của Việt Nam, và ngày 2026-12-19 khi R19 tính theo cân nặng, chiều cao: `user_an` có REE = 10×72 + 6,25×158 − 5×35 − 161 = 1371,5; nhân 1,5 và làm tròn được 2060 kcal, trừ 500 còn 1560. `input` là đầu vào; `expected` là kết quả cần đạt; `rules` là các luật liên quan; `actual_result` sẽ được điền sau khi chạy.
 
-**Trạng thái chung: đã thực thi ngày 2026-12-18 — 14/14 PASS.** `actual_result` do `python tests/update_case_results.py` ghi tự động từ kết quả chương trình, không chép tay; `python -m unittest discover -s tests` chạy lại cùng các ca này.
+**Trạng thái chung: đã thực thi ngày 2026-12-19 — 14/14 PASS.** `actual_result` do `python tests/update_case_results.py` ghi tự động từ kết quả chương trình, không chép tay; `python -m unittest discover -s tests` chạy lại cùng các ca này.
 
 Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản sao dữ liệu trong bộ nhớ cho ca đó; TC10 áp dụng từng thay đổi riêng, không sửa Facts gốc. `override_goal` thay mục tiêu trên bản sao hồ sơ; `override_context` gán và `remove_context` xóa trường trong `context` của bản sao hồ sơ.
 
@@ -23,7 +23,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": [],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {"group_id": "group_starch", "protein_per_100g": 2.69, "unit": "g"}
   }
@@ -47,7 +47,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R01"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "status": "rejected",
@@ -77,7 +77,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R01", "R02"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "dish_status": "rejected",
@@ -105,7 +105,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R03", "R02"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "status": "rejected",
@@ -134,7 +134,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R03", "R04", "R02", "R08"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "status": "rejected",
@@ -172,7 +172,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R06"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "servings": 1,
@@ -209,7 +209,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R05", "R09", "R06", "R07"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "order": ["dish_rice_chicken", "dish_chickpea_salad"],
@@ -258,7 +258,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R06", "R07", "R08", "R09"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "fiber_order": ["dish_lentil_potato", "dish_chickpea_salad"],
@@ -309,7 +309,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R05", "R02", "R06", "R09"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "statuses": ["requires_review", "requires_review", "requires_review"],
@@ -353,7 +353,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": [],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "mutations": [
@@ -368,7 +368,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
 }
 ```
 
-## TC11 — Nhu cầu và mục tiêu năng lượng theo tuổi/giới/vận động
+## TC11 — Nhu cầu và mục tiêu năng lượng: theo số đo nếu có, nếu không thì theo bảng
 
 ```json
 {
@@ -383,29 +383,29 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
     "ratio_check": {"user_id": "user_an", "menu_id": "menu_milk_free"}
   },
   "expected": {
-    "energy_requirement": [2570, 1760, 1730, null],
-    "energy_target": [2570, 1760, 1230, null],
+    "energy_requirement": [2570, 1760, 2060, null],
+    "energy_target": [2570, 1760, 1560, null],
     "unit": "kcal/ngày",
-    "menu_energy_ratio": 1.0848,
+    "menu_energy_ratio": 0.8553,
     "tolerance": 0.0001
   },
-  "rules": ["R10", "R11", "R06"],
+  "rules": ["R19", "R10", "R11", "R06"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
-      "energy_requirement": [2570, 1760, 1730, null],
-      "energy_target": [2570, 1760, 1230, null],
+      "energy_requirement": [2570, 1760, 2060, null],
+      "energy_target": [2570, 1760, 1560, null],
       "unit": "kcal/ngày",
-      "menu_energy_ratio": 1.084797,
-      "rows_used": "hàng female 30–49 tuổi, cột light"
+      "menu_energy_ratio": 0.855321,
+      "rows_used": "(10 × 72 + 6.25 × 158 − 5 × 35 − 161) × 1.5 = 1372 × 1.5"
     }
   }
 }
 ```
 
-## TC12 — Mục tiêu giảm cân bị chặn khi BMI < 25 hoặc thiếu dữ liệu
+## TC12 — Mục tiêu giảm cân bị chặn khi BMI < 23 hoặc thiếu dữ liệu
 
 ```json
 {
@@ -425,7 +425,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R12", "R02", "R09"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "statuses": ["requires_review", "eligible_in_model", "requires_review"],
@@ -452,8 +452,8 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
     "dish_ids": ["dish_rice_chicken", "dish_fruit_plate", "dish_lentil_potato"]
   },
   "expected": {
-    "energy_target": 1230,
-    "menu_order": ["menu_vegetarian", "menu_vegan", "menu_milk_free", "menu_ordinary", "menu_vegan_peanut_free"],
+    "energy_target": 1560,
+    "menu_order": ["menu_ordinary", "menu_milk_free", "menu_vegetarian", "menu_vegan", "menu_vegan_peanut_free"],
     "menu_energy_kcal": {
       "menu_milk_free": 1334.3,
       "menu_vegetarian": 1233.55,
@@ -464,14 +464,14 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
     "dish_order": ["dish_fruit_plate", "dish_lentil_potato", "dish_rice_chicken"],
     "tolerance": 0.0001
   },
-  "rules": ["R06", "R11", "R16", "R13", "R14", "R09"],
+  "rules": ["R06", "R19", "R11", "R16", "R13", "R14", "R09"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
-      "energy_target": 1230,
-      "menu_order": ["menu_vegetarian", "menu_vegan", "menu_milk_free", "menu_ordinary", "menu_vegan_peanut_free"],
+      "energy_target": 1560,
+      "menu_order": ["menu_ordinary", "menu_milk_free", "menu_vegetarian", "menu_vegan", "menu_vegan_peanut_free"],
       "menu_energy_kcal": {
         "menu_ordinary": 1438.7,
         "menu_vegetarian": 1233.55,
@@ -479,7 +479,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
         "menu_milk_free": 1334.3,
         "menu_vegan_peanut_free": 1035.0
       },
-      "menu_decided_by": ["R14", "R13", "R16", "R14"],
+      "menu_decided_by": ["R16", "R13", "R14", "R13"],
       "dish_order": ["dish_fruit_plate", "dish_lentil_potato", "dish_rice_chicken"]
     }
   }
@@ -507,7 +507,7 @@ Mỗi ca bắt đầu từ dữ liệu gốc. `mutation` chỉ thay đổi bản
   "rules": ["R08", "R14", "R09"],
   "actual_result": {
     "status": "PASS",
-    "run_on": "2026-12-18",
+    "run_on": "2026-12-19",
     "command": "python tests/update_case_results.py",
     "observed": {
       "order": ["menu_vegetarian", "menu_vegan_peanut_free"],

@@ -10,7 +10,7 @@ Mọi kết luận lấy từ engine; lớp này chỉ chọn và diễn đạt 
 from __future__ import annotations
 
 from engine import ELIGIBLE, REJECTED, REVIEW, Engine
-from explain import DETAIL_VI, LEVEL_VI, REASON_VI, describe_premise, label, rule_name
+from explain import DETAIL_VI, LEVEL_VI, REASON_VI, describe_premise, goal_range_text, label, rule_name
 from kb_loader import KnowledgeBase
 from services.menu_planning import plan_menus
 from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, form_options, parse_profile
@@ -63,13 +63,31 @@ class Consultation:
         energy = {}
         for name, info in self.result.user_values.items():
             energy[name] = {"value": info["value"], "unit": info.get("unit"), "rule_id": info["rule_id"],
-                            "detail": info["detail"]}
+                            "detail": info["detail"], "basis": info.get("basis")}
         counts = {}
         for level in LEVELS:
             statuses = [self.result.status(x["id"]) for x in self.kb.items(level)]
             counts[level] = {s: statuses.count(s) for s in (ELIGIBLE, REVIEW, REJECTED)}
-        return {"name": self.profile.entity["name"], "energy": energy, "counts": counts,
+        return {"name": self.profile.entity["name"], "energy": energy, "basis": self.basis(), "counts": counts,
                 "warnings": list(self.profile.warnings), "notice": NOTICE}
+
+    def basis(self) -> dict:
+        """Kết quả tính theo số đo của người dùng (own), theo người mẫu (reference), hay chưa tính được (None)."""
+        context, values = self.profile.entity["context"], self.result.user_values
+        body = {k: context.get(k) for k in ("weight_kg", "height_cm")}
+        energy, model = values.get("energy_requirement", {}), self.engine.reference_body(self.profile.entity["id"])
+        kind = energy.get("basis") if energy.get("value") is not None else None
+        if kind == "own":
+            text = f"Tính theo số đo của bạn: {body['weight_kg']:g} kg, {body['height_cm']:g} cm."
+        elif kind == "reference":
+            ages = f"{model['age_min']}–{model['age_max']}" if model["age_max"] else f"từ {model['age_min']}"
+            text = (f"Tính theo người mẫu của Bộ Y tế: {'nam' if model['sex'] == 'male' else 'nữ'} {ages} tuổi, "
+                    f"{model['weight_kg']:g} kg, {model['height_cm']:g} cm.")
+            if values.get("protein_range", {}).get("basis") == "own":
+                text += f" Riêng lượng đạm tính theo {body['weight_kg']:g} kg bạn nhập."
+        else:
+            text = "Chưa có giới tính nên chưa ước tính được nhu cầu năng lượng."
+        return {"kind": kind, "text": text, "missing": [k for k, v in body.items() if v is None]}
 
     # ----- gợi ý ------------------------------------------------------------
     def recommend(self, level: str = "dish", top: int | None = 5) -> dict:
@@ -98,7 +116,7 @@ class Consultation:
                           "energy_ratio": values.get("energy_ratio"), "energy_level": values.get("energy_level"),
                           "reasons": [{"rule_id": rid, "text": text} for rid, info in scores.items()
                                       if (text := self._criterion(info))],
-                          "trade_off": self._trade_off(ranking, item)})
+                          "trade_off": self._trade_off(ranking, item), **self._highlights(scores)})
         excluded = [{"id": e["id"], "name": self.kb.name(e["id"]), "status": e["status"],
                      "status_text": STATUS_TEXT[e["status"]], "reasons": self.reasons(e["id"])}
                     for e in ranking["excluded"]]
@@ -108,7 +126,7 @@ class Consultation:
     def _trade_off(self, ranking, item) -> dict | None:
         """Nói rõ cái giá khi món được xếp trên một món tốt hơn chút ít về mục tiêu."""
         for rid, info in ranking["scores"][item].items():
-            if "tier" not in info or info["value"] is None:
+            if "tier" not in info or info["value"] is None or info.get("target", 0) is None:
                 continue
             gap, better = self._best_below(ranking, item, rid)
             if gap >= 0.05:                                           # dưới mức hiển thị một chữ số lẻ
@@ -208,6 +226,10 @@ class Consultation:
     def _criterion(self, info) -> str | None:
         """Diễn đạt một tiêu chí xếp hạng; None nếu tiêu chí không ảnh hưởng tới món này."""
         if "nutrient" in info:
+            if info["value"] is None or info.get("target", 0) is None:
+                return None
+            if "low" in info:
+                return goal_range_text(self.kb, info)
             text = f"{self.kb.name(info['nutrient'])} {info['value']:.1f} {info.get('unit', '')}".strip()
             return text + (f", lệch {info['distance']:.0f} so với mục tiêu {info['target']:g}" if "distance" in info else "")
         if "likes" in info:
@@ -221,6 +243,22 @@ class Consultation:
             missing = ", ".join(self.kb.name(g) for g in info["missing"])
             return f"có {info['value']}/{info['required']} nhóm thực phẩm" + (f", thiếu {missing}" if missing else "")
         return None
+
+    def _highlights(self, scores) -> dict:
+        """Số liệu đứng sau các lý do, để giao diện tự trình bày thay vì tách chữ."""
+        infos = list(scores.values())
+        taste = next((s for s in infos if "likes" in s), {"likes": [], "dislikes": []})
+        groups = next((s for s in infos if "covered" in s), None)
+        macro = next((s for s in infos if s.get("meaning") == "recommended" and s["shares"]), None)
+        goal = next((s for s in infos if "nutrient" in s), None)
+        return {
+            "goal": goal and {**goal, "nutrient": goal["nutrient"].removeprefix("nutrient_")},
+            "likes": [self.kb.name(f) for f in taste["likes"]], "dislikes": [self.kb.name(f) for f in taste["dislikes"]],
+            "groups": groups and {"covered": groups["value"], "required": groups["required"],
+                                  "missing": [self.kb.name(g) for g in groups["missing"]]},
+            "macros": [{"id": n.removeprefix("nutrient_"), "share": share, "low": macro["ranges"][n][0],
+                        "high": macro["ranges"][n][1], "inside": n not in macro["outside"]}
+                       for n, share in macro["shares"].items()] if macro else []}
 
     def _macro_text(self, info) -> str | None:
         """Tỷ lệ đạm, béo, bột đường; mức chấp nhận được chỉ nêu khi bị vượt."""

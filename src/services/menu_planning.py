@@ -55,14 +55,27 @@ def _goal_spec(consultation) -> dict:
     return {}
 
 
+def _aim(consultation, goal: dict) -> dict:
+    """Cách so mục tiêu ở cấp thực đơn (closest_to, within, share_within) đổi sang tham số tìm kiếm."""
+    mode = goal.get("by_concept", {}).get("menu", {})
+    if mode.get("mode") == "closest_to":
+        return {"aim": "energy"}
+    if mode.get("mode") == "share_within":
+        return {"aim": "share", "goal_range": (mode["low"], mode["high"]), "goal_macro": list(mode["factors"]).index(goal["nutrient"])}
+    if mode.get("mode") == "within":
+        wanted = consultation.result.user_values.get(mode["target"], {}).get("value") or {"low": 0.0, "high": 0.0}
+        return {"aim": "range", "goal_range": (wanted["low"], wanted["high"])}
+    return {"aim": "more"}
+
+
 def _wishes(consultation) -> Wishes:
     kb, goal = consultation.kb, _goal_spec(consultation)
     return Wishes(
         target=consultation.result.user_values.get("energy_target", {}).get("value"),
         band=_adequate_band(kb),
         tolerance=goal.get("tolerance", 0.0),
-        closest=goal.get("by_concept", {}).get("menu", {}).get("mode") == "closest_to",
-        macro_ranges=_macro_bounds(kb, "recommended"), macro_limits=_macro_bounds(kb, "acceptable"))
+        macro_ranges=_macro_bounds(kb, "recommended"), macro_limits=_macro_bounds(kb, "acceptable"),
+        **_aim(consultation, goal))
 
 
 class _Encoder:
@@ -209,7 +222,7 @@ def _blocked_dishes(consultation, slot_id: str) -> list[dict]:
     return sorted(groups.values(), key=lambda g: -len(g["dishes"]))
 
 
-def _suggestions(consultation, best_ratio: float | None) -> list[str]:
+def _suggestions(consultation, best_ratio: float | None) -> list[dict]:
     """Thử bỏ từng thực phẩm người dùng tự tránh xem có giúp không. Không thử với dị ứng và chế độ ăn."""
     out = []
     for food in [e["object_id"] for e in consultation.kb.objects("avoids_food", consultation.profile.entity["id"])]:
@@ -219,8 +232,9 @@ def _suggestions(consultation, best_ratio: float | None) -> list[str]:
             continue
         ratio = _best_ratio(relaxed)
         if ratio is not None and (best_ratio is None or ratio > best_ratio + 0.01):
-            out.append(f"Nếu chấp nhận {consultation.kb.name(food)}, thực đơn có thể đạt khoảng "
-                       f"{ratio * 100:.0f}% mục tiêu năng lượng.")
+            out.append({"food": food, "energy_ratio": round(ratio, 3),
+                        "text": f"Nếu chấp nhận {consultation.kb.name(food)}, thực đơn có thể đạt khoảng "
+                                f"{ratio * 100:.0f}% mục tiêu năng lượng."})
     return out
 
 
@@ -243,7 +257,11 @@ def _diagnosis(consultation, best_ratio: float | None) -> dict:
         total = len(consultation.kb.subjects("suitable_for", slot["id"]))
         slots.append({"slot": slot["meal_type"], "name": slot["name"], "usable": len(usable[slot["id"]]), "total": total,
                       "blocked": _blocked_dishes(consultation, slot["id"])})
-    return {"slots": slots, "best_energy_ratio": None if best_ratio is None else round(best_ratio, 3),
+    # mọi món của mọi bữa bị chặn bởi đúng một nguyên nhân: lỗi nằm ở hồ sơ, không phải ở món
+    rules = {b["rule_id"] for s in slots for b in s["blocked"]}
+    causes = {b["cause"] for s in slots for b in s["blocked"]}
+    common = rules.pop() if len(causes) == 1 and not any(s["usable"] for s in slots) else None
+    return {"slots": slots, "common_cause": common, "best_energy_ratio": None if best_ratio is None else round(best_ratio, 3),
             "suggestions": _suggestions(consultation, best_ratio)}
 
 
@@ -256,6 +274,8 @@ def _message(status: str, diagnosis: dict | None) -> str | None:
     empty = [s for s in diagnosis["slots"] if not s["usable"]]
     if empty:
         causes = list(dict.fromkeys(b["cause"] for s in empty for b in s["blocked"]))[:3]
+        if diagnosis["common_cause"]:
+            return f"Chưa lập được thực đơn: {causes[0]}."
         return (f"Không lập được thực đơn vì không còn món nào phù hợp cho {', '.join(s['name'].lower() for s in empty)}. "
                 f"Nguyên nhân: {'; '.join(causes)}.")
     return "Không lập được thực đơn ba bữa mà không lặp món với các món phù hợp hiện có."
