@@ -1,0 +1,30 @@
+{
+  "profiles": [
+    {"id": "user_021", "name": "Lâm Thị Thu Hà", "profile": {"age": 34, "sex": "female", "activity": "moderate", "height_cm": 157, "weight_kg": 51}, "weight_goal": "maintain_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_022", "name": "Đỗ Minh Khôi", "profile": {"age": 41, "sex": "male", "activity": "low_active", "height_cm": 170, "weight_kg": 82}, "weight_goal": "lose_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "unknown"},
+    {"id": "user_023", "name": "Hồ Ngọc Diệp", "profile": {"age": 27, "sex": "female", "activity": "active", "height_cm": 162, "weight_kg": 66}, "weight_goal": "lose_weight", "nutrition_goal": "prefer_protein", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_024", "name": "Trịnh Văn Phúc", "profile": {"age": 56, "sex": "male", "activity": "low", "height_cm": 166, "weight_kg": 76}, "weight_goal": "lose_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "unknown", "avoid_status": "unknown"},
+    {"id": "user_025", "name": "Mai Khánh Linh", "profile": {"age": 20, "sex": "female", "activity": "inactive", "height_cm": 160, "weight_kg": 43}, "weight_goal": "gain_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_026", "name": "Phan Quốc Bảo", "profile": {"age": 23, "sex": "male", "activity": "very_active", "height_cm": 178, "weight_kg": 61}, "weight_goal": "gain_weight", "nutrition_goal": "prefer_protein", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_027", "name": "Kiều An Nhiên", "profile": {"age": 68, "sex": "unspecified", "activity": "low", "height_cm": 155, "weight_kg": 45}, "weight_goal": "gain_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "complete", "avoid_status": "unknown"},
+    {"id": "user_028", "name": "Lương Hữu Tài", "profile": {"age": 38, "sex": "male", "activity": "high", "height_cm": 172, "weight_kg": 70}, "weight_goal": "maintain_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_029", "name": "Vương Thị Mỹ Duyên", "profile": {"age": 45, "sex": "female", "activity": "moderate", "weight_kg": 72}, "weight_goal": "lose_weight", "nutrition_goal": "none", "allergy_status": "unknown", "avoid_status": "unknown"},
+    {"id": "user_030", "name": "Tạ Đình Nguyên", "profile": {"age": 62, "sex": "male", "activity": "low_active", "height_cm": 164, "weight_kg": 63}, "weight_goal": "maintain_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "complete", "avoid_status": "complete"}
+  ],
+  "edges": [
+    {"relation": "follows_diet", "subject_id": "user_021", "object_id": "diet_vegan"},
+    {"relation": "follows_diet", "subject_id": "user_022", "object_id": "diet_vegan"},
+    {"relation": "allergic_to", "subject_id": "user_022", "object_id": "allergen_peanut"},
+    {"relation": "follows_diet", "subject_id": "user_023", "object_id": "diet_vegan"},
+    {"relation": "follows_diet", "subject_id": "user_024", "object_id": "diet_vegan"},
+    {"relation": "follows_diet", "subject_id": "user_025", "object_id": "diet_vegan"},
+    {"relation": "allergic_to", "subject_id": "user_025", "object_id": "allergen_soy"},
+    {"relation": "follows_diet", "subject_id": "user_026", "object_id": "diet_vegan"},
+    {"relation": "follows_diet", "subject_id": "user_027", "object_id": "diet_vegan"},
+    {"relation": "allergic_to", "subject_id": "user_027", "object_id": "allergen_peanut"},
+    {"relation": "follows_diet", "subject_id": "user_028", "object_id": "diet_ordinary"},
+    {"relation": "allergic_to", "subject_id": "user_028", "object_id": "allergen_shellfish"},
+    {"relation": "follows_diet", "subject_id": "user_029", "object_id": "diet_ordinary"},
+    {"relation": "follows_diet", "subject_id": "user_030", "object_id": "diet_ordinary"}
+  ]
+}

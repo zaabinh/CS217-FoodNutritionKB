@@ -1,0 +1,31 @@
+{
+  "profiles": [
+    {"id": "user_011", "name": "Trần Minh Thư", "profile": {"age": 27, "sex": "female", "activity": "moderate", "height_cm": 158, "weight_kg": 51}, "weight_goal": "maintain_weight", "nutrition_goal": "prefer_protein", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_012", "name": "Lê Quang Huy", "profile": {"age": 45, "sex": "male", "activity": "low_active", "height_cm": 168, "weight_kg": 64}, "weight_goal": "maintain_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_013", "name": "Phạm Thị Hồng Nhung", "profile": {"age": 36, "sex": "female", "activity": "low", "height_cm": 155, "weight_kg": 63}, "weight_goal": "lose_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "unknown"},
+    {"id": "user_014", "name": "Võ Đức Thịnh", "profile": {"age": 31, "sex": "male", "activity": "active", "height_cm": 174, "weight_kg": 82}, "weight_goal": "lose_weight", "nutrition_goal": "prefer_protein", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_015", "name": "Đặng Ngọc Lan", "profile": {"age": 58, "sex": "female", "activity": "inactive", "height_cm": 152, "weight_kg": 60}, "weight_goal": "lose_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "unknown", "avoid_status": "unknown"},
+    {"id": "user_016", "name": "Bùi Gia Bảo", "profile": {"age": 20, "sex": "male", "activity": "high", "height_cm": 176, "weight_kg": 58}, "weight_goal": "gain_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_017", "name": "Hoàng Thị Kim Ngân", "profile": {"age": 24, "sex": "female", "activity": "very_active", "height_cm": 163, "weight_kg": 47}, "weight_goal": "gain_weight", "nutrition_goal": "prefer_protein", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_018", "name": "Ngô Văn Tâm", "profile": {"age": 67, "sex": "male", "activity": "low", "height_cm": 162, "weight_kg": 50}, "weight_goal": "gain_weight", "nutrition_goal": "prefer_calcium", "allergy_status": "complete", "avoid_status": "unknown"},
+    {"id": "user_019", "name": "Huỳnh Mai Anh", "profile": {"age": 33, "sex": "female", "activity": "low_active", "height_cm": 160, "weight_kg": 54}, "weight_goal": "maintain_weight", "nutrition_goal": "none", "allergy_status": "complete", "avoid_status": "complete"},
+    {"id": "user_020", "name": "Đỗ Khánh Duy", "profile": {"age": 41, "sex": "unspecified", "activity": "moderate", "height_cm": 170, "weight_kg": 66}, "weight_goal": "maintain_weight", "nutrition_goal": "prefer_protein", "allergy_status": "unknown", "avoid_status": "complete"}
+  ],
+  "edges": [
+    {"relation": "follows_diet", "subject_id": "user_011", "object_id": "diet_vegetarian"},
+    {"relation": "follows_diet", "subject_id": "user_012", "object_id": "diet_vegetarian"},
+    {"relation": "allergic_to", "subject_id": "user_012", "object_id": "allergen_peanut"},
+    {"relation": "follows_diet", "subject_id": "user_013", "object_id": "diet_vegetarian"},
+    {"relation": "follows_diet", "subject_id": "user_014", "object_id": "diet_vegetarian"},
+    {"relation": "allergic_to", "subject_id": "user_014", "object_id": "allergen_soy"},
+    {"relation": "follows_diet", "subject_id": "user_015", "object_id": "diet_vegetarian"},
+    {"relation": "follows_diet", "subject_id": "user_016", "object_id": "diet_vegetarian"},
+    {"relation": "follows_diet", "subject_id": "user_017", "object_id": "diet_vegetarian"},
+    {"relation": "allergic_to", "subject_id": "user_017", "object_id": "allergen_egg"},
+    {"relation": "follows_diet", "subject_id": "user_018", "object_id": "diet_vegetarian"},
+    {"relation": "allergic_to", "subject_id": "user_018", "object_id": "allergen_shellfish"},
+    {"relation": "follows_diet", "subject_id": "user_019", "object_id": "diet_vegan"},
+    {"relation": "allergic_to", "subject_id": "user_019", "object_id": "allergen_peanut"},
+    {"relation": "follows_diet", "subject_id": "user_020", "object_id": "diet_vegan"}
+  ]
+}
