@@ -297,7 +297,7 @@ def main(argv=None):
     foods = index["foods"]
     alias_doc = load_json(CURATION / "ingredient_aliases.json", {"aliases": {}})
     if index["meta"].get("date") == "2007" and alias_doc.get("_meta", {}).get("source_sha256") != index["meta"]["sha256"]:
-        print("Alias chưa đối chiếu đúng phiên bản SOT02 2007; chạy remap_sot02_aliases.py", file=sys.stderr)
+        print("Alias chưa đối chiếu đúng phiên bản SOT02 hiện hành; chạy merge_aliases.py", file=sys.stderr)
         return 3
     aliases = alias_doc["aliases"]
     roles_override = load_json(CURATION / "dish_roles.json", {"dishes": {}})["dishes"]

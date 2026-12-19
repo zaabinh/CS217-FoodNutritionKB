@@ -12,7 +12,17 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from extract_vietnam_fct import extract_page
 from normalize_vietnam_fct import nutrient_values, parse_number
 from validate_nutrition import validate
-from remap_sot02_aliases import remap
+from merge_aliases import remap
+
+
+def skip_unless_pinned_pypdf(test):
+    """Bố cục glyph phụ thuộc phiên bản pypdf: chỉ kiểm PDF trực tiếp với bản ghim trong requirements-data.txt."""
+    pinned = (ROOT / "requirements-data.txt").read_text(encoding="utf-8").split("pypdf==")[1].split()[0]
+    if importlib.util.find_spec("pypdf") is None:
+        test.skipTest("Cài requirements-data.txt để kiểm PDF")
+    import pypdf
+    if pypdf.__version__ != pinned:
+        test.skipTest(f"pypdf {pypdf.__version__} khác bản ghim {pinned}: cài requirements-data.txt")
 
 
 class ExtractionTests(unittest.TestCase):
@@ -70,8 +80,7 @@ class ExtractionTests(unittest.TestCase):
             parse_number("NaN")
 
     def test_duplicate_overprinted_text_is_not_a_second_nutrient(self):
-        if importlib.util.find_spec("pypdf") is None:
-            self.skipTest("Cài requirements-data.txt để kiểm PDF")
+        skip_unless_pinned_pypdf(self)
         from pypdf import PdfReader
         path = ROOT / "data/raw/BangTPthucphamVN.pdf"
         if not path.exists():
@@ -82,8 +91,7 @@ class ExtractionTests(unittest.TestCase):
         self.assertEqual((rows[0]["value_text"], rows[0]["reference"]), ("17", "2"))
 
     def test_first_food_keeps_value_separate_from_reference(self):
-        if importlib.util.find_spec("pypdf") is None:
-            self.skipTest("Cài requirements-data.txt để kiểm PDF")
+        skip_unless_pinned_pypdf(self)
         from pypdf import PdfReader
         path = ROOT / "data/raw/BangTPthucphamVN.pdf"
         if not path.exists():
@@ -117,8 +125,7 @@ class ExtractionTests(unittest.TestCase):
                 self.assertEqual((actual["FIBC"], actual["DFE"]), ("", ""))
 
     def test_combined_unit_and_number_still_keeps_kilojoules(self):
-        if importlib.util.find_spec("pypdf") is None:
-            self.skipTest("Cài requirements-data.txt để kiểm PDF")
+        skip_unless_pinned_pypdf(self)
         from pypdf import PdfReader
         path = ROOT / "data/raw/BangTPthucphamVN.pdf"
         if not path.exists():

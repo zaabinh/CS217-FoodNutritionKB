@@ -1,28 +1,40 @@
-"""Kiểm tra đề xuất phân loại thành phần của model con rồi gộp vào `curation/ingredient_aliases.json`.
+"""Duyệt đề xuất phân loại thành phần của model con -> `curation/ingredient_aliases.json` theo SOT02 hiện hành.
 
-Model chỉ đề xuất (pipeline.md 4.2.2); file này là bước duyệt bằng code:
-- enum vai trò/khớp/trạng thái, mã SOT02 phải tồn tại, `exact` phải có đúng một mã, mã ứng viên tồn tại;
-- dị ứng/diet chỉ dùng ID trong catalogs.json;
-- hạ `exact` có độ tin cậy < 0,8 hoặc là sản phẩm thương hiệu xuống `ambiguous`/`not_in_sot02` (ghi lý do);
-- đề xuất sai cấu trúc bị từ chối, ghi vào build/alias_rejects.json; tên đó vẫn chưa phân loại -> công thức review.
+Model chỉ đề xuất (pipeline.md 4.2.2); file này là bước duyệt bằng code. Dựng lại toàn bộ từ đề xuất, xác định:
+1. `curation/proposals/ingredients_*.json` (mã SMILING 2013): `check()` với chỉ mục 2013 lưu trữ
+   `data/archive/smiling_2013/build/sot02_index.json`, rồi áp `curation/alias_overrides.json`.
+   Trùng tên giữa các file: file đứng trước (theo tên) thắng.
+2. `remap()` sang BTP Việt Nam 2007: chỉ ghép tên Việt trùng chính xác và duy nhất; không fuzzy, không bỏ trạng thái
+   (khô/chiên), không đổi vai trò; thương hiệu/nhiều thành phần không tự lấy mã. Chỉ đọc TÊN từ chỉ mục 2013.
+3. `curation/proposals/vn2007/ingredients_*.json` (mã 2007, cùng hướng dẫn CLASSIFY_INGREDIENTS.md): `check()` với
+   chỉ mục hiện hành, thắng kết quả bước 1–2.
+`check()`: enum vai trò/khớp/trạng thái, mã phải tồn tại, `exact` có đúng một mã; dị ứng/diet chỉ dùng ID catalog;
+hạ `exact` độ tin cậy < 0,8 -> ambiguous, thương hiệu -> not_in_sot02. Đề xuất sai bị từ chối (tên đó vẫn chưa phân loại).
 
 Ví dụ:
-    python scripts/merge_aliases.py                     # gộp curation/proposals/ingredients_*.json
-Đầu ra: curation/ingredient_aliases.json (giữ mục đã có, thêm mục mới), build/alias_rejects.json.
-Mã thoát: 0; 1 nếu không có đề xuất nào.
+    python scripts/merge_aliases.py
+Đầu vào: các file trên + build/sot02_index.json (prepare_data.py).
+Đầu ra: curation/ingredient_aliases.json (`_meta.source_sha256` = SHA-256 CSV SOT02, build_dishes.py kiểm),
+        build/alias_rejects.json, build/sot02_alias_migration.json (log bước 2).
+Mã thoát: 0; 1 nếu không có đề xuất; 3 nếu thiếu chỉ mục.
 """
 from __future__ import annotations
 
+import copy
 import datetime
 import hashlib
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CURATION = ROOT / "curation"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_dishes import MATCHES, ROLES, key  # noqa: E402
+from kb_facts import food_state  # noqa: E402
+
+ARCHIVE_INDEX = ROOT / "data" / "archive" / "smiling_2013" / "build" / "sot02_index.json"
 
 ALLERGENS = {a["id"] for a in json.loads((ROOT / "schema" / "catalogs.json").read_text(encoding="utf-8"))["allergen"]}
 DIETS = {"diet_ordinary", "diet_vegetarian", "diet_vegan"}
@@ -72,53 +84,104 @@ def check(p: dict, codes: set) -> tuple[dict | None, list[str]]:
     return entry, notes
 
 
-def main():
-    index = json.loads((ROOT / "build" / "sot02_index.json").read_text(encoding="utf-8"))
-    if index["meta"].get("date") == "2007":
-        print("Các proposals hiện có thuộc SOT02 2013; dùng remap_sot02_aliases.py và duyệt theo bảng 2007.", file=sys.stderr)
-        return 3
-    codes = set(index["foods"])
-    files = sorted((CURATION / "proposals").glob("ingredients_*.json"))
-    if not files:
-        print("không có đề xuất trong curation/proposals/", file=sys.stderr)
-        return 1
-    out_path = CURATION / "ingredient_aliases.json"
-    doc = json.loads(out_path.read_text(encoding="utf-8")) if out_path.exists() else {"_meta": {}, "aliases": {}}
-    guide = (CURATION / "CLASSIFY_INGREDIENTS.md").read_bytes()
-    rejects, added, downgraded = [], 0, 0
+def remap(old_aliases, old_foods, new_foods):
+    """Alias/mã cũ + thực phẩm mới -> (aliases mới, log); chỉ ghép tên Việt chính xác duy nhất."""
+    names = defaultdict(list)
+    for code, food in new_foods.items():
+        names[key(food["name_vi"])].append(code)
+    crosswalk = {code: names.get(key(food["name_vi"]), []) for code, food in old_foods.items()}
+    out, log = {}, []
+    for name, previous in old_aliases.items():
+        entry = copy.deepcopy(previous)
+        candidates = crosswalk.get(previous.get("code"), []) if previous["match"] == "exact" else names.get(name, [])
+        allowed = previous["match"] in ("exact", "not_in_sot02") and not previous.get("multi") and not previous.get("brand_product")
+        old_code = previous.get("code")
+        entry.update(code=None, candidates=sorted({c for old in previous.get("candidates", []) for c in crosswalk.get(old, [])}))
+        if allowed and len(candidates) == 1:
+            code = candidates[0]
+            old_state = food_state(old_foods[old_code]["name_en"]) if old_code in old_foods else "as_sold"
+            new_state = new_foods[code]["food_state"]
+            if old_state != new_state and "as_sold" not in (old_state, new_state):
+                entry.update(match="state_mismatch", candidates=[code])
+            else:
+                entry.update(match="exact", code=code, candidates=[])
+        elif previous["match"] == "exact":
+            entry["match"] = "ambiguous" if candidates else "not_in_sot02"
+            entry["candidates"] = candidates
+        entry["source_edition"] = "vietnam_fct_2007"
+        entry["evidence"] = previous.get("evidence", "") + f" | SOT02 2007: đối chiếu tên Việt chính xác; {old_code} -> {entry['code']}"
+        out[name] = entry
+        log.append({"name": name, "old_match": previous["match"], "old_code": old_code,
+                    "new_match": entry["match"], "new_code": entry["code"], "candidates": entry["candidates"]})
+    return out, log
+
+
+def merge_files(files, codes, aliases, rejects):
+    """Duyệt từng đề xuất trong files với tập mã codes, ghi vào aliases (file trước thắng); trả (số nhận, số hạ mức)."""
+    added = downgraded = 0
     for f in files:
         for p in json.loads(f.read_text(encoding="utf-8")):
             k = key(p.get("key", ""))
-            if not k or (k in doc["aliases"] and doc["aliases"][k].get("proposal_file") != f.name):
+            if not k or (k in aliases and aliases[k].get("proposal_file") != f.name):
                 continue
             entry, notes = check(p, codes)
             if entry is None:
                 rejects.append({"key": k, "file": f.name, "errors": notes})
                 continue
             entry["proposal_file"] = f.name
-            doc["aliases"][k] = entry
+            aliases[k] = entry
             added += 1
             downgraded += bool(notes)
+    return added, downgraded
+
+
+def main():
+    index_path = ROOT / "build" / "sot02_index.json"
+    if not index_path.exists() or not ARCHIVE_INDEX.exists():
+        print("thiếu build/sot02_index.json (prepare_data.py) hoặc chỉ mục 2013 lưu trữ", file=sys.stderr)
+        return 3
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    old_foods = json.loads(ARCHIVE_INDEX.read_text(encoding="utf-8"))["foods"]
+    files = sorted((CURATION / "proposals").glob("ingredients_*.json"))
+    files_2007 = sorted((CURATION / "proposals" / "vn2007").glob("ingredients_*.json"))
+    if not files and not files_2007:
+        print("không có đề xuất trong curation/proposals/", file=sys.stderr)
+        return 1
+    aliases, rejects = {}, []
+    added, downgraded = merge_files(files, set(old_foods), aliases, rejects)
     # Quyết định duyệt của agent chính cho tên tần suất cao (có lý do), áp sau đề xuất, qua cùng bước check().
     overrides = json.loads((CURATION / "alias_overrides.json").read_text(encoding="utf-8"))["overrides"] \
         if (CURATION / "alias_overrides.json").exists() else {}
     for k, ov in overrides.items():
-        base = doc["aliases"].get(key(k), {})
-        entry, notes = check({**base, **ov, "key": k}, codes)
+        entry, notes = check({**aliases.get(key(k), {}), **ov, "key": k}, set(old_foods))
         if entry is None:
             rejects.append({"key": k, "file": "alias_overrides.json", "errors": notes})
             continue
         entry["proposal_file"] = "alias_overrides.json"
-        doc["aliases"][key(k)] = entry
-    doc["_meta"] = {
+        aliases[key(k)] = entry
+    aliases, log = remap(aliases, old_foods, index["foods"])
+    fresh = {}  # đề xuất theo mã 2007 thắng alias chuyển từ 2013
+    added_2007, down_2007 = merge_files(files_2007, set(index["foods"]), fresh, rejects)
+    for entry in fresh.values():
+        entry.update(source_edition="vietnam_fct_2007", proposal_file="vn2007/" + entry["proposal_file"])
+    aliases.update(fresh)
+    guide = (CURATION / "CLASSIFY_INGREDIENTS.md").read_bytes()
+    doc = {"_meta": {
         "description": "Vai trò và alias SOT02 của tên thành phần SOT01. Model con đề xuất theo "
-                       "curation/CLASSIFY_INGREDIENTS.md; scripts/merge_aliases.py kiểm tra và hạ mức khi chưa chắc.",
+                       "curation/CLASSIFY_INGREDIENTS.md; scripts/merge_aliases.py kiểm tra, hạ mức khi chưa chắc "
+                       "và chuyển mã 2013 sang BTP 2007 bằng tên trùng chính xác.",
         "proposed_by": "sub-agent claude-opus-5-5", "guide_sha256": hashlib.sha256(guide).hexdigest(),
-        "merged_at": datetime.date.today().isoformat(), "entries": len(doc["aliases"]),
-    }
-    out_path.write_text(json.dumps(doc, ensure_ascii=False, indent=1, sort_keys=False), encoding="utf-8")
+        "merged_at": datetime.date.today().isoformat(), "entries": len(aliases),
+        "source_edition": "vietnam_fct_2007", "source_sha256": index["meta"]["sha256"],
+        "migration": "Tên trùng chính xác; chưa phân loại thêm tên còn thiếu; không tái dùng hàm lượng 2013"},
+        "aliases": aliases}
+    (CURATION / "ingredient_aliases.json").write_text(json.dumps(doc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (ROOT / "build" / "alias_rejects.json").write_text(json.dumps(rejects, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"thêm {added} (hạ mức {downgraded}), từ chối {len(rejects)}, tổng {len(doc['aliases'])}")
+    (ROOT / "build" / "sot02_alias_migration.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n",
+                                                                encoding="utf-8")
+    exact = sum(a["match"] == "exact" for a in aliases.values())
+    print(f"2013: nhận {added} (hạ mức {downgraded}); 2007: nhận {added_2007} (hạ mức {down_2007}); "
+          f"từ chối {len(rejects)}; tổng {len(aliases)}, exact theo 2007: {exact}")
     return 0
 
 

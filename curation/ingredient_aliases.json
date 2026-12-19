@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "description": "Vai trò và alias SOT02 của tên thành phần SOT01. Model con đề xuất theo curation/CLASSIFY_INGREDIENTS.md; scripts/merge_aliases.py kiểm tra và hạ mức khi chưa chắc.",
+  "description": "Vai trò và alias SOT02 của tên thành phần SOT01. Model con đề xuất theo curation/CLASSIFY_INGREDIENTS.md; scripts/merge_aliases.py kiểm tra, hạ mức khi chưa chắc và chuyển mã 2013 sang BTP 2007 bằng tên trùng chính xác.",
   "proposed_by": "sub-agent claude-opus-5-5",
   "guide_sha256": "5d1a50a808bd4a31006baa259f59ba7073ffd3aa452e94fde30d958738f6dfd2",
   "merged_at": "2026-12-19",
