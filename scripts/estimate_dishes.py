@@ -37,9 +37,11 @@ def load_usda(path, crosswalk):
             with archive.open(table + ".txt") as file:
                 yield from csv.reader(io.TextIOWrapper(file, encoding="latin1"), delimiter="^", quotechar="~")
 
-        for code, _, name, *_ in rows("FOOD_DES"):
+        for code, _, name, *rest in rows("FOOD_DES"):
             if code in foods:
                 foods[code]["name"] = name
+                refuse = rest[5]   # trường Refuse (%) của FOOD_DES
+                foods[code]["edible_portion_ratio"] = (100 - float(refuse)) / 100 if refuse else None
         for code, nutrient, value, *_ in rows("NUT_DATA"):
             if code in foods and nutrient in SR_TAGS:
                 foods[code]["values"][SR_TAGS[nutrient]] = float(value)
@@ -125,6 +127,12 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
         food = sr.get(ndb, {})
         row.update(sot02=code, ndb_no=ndb, usda_name=food.get("name"), has_amount=bool(c["amounts"]))
         g, method = amount_grams(c["amounts"], conversions.get(code, {}), food.get("portions", {}))
+        if g is not None and method == "mass" and a and not a.get("edible_as_listed"):
+            # Gram ghi khi mua nhân tỷ lệ ăn được của nguồn dinh dưỡng chính (người duyệt 19/12/2026); thiếu tỷ lệ thì giữ giả định.
+            ratio = local.get(code, {}).get("edible_portion_ratio") if code else food.get("edible_portion_ratio")
+            if ratio is not None:
+                g, method = g * ratio, "mass_edible_ratio"
+                row["edible_portion_ratio"] = ratio
         if a.get("multi"):
             row["skip"] = "shared_ingredients"
         elif g is None:
@@ -214,6 +222,7 @@ def main():
              "usda_only_food_lines": sum(not r["sot02"] for r in lines),
              "usda_portion_lines": sum("sr28_portion" in r["method"] for r in lines),
              "ml_1_to_1_lines": sum("ml_1_to_1" in r["method"] for r in lines),
+             "edible_ratio_lines": sum(r["method"] == "mass_edible_ratio" for r in lines),
              "zero_filled_lines": sum(bool(r["zero_filled"]) for r in lines),
              "food_lines_counted": len(lines), "food_lines_listed": sum(d["listed"] for d in dishes),
              "skip_reasons": Counter(r["skip"] for d in dishes for r in d["ingredients"] if "skip" in r),

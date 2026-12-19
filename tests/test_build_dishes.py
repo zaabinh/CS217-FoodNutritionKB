@@ -37,6 +37,15 @@ class ApprovedConversion(unittest.TestCase):
         res = build_dishes.evaluate(make_recipe("g", 2, ["Cà chua 200g"]), self.ALIASES, sot02_foods(), self.CONV)
         self.assertIn("missing_conversion", [i["code"] for i in res["issues"]])
 
+    def test_purchased_grams_times_edible_ratio(self):
+        foods = sot02_foods()
+        foods["4005"] = {**foods["4005"], "edible_portion_ratio": 0.95}
+        res = build_dishes.evaluate(make_recipe("g", 2, ["Cà chua 200g"]), self.ALIASES, foods, self.CONV)
+        self.assertEqual((res["issues"], res["ingredients"]), ([], {"4005": 190.0}))
+        # đơn vị đếm đã là phần ăn được: không nhân tỷ lệ lần hai
+        res = build_dishes.evaluate(make_recipe("q", 2, ["Cà chua 2 quả"]), self.ALIASES, foods, self.CONV)
+        self.assertEqual(res["ingredients"], {"4005": 246.0})
+
 
 class MergeConversionsCheck(unittest.TestCase):
     PORTIONS = {"9": {"id": "9", "fdc_id": "1", "amount": "1.0", "modifier": "medium", "gram_weight": "118.0"},
@@ -79,19 +88,26 @@ class MergeConversionsCheck(unittest.TestCase):
 
 
 class ReviewerAccept(unittest.TestCase):
-    RULES = {"4061": {"key_regex": "^ớt(?!.*(chuông|hiểm))", "reason": "r"}}
+    RULES = {"4061": [{"key_regex": "^ớt(?!.*(chuông|hiểm))", "reason": "r"},
+                      {"key_regex": "^ớt hiểm(?!.*khô)", "also_from": ["not_in_sot02"], "reason": "r"}]}
 
-    def run_rule(self, k, cands, match="ambiguous"):
-        e = {"match": match, "code": None, "candidates": cands}
+    def run_rule(self, k, cands, match="ambiguous", multi=False):
+        e = {"match": match, "code": None, "candidates": cands, "multi": multi}
         merge_aliases.accept_reviewed(k, e, self.RULES)
         return e["match"], e["code"]
 
     def test_accepted_name_becomes_exact(self):
         self.assertEqual(self.run_rule("ớt sừng băm", ["4061"]), ("exact", "4061"))
 
+    def test_also_from_not_in_sot02(self):
+        self.assertEqual(self.run_rule("ớt hiểm băm", [], match="not_in_sot02"), ("exact", "4061"))
+        self.assertEqual(self.run_rule("ớt sừng", [], match="not_in_sot02"), ("not_in_sot02", None))
+
     def test_excluded_or_multi_candidate_unchanged(self):
         self.assertEqual(self.run_rule("ớt chuông đỏ", ["4061"]), ("ambiguous", None))
-        self.assertEqual(self.run_rule("ớt hiểm", ["4061"]), ("ambiguous", None))
+        self.assertEqual(self.run_rule("ớt hiểm khô", ["4061"]), ("ambiguous", None))
+        self.assertEqual(self.run_rule("ớt hiểm khô", [], match="not_in_sot02"), ("not_in_sot02", None))
+        self.assertEqual(self.run_rule("ớt hiểm băm", [], match="not_in_sot02", multi=True), ("not_in_sot02", None))
         self.assertEqual(self.run_rule("ớt sừng", ["4061", "4062"]), ("ambiguous", None))
         self.assertEqual(self.run_rule("ớt sừng", ["4061"], match="state_mismatch"), ("state_mismatch", None))
 

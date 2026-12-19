@@ -1825,8 +1825,8 @@
   },
   "ớt hiểm đỏ": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -1841,7 +1841,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có; bảng chỉ có ớt to và ớt bột",
    "confidence": 0.85,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_3.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -5629,8 +5631,8 @@
   },
   "ớt hiểm (đập giập)": {
    "role": "seasoning",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -5645,14 +5647,16 @@
    "diet_status": "complete",
    "evidence": "ớt hiểm khác ớt đỏ to 4061",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt hiểm xanh băm nhuyễn": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -5667,7 +5671,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -11367,11 +11373,9 @@
   },
   "ớt hiểm 1 trái băm nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -11385,7 +11389,9 @@
    "diet_status": "complete",
    "evidence": "ớt hiểm khác giống ớt đỏ to 4061, bảng không có ớt hiểm",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_6.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -11754,8 +11760,8 @@
   },
   "ớt hiểm băm": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -11770,7 +11776,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm (ớt nhỏ cay) không có trong SOT02; khác ớt to 4061",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -17102,8 +17110,8 @@
   },
   "ớt hiểm bằm": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -17118,7 +17126,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -17809,8 +17819,8 @@
   },
   "ớt hiểm xanh": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -17825,7 +17835,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm xanh không có trong SOT02",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -22868,8 +22880,8 @@
   },
   "ớt hiểm cắt nhỏ": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -22884,7 +22896,9 @@
    "diet_status": "complete",
    "evidence": "ớt hiểm không có; 4061 là ớt to",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -24788,8 +24802,8 @@
   },
   "ớt hiểm băm nhỏ": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -24804,7 +24818,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm khác ớt đỏ to 4061",
    "confidence": 0.75,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -28703,8 +28719,8 @@
   },
   "ớt xiêm xanh, đỏ": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -28719,7 +28735,9 @@
    "diet_status": "complete",
    "evidence": "Ớt xiêm (ớt nhỏ) khác ớt to 4061/4063",
    "confidence": 0.75,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -28791,8 +28809,8 @@
   },
   "ớt hiểm": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -28807,7 +28825,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm (ớt nhỏ) không có; 4061 là ớt đỏ to",
    "confidence": 0.75,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -29907,8 +29927,8 @@
   },
   "ớt xiêm xanh": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -29923,7 +29943,9 @@
    "diet_status": "complete",
    "evidence": "Ớt xiêm xanh không có trong SOT02",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -34334,11 +34356,9 @@
   },
   "ớt hiểm tùy ý": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -34352,7 +34372,9 @@
    "diet_status": "complete",
    "evidence": "ớt hiểm khác giống ớt đỏ to 4061, bảng không có ớt hiểm",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_6.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -36243,8 +36265,8 @@
   },
   "ớt hiểm xanh đỏ": {
    "role": "seasoning",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -36259,7 +36281,9 @@
    "diet_status": "complete",
    "evidence": "ớt hiểm không có; 4061 là ớt to",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -41953,11 +41977,9 @@
   },
   "ớt hiểm đập dập": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -41971,7 +41993,9 @@
    "diet_status": "complete",
    "evidence": "ớt hiểm (ớt nhỏ) khác giống ớt đỏ to 4061, không chắc",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_2.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -45793,8 +45817,8 @@
   },
   "ớt hiểm xanh băm": {
    "role": "seasoning",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -45809,7 +45833,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm xanh khác ớt to 4061/4063",
    "confidence": 0.75,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -48167,8 +48193,8 @@
   },
   "trái ớt hiểm": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -48183,7 +48209,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng (4061 là ớt đỏ to)",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -59146,8 +59174,8 @@
   },
   "ớt hiểm cắt lát": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -59162,7 +59190,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có mã riêng (như đề xuất trước)",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -109692,8 +109722,8 @@
   },
   "ớt hiểm 3 trái": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -109708,14 +109738,16 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng; 4061 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt hiểm cắt khoanh": {
    "role": "seasoning",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -109730,7 +109762,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng; 4061 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -109760,8 +109794,8 @@
   },
   "ớt hiểm tươi": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -109776,14 +109810,16 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng; 4061 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt hiểm xanh cắt nhuyễn": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -109798,14 +109834,16 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng; 4061 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt hiểm xanh cắt nhỏ": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -109820,14 +109858,16 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng; 4061 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt hiểm xanh, đỏ": {
    "role": "required",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -109842,7 +109882,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm không có trong bảng; 4061 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110422,8 +110464,8 @@
   },
   "ớt xiêm xanh băm nhỏ": {
    "role": "seasoning",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": true,
    "multi": false,
@@ -110438,14 +110480,16 @@
    "diet_status": "complete",
    "evidence": "Ớt xiêm xanh (ớt nhỏ) không có trong bảng; 4063 là ớt to",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt xiêm xanh đỏ": {
    "role": "seasoning",
-   "match": "not_in_sot02",
-   "code": null,
+   "match": "exact",
+   "code": "4061",
    "candidates": [],
    "edible_as_listed": false,
    "multi": false,
@@ -110460,7 +110504,9 @@
    "diet_status": "complete",
    "evidence": "Ớt xiêm (ớt nhỏ) khác ớt to 4061/4063",
    "confidence": 0.8,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -123397,11 +123443,9 @@
   },
   "ớt hiểm 2 trái đập dập hoặc cắt nhỏ nếu muốn cay hơn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -123415,7 +123459,9 @@
    "diet_status": "complete",
    "evidence": "Ớt hiểm khác giống ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },

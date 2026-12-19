@@ -19,7 +19,8 @@ Mã thoát: 0; 3 nếu thiếu đầu vào.
 
 Quy ước quan trọng:
 - Đơn vị không có hệ số đã duyệt cho đúng mã (M/m, cây, chén...) -> `missing_conversion` (không dùng 1 mL = 1 g).
-- Lượng gram chỉ được coi là phần ăn được khi alias ghi `edible_as_listed=true` hoặc lượng đến từ hệ số đã duyệt.
+- Lượng gram chỉ được coi là phần ăn được khi alias ghi `edible_as_listed=true` hoặc lượng đến từ hệ số đã duyệt;
+  ngược lại gram ghi khi mua nhân `edible_portion_ratio` của đúng mã SOT02 một lần (quyết định người duyệt 19/12/2026).
 - Dầu nấu thiếu lượng (quyết định người duyệt 19/12/2026): không loại công thức, ghi vào gia vị bỏ qua.
 - Một lượng chung cho nhiều nguyên liệu ("Sả, hành, tỏi 30g") không bao giờ được chia đều.
 """
@@ -107,6 +108,19 @@ def grams(amounts: list, code: str | None = None, conversions: dict | None = Non
     return (total, None, used) if total > 0 else (None, "no_amount", set())
 
 
+def edible_grams(g, amounts: list, alias: dict, food: dict | None):
+    """Gram ghi khi mua -> gram ăn được: nhân `edible_portion_ratio` (1 − thải bỏ %) của đúng mã SOT02 đúng một lần.
+
+    Chỉ khi cả dòng là đơn vị khối lượng; hệ số củ/quả/muỗng đã là phần ăn được. Trả None khi thiếu tỷ lệ.
+    """
+    if alias.get("edible_as_listed"):
+        return g
+    if g is None or not amounts or any(a.get("unit") not in MASS for a in amounts):
+        return None
+    ratio = (food or {}).get("edible_portion_ratio")
+    return None if ratio is None else g * ratio
+
+
 def is_cooking_oil(key: str, alias: dict, foods: dict) -> bool:
     """Dầu nấu: tên bắt đầu "dầu", hoặc mọi mã/ứng viên thuộc nhóm Added fats (vd "màu điều dầu"; không gồm "cá ngừ ngâm dầu")."""
     codes = [alias["code"]] if alias.get("code") else alias.get("candidates") or []
@@ -175,6 +189,10 @@ def evaluate(recipe: dict, aliases: dict, foods: dict, conversions: dict | None 
         match = alias["match"]
         # Hệ số đã duyệt cho gram phần ăn được (SR: gram/đơn vị ăn được; chất lỏng: ăn được toàn bộ), chỉ khi không lẫn gram ghi sẵn.
         edible_ok = alias.get("edible_as_listed", False) or bool(used and all(a.get("unit") not in MASS for a in comp["amounts"]))
+        if not edible_ok and why is None and match == "exact":
+            edible = edible_grams(g, comp["amounts"], alias, foods.get(alias["code"]))
+            if edible is not None:
+                g, edible_ok = edible, True
         if role == "required":
             if match == "not_in_sot02":
                 issue("not_in_sot02", comp)

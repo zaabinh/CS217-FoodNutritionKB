@@ -26,6 +26,16 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual(supplemented, ["THIA"])
         self.assertIsNone(nutrient_profile(local, None)[0]["DFE"])
 
+    def test_purchased_grams_use_edible_ratio_once(self):
+        recipe = {"url": "e", "ingredients": [{"name": "Cà rốt", "pos": 0, "raw": "Cà rốt 200g",
+                                               "amounts": [{"value": 200, "unit": "g"}]}]}
+        local = {"4007": {"values": {"ENERC": 39}, "edible_portion_ratio": 0.895}}
+        alias = {"cà rốt": {"role": "required", "match": "exact", "code": "4007", "edible_as_listed": False}}
+        line = estimate(recipe, alias, local, {}, {}, {}, {})["ingredients"][0]
+        self.assertEqual((line["grams"], line["method"]), (179.0, "mass_edible_ratio"))
+        alias["cà rốt"]["edible_as_listed"] = True
+        self.assertEqual(estimate(recipe, alias, local, {}, {}, {}, {})["ingredients"][0]["grams"], 200)
+
     def test_recipe_with_unmatched_food_keeps_only_counted_mass(self):
         recipe = {"url": "example", "ingredients": [
             {"name": name, "pos": n, "raw": name, "amounts": [{"value": 20, "unit": "g"}]}

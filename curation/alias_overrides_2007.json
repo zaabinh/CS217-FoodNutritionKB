@@ -12,10 +12,19 @@
   "3026": "ĐẬU PHỤ CHÚC / 'Curd tofu concentrated': các lượt bất đồng (exact, state_mismatch, ambiguous) cho tàu hũ ky"
  },
  "accept_single_candidate": {
-  "4061": {
-   "key_regex": "^ớt(?!.*(chuông|hiểm))",
-   "reason": "Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
-  },
+  "4061": [
+   {
+    "key_regex": "^ớt(?!.*(chuông|hiểm))",
+    "reason": "Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   },
+   {
+    "key_regex": "^(trái )?ớt (hiểm|xiêm)(?!.*(khô|muối|giấm|bột|sừng|ngọt|chuông|đà lạt))",
+    "also_from": [
+     "not_in_sot02"
+    ],
+    "reason": "Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   }
+  ],
   "6002": {
    "key_regex": "^dầu (điều|diều)",
    "reason": "Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"

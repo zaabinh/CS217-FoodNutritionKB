@@ -137,12 +137,21 @@ def merge_files(files, codes, aliases, rejects):
 
 
 def accept_reviewed(k: str, entry: dict, accept: dict) -> None:
-    """Nâng ambiguous một ứng viên thành exact khi người duyệt đã nhận mã đó cho tên khớp key_regex."""
+    """Nâng thành exact theo quyết định người duyệt: mỗi mã có một hoặc nhiều luật {key_regex, reason, also_from}.
+
+    Mặc định chỉ áp cho ambiguous có đúng một ứng viên là mã đó; `also_from` (vd ["not_in_sot02"]) mở rộng sang match
+    khác, nhưng không bao giờ cho tên gộp nhiều nguyên liệu hoặc sản phẩm thương hiệu.
+    """
     cands = entry.get("candidates") or []
-    rule = accept.get(cands[0]) if entry["match"] == "ambiguous" and len(cands) == 1 else None
-    if rule and re.search(rule["key_regex"], k):
-        entry.update(match="exact", code=cands[0], candidates=[])
-        entry.setdefault("review_notes", []).append("alias_overrides_2007 accept: " + rule["reason"])
+    for code, rules in accept.items():
+        for rule in rules if isinstance(rules, list) else [rules]:
+            single = entry["match"] == "ambiguous" and cands == [code]
+            other = entry["match"] in rule.get("also_from", []) and not entry.get("multi") \
+                and not entry.get("brand_product")
+            if (single or other) and re.search(rule["key_regex"], k):
+                entry.update(match="exact", code=code, candidates=[])
+                entry.setdefault("review_notes", []).append("alias_overrides_2007 accept: " + rule["reason"])
+                return
 
 
 def main():
