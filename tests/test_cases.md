@@ -1,6 +1,6 @@
 # Test cases
 
-14 ca dưới đây bao phủ truy vấn, các luật R01–R14, thiếu dữ liệu và ngoại lệ (TC11–TC14 cho R10–R14; R15–R17 và mức ngang nhau có kiểm thử riêng trong `test_planning_rules.py`). Kỳ vọng của TC11 và TC13 được tính lại ngày 2026-12-18 khi R10 chuyển sang bảng năng lượng của Việt Nam. `input` là đầu vào; `expected` là kết quả cần đạt; `rules` là các luật liên quan; `actual_result` sẽ được điền sau khi chạy.
+14 ca dưới đây bao phủ truy vấn, các luật R01–R14, thiếu dữ liệu và ngoại lệ (TC11–TC14 cho R10–R14; R15–R18 và mức ngang nhau có kiểm thử riêng trong `test_planning_rules.py`). Kỳ vọng của TC11 và TC13 được tính lại ngày 2026-12-18 khi R10 chuyển sang bảng năng lượng của Việt Nam. `input` là đầu vào; `expected` là kết quả cần đạt; `rules` là các luật liên quan; `actual_result` sẽ được điền sau khi chạy.
 
 **Trạng thái chung: đã thực thi ngày 2026-12-18 — 14/14 PASS.** `actual_result` do `python tests/update_case_results.py` ghi tự động từ kết quả chương trình, không chép tay; `python -m unittest discover -s tests` chạy lại cùng các ca này.
 

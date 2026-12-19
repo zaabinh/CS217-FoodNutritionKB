@@ -12,6 +12,7 @@ from __future__ import annotations
 from engine import ELIGIBLE, REJECTED, REVIEW, Engine
 from explain import DETAIL_VI, LEVEL_VI, REASON_VI, describe_premise, label, rule_name
 from kb_loader import KnowledgeBase
+from services.menu_planning import plan_menus
 from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, form_options, parse_profile
 from working_memory import extend
 
@@ -34,18 +35,28 @@ class Advisor:
 
     def consult(self, data: dict) -> "Consultation":
         """Ném ProfileError nếu hồ sơ nhập sai."""
-        profile = parse_profile(self.kb, data)
-        kb = extend(self.kb, {"user_profile": [profile.entity]}, profile.edges, [RUNTIME_SOURCE])
-        return Consultation(kb, profile)
+        return Consultation(self.kb, parse_profile(self.kb, data))
 
 
 class Consultation:
     """Kết quả suy diễn cho một hồ sơ; tồn tại trong bộ nhớ, không ghi ra tệp."""
 
-    def __init__(self, kb: KnowledgeBase, profile: Profile):
-        self.kb, self.profile = kb, profile
-        self.engine = Engine(kb)
+    def __init__(self, base: KnowledgeBase, profile: Profile, entities: dict | None = None,
+                 edges: list[dict] | None = None):
+        self.base, self.profile = base, profile
+        self.kb = extend(base, {"user_profile": [profile.entity], **(entities or {})},
+                         [*profile.edges, *(edges or [])], [RUNTIME_SOURCE])
+        self.engine = Engine(self.kb)
         self.result = self.engine.infer(RUNTIME_USER)
+
+    def with_facts(self, entities: dict, edges: list[dict]) -> "Consultation":
+        """Cùng hồ sơ, thêm bữa và thực đơn tạm thời (ví dụ do máy đề xuất)."""
+        return Consultation(self.base, self.profile, entities, edges)
+
+    def without_avoiding(self, food: str) -> "Consultation":
+        """Cùng hồ sơ nhưng bỏ một thực phẩm khỏi danh sách cần tránh, để trả lời câu hỏi 'nếu như'."""
+        edges = [e for e in self.profile.edges if (e["relation"], e["object_id"]) != ("avoids_food", food)]
+        return Consultation(self.base, Profile(self.profile.entity, edges, self.profile.warnings))
 
     # ----- tổng quan --------------------------------------------------------
     def summary(self) -> dict:
@@ -64,8 +75,22 @@ class Consultation:
     def recommend(self, level: str = "dish", top: int | None = 5) -> dict:
         if level not in LEVELS:
             raise ValueError(f"level phải thuộc {LEVELS}")
-        ranking = self.engine.rank(self.result, concept=level)
-        items = []
+        return self._present(self.engine.rank(self.result, concept=level), top)
+
+    def rank_items(self, items: list[str], top: int | None = None) -> dict:
+        """Như recommend nhưng chỉ xét các ứng viên cho trước (cùng một cấp)."""
+        if not items:
+            return {"items": [], "excluded": []}
+        return self._present(self.engine.rank(self.result, items), top)
+
+    def plan(self, top: int = 3) -> dict:
+        """Tự ghép món thành thực đơn ba bữa; xem services/menu_planning.py."""
+        result = plan_menus(self, top)
+        self.planned = result.pop("checked")
+        return {**result, "notice": NOTICE}
+
+    def _present(self, ranking: dict, top: int | None) -> dict:
+        level, items = ranking["concept"], []
         for rank, item in enumerate(ranking["order"][:top], 1):
             scores = ranking["scores"][item]
             values = self.result.item_values.get(item, {})
@@ -82,21 +107,26 @@ class Consultation:
 
     def _trade_off(self, ranking, item) -> dict | None:
         """Nói rõ cái giá khi món được xếp trên một món tốt hơn chút ít về mục tiêu."""
-        order = ranking["order"]
         for rid, info in ranking["scores"][item].items():
             if "tier" not in info or info["value"] is None:
                 continue
-            key = "distance" if "distance" in info else "value"
-            sign = 1 if info.get("direction") == "desc" else -1      # giá trị lớn hơn hay nhỏ hơn là tốt
-            below = [(sign * (other[key] - info[key]), x) for x in order[order.index(item) + 1:]
-                     if (other := ranking["scores"][x][rid])["tier"] == info["tier"]]
-            gap, better = max(below, default=(0, None))
+            gap, better = self._best_below(ranking, item, rid)
             if gap >= 0.05:                                           # dưới mức hiển thị một chữ số lẻ
-                text = (f"{'lệch mục tiêu nhiều hơn' if key == 'distance' else 'ít hơn' if sign > 0 else 'nhiều hơn'} "
-                        f"{gap:.1f} {info['unit']} {self.kb.name(info['nutrient'])} so với {self.kb.name(better)}; "
+                worse = "lệch mục tiêu nhiều hơn" if "distance" in info else \
+                        "ít hơn" if info.get("direction") == "desc" else "nhiều hơn"
+                text = (f"{worse} {gap:.1f} {info['unit']} {self.kb.name(info['nutrient'])} so với {self.kb.name(better)}; "
                         f"chênh trong mức {info['tolerance'] * 100:.0f}% nên được coi là ngang nhau")
                 return {"rule_id": rid, "text": text, "compared_to": better, "gap": round(gap, 2)}
         return None
+
+    @staticmethod
+    def _best_below(ranking, item, rid) -> tuple:
+        """Ứng viên xếp dưới, cùng nhóm ngang nhau, nhưng hơn ``item`` nhiều nhất về mục tiêu."""
+        order, info = ranking["order"], ranking["scores"][item][rid]
+        key = "distance" if "distance" in info else "value"
+        sign = 1 if info.get("direction") == "desc" else -1          # giá trị lớn hơn hay nhỏ hơn là tốt
+        others = ((x, ranking["scores"][x][rid]) for x in order[order.index(item) + 1:])
+        return max(((sign * (o[key] - info[key]), x) for x, o in others if o["tier"] == info["tier"]), default=(0, None))
 
     def _why_empty(self, excluded) -> str:
         common: dict[str, int] = {}
@@ -151,7 +181,7 @@ class Consultation:
                 "explicit_avoid": "có thực phẩm bạn cần tránh",
             }.get(reason) or label(detail, DETAIL_VI) or label(reason, REASON_VI)
             names = [self.kb.name(f) for f in foods]
-            out.append({"rule_id": rule_id, "summary": summary, "foods": names,
+            out.append({"rule_id": rule_id, "reason": reason, "summary": summary, "foods": names,
                         "text": summary + (f" ({', '.join(names)})" if names else "")})
         return out
 
@@ -186,15 +216,21 @@ class Consultation:
         if "level" in info:
             return LEVEL_VI[info["level"]]
         if "balanced" in info:
-            if info["shares"] is None:
-                return None
-            parts = []
-            for n, share in info["shares"].items():
-                low, high = info["ranges"][n]
-                parts.append(f"{self.kb.name(n)} {share * 100:.1f}%" + (
-                    f" (khuyến nghị {low * 100:.0f}–{high * 100:.0f}%)" if n in info["outside"] else ""))
-            return "tỷ lệ năng lượng: " + ", ".join(parts)
+            return self._macro_text(info)
         if "covered" in info:
             missing = ", ".join(self.kb.name(g) for g in info["missing"])
             return f"có {info['value']}/{info['required']} nhóm thực phẩm" + (f", thiếu {missing}" if missing else "")
         return None
+
+    def _macro_text(self, info) -> str | None:
+        """Tỷ lệ đạm, béo, bột đường; mức chấp nhận được chỉ nêu khi bị vượt."""
+        acceptable = info["meaning"] == "acceptable"
+        if info["shares"] is None or (acceptable and not info["outside"]):
+            return None
+        title, bounds = ("lệch quá mức", "mức chấp nhận") if acceptable else ("tỷ lệ năng lượng", "khuyến nghị")
+        parts = []
+        for nutrient in info["outside"] if acceptable else info["shares"]:
+            low, high = (f"{bound * 100:.0f}" for bound in info["ranges"][nutrient])
+            note = f" ({bounds} {low}–{high}%)" if nutrient in info["outside"] else ""
+            parts.append(f"{self.kb.name(nutrient)} {info['shares'][nutrient] * 100:.1f}%{note}")
+        return f"{title}: " + ", ".join(parts)

@@ -115,82 +115,102 @@ def _ids(errors, data, name, allowed, prefix) -> list[str] | None:
     return list(dict.fromkeys(v for v in full if v in allowed))
 
 
-def parse_profile(kb: KnowledgeBase, data: dict) -> Profile:
-    """Kiểm tra hồ sơ nhập và sinh Facts. Ném ProfileError liệt kê mọi lỗi cùng lúc."""
-    if not isinstance(data, dict):
-        raise ProfileError([{"field": "profile", "message": "hồ sơ phải là một object JSON"}])
-    errors: list[dict] = []
-    for name in data:
-        if name not in REQUIRED + OPTIONAL:
-            errors.append({"field": name, "message": "trường không có trong định dạng hồ sơ"})
-    for name in REQUIRED:
-        if data.get(name) is None:
-            errors.append({"field": name, "message": "bắt buộc phải nhập"})
-
-    options = form_options(kb)
-    ids = {key: [x["id"] for x in options[key]] for key in ("sex", "activity", "goal", "goal_priority", "diet", "allergies", "foods")}
-    age = _number(errors, data, "age", integer=True, minimum=options["age_min"])
-    weight, height = _number(errors, data, "weight_kg"), _number(errors, data, "height_cm")
-    sex = _choice(errors, data, "sex", ids["sex"]) if data.get("sex") is not None else None
-    activity = _choice(errors, data, "activity", ids["activity"]) if data.get("activity") is not None else None
-    diet = _choice(errors, data, "diet", ids["diet"], "diet_") if data.get("diet") is not None else None
-    goal = _choice(errors, data, "goal", ids["goal"], default="none")
-    priority = _choice(errors, data, "goal_priority", ids["goal_priority"], default="balanced")
-    allergies = _ids(errors, data, "allergies", ids["allergies"], "allergen_")
-    avoid = _ids(errors, data, "avoid", ids["foods"], "food_")
-    likes = _ids(errors, data, "likes", ids["foods"], "food_") or []
-    dislikes = _ids(errors, data, "dislikes", ids["foods"], "food_") or []
-    both = sorted(set(likes) & set(dislikes))
-    if both:
-        errors.append({"field": "dislikes", "message": f"vừa thích vừa không thích: {', '.join(map(kb.name, both))}"})
+def _other_allergies(errors, data) -> list[str]:
+    """Dị ứng ngoài danh mục: nhận một chuỗi hoặc danh sách chuỗi."""
     other = data.get("other_allergies") or []
     if isinstance(other, str):
         other = [other]
     if not isinstance(other, (list, tuple)) or not all(isinstance(x, str) for x in other):
         errors.append({"field": "other_allergies", "message": "phải là chuỗi hoặc danh sách chuỗi"})
-        other = []
-    other = [x.strip() for x in other if x.strip()]
+        return []
+    return [x.strip() for x in other if x.strip()]
+
+
+def _check_fields(errors, data) -> None:
+    errors += [{"field": name, "message": "trường không có trong định dạng hồ sơ"}
+               for name in data if name not in REQUIRED + OPTIONAL]
+    errors += [{"field": name, "message": "bắt buộc phải nhập"} for name in REQUIRED if data.get(name) is None]
+
+
+def _read_fields(kb: KnowledgeBase, data: dict) -> dict:
+    """Đọc và kiểm tra từng trường. Ném ProfileError liệt kê mọi lỗi cùng lúc."""
+    errors: list[dict] = []
+    _check_fields(errors, data)
+    options = form_options(kb)
+    ids = {key: [x["id"] for x in values] for key, values in options.items() if isinstance(values, list)}
+
+    def required_choice(name, prefix=""):
+        # thiếu trường đã được báo ở _check_fields, không báo lần hai
+        return None if data.get(name) is None else _choice(errors, data, name, ids[name], prefix)
+
+    values = {
+        "age": _number(errors, data, "age", integer=True, minimum=options["age_min"]),
+        "weight_kg": _number(errors, data, "weight_kg"),
+        "height_cm": _number(errors, data, "height_cm"),
+        "sex": required_choice("sex"),
+        "activity": required_choice("activity"),
+        "diet": required_choice("diet", "diet_"),
+        "goal": _choice(errors, data, "goal", ids["goal"], default="none"),
+        "goal_priority": _choice(errors, data, "goal_priority", ids["goal_priority"], default="balanced"),
+        "allergies": _ids(errors, data, "allergies", ids["allergies"], "allergen_"),
+        "avoid": _ids(errors, data, "avoid", ids["foods"], "food_"),
+        "likes": _ids(errors, data, "likes", ids["foods"], "food_") or [],
+        "dislikes": _ids(errors, data, "dislikes", ids["foods"], "food_") or [],
+    }
+    both = sorted(set(values["likes"]) & set(values["dislikes"]))
+    if both:
+        errors.append({"field": "dislikes", "message": f"vừa thích vừa không thích: {', '.join(map(kb.name, both))}"})
+    values["other_allergies"] = _other_allergies(errors, data)
     if errors:
         raise ProfileError(errors)
+    return values
 
-    warnings = []
-    if allergies is None:
-        warnings.append("Chưa khai báo dị ứng nên hệ thống không kết luận món nào là phù hợp. "
-                        "Nếu không dị ứng chất nào, hãy xác nhận điều đó.")
-    if other:
-        warnings.append(f"Hệ thống chưa có tri thức về dị ứng {', '.join(other)} nên không kết luận món nào là phù hợp. "
-                        "Hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng.")
-    if avoid is None:
-        warnings.append("Chưa khai báo thực phẩm cần tránh nên hệ thống không kết luận món nào là phù hợp. "
-                        "Nếu không cần tránh gì, hãy xác nhận điều đó.")
-    clash = [f for f in likes if f in (avoid or [])]
-    if clash:
-        warnings.append(f"{', '.join(map(kb.name, clash))} vừa nằm trong mục thích vừa trong mục cần tránh; "
-                        "hệ thống ưu tiên tránh.")
-    if sex == "unspecified":
-        warnings.append("Chưa có giới tính nên không ước tính được nhu cầu năng lượng.")
-    if goal == "lose_weight" and (weight is None or height is None):
-        warnings.append("Mục tiêu giảm cân cần cả cân nặng và chiều cao để tính BMI.")
 
-    context = {"age": age, "sex": sex, "activity": activity, "goal_priority": priority}
-    if other:
-        context["other_allergies"] = ", ".join(other)
-    context.update({k: v for k, v in (("weight_kg", weight), ("height_cm", height)) if v is not None})
-    entity = {
-        "id": RUNTIME_USER, "name": str(data.get("name") or "").strip() or "Bạn", "context": context,
-        "nutrition_goal": goal,
-        "allergy_status": "unknown" if allergies is None else "complete",
-        "avoid_status": "unknown" if avoid is None else "complete",
-        "_meta": {"source_ids": [RUNTIME_SOURCE["id"]]},
-    }
+def _warnings(kb: KnowledgeBase, v: dict) -> list[str]:
+    """Những điều người dùng nên biết dù hồ sơ hợp lệ."""
+    clash = [f for f in v["likes"] if f in (v["avoid"] or [])]
+    no_bmi = v["goal"] == "lose_weight" and (v["weight_kg"] is None or v["height_cm"] is None)
+    notes = [
+        (v["allergies"] is None, "Chưa khai báo dị ứng nên hệ thống không kết luận món nào là phù hợp. "
+                                 "Nếu không dị ứng chất nào, hãy xác nhận điều đó."),
+        (v["other_allergies"], f"Hệ thống chưa có tri thức về dị ứng {', '.join(v['other_allergies'])} nên không kết luận "
+                               "món nào là phù hợp. Hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng."),
+        (v["avoid"] is None, "Chưa khai báo thực phẩm cần tránh nên hệ thống không kết luận món nào là phù hợp. "
+                             "Nếu không cần tránh gì, hãy xác nhận điều đó."),
+        (clash, f"{', '.join(map(kb.name, clash))} vừa nằm trong mục thích vừa trong mục cần tránh; hệ thống ưu tiên tránh."),
+        (v["sex"] == "unspecified", "Chưa có giới tính nên không ước tính được nhu cầu năng lượng."),
+        (no_bmi, "Mục tiêu giảm cân cần cả cân nặng và chiều cao để tính BMI."),
+    ]
+    return [text for applies, text in notes if applies]
 
+
+def _as_edges(v: dict) -> list[dict]:
+    """Các quan hệ của người dùng với chế độ ăn, dị nguyên và thực phẩm."""
     def edge(relation, target, **attributes):
         return {"id": f"runtime_{relation}__{target}", "relation": relation, "subject_id": RUNTIME_USER,
                 "object_id": target, "attributes": attributes, "_meta": {"source_ids": [RUNTIME_SOURCE["id"]]}}
 
-    edges = [edge("follows_diet", diet)]
-    edges += [edge("allergic_to", a) for a in allergies or []]
-    edges += [edge("avoids_food", f) for f in avoid or []]
-    edges += [edge("prefers_food", f, preference="like") for f in likes]
-    edges += [edge("prefers_food", f, preference="dislike") for f in dislikes]
-    return Profile(entity, edges, warnings)
+    return [edge("follows_diet", v["diet"]),
+            *(edge("allergic_to", a) for a in v["allergies"] or []),
+            *(edge("avoids_food", f) for f in v["avoid"] or []),
+            *(edge("prefers_food", f, preference="like") for f in v["likes"]),
+            *(edge("prefers_food", f, preference="dislike") for f in v["dislikes"])]
+
+
+def parse_profile(kb: KnowledgeBase, data: dict) -> Profile:
+    """Kiểm tra hồ sơ nhập và sinh Facts. Ném ProfileError liệt kê mọi lỗi cùng lúc."""
+    if not isinstance(data, dict):
+        raise ProfileError([{"field": "profile", "message": "hồ sơ phải là một object JSON"}])
+    v = _read_fields(kb, data)
+    context = {key: v[key] for key in ("age", "sex", "activity", "goal_priority")}
+    if v["other_allergies"]:
+        context["other_allergies"] = ", ".join(v["other_allergies"])
+    context.update({key: v[key] for key in ("weight_kg", "height_cm") if v[key] is not None})
+    entity = {
+        "id": RUNTIME_USER, "name": str(data.get("name") or "").strip() or "Bạn", "context": context,
+        "nutrition_goal": v["goal"],
+        "allergy_status": "unknown" if v["allergies"] is None else "complete",
+        "avoid_status": "unknown" if v["avoid"] is None else "complete",
+        "_meta": {"source_ids": [RUNTIME_SOURCE["id"]]},
+    }
+    return Profile(entity, _as_edges(v), _warnings(kb, v))

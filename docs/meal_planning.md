@@ -1,0 +1,69 @@
+# Lập thực đơn ba bữa
+
+Đầu vào là hồ sơ người dùng, đầu ra là 3 thực đơn sáng–trưa–tối kèm khẩu phần, lý do và cảnh báo. Đây là bài toán BT3 trong [kế hoạch](final_plan.md).
+
+```bash
+python src/consult.py examples/profiles/gym.json --plan
+python src/consult.py examples/profiles/vegan_active.json --plan      # không đủ món: có chẩn đoán và gợi ý
+```
+
+## Ý tưởng: tìm kiếm đề xuất, luật quyết định
+
+```mermaid
+flowchart LR
+  H["Hồ sơ"] --> E1["Engine<br/>loại món vi phạm"]
+  E1 --> S["search.py<br/>ghép món → bữa → ngày"]
+  S -->|"tối đa 40 thực đơn"| F["Facts tạm thời<br/>menu, meal, contains_*"]
+  F --> E2["Engine chạy lại R01–R18<br/>kiểm chứng, xếp hạng"]
+  E2 --> D["Chọn 3 thực đơn khác nhau<br/>kèm giải thích"]
+```
+
+Thực đơn máy ghép ra được ghi thành Facts trong bộ nhớ làm việc rồi suy diễn lại như thực đơn có sẵn. Nhờ vậy:
+
+- An toàn không phụ thuộc vào phần tìm kiếm: nếu tìm kiếm đề xuất nhầm món bị cấm, R01–R05 vẫn loại thực đơn đó.
+- Mỗi thực đơn có giải thích theo mã luật.
+- Không ghi gì vào `kb/`.
+
+## Tri thức được dùng
+
+Mọi con số nằm trong `kb/`, mã nguồn chỉ đọc ra.
+
+| Tri thức | Vị trí |
+|---|---|
+| Món hợp bữa nào; mỗi bữa chính chiếm 25–40% năng lượng ngày | `suitable_for`, `meal_slot` |
+| Một bữa có 1 món chính và tối đa 2 món kèm khác vai trò | `rules.json`, mục `planning.meal_pattern` |
+| Khẩu phần món chính 1, 1,5 hoặc 2; món kèm 1 | `planning.portions` |
+| Hai thực đơn đề xuất khác nhau ít nhất 2 món (thiếu món thì nới còn 1) | `planning.min_different_dishes` |
+| Đủ năng lượng là 90–110% mục tiêu | R15, R16 |
+| Mức chấp nhận được: đạm 10–35%, béo 15–35%, bột đường từ 45% năng lượng | R18 |
+| Mục tiêu, mức ngang nhau, sở thích, nhóm thực phẩm, khoảng khuyến nghị | R07/R13, R08, R14, R17 |
+
+**Vì sao cần R18.** Thử trên KB giả 160 món với mục tiêu đạm được ưu tiên tuyệt đối: bỏ R18 thì có trường hợp thực đơn đứng đầu lấy 36% năng lượng từ đạm và chỉ 39% từ bột đường. R18 đứng trước mục tiêu nên thực đơn lệch quá mức bị xếp xuống; trong phạm vi chấp nhận được thì mục tiêu của người dùng vẫn quyết định.
+
+## Thuật giải
+
+1. Lấy các món engine kết luận `eligible_in_model` và đã biết năng lượng, chia theo bữa.
+2. **Ghép bữa**: mỗi món chính với từng khẩu phần, thêm dần tối đa 2 món kèm, giữ bữa có năng lượng đúng phần của nó.
+3. **Ghép ngày**: sáng, rồi trưa, rồi tối; bỏ cách ghép lặp món.
+4. Sau mỗi bước chỉ giữ một số phương án tốt nhất (tìm kiếm chùm). Phương án được chia thành các khoảng năng lượng rộng 2,5% mục tiêu ngày, mỗi khoảng giữ 40.
+5. Thực đơn tốt nhất được engine kiểm chứng và xếp hạng, sau đó chọn 3 thực đơn khác nhau.
+
+**Vì sao chia theo khoảng năng lượng.** Nếu chỉ giữ các phương án nhiều đạm nhất, chùm toàn bữa lớn và tới bữa tối không còn cách nào khớp tổng năng lượng. Giữ đại diện ở mọi mức năng lượng thì luôn còn đường về mục tiêu.
+
+Tìm kiếm chùm không chứng minh được kết quả tối ưu. Bộ test vì vậy so với vét cạn trên 25 bài toán nhỏ sinh ngẫu nhiên.
+
+## Khi không lập được
+
+| `status` | Nghĩa | Hệ thống trả về |
+|---|---|---|
+| `ok` | Các thực đơn đủ năng lượng | Tối đa 3 thực đơn |
+| `energy_not_met` | Có thực đơn hợp lệ nhưng không đủ năng lượng | Phương án gần nhất, ghi rõ đạt bao nhiêu phần trăm, kèm chẩn đoán |
+| `no_menu` | Có bữa không còn món nào dùng được | Nguyên nhân theo từng bữa |
+
+Chẩn đoán đếm số món bị loại theo từng nguyên nhân. Hệ thống còn thử bỏ từng thực phẩm trong danh sách *cần tránh* và báo nếu việc đó giúp ích. Dị ứng và chế độ ăn **không bao giờ** được đề nghị nới.
+
+## Giới hạn
+
+- Cả khẩu phần món được nhân 1–2 lần, chưa chỉnh lượng từng nguyên liệu.
+- Với 12 món hiện có, thực đơn còn ít lựa chọn và lượng đạm thường cao hơn mức khuyến nghị 13–20%. Kết quả sẽ tốt hơn khi có dataset.
+- Chưa tính bữa phụ, giá tiền, thời gian nấu và thực đơn nhiều ngày.

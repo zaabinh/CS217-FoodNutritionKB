@@ -11,12 +11,12 @@ Nguồn chung của bảng: `source_th1`, `source_th2`, `source_design`; tra m�
 | --- | --- | --- | --- | --- | --- |
 | `food` | Thực phẩm hoặc nguyên liệu, phân biệt theo trạng thái bản ghi. | `food(id)` | `food(food_rice_cooked)` | `food_rice_cooked` | R01, R02, R03, R04, R05, R06, R07, R08, R09, R12, R13, R14 |
 | `food_group` | Nhóm phân loại chính do bài thiết kế; không phải ngưỡng giàu chất. | `food_group(id)` | `food_group(group_starch)` | `group_starch` | R14 |
-| `nutrient` | Đại lượng dinh dưỡng; năng lượng được đưa chung vào danh mục theo yêu cầu. | `nutrient(id)` | `nutrient(nutrient_protein)` | `nutrient_protein` | R06, R07, R11, R13, R17 |
+| `nutrient` | Đại lượng dinh dưỡng; năng lượng được đưa chung vào danh mục theo yêu cầu. | `nutrient(id)` | `nutrient(nutrient_protein)` | `nutrient_protein` | R06, R07, R11, R13, R17, R18 |
 | `nutrient_content` | Bản ghi hàm lượng của một food và một nutrient. | `nutrient_content(id)` | `nutrient_content(nc_rice_cooked_protein)` | `nc_rice_cooked_protein` | R05, R06, R07 |
 | `allergen` | Tác nhân dị ứng trong danh mục 9 nhóm chính của FDA. | `allergen(id)` | `allergen(allergen_milk)` | `allergen_milk` | R01, R14 |
 | `dish` | Công thức phối hợp các nguyên liệu đã ở đúng trạng thái trong Food. | `dish(id)` | `dish(dish_rice_chicken)` | `dish_rice_chicken` | R02, R05, R06, R07, R08, R09, R12, R13 |
 | `meal` | Bữa ăn cụ thể; breakfast/lunch/dinner là loại, không phải ID bữa. | `meal(id)` | `meal(meal_ordinary_breakfast)` | `meal_ordinary_breakfast` | R02, R06, R07, R08, R09, R12, R13 |
-| `menu` | Thực đơn một ngày trong phạm vi thiết kế này. | `menu(id)` | `menu(menu_ordinary)` | `menu_ordinary` | R02, R06, R07, R08, R09, R11, R12, R13, R14, R15, R16, R17 |
+| `menu` | Thực đơn một ngày trong phạm vi thiết kế này. | `menu(id)` | `menu(menu_ordinary)` | `menu_ordinary` | R02, R06, R07, R08, R09, R11, R12, R13, R14, R15, R16, R17, R18 |
 | `meal_slot` | Khung bữa trong ngày mà một món phù hợp để dùng. | `meal_slot(id)` | `meal_slot(slot_breakfast)` | `slot_breakfast` | Dùng khi lập thực đơn |
 | `user_profile` | Hồ sơ đầu vào giả lập; các khai báo không phải tri thức chuyên môn. | `user_profile(id)` | `user_profile(user_minh)` | `user_minh` | R01, R03, R04, R05, R07, R08, R09, R10, R11, R12, R13, R14, R15 |
 | `diet_pattern` | Định nghĩa chế độ ăn được chọn cho bài. | `diet_pattern(id)` | `diet_pattern(diet_vegan)` | `diet_vegan` | R03, R05, R14 |
