@@ -82,11 +82,9 @@
   },
   "dầu điều": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -100,7 +98,9 @@
    "diet_status": "complete",
    "evidence": "dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -284,11 +284,9 @@
   },
   "ớt sừng băm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -302,7 +300,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng đỏ gần ớt đỏ to 4061 nhưng không chắc cùng loại",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -5675,11 +5675,9 @@
   },
   "ớt sừng băm nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -5693,17 +5691,17 @@
    "diet_status": "complete",
    "evidence": "ớt sừng gần ớt đỏ to 4061, không chắc",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng hạt lựu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -5717,17 +5715,17 @@
    "diet_status": "complete",
    "evidence": "ớt sừng gần ớt đỏ to 4061, không chắc",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt tỉa hoa": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -5741,17 +5739,17 @@
    "diet_status": "complete",
    "evidence": "ớt tỉa hoa trang trí; 4061 ớt đỏ to không chắc cùng loại",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_2.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt đà lạt đỏ cắt hạt lựu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -5766,7 +5764,8 @@
    "evidence": "Ớt Đà Lạt đỏ = ớt đỏ to 4061",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ"
+    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
    ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
@@ -8806,11 +8805,9 @@
   },
   "dầu diều": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -8824,7 +8821,9 @@
    "diet_status": "complete",
    "evidence": "dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -11394,11 +11393,9 @@
   },
   "ớt lát": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -11412,17 +11409,17 @@
    "diet_status": "complete",
    "evidence": "ớt lát chung chung; gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng bằm nhuyễn": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -11436,17 +11433,17 @@
    "diet_status": "complete",
    "evidence": "ớt sừng là ớt đỏ quả dài, gần ớt đỏ to 4061",
    "confidence": 0.55,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_6.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng thái chỉ": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -11460,7 +11457,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -12384,11 +12383,9 @@
   },
   "ớt sừng cắt quả trám": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -12402,7 +12399,9 @@
    "diet_status": "complete",
    "evidence": "ớt sừng có thể ứng với 4061 ỚT ĐỎ TO nhưng không chắc",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -13315,11 +13314,9 @@
   },
   "ớt sừng cắt lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -13334,7 +13331,8 @@
    "evidence": "Ớt sừng là ớt đỏ to 4061",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ"
+    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
    ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
@@ -17148,11 +17146,9 @@
   },
   "ớt sừng bỏ hạt, cắt nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -17166,17 +17162,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061 nhưng khác giống",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng thái lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -17191,7 +17187,8 @@
    "evidence": "Ớt sừng là ớt đỏ to 4061",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ"
+    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
    ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
@@ -19035,11 +19032,9 @@
   },
   "ớt cắt sợi": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -19053,17 +19048,17 @@
    "diet_status": "complete",
    "evidence": "ớt chung chung; 4061 ớt đỏ to không chắc cùng loại",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_2.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng đỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -19077,7 +19072,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061 nhưng khác giống",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -22920,11 +22917,9 @@
   },
   "ớt sừng cắt hạt lựu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -22938,17 +22933,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng (ớt đỏ dài) gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng tùy ý cắt lát": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -22962,17 +22957,17 @@
    "diet_status": "complete",
    "evidence": "ớt sừng có thể ứng với 4061 ỚT ĐỎ TO nhưng không chắc",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt xiêm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -22986,7 +22981,9 @@
    "diet_status": "complete",
    "evidence": "Ớt xiêm khác giống ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -23080,11 +23077,9 @@
   },
   "ớt băm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -23098,7 +23093,9 @@
    "diet_status": "complete",
    "evidence": "Ớt băm (ớt nhỏ) khác giống ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -23151,11 +23148,9 @@
   },
   "ớt": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -23169,7 +23164,9 @@
    "diet_status": "complete",
    "evidence": "ớt chung chung; BTP chỉ có ớt to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -23196,11 +23193,9 @@
   },
   "ớt sừng cắt sợi": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -23214,7 +23209,9 @@
    "diet_status": "complete",
    "evidence": "ớt sừng gần ớt đỏ to 4061 nhưng 4061 có thể là ớt chuông đỏ",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_2.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -24817,11 +24814,9 @@
   },
   "ớt trái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -24835,7 +24830,9 @@
    "diet_status": "complete",
    "evidence": "Ớt trái không rõ loại; gần 4061 ỚT ĐỎ TO",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -28664,11 +28661,9 @@
   },
   "ớt sừng cắt nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -28682,7 +28677,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -30564,11 +30561,9 @@
   },
   "ớt tươi": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -30582,7 +30577,9 @@
    "diet_status": "complete",
    "evidence": "ớt tươi không rõ loại",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -34411,11 +34408,9 @@
   },
   "ớt sừng xay thật nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -34429,17 +34424,17 @@
    "diet_status": "complete",
    "evidence": "ớt sừng gần ớt đỏ to 4061, không chắc",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt xắt lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -34453,7 +34448,9 @@
    "diet_status": "complete",
    "evidence": "Ớt xắt lát không rõ loại; gần 4061 ỚT ĐỎ TO",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -34755,11 +34752,9 @@
   },
   "ớt sợi": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -34773,7 +34768,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sợi không rõ loại; gần 4061 ỚT ĐỎ TO",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -34894,11 +34891,9 @@
   },
   "ớt cắt lát": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -34912,7 +34907,9 @@
    "diet_status": "complete",
    "evidence": "Ớt cắt lát không rõ loại; gần 4061 ỚT ĐỎ TO",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -35631,11 +35628,9 @@
   },
   "ớt đỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -35649,7 +35644,9 @@
    "diet_status": "complete",
    "evidence": "Ớt đỏ không rõ ớt to 4061 hay ớt nhỏ cay",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -39987,11 +39984,9 @@
   },
   "ớt ba tri": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -40005,7 +40000,9 @@
    "diet_status": "complete",
    "evidence": "ớt Ba Tri là ớt quả to, gần ớt đỏ to 4061",
    "confidence": 0.55,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_6.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -40033,11 +40030,9 @@
   },
   "ớt cắt khoanh": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40051,7 +40046,9 @@
    "diet_status": "complete",
    "evidence": "\"Ớt\" chung, gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -40082,11 +40079,9 @@
   },
   "ớt sừng (cắt lát)": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40100,7 +40095,9 @@
    "diet_status": "complete",
    "evidence": "ớt sừng gần ớt đỏ to 4061 nhưng 4061 có thể là ớt chuông đỏ",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_2.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -40128,11 +40125,9 @@
   },
   "ớt sừng xắt sợi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -40146,7 +40141,9 @@
    "diet_status": "complete",
    "evidence": "ớt sừng là ớt đỏ quả dài, gần ớt đỏ to 4061",
    "confidence": 0.55,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_6.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -40199,11 +40196,9 @@
   },
   "ớt sừng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -40217,7 +40212,9 @@
    "diet_status": "complete",
    "evidence": "ớt sừng có thể ứng với 4061 ỚT ĐỎ TO nhưng không chắc",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -41309,11 +41306,9 @@
   },
   "ớt bằm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -41327,7 +41322,9 @@
    "diet_status": "complete",
    "evidence": "\"Ớt\" chung, gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -45780,11 +45777,9 @@
   },
   "ớt cắt nhỏ": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -45798,7 +45793,9 @@
    "diet_status": "complete",
    "evidence": "ớt chung chung, chỉ có ớt to 4061",
    "confidence": 0.4,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -45848,11 +45845,9 @@
   },
   "ớt sừng giã nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -45866,17 +45861,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061 nhưng không chắc cùng loại",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng, cắt hạt lựu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -45890,7 +45885,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -48684,11 +48681,9 @@
   },
   "ớt sừng thái sợi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -48702,7 +48697,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -52049,11 +52046,9 @@
   },
   "ớt đà lạt đỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -52068,7 +52063,8 @@
    "evidence": "ớt Đà Lạt đỏ (ớt chuông) = 4061 ỚT ĐỎ TO; còn hạt, cuống",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ"
+    "alias_overrides_2007: ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
    ],
    "proposal_file": "vn2007/ingredients_10.json",
    "source_edition": "vietnam_fct_2007"
@@ -53713,11 +53709,9 @@
   },
   "ớt sừng băm nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -53731,7 +53725,9 @@
    "diet_status": "complete",
    "evidence": "ớt sừng gần ớt đỏ to 4061 nhưng không chắc cùng loại",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_10.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -59091,11 +59087,9 @@
   },
   "ớt băm nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -59109,7 +59103,9 @@
    "diet_status": "complete",
    "evidence": "Ớt không rõ loại, gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -59209,11 +59205,9 @@
   },
   "ớt sừng cắt khúc": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -59227,17 +59221,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061, không chắc cùng loại",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng cắt sợi 1 trái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -59251,17 +59245,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061, tính theo trái",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng cắt sợi: 1 ít": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -59275,7 +59269,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng cắt sợi trang trí, gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_11.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -73347,11 +73343,9 @@
   },
   "dầu điều 2m": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -73365,17 +73359,17 @@
    "diet_status": "complete",
    "evidence": "dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "dầu điều 5g - 1m": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -73389,17 +73383,17 @@
    "diet_status": "complete",
    "evidence": "dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
   "dầu điều 5g 1m": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6002"
-   ],
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -73413,7 +73407,9 @@
    "diet_status": "complete",
    "evidence": "dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+   ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -109279,11 +109275,9 @@
   },
   "ớt băm 1m": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -109297,7 +109291,9 @@
    "diet_status": "complete",
    "evidence": "Ớt băm (ớt nhỏ) khác giống ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -109678,11 +109674,9 @@
   },
   "ớt cắt nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -109696,17 +109690,17 @@
    "diet_status": "complete",
    "evidence": "Ớt cắt nhuyễn không rõ loại; gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt giã nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -109720,7 +109714,9 @@
    "diet_status": "complete",
    "evidence": "Ớt giã nhuyễn không rõ loại; gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -109930,11 +109926,9 @@
   },
   "ớt sợi ngâm xoăn": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -109948,17 +109942,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sợi (ớt sừng) ngâm trang trí, gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng 1/2 trái cắt lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -109972,17 +109966,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng băm 2m": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -109996,17 +109990,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng bằm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110020,17 +110014,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng cắt hình thoi": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110044,17 +110038,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng cắt sợi (1 trái)": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110068,7 +110062,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110126,11 +110122,9 @@
   },
   "ớt sừng sợi ngâm cong": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110144,7 +110138,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng sợi ngâm trang trí, gần ớt đỏ to 4061",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110175,11 +110171,9 @@
   },
   "ớt sừng đỏ 1 trái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110193,17 +110187,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng đỏ, cắt hạt lựu": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110217,17 +110211,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng: 1 trái": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110241,17 +110235,17 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt sừng: 1 ít": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110265,7 +110259,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110313,11 +110309,9 @@
   },
   "ớt trái đập dập": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110331,7 +110325,9 @@
    "diet_status": "complete",
    "evidence": "Ớt trái không rõ loại; gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110500,11 +110496,9 @@
   },
   "ớt xoăn": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110518,17 +110512,17 @@
    "diet_status": "complete",
    "evidence": "Ớt xoăn (ớt sừng tỉa sợi) trang trí, gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt xắt": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -110542,17 +110536,17 @@
    "diet_status": "complete",
    "evidence": "Ớt xắt ăn kèm không rõ loại; gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
   "ớt ăn kèm": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110566,7 +110560,9 @@
    "diet_status": "complete",
    "evidence": "Ớt ăn kèm không rõ loại; gần ớt đỏ to 4061",
    "confidence": 0.5,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -110648,11 +110644,9 @@
   },
   "ớt đỏ sừng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -110666,7 +110660,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần 4061 ỚT ĐỎ TO nhưng không chắc cùng giống",
    "confidence": 0.7,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -123458,11 +123454,9 @@
   },
   "ớt sừng sợi": {
    "role": "seasoning",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4061"
-   ],
+   "match": "exact",
+   "code": "4061",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -123476,7 +123470,9 @@
    "diet_status": "complete",
    "evidence": "Ớt sừng gần ớt đỏ to 4061 nhưng khác giống",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
   },

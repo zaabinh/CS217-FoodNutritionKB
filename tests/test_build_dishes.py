@@ -3,6 +3,7 @@ import unittest
 
 from fixture_recipes import ALIASES, _alias, make_recipe, sot02_foods
 import build_dishes
+import merge_aliases
 import merge_conversions
 
 
@@ -75,6 +76,24 @@ class MergeConversionsCheck(unittest.TestCase):
         self.assertEqual(self.check(unit="ml", **base)[1]["g_per_unit"], 1.03)
         self.assertEqual(self.check(unit="l", **base)[1]["g_per_unit"], 1030.0)
         self.assertIsNone(self.check(unit="ml", **{**base, "density_g_ml": 1.0})[0])
+
+
+class ReviewerAccept(unittest.TestCase):
+    RULES = {"4061": {"key_regex": "^ớt(?!.*(chuông|hiểm))", "reason": "r"}}
+
+    def run_rule(self, k, cands, match="ambiguous"):
+        e = {"match": match, "code": None, "candidates": cands}
+        merge_aliases.accept_reviewed(k, e, self.RULES)
+        return e["match"], e["code"]
+
+    def test_accepted_name_becomes_exact(self):
+        self.assertEqual(self.run_rule("ớt sừng băm", ["4061"]), ("exact", "4061"))
+
+    def test_excluded_or_multi_candidate_unchanged(self):
+        self.assertEqual(self.run_rule("ớt chuông đỏ", ["4061"]), ("ambiguous", None))
+        self.assertEqual(self.run_rule("ớt hiểm", ["4061"]), ("ambiguous", None))
+        self.assertEqual(self.run_rule("ớt sừng", ["4061", "4062"]), ("ambiguous", None))
+        self.assertEqual(self.run_rule("ớt sừng", ["4061"], match="state_mismatch"), ("state_mismatch", None))
 
 
 if __name__ == "__main__":

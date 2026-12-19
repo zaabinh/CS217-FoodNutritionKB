@@ -7,7 +7,7 @@ Model chỉ đề xuất (pipeline.md 4.2.2); file này là bước duyệt bằ
 2. `remap()` sang BTP Việt Nam 2007: chỉ ghép tên Việt trùng chính xác và duy nhất; không fuzzy, không bỏ trạng thái
    (khô/chiên), không đổi vai trò; thương hiệu/nhiều thành phần không tự lấy mã. Chỉ đọc TÊN từ chỉ mục 2013.
 3. `curation/proposals/vn2007/ingredients_*.json` (mã 2007, cùng hướng dẫn CLASSIFY_INGREDIENTS.md): `check()` với
-   chỉ mục hiện hành, thắng kết quả bước 1–2; rồi `curation/alias_overrides_2007.json` hạ exact vào mã đang tranh chấp.
+   chỉ mục hiện hành, thắng kết quả bước 1–2; rồi `curation/alias_overrides_2007.json` hạ exact vào mã đang tranh chấp, rồi nâng các tên người duyệt đã nhận (`accept_single_candidate`).
 `check()`: enum vai trò/khớp/trạng thái, mã phải tồn tại, `exact` có đúng một mã; dị ứng/diet chỉ dùng ID catalog;
 hạ `exact` độ tin cậy < 0,8 -> ambiguous, thương hiệu -> not_in_sot02. Đề xuất sai bị từ chối (tên đó vẫn chưa phân loại).
 
@@ -24,6 +24,7 @@ import copy
 import datetime
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -135,6 +136,15 @@ def merge_files(files, codes, aliases, rejects):
     return added, downgraded
 
 
+def accept_reviewed(k: str, entry: dict, accept: dict) -> None:
+    """Nâng ambiguous một ứng viên thành exact khi người duyệt đã nhận mã đó cho tên khớp key_regex."""
+    cands = entry.get("candidates") or []
+    rule = accept.get(cands[0]) if entry["match"] == "ambiguous" and len(cands) == 1 else None
+    if rule and re.search(rule["key_regex"], k):
+        entry.update(match="exact", code=cands[0], candidates=[])
+        entry.setdefault("review_notes", []).append("alias_overrides_2007 accept: " + rule["reason"])
+
+
 def main():
     index_path = ROOT / "build" / "sot02_index.json"
     if not index_path.exists() or not ARCHIVE_INDEX.exists():
@@ -163,13 +173,16 @@ def main():
     fresh = {}  # đề xuất theo mã 2007 thắng alias chuyển từ 2013
     added_2007, down_2007 = merge_files(files_2007, set(index["foods"]), fresh, rejects)
     demote_path = CURATION / "alias_overrides_2007.json"
-    demote = json.loads(demote_path.read_text(encoding="utf-8"))["demote_exact_codes"] if demote_path.exists() else {}
+    decisions = json.loads(demote_path.read_text(encoding="utf-8")) if demote_path.exists() else {}
+    demote = decisions.get("demote_exact_codes", {})
     for entry in fresh.values():
         entry.update(source_edition="vietnam_fct_2007", proposal_file="vn2007/" + entry["proposal_file"])
         if entry["match"] == "exact" and entry["code"] in demote:
             entry.update(match="ambiguous", candidates=[entry["code"]], code=None)
             entry["review_notes"].append("alias_overrides_2007: " + demote[entry["candidates"][0]])
     aliases.update(fresh)
+    for k, entry in aliases.items():
+        accept_reviewed(k, entry, decisions.get("accept_single_candidate", {}))
     guide = (CURATION / "CLASSIFY_INGREDIENTS.md").read_bytes()
     doc = {"_meta": {
         "description": "Vai trò và alias SOT02 của tên thành phần SOT01. Model con đề xuất theo "

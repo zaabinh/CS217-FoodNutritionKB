@@ -1,7 +1,8 @@
 {
  "_meta": {
   "description": "Quyết định duyệt của agent chính cho đề xuất mã BTP 2007: mã có tên Việt/Anh mâu thuẫn hoặc các lượt model con bất đồng thì không nhận exact; đề xuất exact vào mã này bị hạ xuống ambiguous (giữ mã làm ứng viên). scripts/merge_aliases.py áp sau curation/proposals/vn2007/.",
-  "decided": "2026-12-19"
+  "decided": "2026-12-19",
+  "accept_description": "accept_single_candidate: tên ambiguous có đúng một ứng viên là mã này và khớp key_regex được nâng thành exact theo quyết định người duyệt; áp sau demote_exact_codes."
  },
  "demote_exact_codes": {
   "4061": "ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
@@ -9,5 +10,15 @@
   "4082": "RAU MÙI TÀU / 'Parsley, curley': tên Việt (ngò gai) và tên Anh (ngò tây) mâu thuẫn",
   "8048": "SÒ / 'Oyster': tên Việt (sò) và tên Anh (hàu) mâu thuẫn",
   "3026": "ĐẬU PHỤ CHÚC / 'Curd tofu concentrated': các lượt bất đồng (exact, state_mismatch, ambiguous) cho tàu hũ ky"
+ },
+ "accept_single_candidate": {
+  "4061": {
+   "key_regex": "^ớt(?!.*(chuông|hiểm))",
+   "reason": "Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+  },
+  "6002": {
+   "key_regex": "^dầu (điều|diều)",
+   "reason": "Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+  }
  }
 }
