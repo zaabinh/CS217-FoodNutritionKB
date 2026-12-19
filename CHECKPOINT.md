@@ -45,6 +45,17 @@
   (1835 là gram ghi khi mua với alias `edible_as_listed=false`: cà rốt 281, tôm sú 101, hành tây 92; còn lại M/m/chén/cây/miếng/con).
   Thử trong bộ nhớ: coi mọi gram là phần ăn được chỉ cho 3 công thức -> chặn chính là danh tính (2125 công thức vướng
   cả hai loại, 280 chỉ danh tính, 15 chỉ định lượng).
+- **Vòng 3 (19/12, người duyệt đồng ý muỗng 15/5 mL × mật độ, chanh xanh USDA cho 5003, khẩu phần "10 quả")**:
+  `merge_conversions.py` đọc mọi `proposals/conversions*.json`, chia gram_weight cho amount, suy M/m từ hệ số ml; bộ kiểm
+  nhận mọi dòng Density DB trùng tên (trước chỉ giữ dòng cuối). 116 hệ số (thêm 15 mật độ, 5 SR, 38 muỗng). Không có mật
+  độ cùng thực phẩm cho tỏi, gừng, mè, mật ong, sữa đặc. 10 sub-agent phân loại 2631 tên chưa phân loại
+  (`proposals/vn2007/ingredients_10..19.json`), `merge_aliases.py` từ chối 0; còn 29 dòng unclassified.
+  Sửa `recipe_parser.split_items`: dấu phẩy thập phân ("1,5 kg") không còn bị tách thành mục "5 kg" có lượng sai.
+- **P3 vẫn BLOCKED: 0/2490** (1882 loại, 608 review). Dòng chặn: ambiguous 3916, missing_conversion 3785, not_in_sot02 3713
+  (hành tỏi băm 283, ớt hiểm 229, bột chiên giòn Aji-Quick 315, sả 278), missing_amount 1932, state_mismatch 1248.
+  Thử trong bộ nhớ: gia vị thơm (tỏi/hành/sả/ớt/gừng...) thành seasoning -> 17; + nhận 521 tên mơ hồ một ứng viên -> 19;
+  + coi mọi gram là phần ăn được -> 100. Quota 150: kể cả ba nới lỏng vẫn không đủ.
+  Danh sách duyệt tên mơ hồ một ứng viên: `build/review/ambiguous_single.csv` (521 tên, 2519 dòng, 91 mã).
 
 - Các mục phía dưới là **baseline lịch sử SMILING**, chưa phải kết quả SOT02 mới.
 

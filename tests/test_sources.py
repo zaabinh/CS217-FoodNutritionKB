@@ -114,6 +114,9 @@ class LineParser(unittest.TestCase):
         self.assertEqual(parse_line("ĂN KÈM: Dưa leo")["group"], "accompaniment")
         self.assertEqual(parse_line("NHÂN")["group"], "header")
         self.assertEqual(parse_line("Muối, nước mắm")["group"], "list")
+        self.assertEqual(parse_line("Gia vị: Muối, 2m lá chúc,1/2m ớt")["items"], ["Muối", "2m lá chúc", "1/2m ớt"])
+        # dấu phẩy thập phân không phải dấu phân cách: không sinh mục "5 kg" mất tên
+        self.assertNotIn("5 kg", parse_line("Thịt vịt 1/2 con: 1,5 kg")["items"])
 
     def test_tool_note_is_separated(self):
         r = parse_line("Kem whipping (Cần dụng cụ: máy đánh trứng)")

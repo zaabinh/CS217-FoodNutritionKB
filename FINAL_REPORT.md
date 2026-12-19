@@ -24,6 +24,11 @@ Dầu nấu thiếu lượng không còn làm loại công thức. Thử nghiệ
 
 Phần dưới là kết quả trên SMILING 2013.
 
+**Vòng 3 (19/12):** 116 hệ số quy đổi đã duyệt (muỗng M/m = 15/5 mL × mật độ FAO, chanh xanh, khẩu phần 10 quả chia
+đều), 2631 tên mới được phân loại, sửa lỗi tách dấu phẩy thập phân. P3 vẫn **0/2490**. Ngay cả khi coi gia vị thơm là
+seasoning, nhận mọi tên mơ hồ một ứng viên và coi mọi gram là phần ăn được, chỉ có 100 công thức đạt (< quota 150):
+SOT02 2007 thiếu nhiều nguyên liệu phổ biến (sả, ớt hiểm, nấm kim châm, bột chiên giòn) và TC16 loại cả món khi thiếu một.
+
 ## 1. Kết quả so với đích (mục 1)
 
 | Hạng mục | Thực tế (`build/kb`) | Đích | Chênh |
@@ -34,7 +39,7 @@ Phần dưới là kết quả trên SMILING 2013.
 | Meal | 0 | 120 | −120 (45 ô template × thời điểm × diet đều trống) |
 | Menu | 0 | 30 (20/6/4) | −30 |
 | UserProfile | 30 (27 tổ hợp + 3 biên) | 30 | 0 |
-| Kiểm thử | 121 unit test OK; 24/24 ca đặc tả PASS | giữ suite cũ, mở rộng | — |
+| Kiểm thử | 123 unit test OK; 24/24 ca đặc tả PASS | giữ suite cũ, mở rộng | — |
 
 Validator trên `build/kb`: **0 lỗi, 0 cảnh báo** (79 thực thể, 66 cạnh). Dựng lại từ cùng snapshot cho `build/kb`, `dishes.json`, `meals_menus.json` và `users_approved.json` **giống hệt từng byte**.
 

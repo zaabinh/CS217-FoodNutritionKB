@@ -39,15 +39,16 @@ class ApprovedConversion(unittest.TestCase):
 
 class MergeConversionsCheck(unittest.TestCase):
     PORTIONS = {"9": {"id": "9", "fdc_id": "1", "amount": "1.0", "modifier": "medium", "gram_weight": "118.0"},
-                "8": {"id": "8", "fdc_id": "1", "amount": "0.5", "modifier": "cup", "gram_weight": "75.0"}}
-    FOODS, DENS = {"1": "Bananas, raw"}, {"Milk, whole": 1.03}
+                "8": {"id": "8", "fdc_id": "1", "amount": "0.5", "modifier": "cup", "gram_weight": "75.0"},
+                "7": {"id": "7", "fdc_id": "1", "amount": "10.0", "modifier": "grapes", "gram_weight": "49.0"}}
+    FOODS, DENS = {"1": "Bananas, raw"}, {"Milk, whole": [1.06, 1.03]}
 
     def check(self, **p):
         return merge_conversions.check(p, {"5007", "10001"}, self.PORTIONS, self.FOODS, self.DENS)
 
     def sr(self, **kw):
         return self.check(**{"code": "5007", "unit": "quả", "source": "usda_sr_legacy", "fdc_id": "1", "portion_id": "9",
-                             "modifier": "medium", "gram_weight": 118.0, "confidence": 0.9, **kw})
+                             "amount": 1, "modifier": "medium", "gram_weight": 118.0, "confidence": 0.9, **kw})
 
     def test_sr_portion_accepted(self):
         key, e = self.sr()
@@ -57,6 +58,16 @@ class MergeConversionsCheck(unittest.TestCase):
         for kw in ({"gram_weight": 120.0}, {"fdc_id": "2"}, {"portion_id": "8", "modifier": "cup", "gram_weight": 75.0},
                    {"confidence": 0.5}, {"code": "9999"}, {"unit": "cây"}, {"source": None, "reason": "x"}):
             self.assertIsNone(self.sr(**kw)[0], kw)
+
+    def test_sr_multi_item_portion_divided(self):
+        key, e = self.sr(portion_id="7", amount=10, modifier="grapes", gram_weight=49.0)
+        self.assertEqual((key, e["g_per_unit"]), ("5007|quả", 4.9))
+        self.assertIsNone(self.sr(portion_id="7", amount=1, modifier="grapes", gram_weight=49.0)[0])
+
+    def test_spoons_derived_from_ml(self):
+        out = merge_conversions.spoons({"10001|ml": {"g_per_unit": 1.03, "source_id": "s", "locator": "x"},
+                                        "5007|quả": {"g_per_unit": 118.0, "source_id": "s", "locator": "y"}})
+        self.assertEqual({k: v["g_per_unit"] for k, v in out.items()}, {"10001|M": 15.45, "10001|m": 5.15})
 
     def test_density(self):
         base = {"code": "10001", "source": "fao_density_v2", "density_food_name": "Milk, whole", "density_g_ml": 1.03,

@@ -173,7 +173,7 @@ def parse_line(raw):
         if amounts:
             out["amounts"], out["size"], body = amounts, size.group(1) if size else None, qm.group("name")
     out["name"] = body.rstrip(":").strip()
-    if not out["amounts"] and "," in out["name"]:
+    if not out["amounts"] and re.search(LIST_COMMA, out["name"]):
         out["group"] = "list"  # "Muối, nước mắm": nhiều thành phần, không lượng; không chia đều lượng chung
         out["items"] = split_items(out["name"])
     return out
@@ -183,9 +183,12 @@ GROUP_LABELS = {"gia vị": "seasoning_list", "ăn kèm": "accompaniment", "rau 
                 "dụng cụ": "tool", "cần dụng cụ": "tool"}
 
 
+LIST_COMMA = r"(?<!\d),|,(?!\d)"   # dấu phẩy phân cách; "1,5" là dấu phẩy thập phân
+
+
 def split_items(text):
-    """Tách danh sách 'A, B và C' thành tên riêng; bỏ dấu chấm cuối."""
-    return [x for x in (norm_space(t).strip(".").strip() for t in re.split(r",|;|\bvà\b", text)) if x]
+    """Tách danh sách 'A, B và C' thành tên riêng; bỏ dấu chấm cuối. Không tách dấu phẩy thập phân ("1,5 kg")."""
+    return [x for x in (norm_space(t).strip(".").strip() for t in re.split(LIST_COMMA + r"|;|\bvà\b", text)) if x]
 
 
 # --- Trang công thức --------------------------------------------------------
