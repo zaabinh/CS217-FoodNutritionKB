@@ -248,7 +248,7 @@ class EnergyAndWeightGoal(unittest.TestCase):
 
     def test_weight_loss_target_never_below_floor(self):
         raw = base_raw()
-        user(raw, "user_an")["context"].update(age=80)        # 1550 - 500 < sàn 1200
+        user(raw, "user_an")["context"].update(age=80)        # (720 + 987,5 - 400 - 161) × 1,45 ≈ 1660; trừ 500 < sàn 1200
         self.assertEqual(engine_for(raw).infer("user_an").user_values["energy_target"]["value"], 1200)
 
     def test_weight_loss_blocked_without_bmi_or_below_threshold(self):

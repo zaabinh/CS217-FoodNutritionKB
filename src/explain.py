@@ -23,6 +23,7 @@ REASON_VI = {
     "explicit_avoid": "người dùng khai báo cần tránh",
     "missing_required_data": "thiếu dữ liệu cần thiết",
     "weight_loss_not_supported": "mục tiêu giảm cân cần chuyên gia xem xét",
+    "weight_gain_not_supported": "mục tiêu tăng cân cần chuyên gia xem xét",
     "all_required_checks_passed": "vượt qua mọi kiểm tra bắt buộc",
 }
 DETAIL_VI = {
@@ -34,8 +35,9 @@ DETAIL_VI = {
     "food_diet_unknown": "chưa biết thực phẩm có phù hợp chế độ ăn hay không",
     "recipe_unknown": "công thức món chưa đầy đủ",
     "goal_nutrient_unknown": "chưa biết hàm lượng chất cần cho mục tiêu",
-    "bmi_unknown": "thiếu cân nặng/chiều cao để tính BMI",
-    "bmi_below_threshold": "BMI dưới ngưỡng thừa cân",
+    "bmi_unknown": "thiếu cân nặng hoặc chiều cao để tính BMI",
+    "bmi_below_threshold": "BMI chưa tới mức thừa cân nên hệ thống không lập thực đơn giảm cân",
+    "bmi_already_overweight": "BMI đã ở mức thừa cân nên hệ thống không lập thực đơn tăng cân",
     "sex_unspecified": "chưa xác định giới tính để ước tính năng lượng",
 }
 LEVEL_VI = {"low": "thiếu năng lượng", "adequate": "đủ năng lượng", "high": "thừa năng lượng", None: "chưa rõ năng lượng"}
@@ -150,12 +152,23 @@ def explain_user_values(res) -> list[str]:
     return lines
 
 
+def goal_range_text(kb, info) -> str:
+    """Mục tiêu dạng khoảng: 'Protein 128.0 g, trong khoảng cần đạt 99–142 g'."""
+    by_share = "share" in info
+    value, scale, unit = (info["share"], 100, "% năng lượng") if by_share else (info["value"], 1, f" {info['unit']}")
+    place = "trong" if not info["distance"] else "thấp hơn" if value < info["low"] else "cao hơn"
+    return (f"{kb.name(info['nutrient'])} {value * scale:.1f}{unit}, {place} khoảng cần đạt "
+            f"{info['low'] * scale:.0f}–{info['high'] * scale:.0f}{'%' if by_share else unit}")
+
+
 def _criterion_text(kb, rule_id, info) -> str:
     if not info:
         return ""
     if "nutrient" in info:
         if info.get("value") is None:
             return f"{kb.name(info['nutrient'])} chưa biết"
+        if "low" in info:
+            return goal_range_text(kb, info)
         if "target" in info:
             return (f"{kb.name(info['nutrient'])} {_fmt(info['value'])} {info.get('unit', '')}, "
                     f"lệch {_fmt(info['distance'])} so với mục tiêu {info['target']}")

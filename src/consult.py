@@ -32,6 +32,7 @@ def print_summary(summary: dict) -> None:
     target = summary["energy"].get("energy_target", {})
     value = "chưa xác định" if target.get("value") is None else f"{target['value']} {target['unit']}"
     print(f"Mục tiêu năng lượng ước tính: {value}")
+    print(summary["basis"]["text"])
     for warning in summary["warnings"]:
         print(f"Lưu ý: {warning}")
 

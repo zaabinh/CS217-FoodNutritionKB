@@ -327,6 +327,8 @@ class Engine:
             "propagate_status": self._fire_propagate,
             "aggregate_nutrients": self._fire_aggregate,
             "lookup_table": self._fire_lookup,
+            "energy_from_body": self._fire_energy_from_body,
+            "range_per_body_weight": self._fire_range_per_weight,
             "energy_target": self._fire_energy_target,
             "classify_ratio": self._fire_classify,
             "set_eligible": self._fire_eligible,
@@ -456,8 +458,62 @@ class Engine:
             span = "+" if row_found.get("age_max") is None else f"–{row_found['age_max']}"
             detail = f"hàng {row_found.get('sex')} {row_found.get('age_min')}{span} tuổi, cột {column}"
         res.user_values[then["output"]] = {"value": value, "unit": then.get("unit"), "rule_id": rule["id"],
-                                           "premises": premises, "detail": detail}
+                                           "premises": premises, "detail": detail, "basis": then.get("basis")}
         self._log(res, rule, res.user_id, f"{then['output']}={value}")
+        return True
+
+    @staticmethod
+    def _age_row(table, **wanted) -> dict | None:
+        """Hàng của bảng có khoảng tuổi chứa ``age`` và khớp các cột còn lại trong ``wanted``."""
+        age = wanted.pop("age")
+        for row in (dict(zip(table["columns"], r)) for r in table["rows"]):
+            high = math.inf if row["age_max"] is None else row["age_max"]
+            if row["age_min"] <= age <= high and all(row[k] == v for k, v in wanted.items()):
+                return row
+        return None
+
+    def _fire_energy_from_body(self, rule, res) -> bool:
+        """Nhu cầu năng lượng theo số đo; thiếu số đo thì không kết luận để luật tra bảng làm thay."""
+        then, uid = rule["exec"]["then"], res.user_id
+        context = {k: self.kb.attr(uid, f"context.{k}") for k in (*then["coefficients"], "sex", "activity")}
+        constant = then["constant_by_sex"].get(context["sex"])
+        if then["output"] in res.user_values or constant is None or None in context.values():
+            return False
+        row = self._age_row(then["activity_factors"], age=context["age"])
+        if row is None:
+            return False
+        rest = sum(k * context[name] for name, k in then["coefficients"].items()) + constant
+        factor, step = row[context["activity"]], then.get("round_to", 1)
+        value = round(rest * factor / step) * step
+        terms = " + ".join(f"{k} × {context[name]}" for name, k in then["coefficients"].items())
+        res.user_values[then["output"]] = {
+            "value": value, "unit": then.get("unit"), "rule_id": rule["id"], "basis": then.get("basis"),
+            "premises": [f"{uid}.{name}={context[name]}" for name in context],
+            "detail": f"({terms} + {constant}) × {factor} = {rest:.0f} × {factor}".replace("+ -", "− ")}
+        self._log(res, rule, uid, f"{then['output']}={value}")
+        return True
+
+    def reference_body(self, user_id: str) -> dict | None:
+        """Người mẫu cùng giới và nhóm tuổi, dùng khi người dùng chưa nhập số đo."""
+        table = next((t["reference_body"] for r in self.kb.rules
+                      if "reference_body" in (t := r["exec"]["then"])), None)
+        age = self.kb.attr(user_id, "context.age")
+        return self._age_row(table, age=age, sex=self.kb.attr(user_id, "context.sex")) if table and age else None
+
+    def _fire_range_per_weight(self, rule, res) -> bool:
+        """Khoảng lượng chất cần đạt mỗi ngày tính theo cân nặng thật, hoặc của người mẫu."""
+        then, uid = rule["exec"]["then"], res.user_id
+        if then["output"] in res.user_values or self.kb.attr(uid, "nutrition_goal") not in then["goals"]:
+            return False
+        weight, basis = self.kb.attr(uid, "context.weight_kg"), "own"
+        if weight is None:
+            weight, basis = (self.reference_body(uid) or {}).get("weight_kg"), "reference"
+        value = None if weight is None else {"low": round(then["low"] * weight, 1), "high": round(then["high"] * weight, 1)}
+        res.user_values[then["output"]] = {
+            "value": value, "unit": then.get("unit"), "rule_id": rule["id"], "basis": basis,
+            "premises": [f"{uid}.context.weight_kg={self.kb.attr(uid, 'context.weight_kg')}"],
+            "detail": "chưa biết cân nặng và giới tính" if weight is None else f"{then['low']}–{then['high']} g/kg × {weight} kg"}
+        self._log(res, rule, uid, f"{then['output']}={value}")
         return True
 
     def _fire_energy_target(self, rule, res) -> bool:
@@ -472,12 +528,12 @@ class Engine:
         if requirement is None:
             value, detail = None, f"chưa có {then['requirement']}"
         elif adjust:
+            change = adjust["change_kcal"]
+            value, detail = requirement + change, f"{requirement} {'−' if change < 0 else '+'} {abs(change)}"
             floor = adjust.get("floor_kcal_by_sex", {}).get(sex)
-            if floor is None:
-                value, detail = None, f"không có sàn năng lượng cho giới tính {sex!r}"
-            else:
-                value = max(requirement - adjust["deficit_kcal"], floor)
-                detail = f"max({requirement} − {adjust['deficit_kcal']}, sàn {floor}) cho mục tiêu {goal}"
+            if floor is not None:
+                value, detail = max(value, floor), f"max({detail}, sàn {floor})"
+            detail += f" cho mục tiêu {goal}"
         else:
             value, detail = requirement, f"bằng {then['requirement']} (mục tiêu {goal})"
         res.user_values[then["output"]] = {"value": value, "unit": then.get("unit"), "rule_id": rule["id"],
@@ -537,6 +593,31 @@ class Engine:
         return res
 
     # ----- xếp hạng --------------------------------------------------------
+    def _goal_score(self, spec, mode, item, res) -> tuple[float, dict]:
+        """Điểm của một ứng viên theo mục tiêu; điểm lớn hơn là tốt hơn."""
+        nutrient = spec["nutrient"]
+        value = res.nutrients.get(item, {}).get(nutrient)
+        info = {"value": None if value is None else round(value, 3), "unit": self.kb.nutrient_unit(nutrient), "nutrient": nutrient}
+        if value is None:
+            return -math.inf, info
+        if not mode:
+            info.update(direction=spec["direction"], basis=res.nutrient_basis.get(item))
+            return value if spec["direction"] == "desc" else -value, info
+        if mode["mode"] == "share_within":
+            kcal = {n: (res.nutrients[item].get(n) or 0) * k for n, k in mode["factors"].items()}
+            value = kcal[nutrient] / sum(kcal.values()) if any(kcal.values()) else 0
+            low, high = mode["low"], mode["high"]
+            info.update(share=round(value, 4))
+        else:
+            target = res.user_values.get(mode["target"], {}).get("value")
+            if target is None:
+                return -math.inf, {**info, "target": None}
+            low, high = (target["low"], target["high"]) if mode["mode"] == "within" else (target, target)
+        distance = max(low - value, value - high, 0)
+        if low != high:
+            info.update(low=low, high=high)
+        return -distance, {**info, "target": low, "distance": round(distance, 4)}
+
     def _scorer(self, rule, res, concept):
         kb, uid = self.kb, res.user_id
         then = rule["exec"]["then"]
@@ -545,23 +626,8 @@ class Engine:
             spec = then["goals"].get(kb.attr(uid, "nutrition_goal"))
             if spec is None:
                 return None
-            nutrient, mode = spec["nutrient"], spec.get("by_concept", {}).get(concept)
-            unit = kb.nutrient_unit(nutrient)
-
-            def score(item):
-                value = res.nutrients.get(item, {}).get(nutrient)
-                if value is None:
-                    return -math.inf, {"value": None, "nutrient": nutrient}
-                if mode:
-                    target = res.user_values.get(mode["target"], {}).get("value")
-                    if target is None:
-                        return -math.inf, {"value": value, "target": None, "nutrient": nutrient}
-                    return -abs(value - target), {"value": round(value, 3), "unit": unit, "nutrient": nutrient,
-                                                  "target": target, "distance": round(abs(value - target), 3)}
-                s = value if spec["direction"] == "desc" else -value
-                return s, {"value": round(value, 3), "unit": unit, "nutrient": nutrient,
-                           "direction": spec["direction"], "basis": res.nutrient_basis.get(item)}
-            return score
+            mode = spec.get("by_concept", {}).get(concept)
+            return lambda item: self._goal_score(spec, mode, item, res)
         if action == "preference_score":
             weights, default = then["weights"], then.get("default", 0)
 
