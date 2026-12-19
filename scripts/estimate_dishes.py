@@ -104,9 +104,9 @@ def load_usda(path, crosswalk):
             with archive.open(table + ".txt") as file:
                 yield from csv.reader(io.TextIOWrapper(file, encoding="latin1"), delimiter="^", quotechar="~")
 
-        for code, _, name, *rest in rows("FOOD_DES"):
+        for code, group, name, *rest in rows("FOOD_DES"):
             if code in foods:
-                foods[code]["name"] = name
+                foods[code].update(name=name, group_code=group)
                 refuse = rest[5]   # trường Refuse (%) của FOOD_DES
                 foods[code]["edible_portion_ratio"] = (100 - float(refuse)) / 100 if refuse else None
         for code, nutrient, value, *_ in rows("NUT_DATA"):
@@ -215,7 +215,9 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd
             row["skip"] = "unresolved_food"
         else:
             values, zeros, supplied = nutrient_profile(local.get(code, {}).get("values", {}), food.get("values"))
-            row.update(grams=g, method=method, zero_filled=zeros, usda_nutrients=supplied)
+            row.update(grams=g, method=method, zero_filled=zeros, usda_nutrients=supplied,
+                       conversion_sources=sorted({conv["source_id"] for conv in convs.values() if conv})
+                       if "approved_portion" in method else [])
             for tag, value in values.items():
                 if value is None:
                     missing.add(tag)

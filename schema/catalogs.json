@@ -171,6 +171,39 @@
           "source_sot02"
         ]
       }
+    },
+    {
+      "id": "group_condiments",
+      "name": "Gia vị, nước chấm",
+      "criterion": "SOT02 Condiments; CSDL Viện 'Gia vị, nước chấm'; USDA Spices/Soups-Sauces. Không tính vào nhóm phủ thực đơn.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_beverages",
+      "name": "Đồ uống",
+      "criterion": "SOT02 Beverages; CSDL Viện 'Nước giải khát'; USDA Beverages. Không tính vào nhóm phủ thực đơn.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_other",
+      "name": "Đồ hộp, thức ăn truyền thống và món hỗn hợp",
+      "criterion": "SOT02 Canned foods; CSDL Viện 'Thức ăn truyền thống'; thành phần hỗn hợp nên không gán nhóm cơ bản.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
     }
   ],
   "meal_role": [

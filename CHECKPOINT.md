@@ -171,6 +171,11 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
 - **Vòng 8 (19/12, người duyệt)**: thứ tự nguồn SOT02 2007 -> mã mới của Viện -> USDA (chỉ đường ước lượng; P3 chặt giữ
   SOT02). Sub-agent ghép 95/1053 tên chặn với mã mới (`build/review/vdd_candidates.csv`); người duyệt nhận nước đá, loại 4 dòng
   sai trạng thái (nui luộc, mì Quảng, hành khô, xốt cà chua). Còn 82 dòng chờ duyệt (ước tính tối đa +16 món nếu nhận hết).
+- **Vòng 9 (20/12, người duyệt)**: nhận cả 95 dòng `vdd_candidates` -> 164 món `main_complete`. Dựng **KB V1** từ cách tính
+  ước lượng: `estimate_to_kb.py` -> `generate_meals_menus.py --work build/v1` -> `build_kb.py --work build/v1` (JSON + CSV ở
+  `build/v1/kb/`). 157 món hợp lệ (6 thiếu số suất), chọn theo quota vai trò 87 món, 47 bữa, 20 thực đơn (đều ordinary),
+  127 thực phẩm (SOT02 + CSDL Viện + USDA), validator 0 lỗi / 7 cảnh báo Atwater. BLOCKED: SOT01 không có công thức cơm
+  trắng (staple = 0 nên không có bữa mt01), món sợi 0 (chặn bởi hành tỏi băm dùng chung lượng), tráng miệng 0, đồ uống 0.
 
 ## Commit và bước tiếp theo
 

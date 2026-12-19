@@ -176,6 +176,22 @@
       "kind": "synthetic_input",
       "locator": "curation/users_approved.json",
       "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_vdd",
+      "title": "Cơ sở dữ liệu thành phần thực phẩm và giá trị dinh dưỡng món ăn trực tuyến, Viện Dinh dưỡng (viendinhduong.vn)",
+      "kind": "professional_dataset",
+      "url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
+      "locator": "API công khai /api/fe/foodNatunal/getPageFoodData (853 thực phẩm) và /api/fe/tool/getPageFoodData (1092 món, dinh dưỡng theo khẩu phần); chỉ dùng 327 mã không có trong BTP 2007, chỉ tên người duyệt nhận (curation/vdd_aliases.csv). Trên 100 g phần ăn được.",
+      "retrieved_on": "2026-12-19"
+    },
+    {
+      "id": "source_usda_sr28",
+      "title": "USDA National Nutrient Database for Standard Reference, Release 28 (ASCII)",
+      "kind": "professional_dataset",
+      "url": "https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip",
+      "locator": "sr28asc.zip (SHA-256 8308fd1d…), FOOD_DES/NUT_DATA/WEIGHT; bảng đối chiếu curation/usda_sr28_estimate.csv. Dùng cho thực phẩm thiếu trong nguồn Việt Nam và chỉ số còn thiếu.",
+      "retrieved_on": "2026-12-19"
     }
   ]
 }

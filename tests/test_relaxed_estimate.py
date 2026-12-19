@@ -92,3 +92,28 @@ class EstimateTests(unittest.TestCase):
                                    ("mè", "M", 9), ("mật ong", "M", 21), ("sữa đặc", "M", 306/16),
                                    ("hành lá", "M", 6)]:
             self.assertEqual(foods[names[name]]["portions"][unit], weight)
+
+
+class EstimateToKbTests(unittest.TestCase):
+    def test_to_dish_sums_codes_and_maps_skipped_reasons(self):
+        from collections import Counter
+        from estimate_to_kb import fill_from_usda, to_dish
+        x = {"name": "Canh bí", "url": "u", "canonical": "https://x/canh-bi/", "ingredients": [
+            {"name": "Bí", "pos": 0, "role": "required", "sot02": "4001", "ndb_no": "11422", "grams": 100.0, "method": "mass"},
+            {"name": "Bí", "pos": 1, "role": "required", "sot02": "4001", "ndb_no": None, "grams": 50.0, "method": "mass"},
+            {"name": "Sả", "pos": 2, "role": "required", "sot02": None, "ndb_no": "11972", "grams": 10.0,
+             "method": "sr28_portion"},
+            {"name": "Tỏi băm", "pos": 3, "role": "required", "skip": "shared_ingredients"},
+            {"name": "Nấm lạ", "pos": 4, "role": "unknown", "skip": "unresolved_food"}]}
+        aliases = {"nấm lạ": {"match": "ambiguous", "allergen_ids": [], "allergen_status": "complete",
+                              "diet_compatible": ["diet_vegan"], "diet_status": "complete"}}
+        codes = {}
+        d = to_dish(x, 2, aliases, codes)
+        self.assertEqual(d["ingredients"], {"4001": 150.0, "usda_11972": 10.0})
+        self.assertEqual((d["grade"], d["conversion_sources"], d["primary_role"]), ("B", ["source_usda_sr28"], "soup"))
+        self.assertEqual([s["reason"] for s in d["skipped_seasonings"]], ["no_amount", "ambiguous_match"])
+        self.assertEqual(codes["4001"], Counter({"11422": 1}))
+        entry = fill_from_usda({"values": {"ENERC": 12, "VITC": None}, "nc_sources": {}}, "11422",
+                               {"11422": {"values": {"ENERC": 20, "VITC": 9}}})
+        self.assertEqual((entry["values"], entry["nc_sources"]), ({"ENERC": 12, "VITC": 9},
+                                                                  {"VITC": ["source_usda_sr28", "11422:VITC"]}))

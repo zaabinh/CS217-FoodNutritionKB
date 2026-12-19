@@ -189,12 +189,15 @@ def generate_menus(meals, dishes, foods, diets_of, rng):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--seed", type=int, default=217)
+    ap.add_argument("--work", type=Path, default=BUILD, help="thư mục chứa dishes.json; ghi meals_menus.json vào đây")
     args = ap.parse_args(argv)
-    if not (BUILD / "dishes.json").exists():
-        print("thiếu build/dishes.json: chạy build_dishes.py trước", file=sys.stderr)
+    if not (args.work / "dishes.json").exists():
+        print(f"thiếu {args.work / 'dishes.json'}: chạy build_dishes.py hoặc estimate_to_kb.py trước", file=sys.stderr)
         return 3
-    dishes = json.loads((BUILD / "dishes.json").read_text(encoding="utf-8"))["dishes"]
-    foods = json.loads((BUILD / "sot02_index.json").read_text(encoding="utf-8"))["foods"]
+    doc = json.loads((args.work / "dishes.json").read_text(encoding="utf-8"))
+    dishes = doc["dishes"]
+    # dishes.json của KB V1 mang sẵn thực phẩm (SOT02 + CSDL Viện + USDA); bản P3 chặt dùng chỉ mục SOT02.
+    foods = doc.get("foods") or json.loads((BUILD / "sot02_index.json").read_text(encoding="utf-8"))["foods"]
     rng = random.Random(args.seed)
     diets_of = dish_diets(foods, dishes)
     meals, meal_stats = generate_meals(dishes, diets_of, rng)
@@ -202,7 +205,7 @@ def main(argv=None):
     stats = {"seed": args.seed, "dishes": len(dishes),
              "dish_diets": {d: sum(d in v for v in diets_of.values()) for d in DIETS},
              "meals": meal_stats, "menus": menu_stats}
-    (BUILD / "meals_menus.json").write_text(json.dumps({"meals": meals, "menus": menus, "stats": stats},
+    (args.work / "meals_menus.json").write_text(json.dumps({"meals": meals, "menus": menus, "stats": stats},
                                                        ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps({"seed": args.seed, "dishes": len(dishes), "meals": len(meals), "menus": len(menus),
                       "menus_by_diet": menu_stats["actual"]}, ensure_ascii=False))

@@ -28,7 +28,13 @@ GROUP_MAP = {
     "Added sugars": "group_sugars_snacks",
     "Sweetened snacks & desserts": "group_sugars_snacks",
     "Savory snacks": "group_sugars_snacks",
+    "Condiments": "group_condiments",
+    "Beverages": "group_beverages",
+    "Canned foods": "group_other",
+    "Traditional dishes": "group_other",
 }
+# Nguồn thực phẩm dùng số nhóm kiểu BTP 2007 (source_group) để suy origin/diet.
+GROUP_NUMBER_SOURCES = ("vietnam_fct_2007", "viendinhduong", "usda_sr28")
 ALL_DIETS = ["diet_ordinary", "diet_vegetarian", "diet_vegan"]
 # Thực phẩm chế biến nhiều thành phần: không đủ bằng chứng để kết luận dị ứng/chế độ ăn.
 MIXED_CODES = {"1009", "1011", "7063", "7064", "7069", "7070", "7071", "7074", "7077", "8055", "8059",
@@ -59,7 +65,7 @@ def food_attributes(code, entry):
     origin: nhóm Meat,fish & eggs -> egg (mã trứng) / seafood (8xxx) / meat (7xxx); Dairy -> dairy; còn lại plant.
     Dị ứng trong danh mục 5 tác nhân: sữa (nhóm Dairy), trứng, đậu nành, đậu phộng, giáp xác theo danh sách mã.
     """
-    if entry.get("source_edition") == "vietnam_fct_2007":
+    if entry.get("source_edition") in GROUP_NUMBER_SOURCES:
         # Bảng dinh dưỡng không phải bằng chứng hoàn chỉnh dị ứng/diet; không tái dùng danh sách mã 2013.
         group_number = entry["source_group"]
         origin = {1: "plant", 2: "plant", 3: "plant", 4: "plant", 5: "plant",
@@ -145,20 +151,23 @@ class FactsBuilder:
         if self.has(fid):
             return fid
         origin, allergens, a_status, diets, d_status = food_attributes(code, entry)
+        main_source = entry.get("source_id", "source_sot02")   # SOT02, CSDL Viện (source_vdd) hoặc USDA SR28
         self.add_entity("food", {"id": fid, "name": entry["name_vi"], "sot02_code": code,
-                                 "food_state": food_state(entry["name_en"]), "origin": origin,
+                                 "food_state": food_state(entry.get("name_en") or ""), "origin": origin,
                                  "allergen_status": a_status, "diet_status": d_status,
-                                 "_meta": {"source_ids": ["source_sot02", "source_design"], "name_en": entry["name_en"],
+                                 "_meta": {"source_ids": [main_source, "source_design"], "name_en": entry.get("name_en"),
                                            "sot02_group": entry["group"]}})
         for nid, tag, _, _, _, col in sot02.NUTRIENTS:
-            value = entry["values"][tag]
+            value = entry["values"].get(tag)
+            # nc_sources: {tag: [nguồn, mã bản ghi]} khi chỉ số lấy từ nguồn khác nguồn chính (vd USDA bù chỗ thiếu)
+            source, record = entry.get("nc_sources", {}).get(tag, (main_source, f"{code}:{col}"))
             nc_id = f"nc_{code}_{tag.lower()}"
             self.add_entity("nutrient_content", {
                 "id": nc_id, "value": value, "basis_g": 100, "status": "known" if value is not None else "unknown",
-                "source_id": "source_sot02", "source_record_id": f"{code}:{col}" if value is not None else None})
-            self.add_edge("has_nutrient_content", fid, nc_id, sources=("source_sot02",))
-            self.add_edge("measures_nutrient", nc_id, nid, sources=("source_sot02",))
-        self.add_edge("belongs_to_group", fid, GROUP_MAP[entry["group"]], sources=("source_sot02", "source_design"))
+                "source_id": source, "source_record_id": record if value is not None else None})
+            self.add_edge("has_nutrient_content", fid, nc_id, sources=(source,))
+            self.add_edge("measures_nutrient", nc_id, nid, sources=(source,))
+        self.add_edge("belongs_to_group", fid, GROUP_MAP[entry["group"]], sources=(main_source, "source_design"))
         for a in allergens:
             self.add_edge("contains_allergen", fid, a, sources=("source_fda", "source_design"))
         for d in diets:
@@ -183,6 +192,33 @@ def write_kb(out_dir, facts):
     for name in ("concepts.json", "relations.json", "rules.json"):
         (out_dir / name).write_text((SCHEMA / name).read_text(encoding="utf-8"), encoding="utf-8")
     (out_dir / "facts.json").write_text(json.dumps(facts, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def write_csv(out_dir, facts):
+    """Bản CSV của facts để audit: một tệp mỗi loại thực thể, edges.csv, negative_edges.csv, sources.csv.
+
+    Giá trị lồng (dict/list, gồm _meta) ghi dạng JSON trong một ô.
+    """
+    import csv
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    def cell(v):
+        return json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else v
+
+    def dump(name, rows):
+        cols = list(dict.fromkeys(k for r in rows for k in r))
+        with (out_dir / f"{name}.csv").open("w", encoding="utf-8-sig", newline="") as f:
+            w = csv.DictWriter(f, cols)
+            w.writeheader()
+            w.writerows({k: cell(v) for k, v in r.items()} for r in rows)
+
+    for concept, items in facts["entities"].items():
+        dump(concept, items)
+    for name in ("edges", "negative_edges"):
+        dump(name, [{"id": e["id"], "relation": e["relation"], "subject_id": e["subject_id"], "object_id": e["object_id"],
+                     "attributes": e["attributes"], "source_ids": e["_meta"]["source_ids"]} for e in facts[name]])
+    dump("sources", facts["sources"])
 
 
 def slug(text):
