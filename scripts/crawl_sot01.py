@@ -107,7 +107,7 @@ def fetch(url, state):
 
 
 def cache_path(url):
-    return CACHE / (hashlib.sha1(url.encode()).hexdigest() + ".html")
+    return CACHE / (hashlib.sha1(url.encode(), usedforsecurity=False).hexdigest() + ".html")
 
 
 def load_index():

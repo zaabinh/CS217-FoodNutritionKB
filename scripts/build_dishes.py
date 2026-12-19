@@ -330,6 +330,11 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--export-unclassified", metavar="PATH", help="ghi tên thành phần chưa có alias kèm ngữ cảnh")
     args = ap.parse_args(argv)
+    if args.export_unclassified:
+        export = Path(args.export_unclassified).resolve()   # chặn path traversal: chỉ ghi trong repo
+        if not export.is_relative_to(ROOT):
+            ap.error(f"--export-unclassified phải nằm trong {ROOT}")
+        args.export_unclassified = export
     if not (BUILD / "recipes.jsonl").exists() or not (BUILD / "sot02_index.json").exists():
         print("thiếu build/recipes.jsonl hoặc build/sot02_index.json: chạy prepare_data.py trước", file=sys.stderr)
         return 3

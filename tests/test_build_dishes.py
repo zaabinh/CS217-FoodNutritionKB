@@ -125,5 +125,16 @@ class ReviewerAccept(unittest.TestCase):
         self.assertEqual(self.run_rule("ớt sừng", ["4061"], match="state_mismatch"), ("state_mismatch", None))
 
 
+class ExportPathGuard(unittest.TestCase):
+    def test_export_outside_repo_is_refused(self):
+        import tempfile
+        from contextlib import redirect_stderr
+        from io import StringIO
+        outside = tempfile.gettempdir() + "/unclassified.json"
+        with redirect_stderr(StringIO()), self.assertRaises(SystemExit) as cm:
+            build_dishes.main(["--export-unclassified", outside])
+        self.assertEqual(cm.exception.code, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

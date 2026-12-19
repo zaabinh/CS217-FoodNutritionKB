@@ -159,6 +159,11 @@ def main():
     parser.add_argument("--input", type=Path, default=ROOT / "data/raw/BangTPthucphamVN.json")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data")
     args = parser.parse_args()
+    for name in ("input", "output_dir"):
+        path = getattr(args, name).resolve()   # chặn path traversal: chỉ đọc/ghi trong repo
+        if not path.is_relative_to(ROOT):
+            parser.error(f"--{name.replace('_', '-')} phải nằm trong {ROOT}")
+        setattr(args, name, path)
     rows, proof, extras = normalize(json.loads(args.input.read_text(encoding="utf-8")))
     args.output_dir.mkdir(parents=True, exist_ok=True)
     write_csv(args.output_dir / "nutrition_raw.csv", METADATA + TAGS, rows)

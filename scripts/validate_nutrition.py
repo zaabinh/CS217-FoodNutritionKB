@@ -176,6 +176,11 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "build/nutrition_validation.json")
     parser.add_argument("--render", action="store_true", help="render ảnh đối chiếu (cần PyMuPDF)")
     args = parser.parse_args()
+    for name in ("data_dir", "output"):
+        path = getattr(args, name).resolve()   # chặn path traversal: chỉ đọc/ghi trong repo
+        if not path.is_relative_to(ROOT):
+            parser.error(f"--{name.replace('_', '-')} phải nằm trong {ROOT}")
+        setattr(args, name, path)
     path = args.data_dir / "nutrition_raw.csv"
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)

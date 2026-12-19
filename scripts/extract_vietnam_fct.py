@@ -108,6 +108,11 @@ def main():
     parser.add_argument("--input", type=Path, default=ROOT / "data/raw/BangTPthucphamVN.pdf")
     parser.add_argument("--output", type=Path, default=ROOT / "data/raw/BangTPthucphamVN.json")
     args = parser.parse_args()
+    for name in ("input", "output"):
+        path = getattr(args, name).resolve()   # chặn path traversal: chỉ đọc/ghi trong repo
+        if not path.is_relative_to(ROOT):
+            parser.error(f"--{name.replace('_', '-')} phải nằm trong {ROOT}")
+        setattr(args, name, path)
     reader = PdfReader(args.input)
     pages = []
     for i, page in enumerate(reader.pages, 1):
