@@ -113,7 +113,7 @@
       "title": "USDA FoodData Central — SR Legacy (April 2018), bảng food_portion",
       "kind": "professional_dataset",
       "url": "https://fdc.nal.usda.gov/download-datasets",
-      "locator": "Household Measures — USDA Food Portions, SR Legacy CSV 2018-04. food_portion.csv: gram_weight / amount theo fdc_id, modifier và kích cỡ. P3 dùng hệ số củ/quả/trái đã duyệt. Bản ước tính theo gram tra thêm muỗng, cốc đong (US cup), tép và củ theo mã NDB nối qua sr_legacy_food.csv.",
+      "locator": "FoodData_Central_sr_legacy_food_csv_2018-04.zip, food.csv + food_portion.csv (gram_weight của khối lượng hộ gia đình, phần ăn được). Chỉ dùng gram mỗi củ/quả/trái; không dùng hàm lượng dinh dưỡng.",
       "retrieved_on": "2026-12-19"
     },
     {

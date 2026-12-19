@@ -78,7 +78,7 @@ def components(recipe: dict):
                 yield {"name": item, "key": key(item), "amounts": [], "group": group, "pos": ln["pos"],
                        "raw": ln["raw"], "kind": ln.get("kind", "line"), "note": ln.get("note")}
         else:
-            yield {"name": ln["name"], "key": key(ln["name"]), "amounts": ln.get("amounts", []), "size": ln.get("size"), "group": group,
+            yield {"name": ln["name"], "key": key(ln["name"]), "amounts": ln.get("amounts", []), "group": group,
                    "pos": ln["pos"], "raw": ln["raw"], "kind": ln.get("kind", "line"), "note": ln.get("note")}
 
 

@@ -14,8 +14,6 @@ from sot02 import NUTRIENTS
 
 USDA_URL = "https://www.ars.usda.gov/ARSUserFiles/80400535/DATA/SR/sr28/dnload/sr28asc.zip"
 SR28_SHA = "8308fd1d224ef1e5331093748007180da01a7ac713cbac6a1f5bc2a03e1ee70a"
-FDC_ARCHIVE = ROOT / "data/raw/usda_sr_legacy/sr_legacy.zip"
-FDC_SHA = "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0"
 TAGS = [n[1] for n in NUTRIENTS]
 # SR28 has total dietary fibre (291), not crude fibre (FIBC).
 SR_TAGS = dict(zip("208 203 204 205 301 303 309 320 404 405 406 415 435 418 401".split(),
@@ -71,49 +69,7 @@ def load_usda(path, crosswalk):
     return aliases, foods
 
 
-def load_household(path, codes):
-    """Nối mã NDB với đúng fdc_id trong cùng bản SR Legacy 2018-04."""
-    if hashlib.sha256(path.read_bytes()).hexdigest() != FDC_SHA:
-        raise ValueError("Cần USDA FoodData Central SR Legacy CSV 2018-04")
-    portions = defaultdict(list)
-    with ZipFile(path) as archive:
-        def rows(table):
-            member = next(n for n in archive.namelist() if n.endswith("/" + table + ".csv"))
-            with archive.open(member) as f:
-                yield from csv.DictReader(io.TextIOWrapper(f, encoding="utf-8-sig"))
-
-        ids = {r["fdc_id"]: r["NDB_number"].zfill(5) for r in rows("sr_legacy_food")}
-        for r in rows("food_portion"):
-            code = ids.get(r["fdc_id"])
-            if code in codes:
-                portions[code].append(r)
-    return portions
-
-
-def household_measures(rows, code, name, size):
-    """Chọn dòng USDA đúng dạng nguyên liệu. Với củ thiếu cỡ, dùng cỡ vừa."""
-    units = {"tablespoon": "M", "tbsp": "M", "teaspoon": "m", "tsp": "m", "cup": "cup"}
-    if code == "11215":
-        units.update(clove="tép", cloves="tép")
-    if "băm" in name or "cắt nhỏ" in name:
-        units.update({"cup chopped": "cup", "tbsp chopped": "M"})
-    if "cắt lát" in name or "thái lát" in name:
-        units["cup sliced"] = "cup"
-    target_size = {"nhỏ": "small", "to": "large", "lớn": "large"}.get(size, "medium")
-    choices = defaultdict(list)
-    for r in rows:
-        desc = r["modifier"].lower().replace(",", "")
-        unit = units.get(desc)
-        if code in {"11282", "11124", "11430", "11507", "11518"} and desc.split(" (")[0] == target_size:
-            unit = "củ"
-        if unit and float(r["amount"]) > 0 and float(r["gram_weight"]) > 0:
-            proof = {"fdc_id": r["fdc_id"], "portion_id": r["id"], "modifier": r["modifier"],
-                     "amount": float(r["amount"]), "gram_weight": float(r["gram_weight"])}
-            choices[unit].append((proof["gram_weight"] / proof["amount"], proof))
-    return {unit: options[0] for unit, options in choices.items() if len({g for g, _ in options}) == 1}
-
-
-def amount_grams(amounts, approved, portions, household=None):
+def amount_grams(amounts, approved, portions):
     """Đổi cả dòng. Thiếu một hệ số thì bỏ dòng để tránh lấy một phần lượng."""
     if not amounts:
         return None, "missing_amount"
@@ -126,8 +82,6 @@ def amount_grams(amounts, approved, portions, household=None):
             factor, method = MASS[unit], "mass"
         elif unit in ("ml", "l"):
             factor, method = (1 if unit == "ml" else 1000), "ml_1_to_1"
-        elif household and unit in household:
-            factor, method = household[unit][0], "fdc_food_portion"
         elif unit in portions:
             factor, method = portions[unit], "sr28_portion"
         elif unit in approved:
@@ -170,8 +124,7 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
         ndb = sr_names.get(name) or sr_names.get(PREP.sub("", name))
         food = sr.get(ndb, {})
         row.update(sot02=code, ndb_no=ndb, usda_name=food.get("name"), has_amount=bool(c["amounts"]))
-        household = household_measures(food.get("household", []), ndb, name, c.get("size")) if c["amounts"] else {}
-        g, method = amount_grams(c["amounts"], conversions.get(code, {}), food.get("portions", {}), household)
+        g, method = amount_grams(c["amounts"], conversions.get(code, {}), food.get("portions", {}))
         if a.get("multi"):
             row["skip"] = "shared_ingredients"
         elif g is None:
@@ -181,8 +134,6 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
         else:
             values, zeros, supplied = nutrient_profile(local.get(code, {}).get("values", {}), food.get("values"))
             row.update(grams=g, method=method, zero_filled=zeros, usda_nutrients=supplied)
-            if "fdc_food_portion" in method:
-                row["food_portions"] = {v["unit"]: household[v["unit"]][1] for v in c["amounts"] if v["unit"] in household}
             for tag, value in values.items():
                 if value is None:
                     missing.add(tag)
@@ -211,11 +162,8 @@ def read(path):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--usda", type=Path, default=ROOT / "data/raw/sr28asc.zip", help=USDA_URL)
-    ap.add_argument("--food-portions", type=Path, default=FDC_ARCHIVE, help="USDA SR Legacy CSV 2018-04 (zip)")
     args = ap.parse_args()
     sr_names, sr = load_usda(args.usda, CURATION / "usda_sr28_estimate.csv")
-    for code, rows in load_household(args.food_portions, sr).items():
-        sr[code]["household"] = rows
     index = read(BUILD / "sot02_index.json")
     alias_doc = read(CURATION / "ingredient_aliases.json")
     if alias_doc["_meta"]["source_sha256"] != index["meta"]["sha256"]:
@@ -265,8 +213,6 @@ def main():
              "all_16_on_counted_part": sum(None not in d["totals"].values() for d in counted),
              "usda_only_food_lines": sum(not r["sot02"] for r in lines),
              "usda_portion_lines": sum("sr28_portion" in r["method"] for r in lines),
-             "fdc_food_portion_lines": sum("fdc_food_portion" in r["method"] for r in lines),
-             "food_portion_source_sha256": FDC_SHA,
              "ml_1_to_1_lines": sum("ml_1_to_1" in r["method"] for r in lines),
              "zero_filled_lines": sum(bool(r["zero_filled"]) for r in lines),
              "food_lines_counted": len(lines), "food_lines_listed": sum(d["listed"] for d in dishes),
