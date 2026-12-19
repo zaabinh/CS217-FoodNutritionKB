@@ -1,0 +1,4848 @@
+[
+ {
+  "key": "1m dầu hào",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": true,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Dầu hào là xốt đóng chai pha sẵn, SOT02 không có; hàu là nhuyễn thể, thành phần khác chưa rõ"
+ },
+ {
+  "key": "5cm",
+  "role": "discard",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Mảnh kích thước cắt (1,5cm) tách nhầm, không phải nguyên liệu"
+ },
+ {
+  "key": "ba chỉ bò đông lạnh",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ba chỉ bò đông lạnh nhiều mỡ, không rõ tương ứng thịt bò loại I 7003 hay loại II 7004"
+ },
+ {
+  "key": "baking soda",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Baking soda (natri bicarbonat) làm mềm/nở, SOT02 không có"
+ },
+ {
+  "key": "boa rô băm",
+  "role": "required",
+  "match": "exact",
+  "code": "4104",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Boa rô (poireau) = tỏi tây 4104, băm không đổi trạng thái"
+ },
+ {
+  "key": "boaro",
+  "role": "required",
+  "match": "exact",
+  "code": "4104",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Boaro = tỏi tây 4104; tính theo lá/chén chưa chắc đã nhặt"
+ },
+ {
+  "key": "bánh canh bột gạo",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "1013",
+   "1020"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Bánh canh bột gạo tươi (có thể áo bột năng) không có riêng; gần bánh phở 1013 hoặc bún 1020"
+ },
+ {
+  "key": "bánh mì sandwich",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "1012"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.5,
+  "evidence": "Bánh mì sandwich (bánh mì gối, có sữa/bơ) khác bánh mỳ 1012 kiểu Pháp"
+ },
+ {
+  "key": "bánh phồng",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8055",
+   "8056"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.5,
+  "evidence": "Bánh phồng ăn kèm, có thể là bánh phồng tôm rán 8055 hoặc sống 8056 hoặc loại khác"
+ },
+ {
+  "key": "bánh tráng bột gạo nướng",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1010"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Bánh tráng bột gạo nướng khác trạng thái bánh đa nem 1010 (chưa nướng)"
+ },
+ {
+  "key": "bánh đa nướng",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1010"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Bánh đa nướng (bánh tráng nướng giòn) khác trạng thái bánh đa nem 1010"
+ },
+ {
+  "key": "bí ngòi vàng, xanh",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Bí ngòi (zucchini) không có trong SOT02; khác bí đao 4002, bí ngô 4003"
+ },
+ {
+  "key": "bò fillet",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7005"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Bò fillet (thăn nội) nạc; gần thịt bò loại I 7003 hoặc thăn lưng nạc 7005"
+ },
+ {
+  "key": "bông cải xanh, cắt nhỏ",
+  "role": "required",
+  "match": "exact",
+  "code": "4100",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Bông cải xanh = súp lơ xanh 4100, đã cắt nhỏ"
+ },
+ {
+  "key": "bôt bánh rán pha sẵn",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": true,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.85,
+  "evidence": "Bột bánh rán pha sẵn là hỗn hợp đóng gói, SOT02 không có"
+ },
+ {
+  "key": "bún mè đen",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1020"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.6,
+  "evidence": "Bún mè đen loại khô khác bún tươi 1020"
+ },
+ {
+  "key": "bơ lạt",
+  "role": "required",
+  "match": "exact",
+  "code": "6001",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Bơ lạt = bơ không muối 6001"
+ },
+ {
+  "key": "bơ tươi",
+  "role": "required",
+  "match": "exact",
+  "code": "6001",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Bơ tươi trong công thức là bơ sữa (butter) 6001"
+ },
+ {
+  "key": "bạch tuột",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Bạch tuộc không có trong SOT02 (8040 là mực)"
+ },
+ {
+  "key": "bắp chuối bào",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "4043",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Bắp chuối bào = hoa chuối 4043, rau ăn kèm"
+ },
+ {
+  "key": "bắp hạt đông lạnh",
+  "role": "required",
+  "match": "exact",
+  "code": "1007",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Bắp hạt đông lạnh = hạt ngô bắp tươi sống 1007 (cấp đông không chín)"
+ },
+ {
+  "key": "bắp non",
+  "role": "required",
+  "match": "exact",
+  "code": "4058",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Bắp non = ngô bao tử 4058"
+ },
+ {
+  "key": "bọng gà 1 cái",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7013",
+   "7082"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.4,
+  "evidence": "Nghĩa 'bọng gà' không rõ (thân gà hay bộ lòng gà)"
+ },
+ {
+  "key": "bột bắp",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1019"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Bột bắp thường là tinh bột ngô, khác bột ngô vàng nguyên hạt 1019"
+ },
+ {
+  "key": "bột mì đa dụng",
+  "role": "required",
+  "match": "exact",
+  "code": "1018",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Bột mì đa dụng = bột mì 1018"
+ },
+ {
+  "key": "bột nếp lọc",
+  "role": "required",
+  "match": "exact",
+  "code": "1016",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Bột nếp lọc = bột gạo nếp 1016"
+ },
+ {
+  "key": "bột xù",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": true,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.85,
+  "evidence": "Bột xù (vụn bánh mì panko) đóng gói, SOT02 không có"
+ },
+ {
+  "key": "canh sườn khoai sọ",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Món canh ăn kèm riêng, không phải nguyên liệu đơn"
+ },
+ {
+  "key": "chanh vàng to",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "5003",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Chanh vàng = chanh (lemon) 5003; nguyên quả còn vỏ, dùng lấy nước/vỏ"
+ },
+ {
+  "key": "chuối chín",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "5006",
+   "5007"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Chuối chín không rõ chuối tây 5006 hay chuối tiêu 5007"
+ },
+ {
+  "key": "chân nấm ngâm nở",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4122",
+   "4123"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Chân nấm hương ngâm nở khác nấm hương khô 4122 và tươi 4123"
+ },
+ {
+  "key": "chả lụa chay",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": true,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.85,
+  "evidence": "Chả lụa chay là sản phẩm chế biến đóng gói, SOT02 không có"
+ },
+ {
+  "key": "creamcheese",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "10009"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Cream cheese khác loại pho mát béo 10009"
+ },
+ {
+  "key": "cà chua 1 trái cắt đôi",
+  "role": "required",
+  "match": "exact",
+  "code": "4005",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Cà chua 4005, ăn được toàn bộ"
+ },
+ {
+  "key": "cà na muối xổi",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4106"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Cà na (trám trắng) muối xổi khác trám trắng sống 4106; còn hạt"
+ },
+ {
+  "key": "cà rốt 30g - cắt hạt lựu",
+  "role": "required",
+  "match": "exact",
+  "code": "4007",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Cà rốt 4007, đã cắt hạt lựu"
+ },
+ {
+  "key": "cà rốt cắt sợi răng cưa",
+  "role": "required",
+  "match": "exact",
+  "code": "4007",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Cà rốt 4007, cắt sợi"
+ },
+ {
+  "key": "càng cua",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8033",
+   "8035"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Càng cua còn vỏ, có thể cua bể 8033 hoặc ghẹ 8035"
+ },
+ {
+  "key": "cá bớp phi lê",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Cá bớp không có trong SOT02"
+ },
+ {
+  "key": "cá chẻm phi lê",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Cá chẽm không có trong SOT02"
+ },
+ {
+  "key": "cá he",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Cá he không có trong SOT02"
+ },
+ {
+  "key": "cá hồi phi lê",
+  "role": "required",
+  "match": "exact",
+  "code": "8011",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Cá hồi phi lê = cá hồi 8011"
+ },
+ {
+  "key": "cá kèo làm sạch",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Cá kèo không có trong SOT02 (khác cá bống 8001)"
+ },
+ {
+  "key": "cá mặn chay",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": true,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.85,
+  "evidence": "Cá mặn chay là sản phẩm chay chế biến sẵn, SOT02 không có"
+ },
+ {
+  "key": "cá saba: 1 con nhỏ khoảng 450g",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8026"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Cá saba (cá thu Nhật) khác loài cá thu 8026; nguyên con"
+ },
+ {
+  "key": "cá thu: 4 khứa",
+  "role": "required",
+  "match": "exact",
+  "code": "8026",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Cá thu khứa = cá thu 8026; còn xương, da"
+ },
+ {
+  "key": "cá tuyết fillet còn da 200g/miếng: 2 miếng",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Cá tuyết (cod) không có tên riêng trong SOT02; 8026 là cá thu"
+ },
+ {
+  "key": "cánh gà xào ớt xiêm",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Món ăn kèm riêng, không phải nguyên liệu đơn"
+ },
+ {
+  "key": "cơm cháy",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.6,
+  "evidence": "Cơm cháy (cơm sấy/chiên) khác gạo tẻ máy 1004"
+ },
+ {
+  "key": "cơm nóng",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Cơm nóng ăn kèm là cơm chín, khác gạo tẻ máy 1004"
+ },
+ {
+  "key": "cải bó xôi",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Cải bó xôi (rau chân vịt) không có trong SOT02; khác mồng tơi 4080"
+ },
+ {
+  "key": "cải ngồng",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4016",
+   "4015"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Cải ngồng gần cải xanh 4016 hoặc cải thìa 4015, không có mã riêng"
+ },
+ {
+  "key": "cải xoong",
+  "role": "required",
+  "match": "exact",
+  "code": "4014",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Cải xoong = cải soong 4014; rau chưa nhặt"
+ },
+ {
+  "key": "cắt khối vuông cạnh 1.5cm: 250g",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7005"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.4,
+  "evidence": "Mảnh dòng 'Phi lê bò' 250g; bò fillet gần 7003 hoặc 7005"
+ },
+ {
+  "key": "cọng cần tây bào vỏ",
+  "role": "required",
+  "match": "exact",
+  "code": "4018",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Cọng cần tây = cần tây 4018, đã bào vỏ"
+ },
+ {
+  "key": "cọng súng bào",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Cọng súng không có trong SOT02 (khác dọc mùng 4026)"
+ },
+ {
+  "key": "củ cải ngâm chua)",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4021"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Củ cải ngâm chua khác củ cải trắng sống 4021"
+ },
+ {
+  "key": "củ kiệu",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4117"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Củ kiệu món khai vị Tết thường là kiệu muối 4117; dòng không ghi rõ sống hay muối"
+ },
+ {
+  "key": "củ năng cắt nhỏ",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Củ năng không có trong SOT02 (khác củ ấu 2001)"
+ },
+ {
+  "key": "củ sen non",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4059"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Củ sen non gần ngó sen 4059 (thân ngầm sen); còn vỏ"
+ },
+ {
+  "key": "dâu ngọt",
+  "role": "required",
+  "match": "exact",
+  "code": "5009",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Dâu ngọt = dâu tây 5009; nguyên quả còn cuống"
+ },
+ {
+  "key": "dưa chua",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Dưa chua cà rốt củ cải là hỗn hợp ngâm chua, không phải nguyên liệu đơn"
+ },
+ {
+  "key": "dưa hường",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Dưa hường không có trong SOT02"
+ },
+ {
+  "key": "dưa leo cắt lát mỏng)",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "4027",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Dưa leo = dưa chuột 4027, rau ghém ăn kèm"
+ },
+ {
+  "key": "dầu",
+  "role": "required",
+  "match": "exact",
+  "code": "6002",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Dầu chung chung = dầu thực vật hỗn hợp 6002"
+ },
+ {
+  "key": "dầu hẹ",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Dầu hẹ là dầu ngâm/phi hẹ tự làm, SOT02 không có"
+ },
+ {
+  "key": "dầu ăn 5g - 1m",
+  "role": "required",
+  "match": "exact",
+  "code": "6002",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Dầu ăn = dầu thực vật hỗn hợp 6002"
+ },
+ {
+  "key": "dừa khô nạo",
+  "role": "required",
+  "match": "exact",
+  "code": "3001",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Dừa khô nạo (miền Nam) = cùi dừa già 3001; thường vắt lấy nước cốt, bỏ bã"
+ },
+ {
+  "key": "fillet cá hồi",
+  "role": "required",
+  "match": "exact",
+  "code": "8011",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Fillet cá hồi = cá hồi 8011"
+ },
+ {
+  "key": "giá, bông hẹ, cà rốt cắt sợi",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": true,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Gộp giá, bông hẹ, cà rốt dùng chung một lượng"
+ },
+ {
+  "key": "giũ ráo nước",
+  "role": "discard",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Mảnh hướng dẫn sơ chế, không phải nguyên liệu"
+ },
+ {
+  "key": "gà má đùi",
+  "role": "required",
+  "match": "exact",
+  "code": "7013",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Gà má đùi = thịt gà 7013; còn xương"
+ },
+ {
+  "key": "gà tre",
+  "role": "required",
+  "match": "exact",
+  "code": "7013",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Gà tre là giống gà ta, thịt gà ta 7013; nguyên con"
+ },
+ {
+  "key": "gạo nếp ngỗng",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "1001",
+   "1002"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Gạo nếp ngỗng là giống nếp, không rõ 1001 hay 1002"
+ },
+ {
+  "key": "gừng băm nhỏ",
+  "role": "required",
+  "match": "exact",
+  "code": "13003",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Gừng tươi 13003, băm nhỏ"
+ },
+ {
+  "key": "gừng cắt quả trám",
+  "role": "required",
+  "match": "exact",
+  "code": "13003",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Gừng tươi 13003, cắt quả trám"
+ },
+ {
+  "key": "gừng lát",
+  "role": "required",
+  "match": "exact",
+  "code": "13003",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Gừng tươi 13003, thái lát"
+ },
+ {
+  "key": "gừng sợi",
+  "role": "required",
+  "match": "exact",
+  "code": "13003",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Gừng tươi 13003, cắt sợi"
+ },
+ {
+  "key": "hoa hồi: 2 hoa",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Hoa hồi là gia vị, SOT02 không có"
+ },
+ {
+  "key": "hành boa rô phi",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4104"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Hành boa rô phi (chiên dầu) khác tỏi tây tươi 4104"
+ },
+ {
+  "key": "hành boarô",
+  "role": "required",
+  "match": "exact",
+  "code": "4104",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Hành boa rô = tỏi tây 4104; tính theo khúc chưa nhặt"
+ },
+ {
+  "key": "hành phi có dầu",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4037"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Hành phi kèm dầu khác hành củ tươi 4037"
+ },
+ {
+  "key": "hành tây băm 1 chén súp",
+  "role": "required",
+  "match": "exact",
+  "code": "4039",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Hành tây 4039, đã băm"
+ },
+ {
+  "key": "hành tây tím",
+  "role": "required",
+  "match": "exact",
+  "code": "4039",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Hành tây tím là một giống hành tây 4039; củ còn vỏ"
+ },
+ {
+  "key": "hành tím băm",
+  "role": "required",
+  "match": "exact",
+  "code": "4037",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Hành tím = hành củ tươi 4037, băm không đổi trạng thái"
+ },
+ {
+  "key": "hành tím lột vỏ",
+  "role": "required",
+  "match": "exact",
+  "code": "4037",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Hành tím = hành củ tươi 4037, đã lột vỏ"
+ },
+ {
+  "key": "hánh tím phi",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4037"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Hành tím phi (chiên) khác hành củ tươi 4037"
+ },
+ {
+  "key": "húng lủi bắc: 1 nhúm",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4075",
+   "4094"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Húng lủi Bắc (bạc hà lục) có thể là rau húng 4075 hoặc rau thơm (mint) 4094"
+ },
+ {
+  "key": "húng quế tiêu",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": true,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Tách nhầm 'Húng quế' và 'Tiêu' thành một tên"
+ },
+ {
+  "key": "hạt hạnh nhân: 10 hạt",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Hạnh nhân không có trong SOT02"
+ },
+ {
+  "key": "hạt thông rang",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Hạt thông không có trong SOT02"
+ },
+ {
+  "key": "hắc xì dầu",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "13022"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Hắc xì dầu (xì dầu đen, đặc) khác xì dầu 13022"
+ },
+ {
+  "key": "kem sữa",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Kem sữa (whipping cream) không có trong SOT02"
+ },
+ {
+  "key": "khoai lang ruột vàng",
+  "role": "required",
+  "match": "exact",
+  "code": "2009",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Khoai lang ruột vàng = khoai lang nghệ 2009; còn vỏ"
+ },
+ {
+  "key": "khoai môn cau",
+  "role": "required",
+  "match": "exact",
+  "code": "2010",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Khoai môn cau là khoai môn 2010; còn vỏ"
+ },
+ {
+  "key": "khô cá cơm",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8012"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Khô cá cơm khác cá khô hỗn hợp (chim, thu, nụ, đé) 8012"
+ },
+ {
+  "key": "kim chi củ cải",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.8,
+  "evidence": "Kim chi củ cải là hỗn hợp lên men (ớt, mắm), không phải nguyên liệu đơn"
+ },
+ {
+  "key": "kiệu chua cắt sợi hoặc đồ chua",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4117"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Kiệu chua 4117 hoặc đồ chua thay thế"
+ },
+ {
+  "key": "luộc chín",
+  "role": "discard",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Mảnh hướng dẫn sơ chế, không phải nguyên liệu"
+ },
+ {
+  "key": "lá chanh bắc/ lá chúc",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Lá chanh không có trong SOT02"
+ },
+ {
+  "key": "lá chanh tươi",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Lá chanh không có trong SOT02"
+ },
+ {
+  "key": "lá cóc non",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Lá cóc non không có trong SOT02 (5043 là quả cóc)"
+ },
+ {
+  "key": "lá húng chanh",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Lá húng chanh không có trong SOT02"
+ },
+ {
+  "key": "lá me non",
+  "role": "required",
+  "match": "exact",
+  "code": "4047",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Lá me non = lá me 4047"
+ },
+ {
+  "key": "lá quế tây",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4075"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Lá quế tây (basil) gần rau húng 4075 (tên Anh basil) nhưng tên Việt là húng Bắc"
+ },
+ {
+  "key": "lá tàu hũ ki chiên vàng",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "3026"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.7,
+  "evidence": "Tàu hũ ky chiên khác đậu phụ chúc (phù chúc) 3026"
+ },
+ {
+  "key": "lê trái",
+  "role": "required",
+  "match": "exact",
+  "code": "5023",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Lê trái = lê 5023; nguyên quả còn vỏ, lõi"
+ },
+ {
+  "key": "lõi sả",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Sả không có trong SOT02"
+ },
+ {
+  "key": "me vắt không hạt",
+  "role": "required",
+  "match": "exact",
+  "code": "4065",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Me vắt không hạt = thịt quả me chua 4065"
+ },
+ {
+  "key": "muối hạt",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "13005",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Muối hạt = muối 13005"
+ },
+ {
+  "key": "muối ớt xanh",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Muối ớt xanh là gia vị pha, không phải nguyên liệu đơn"
+ },
+ {
+  "key": "màu lá cẩm",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Nước màu lá cẩm không có trong SOT02"
+ },
+ {
+  "key": "mè rang giã dập",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "3020"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Mè rang khác vừng hạt khô 3020"
+ },
+ {
+  "key": "mì efu",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1022"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_egg"
+  ],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.6,
+  "evidence": "Mì Efu (mì trứng chiên sẵn) khác mỳ sợi 1022"
+ },
+ {
+  "key": "mì udon",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1022"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Mì udon (tươi/đã hấp) khác mỳ sợi 1022"
+ },
+ {
+  "key": "măng khô",
+  "role": "required",
+  "match": "exact",
+  "code": "4051",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.95,
+  "evidence": "Măng khô 4051"
+ },
+ {
+  "key": "mơ đóng hộp",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "5031"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Mơ đóng hộp nước đường khác mơ tươi 5031"
+ },
+ {
+  "key": "mắm ruốc",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "13011",
+   "13012"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Mắm ruốc gần mắm tôm đặc 13011 hoặc loãng 13012"
+ },
+ {
+  "key": "mỡ có tóp mỡ",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "6004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Mỡ nước kèm tóp mỡ, gần mỡ lợn nước 6004"
+ },
+ {
+  "key": "mỡ phần",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "6004",
+   "7016"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Mỡ phần (mỡ lưng sống) khác mỡ lợn nước 6004 và thịt lợn mỡ 7016"
+ },
+ {
+  "key": "mực lá dày",
+  "role": "required",
+  "match": "exact",
+  "code": "8040",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Mực lá = mực tươi 8040; nguyên con"
+ },
+ {
+  "key": "mực ống nhỏ",
+  "role": "required",
+  "match": "exact",
+  "code": "8040",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Mực ống = mực tươi 8040; nguyên con"
+ },
+ {
+  "key": "nghêu vỏ còn sống",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8037"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Nghêu khác loài hến 8037; còn vỏ"
+ },
+ {
+  "key": "nghệ xắt sợi",
+  "role": "required",
+  "match": "exact",
+  "code": "13007",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Nghệ tươi 13007, xắt sợi"
+ },
+ {
+  "key": "ngò gai: cắt nhỏ",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4082"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Ngò gai = rau mùi tàu theo tên Việt 4082 nhưng tên Anh là parsley"
+ },
+ {
+  "key": "ngò tây: 1 ít",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4082"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Ngò tây (parsley) khớp tên Anh 4082 nhưng tên Việt rau mùi tàu là ngò gai"
+ },
+ {
+  "key": "ngọn bí",
+  "role": "required",
+  "match": "exact",
+  "code": "4066",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Ngọn bí = rau bí 4066; chưa ghi đã nhặt"
+ },
+ {
+  "key": "nui ngũ sắc đã luộc",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1022"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.5,
+  "evidence": "Nui ngũ sắc đã luộc khác mỳ sợi khô 1022"
+ },
+ {
+  "key": "nước chanh muối",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Nước chanh muối là gia vị pha, SOT02 không có"
+ },
+ {
+  "key": "nước cốt me",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4065"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Nước cốt me (me pha nước) khác thịt quả me 4065"
+ },
+ {
+  "key": "nước dùng chay",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Nước dùng chay không có trong SOT02"
+ },
+ {
+  "key": "nước dừa tươi",
+  "role": "required",
+  "match": "exact",
+  "code": "14006",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Nước dừa tươi = nước dừa non 14006"
+ },
+ {
+  "key": "nước lá dứa",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Nước lá dứa (lá nếp) không có trong SOT02; không phải quả dứa"
+ },
+ {
+  "key": "nước mơ đóng hộp",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Nước đường mơ đóng hộp không có trong SOT02"
+ },
+ {
+  "key": "nước mắm tôm chua",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Nước mắm tôm chua là nước chấm pha, không phải nguyên liệu đơn"
+ },
+ {
+  "key": "nước sả",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Nước sả không có trong SOT02"
+ },
+ {
+  "key": "nước tắc",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "5046"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Nước tắc khác quất chín cả vỏ 5046"
+ },
+ {
+  "key": "nạm bò",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Nạm bò (có gân, mỡ) không rõ thịt bò loại I 7003 hay loại II 7004"
+ },
+ {
+  "key": "nấm hương ngâm mềm",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4122",
+   "4123"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Nấm hương ngâm mềm khác nấm hương khô 4122 và tươi 4123"
+ },
+ {
+  "key": "nấm mèo 1",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4121"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Nấm mèo = mộc nhĩ 4121 (khô); không rõ đã ngâm hay chưa"
+ },
+ {
+  "key": "nấm mèo ngâm mềm, cắt nhuyễn",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4121"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Nấm mèo ngâm mềm khác mộc nhĩ khô 4121"
+ },
+ {
+  "key": "nấm rơm búp",
+  "role": "required",
+  "match": "exact",
+  "code": "4125",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Nấm rơm búp = nấm rơm 4125; chưa cắt gốc"
+ },
+ {
+  "key": "nấm đông cô",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4122",
+   "4123"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Nấm đông cô = nấm hương, không rõ khô 4122 hay tươi 4123"
+ },
+ {
+  "key": "nấm đông cô tươi to",
+  "role": "required",
+  "match": "exact",
+  "code": "4123",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Nấm đông cô tươi = nấm hương tươi 4123; còn chân"
+ },
+ {
+  "key": "nụ bạch hoa ngâm chua",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Nụ bạch hoa (capers) không có trong SOT02"
+ },
+ {
+  "key": "phi lê cá dứa có da",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Cá dứa không có trong SOT02"
+ },
+ {
+  "key": "phô mai",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "10009"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Phô mai chung (có loại tam giác chế biến) không chắc là pho mát béo 10009"
+ },
+ {
+  "key": "phô mai mozzarella",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "10009"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Phô mai mozzarella khác loại pho mát béo 10009"
+ },
+ {
+  "key": "poa-ro băm",
+  "role": "required",
+  "match": "exact",
+  "code": "4104",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Poa-ro = tỏi tây 4104, đã băm"
+ },
+ {
+  "key": "quế cây: 1 cây 6cm",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Quế cây là gia vị, SOT02 không có"
+ },
+ {
+  "key": "rau cải mầm đỏ",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Rau mầm cải đỏ không có trong SOT02"
+ },
+ {
+  "key": "rau gia vị: hành lá",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "4038",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Hành lá 4038 rắc lên; chưa nhặt"
+ },
+ {
+  "key": "rau mầm",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Rau mầm không có trong SOT02"
+ },
+ {
+  "key": "rau nhút luộc",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "4089"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Rau nhút (rau rút) luộc khác rau rút tươi 4089"
+ },
+ {
+  "key": "rau sam",
+  "role": "required",
+  "match": "exact",
+  "code": "4091",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Rau sam 4091; chưa nhặt"
+ },
+ {
+  "key": "rau đắng",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Rau đắng không có trong SOT02"
+ },
+ {
+  "key": "rong biển lá khô",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4067"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Rong biển lá khô (nori) khác rau câu khô 4067"
+ },
+ {
+  "key": "ruốc tươi",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8049"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ruốc tươi (moi) gần tép gạo 8049"
+ },
+ {
+  "key": "rượu trắng",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "14012",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Rượu trắng 14012"
+ },
+ {
+  "key": "salad carol",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4069",
+   "4090"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Xà lách carol (lollo) là xà lách, không rõ rau diếp 4069 hay rau sà lách 4090"
+ },
+ {
+  "key": "soda",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Soda (nước có ga) không có trong SOT02; khác nước khoáng 14008"
+ },
+ {
+  "key": "sườn bò",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7004"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.4,
+  "evidence": "Sườn bò còn xương không có mã riêng; thịt bò 7003/7004"
+ },
+ {
+  "key": "sả 3 cây đập giập",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Sả không có trong SOT02"
+ },
+ {
+  "key": "sả cây đập dập",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Sả không có trong SOT02"
+ },
+ {
+  "key": "sả phi",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Sả phi không có trong SOT02"
+ },
+ {
+  "key": "sụn gà",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Sụn gà không có trong SOT02"
+ },
+ {
+  "key": "sữa đậu nành không đường",
+  "role": "required",
+  "match": "exact",
+  "code": "3032",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Sữa đậu nành không đường = sữa đậu nành 3032"
+ },
+ {
+  "key": "thuốc muối",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Thuốc muối (baking soda) không có trong SOT02"
+ },
+ {
+  "key": "thăn lưng bò mềm",
+  "role": "required",
+  "match": "exact",
+  "code": "7005",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Thăn lưng bò = thịt bò lưng nạc 7005"
+ },
+ {
+  "key": "thơm chín",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "5014",
+   "5015"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Thơm chín = dứa, không rõ dứa ta 5014 hay dứa tây 5015; còn vỏ"
+ },
+ {
+  "key": "thịt ba chỉ hun khói",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Thịt ba chỉ hun khói (bacon) không có trong SOT02"
+ },
+ {
+  "key": "thịt bê cuộn",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7001",
+   "7002"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Thịt bê cuộn có da, không rõ bê mỡ 7001 hay bê nạc 7002"
+ },
+ {
+  "key": "thịt bò fillet mềm",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7005"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Bò fillet (thăn nội) gần thịt bò loại I 7003 hoặc thăn lưng nạc 7005"
+ },
+ {
+  "key": "thịt bắp bò",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Bắp bò không có mã riêng; thịt bò loại I 7003 hoặc II 7004"
+ },
+ {
+  "key": "thịt cổ bò",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7003",
+   "7004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Thịt cổ bò không có mã riêng; thịt bò loại I 7003 hoặc II 7004"
+ },
+ {
+  "key": "thịt heo quay da giòn",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "7016",
+   "7018"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Heo quay da giòn đã quay chín, khác thịt lợn sống 7016/7018"
+ },
+ {
+  "key": "thịt má đùi gà",
+  "role": "required",
+  "match": "exact",
+  "code": "7013",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Thịt má đùi gà = thịt gà 7013, đã lọc"
+ },
+ {
+  "key": "thịt nạc dăm xay thô, k nhuyễn quá",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7017",
+   "7018"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Nạc dăm xay có ít mỡ, không rõ thịt lợn nạc 7017 hay nửa nạc nửa mỡ 7018"
+ },
+ {
+  "key": "thịt xay",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "7016",
+   "7017",
+   "7018"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Thịt xay không rõ loại/độ mỡ (thường thịt lợn)"
+ },
+ {
+  "key": "thịt ốc bươu làm sạch 150g rửa kỹ cho ốc hết nhớt",
+  "role": "required",
+  "match": "exact",
+  "code": "8041",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Thịt ốc bươu đã làm sạch = ốc bươu 8041 (phần ăn được)"
+ },
+ {
+  "key": "tiêu hạt giã bể",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "13004",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Tiêu hạt = hạt tiêu 13004, giã bể"
+ },
+ {
+  "key": "tiêu xanh",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "13004"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.75,
+  "evidence": "Tiêu xanh tươi cả nhánh khác hạt tiêu khô 13004"
+ },
+ {
+  "key": "tiêu đen xay",
+  "role": "seasoning",
+  "match": "exact",
+  "code": "13004",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Tiêu đen xay = hạt tiêu 13004"
+ },
+ {
+  "key": "trang trí: xà lách",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4069",
+   "4090"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Xà lách trang trí, không rõ rau diếp 4069 hay rau sà lách 4090"
+ },
+ {
+  "key": "trái sung khô",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Trái sung khô không có trong SOT02"
+ },
+ {
+  "key": "trứng",
+  "role": "required",
+  "match": "exact",
+  "code": "9001",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_egg"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Trứng mặc định là trứng gà 9001; còn vỏ"
+ },
+ {
+  "key": "trứng cút luộc chín, bóc vỏ",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "9007"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_egg"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Trứng cút luộc chín khác trứng chim cút sống 9007"
+ },
+ {
+  "key": "trứng vịt bắc thảo",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "9004"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_egg"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Trứng vịt bắc thảo đã ủ khác trứng vịt tươi 9004"
+ },
+ {
+  "key": "tàu hũ ki tươi",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "3026"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Tàu hũ ky tươi khác đậu phụ chúc (phù chúc khô) 3026"
+ },
+ {
+  "key": "tàu hũ ky: 10x10cm",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "3026"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Tàu hũ ky = đậu phụ chúc 3026 nhưng không rõ trạng thái khô/tươi"
+ },
+ {
+  "key": "táo đỏ khô 30g táo đỏ ngâm sạch",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "5050"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.75,
+  "evidence": "Táo đỏ khô khác táo ta tươi 5050; còn hạt"
+ },
+ {
+  "key": "tôm bạc đất",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8051",
+   "8052"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Tôm bạc đất không rõ tôm biển 8051 hay tôm đồng 8052; còn vỏ"
+ },
+ {
+  "key": "tôm sú nhỏ bỏ đầu",
+  "role": "required",
+  "match": "exact",
+  "code": "8051",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Tôm sú là tôm biển 8051; còn vỏ"
+ },
+ {
+  "key": "tôm tươi",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8051",
+   "8052"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Tôm tươi chung chung: tôm biển 8051 hoặc tôm đồng 8052"
+ },
+ {
+  "key": "tôm đất",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "8051",
+   "8052"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_shellfish"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Tôm đất không rõ tôm biển 8051 hay tôm đồng 8052; còn vỏ"
+ },
+ {
+  "key": "tương hột",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "13019",
+   "13020"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Tương hột (tương đậu nành lên men) gần tương ngô 13019 hoặc tương nếp 13020"
+ },
+ {
+  "key": "tắc chín vàng 5 quả vắt lấy nước cốt",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "5046"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Tắc gần quất chín cả vỏ 5046; vắt lấy nước và vỏ"
+ },
+ {
+  "key": "tỏi nguyên tép",
+  "role": "required",
+  "match": "exact",
+  "code": "4103",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Tỏi nguyên tép = tỏi ta 4103; chưa ghi đã bóc vỏ"
+ },
+ {
+  "key": "vang trắng",
+  "role": "required",
+  "match": "exact",
+  "code": "14014",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.85,
+  "evidence": "Vang trắng = rượu vang trắng 14014"
+ },
+ {
+  "key": "vịt",
+  "role": "required",
+  "match": "exact",
+  "code": "7028",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Vịt = thịt vịt 7028; nguyên con"
+ },
+ {
+  "key": "vỏ chanh vàng",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.7,
+  "evidence": "Vỏ chanh vàng là phần vỏ, khác phần ăn được của chanh 5003"
+ },
+ {
+  "key": "whipping cream/cooking cream",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_milk"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Kem sữa (whipping/cooking cream) không có trong SOT02"
+ },
+ {
+  "key": "xoài thái",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "5033",
+   "5055"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Xoài Thái dùng làm gỏi (thường xanh): xoài xanh 5033 hoặc chín 5055"
+ },
+ {
+  "key": "xà lách escarol",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Xà lách escarol (cải ô rô) không có trong SOT02"
+ },
+ {
+  "key": "xà lách romaine",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4069",
+   "4090"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Xà lách romaine, không rõ rau diếp 4069 hay rau sà lách 4090"
+ },
+ {
+  "key": "xà lách đà lạt",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4069",
+   "4090"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Xà lách Đà Lạt, không rõ rau diếp 4069 hay rau sà lách 4090"
+ },
+ {
+  "key": "xúc xích",
+  "role": "required",
+  "match": "exact",
+  "code": "7077",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Xúc xích = xúc xích lợn 7077"
+ },
+ {
+  "key": "xương gà",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Xương gà nấu nước dùng, SOT02 không có xương"
+ },
+ {
+  "key": "xốt mè rang",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": true,
+  "allergen_ids": [],
+  "allergen_status": "unknown",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian"
+  ],
+  "diet_status": "unknown",
+  "confidence": 0.85,
+  "evidence": "Xốt mè rang pha sẵn đóng chai, SOT02 không có"
+ },
+ {
+  "key": "ăn kèm cơm",
+  "role": "seasoning",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "1004"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.5,
+  "evidence": "Cơm ăn kèm là cơm chín, khác gạo tẻ máy 1004"
+ },
+ {
+  "key": "đu đủ xanh",
+  "role": "required",
+  "match": "exact",
+  "code": "4033",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Đu đủ xanh 4033; chưa ghi đã gọt"
+ },
+ {
+  "key": "đùi gà góc 4: 2 cái",
+  "role": "required",
+  "match": "exact",
+  "code": "7013",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Đùi gà góc tư = thịt gà 7013; còn xương"
+ },
+ {
+  "key": "đường 8g 2m",
+  "role": "sugar_context",
+  "match": "exact",
+  "code": "12014",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Đường = đường kính 12014"
+ },
+ {
+  "key": "đảng sâm",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Đảng sâm (dược liệu) không có trong SOT02"
+ },
+ {
+  "key": "đậu bi hà lan",
+  "role": "required",
+  "match": "exact",
+  "code": "4031",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Đậu bi Hà Lan = đậu Hà Lan (green peas) 4031"
+ },
+ {
+  "key": "đậu hà lan trái",
+  "role": "required",
+  "match": "exact",
+  "code": "4031",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Đậu Hà Lan trái = đậu Hà Lan 4031; chưa tước xơ"
+ },
+ {
+  "key": "đậu hũ trắng luộc",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "3025"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_soy"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Đậu hũ luộc, vắt ráo khác đậu phụ sống 3025"
+ },
+ {
+  "key": "đậu phộng",
+  "role": "required",
+  "match": "exact",
+  "code": "3017",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_peanut"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Đậu phộng = lạc hạt 3017"
+ },
+ {
+  "key": "đậu phộng vỏ đỏ khô",
+  "role": "required",
+  "match": "exact",
+  "code": "3017",
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [
+   "allergen_peanut"
+  ],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Đậu phộng vỏ đỏ khô = lạc hạt khô 3017"
+ },
+ {
+  "key": "đậu xanh cà vỏ hấp chín",
+  "role": "required",
+  "match": "state_mismatch",
+  "code": null,
+  "candidates": [
+   "3010"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Đậu xanh hấp chín khác đậu xanh hạt khô 3010"
+ },
+ {
+  "key": "để miếng to. ướp chút muối",
+  "role": "discard",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.9,
+  "evidence": "Mảnh hướng dẫn sơ chế, không phải nguyên liệu"
+ },
+ {
+  "key": "đồ chua",
+  "role": "seasoning",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Đồ chua là hỗn hợp ngâm chua ăn kèm"
+ },
+ {
+  "key": "ốc giác",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Ốc giác không có trong SOT02"
+ },
+ {
+  "key": "ớt băm (xanh đỏ)",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4061",
+   "4063"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.4,
+  "evidence": "Ớt băm xanh đỏ không rõ loại; gần ớt đỏ to 4061 / ớt xanh to 4063"
+ },
+ {
+  "key": "ớt bột parika hun khói",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "13008"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt bột paprika hun khói khác ớt khô bột 13008"
+ },
+ {
+  "key": "ớt chuông xanh",
+  "role": "required",
+  "match": "exact",
+  "code": "4063",
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.85,
+  "evidence": "Ớt chuông xanh = ớt xanh to 4063; còn cuống hạt"
+ },
+ {
+  "key": "ớt chuông đỏ, vàng",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4061",
+   "4062"
+  ],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt chuông đỏ và vàng: ớt đỏ to 4061 hoặc ớt vàng to 4062"
+ },
+ {
+  "key": "ớt hiểm băm",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Ớt hiểm (ớt nhỏ cay) không có trong SOT02; khác ớt to 4061"
+ },
+ {
+  "key": "ớt hiểm xanh",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Ớt hiểm xanh không có trong SOT02"
+ },
+ {
+  "key": "ớt paprika",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "13008"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt paprika (bột ớt ngọt) khác ớt khô bột 13008"
+ },
+ {
+  "key": "ớt sừng cắt hạt lựu",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4061"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt sừng (ớt đỏ dài) gần ớt đỏ to 4061"
+ },
+ {
+  "key": "ớt sừng thái chỉ",
+  "role": "seasoning",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4061"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt sừng gần ớt đỏ to 4061"
+ },
+ {
+  "key": "ớt sừng, cắt hạt lựu",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4061"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt sừng gần ớt đỏ to 4061"
+ },
+ {
+  "key": "ớt xiêm xanh",
+  "role": "required",
+  "match": "not_in_sot02",
+  "code": null,
+  "candidates": [],
+  "edible_as_listed": false,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.8,
+  "evidence": "Ớt xiêm xanh không có trong SOT02"
+ },
+ {
+  "key": "ớt đỏ",
+  "role": "required",
+  "match": "ambiguous",
+  "code": null,
+  "candidates": [
+   "4061"
+  ],
+  "edible_as_listed": true,
+  "multi": false,
+  "brand_product": false,
+  "allergen_ids": [],
+  "allergen_status": "complete",
+  "diet_compatible": [
+   "diet_ordinary",
+   "diet_vegetarian",
+   "diet_vegan"
+  ],
+  "diet_status": "complete",
+  "confidence": 0.6,
+  "evidence": "Ớt đỏ không rõ ớt to 4061 hay ớt nhỏ cay"
+ }
+]

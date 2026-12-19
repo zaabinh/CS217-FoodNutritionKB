@@ -25,8 +25,17 @@
   `definition_unresolved` (0/526). Đối chiếu 156 mã trùng tên với SMILING 2013 (cùng Viện Dinh dưỡng biên soạn):
   FIBC 2013 = Celluloza 2007 ở 155/155, DFE 2013 = Folat 2007 ở 84/87, CHOCDF 2013 = Glucid (không cộng xơ) ở 145/156.
   Bằng chứng để người duyệt quyết định FIBC/DFE; chưa sửa mapping. Lệch CA (14 mã) là số 2013 đã sửa, đã đối chiếu ảnh 4018, 4040.
-- Tiếp theo: sub-agent phân loại lại tên `not_in_sot02`/`ambiguous`/chưa phân loại theo mã 2007 -> `curation/proposals/vn2007/`
-  -> `merge_aliases.py` -> `build_dishes.py`; quyết định dùng `refuse_percent` cho gram có vỏ/xương và FIBC/DFE.
+- Quyết định người duyệt 19/12: FIBC = Celluloza, DFE = Folat (`07efed9`; FIBC 506/526, DFE 210/526); không dùng
+  `refuse_percent`; `-` trong PDF giữ null (trang 11: `-` = chưa có số liệu, `0` = không có thành phần).
+- **Phân loại lại theo mã 2007**: 10 sub-agent, 2352 tên (1432 alias chưa exact + 921 tên mới trong công thức chỉ vướng
+  lỗi danh tính), `curation/proposals/vn2007/`; code duyệt 0 từ chối. `curation/alias_overrides_2007.json` hạ 32 exact
+  vào 5 mã tên Việt/Anh mâu thuẫn hoặc các lượt bất đồng (4061 ớt, 4037 hành củ, 4082 mùi tàu, 8048 sò, 3026 đậu phụ chúc).
+  Alias: 3005 (exact 1071, ambiguous 629, state_mismatch 304, not_in_sot02 1001).
+- **P3 vẫn BLOCKED: 0/2490** (1730 loại, 760 review). `not_in_sot02` giảm 8399 -> 3222; nay chặn chủ yếu là định lượng:
+  `missing_conversion` 5016, `missing_amount` 3518 (dầu ăn không lượng 1525 công thức; hành tây/cà rốt/trứng/cà chua cần
+  tỷ lệ ăn được hoặc gram/củ-quả), `ambiguous_match` 3459 (ớt sừng 372, hành tím 258, dầu điều 207). 15 công thức chỉ vướng
+  định lượng, 61 chỉ vướng danh tính; 8 công thức còn 1 lỗi. Không còn đòn bẩy nào trong quyền tự làm theo spec.
+
 - Các mục phía dưới là **baseline lịch sử SMILING**, chưa phải kết quả SOT02 mới.
 
 Đọc file này cùng `data/pipeline.md` để tiếp tục khi phiên bị gián đoạn. Cập nhật sau mỗi phase và mỗi batch crawl.

@@ -1,0 +1,13 @@
+{
+ "_meta": {
+  "description": "Quyết định duyệt của agent chính cho đề xuất mã BTP 2007: mã có tên Việt/Anh mâu thuẫn hoặc các lượt model con bất đồng thì không nhận exact; đề xuất exact vào mã này bị hạ xuống ambiguous (giữ mã làm ứng viên). scripts/merge_aliases.py áp sau curation/proposals/vn2007/.",
+  "decided": "2026-12-19"
+ },
+ "demote_exact_codes": {
+  "4061": "ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
+  "4037": "HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+  "4082": "RAU MÙI TÀU / 'Parsley, curley': tên Việt (ngò gai) và tên Anh (ngò tây) mâu thuẫn",
+  "8048": "SÒ / 'Oyster': tên Việt (sò) và tên Anh (hàu) mâu thuẫn",
+  "3026": "ĐẬU PHỤ CHÚC / 'Curd tofu concentrated': các lượt bất đồng (exact, state_mismatch, ambiguous) cho tàu hũ ky"
+ }
+}
