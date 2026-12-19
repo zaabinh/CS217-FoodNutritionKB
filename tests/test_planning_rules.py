@@ -1,4 +1,4 @@
-"""Kiểm thử phần tri thức phục vụ lập thực đơn: mức ngang nhau (R07/R13), R15–R17, R05 mở rộng."""
+"""Kiểm thử phần tri thức phục vụ lập thực đơn: mức ngang nhau (R07/R13), R15–R18, R05 mở rộng."""
 import copy
 import random
 import unittest
@@ -147,7 +147,31 @@ class MacroBalance(unittest.TestCase):
         eng = engine_for(base_raw())
         res = eng.infer("user_huy")
         self.assertNotIn("R17", eng.rank(res, concept="dish")["criteria"])
-        self.assertEqual(eng.rank(res, concept="menu")["criteria"], ["R16", "R08", "R14", "R17"])
+        self.assertEqual(eng.rank(res, concept="menu")["criteria"], ["R16", "R18", "R08", "R14", "R17"])
+
+
+class AcceptableRange(unittest.TestCase):
+    def test_checked_after_energy_and_before_the_goal(self):
+        """Siết trần béo của R18 xuống 25%: thực đơn nhiều đạm hơn nhưng quá béo phải tụt xuống."""
+        raw = base_raw()
+        rule = next(r for r in raw["rules"]["rules"] if r["id"] == "R18")
+        rule["exec"]["then"]["ranges"]["nutrient_lipid"] = [0.15, 0.25]
+        consultation = Advisor(KnowledgeBase(raw)).consult({**BASIC, "activity": "moderate", "goal": "prefer_protein"})
+        ranking = consultation.engine.rank(consultation.result, concept="menu")
+        facts = []
+        for menu in ranking["order"]:
+            n = consultation.result.nutrients[menu]
+            p, f, c = 4 * n["nutrient_protein"], 9 * n["nutrient_lipid"], 4 * n["nutrient_carbohydrate"]
+            adequate = consultation.result.item_values[menu]["energy_level"] == "adequate"
+            facts.append((not adequate, f / (p + f + c) > 0.25, -n["nutrient_protein"]))
+        self.assertEqual([x[:2] for x in facts], sorted(x[:2] for x in facts))
+        self.assertTrue(any(a[0] == b[0] and a[2] > b[2] for a, b in zip(facts, facts[1:])), facts)
+
+    def test_acceptable_range_contains_the_recommended_one(self):
+        rules = {r["id"]: r["exec"]["then"]["ranges"] for r in load_raw()["rules"]["rules"] if r["id"] in ("R17", "R18")}
+        for nutrient, (low, high) in rules["R17"].items():
+            wide_low, wide_high = rules["R18"][nutrient]
+            self.assertTrue(wide_low <= low < high <= wide_high, nutrient)
 
 
 class KnowledgeChecks(unittest.TestCase):
@@ -184,6 +208,7 @@ class KnowledgeChecks(unittest.TestCase):
             ("R15", lambda t: t["bands"][0].pop("below")), ("R16", lambda t: t.update(preferred="enough")),
             ("R17", lambda t: t["factors"].pop("nutrient_lipid")),
             ("R17", lambda t: t["ranges"].update(nutrient_protein=[0.2, 0.1])),
+            ("R18", lambda t: t.update(meaning="tot")),
         ):
             with self.subTest(rule_id):
                 self.assertIn("rule_invalid", broken(rule_id, change))

@@ -278,7 +278,7 @@
         "target": "candidate for user u",
         "value": "eligible_in_model",
         "reason": "all_required_checks_passed",
-        "final_order": "Menu đủ năng lượng (R16), nhóm ngang nhau theo mục tiêu (R07/R13), preference_score (R08), độ phủ nhóm (R14, chỉ Menu), số chất cân đối (R17, chỉ Menu), giá trị mục tiêu chính xác, rồi ID tăng dần."
+        "final_order": "Menu đủ năng lượng (R16), số chất trong mức chấp nhận (R18, chỉ Menu), nhóm ngang nhau theo mục tiêu (R07/R13), preference_score (R08), độ phủ nhóm (R14, chỉ Menu), số chất cân đối (R17, chỉ Menu), giá trị mục tiêu chính xác, rồi ID tăng dần."
       },
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu"],
       "relation_names": ["uses_ingredient", "contains_dish", "contains_meal", "follows_diet", "compatible_with_diet"],
@@ -568,6 +568,7 @@
         "then": {
           "action": "macro_balance",
           "applies_to": ["menu"],
+          "meaning": "recommended",
           "factors": {"nutrient_protein": 4, "nutrient_lipid": 9, "nutrient_carbohydrate": 4},
           "ranges": {
             "nutrient_protein": [0.13, 0.2],
@@ -576,10 +577,51 @@
           }
         }
       }
+    },
+    {
+      "id": "R18",
+      "name": "Hạ thứ hạng thực đơn lệch quá mức về đạm, béo, bột đường",
+      "phase": "ranking",
+      "priority": 25,
+      "kind": "soft",
+      "if_all": ["Hai Menu đều eligible theo R09", "Ngang nhau theo R16"],
+      "then": {
+        "action": "prefer_candidate",
+        "preferred": "Menu có nhiều chất nằm trong mức chấp nhận được hơn: protein 10–35%, lipid 15–35%, carbohydrate từ 45% năng lượng",
+        "use": "Xét trước mục tiêu (R07/R13), để tăng một chất không dẫn tới thực đơn mất cân đối nặng."
+      },
+      "concept_ids": ["menu", "nutrient"],
+      "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
+      "source_ids": ["source_meal_share", "source_design"],
+      "exec": {
+        "then": {
+          "action": "macro_balance",
+          "applies_to": ["menu"],
+          "meaning": "acceptable",
+          "factors": {"nutrient_protein": 4, "nutrient_lipid": 9, "nutrient_carbohydrate": 4},
+          "ranges": {
+            "nutrient_protein": [0.1, 0.35],
+            "nutrient_lipid": [0.15, 0.35],
+            "nutrient_carbohydrate": [0.45, 1]
+          }
+        }
+      }
     }
   ],
   "evaluation_plan": ["validate_structure", "hard_constraints + propagation until fixed point", "aggregation", "eligibility", "ranking"],
   "status_order": ["rejected", "requires_review", "eligible_in_model"],
+  "planning": {
+    "description": "Tri thức về cách ghép món thành bữa và thực đơn, dùng khi máy tự lập thực đơn.",
+    "constraints": ["Mỗi bữa có một món chính; nếu không còn món chính nào phù hợp thì chỉ dùng món kèm và ghi chú cho người dùng.", "Trong một bữa, mỗi vai trò có tối đa một món.", "Không lặp món trong ngày."],
+    "meal_pattern": {
+      "required_role": "main",
+      "optional_roles": ["side", "soup", "dessert", "drink"],
+      "max_dishes": 3
+    },
+    "portions": {"main": [1, 1.5, 2], "other": [1]},
+    "min_different_dishes": 2,
+    "source_ids": ["source_design"]
+  },
   "derived_terms": {
     "children": "View từ REL04, REL09, REL10; không lưu thành relation riêng.",
     "candidate_status": "Kết quả suy luận theo user, không phải Concept mới.",

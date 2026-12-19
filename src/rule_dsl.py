@@ -48,7 +48,7 @@ ACTIONS = {
     "preference_score": ({"ranking"}, ("relation", "attribute", "weights")),
     "group_coverage": ({"ranking"}, ("applies_to", "membership_relation", "groups")),
     "prefer_level": ({"ranking"}, ("applies_to", "input", "preferred")),
-    "macro_balance": ({"ranking"}, ("applies_to", "factors", "ranges")),
+    "macro_balance": ({"ranking"}, ("applies_to", "meaning", "factors", "ranges")),
 }
 MATCHING_ACTIONS = ("set_status", "set_status_unless_rejected")
 
@@ -360,6 +360,8 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
     elif action == "prefer_level":
         _check_level_source(then, raw, problems)
     elif action == "macro_balance":
+        if then.get("meaning") not in ("recommended", "acceptable"):
+            problems.append("macro_balance: meaning phải là recommended hoặc acceptable")
         if set(then.get("factors", {})) != set(then.get("ranges", {})):
             problems.append("macro_balance: factors và ranges phải gồm cùng các chất")
         for nutrient, bounds in then.get("ranges", {}).items():
