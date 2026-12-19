@@ -234,7 +234,9 @@ class NoSolution(unittest.TestCase):
         result = ADVISOR.consult({**VEGAN, "allergies": ["sesame"], "avoid": ["peanut_roasted"]}).plan()
         self.assertEqual(result["status"], "energy_not_met")
         self.assertEqual(len(result["diagnosis"]["suggestions"]), 1)
-        self.assertIn("Đậu phộng", result["diagnosis"]["suggestions"][0])
+        suggestion = result["diagnosis"]["suggestions"][0]
+        self.assertEqual(suggestion["food"], "food_peanut_roasted")
+        self.assertGreater(suggestion["energy_ratio"], result["diagnosis"]["best_energy_ratio"])
 
     def test_allergy_is_never_suggested_to_be_relaxed(self):
         allergic = ADVISOR.consult({**VEGAN, "allergies": ["peanut"], "avoid": ["peanut_roasted"]}).plan()

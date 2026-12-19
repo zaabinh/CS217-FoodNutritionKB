@@ -209,7 +209,7 @@ def _blocked_dishes(consultation, slot_id: str) -> list[dict]:
     return sorted(groups.values(), key=lambda g: -len(g["dishes"]))
 
 
-def _suggestions(consultation, best_ratio: float | None) -> list[str]:
+def _suggestions(consultation, best_ratio: float | None) -> list[dict]:
     """Thử bỏ từng thực phẩm người dùng tự tránh xem có giúp không. Không thử với dị ứng và chế độ ăn."""
     out = []
     for food in [e["object_id"] for e in consultation.kb.objects("avoids_food", consultation.profile.entity["id"])]:
@@ -219,8 +219,9 @@ def _suggestions(consultation, best_ratio: float | None) -> list[str]:
             continue
         ratio = _best_ratio(relaxed)
         if ratio is not None and (best_ratio is None or ratio > best_ratio + 0.01):
-            out.append(f"Nếu chấp nhận {consultation.kb.name(food)}, thực đơn có thể đạt khoảng "
-                       f"{ratio * 100:.0f}% mục tiêu năng lượng.")
+            out.append({"food": food, "energy_ratio": round(ratio, 3),
+                        "text": f"Nếu chấp nhận {consultation.kb.name(food)}, thực đơn có thể đạt khoảng "
+                                f"{ratio * 100:.0f}% mục tiêu năng lượng."})
     return out
 
 

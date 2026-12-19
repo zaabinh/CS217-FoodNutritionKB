@@ -98,7 +98,7 @@ class Consultation:
                           "energy_ratio": values.get("energy_ratio"), "energy_level": values.get("energy_level"),
                           "reasons": [{"rule_id": rid, "text": text} for rid, info in scores.items()
                                       if (text := self._criterion(info))],
-                          "trade_off": self._trade_off(ranking, item)})
+                          "trade_off": self._trade_off(ranking, item), **self._highlights(scores)})
         excluded = [{"id": e["id"], "name": self.kb.name(e["id"]), "status": e["status"],
                      "status_text": STATUS_TEXT[e["status"]], "reasons": self.reasons(e["id"])}
                     for e in ranking["excluded"]]
@@ -221,6 +221,20 @@ class Consultation:
             missing = ", ".join(self.kb.name(g) for g in info["missing"])
             return f"có {info['value']}/{info['required']} nhóm thực phẩm" + (f", thiếu {missing}" if missing else "")
         return None
+
+    def _highlights(self, scores) -> dict:
+        """Số liệu đứng sau các lý do, để giao diện tự trình bày thay vì tách chữ."""
+        infos = list(scores.values())
+        taste = next((s for s in infos if "likes" in s), {"likes": [], "dislikes": []})
+        groups = next((s for s in infos if "covered" in s), None)
+        macro = next((s for s in infos if s.get("meaning") == "recommended" and s["shares"]), None)
+        return {
+            "likes": [self.kb.name(f) for f in taste["likes"]], "dislikes": [self.kb.name(f) for f in taste["dislikes"]],
+            "groups": groups and {"covered": groups["value"], "required": groups["required"],
+                                  "missing": [self.kb.name(g) for g in groups["missing"]]},
+            "macros": [{"id": n.removeprefix("nutrient_"), "share": share, "low": macro["ranges"][n][0],
+                        "high": macro["ranges"][n][1], "inside": n not in macro["outside"]}
+                       for n, share in macro["shares"].items()] if macro else []}
 
     def _macro_text(self, info) -> str | None:
         """Tỷ lệ đạm, béo, bột đường; mức chấp nhận được chỉ nêu khi bị vượt."""

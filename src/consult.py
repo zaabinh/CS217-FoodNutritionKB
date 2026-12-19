@@ -64,7 +64,7 @@ def print_diagnosis(diagnosis: dict) -> None:
         for group in slot["blocked"]:
             print(f"      {len(group['dishes'])} món: {group['cause']} ({group['rule_id']})")
     for suggestion in diagnosis["suggestions"]:
-        print(f"  Gợi ý: {suggestion}")
+        print(f"  Gợi ý: {suggestion['text']}")
 
 
 def print_recommendation(result: dict) -> None:

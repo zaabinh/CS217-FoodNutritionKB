@@ -41,7 +41,7 @@ python src/consult.py --options
 |---|---|---|
 | `age` | có | Số nguyên từ 18 |
 | `sex` | có | `female`, `male`, `unspecified` (khi đó không ước tính được năng lượng) |
-| `activity` | có | `low` (nhẹ: nhân viên văn phòng, giáo viên), `moderate` (trung bình: sinh viên, công nhân), `high` (nặng: vận động viên, thợ mỏ), theo phân loại của Bộ Y tế 2016 |
+| `activity` | có | `low` (nhẹ: ngồi gần như cả ngày), `moderate` (trung bình: đi lại nhiều hoặc tập đều), `high` (nặng: dùng sức nhiều gần như mỗi ngày). Ba mức theo Bộ Y tế 2016; lời mô tả và ví dụ trên giao diện do nhóm viết lại |
 | `diet` | có | `ordinary`, `vegetarian`, `vegan` |
 | `goal` | | `none` (mặc định), `prefer_protein`, `prefer_fiber`, `prefer_calcium`, `lose_weight` |
 | `goal_priority` | | `balanced` (mặc định): món kém không quá 10% về mục tiêu (thực đơn 5%) được coi là ngang nhau, khi đó sở thích quyết định; `strict`: xếp đúng theo mục tiêu |
@@ -73,7 +73,7 @@ except ProfileError as exc:
 | `advisor.options()` | Các lựa chọn cho form nhập |
 | `consultation.summary()` | Mục tiêu năng lượng, số lượng theo trạng thái, cảnh báo |
 | `consultation.recommend("dish", top=5)` | `items` (đã xếp hạng, kèm lý do; `trade_off` nói rõ cái giá khi món được xếp nhờ sở thích), `excluded` (bị loại, kèm lý do), `message` khi không có gì phù hợp |
-| `consultation.plan(top=3)` | Thực đơn ba bữa do máy lập: `status`, `message`, `plans` (bữa, món, khẩu phần, lý do, `notes`), `diagnosis` khi không đạt. Xem [meal_planning.md](meal_planning.md) |
+| `consultation.plan(top=3)` | Thực đơn ba bữa do máy lập: `status`, `message`, `plans` (bữa, món, khẩu phần, lý do, `notes`, các số liệu `likes`, `dislikes`, `groups`, `macros`), `diagnosis` khi không đạt. Xem [meal_planning.md](meal_planning.md) |
 | `consultation.explain("dish_oat_milk")` | Trạng thái, lý do, đường lan truyền, dữ kiện đã dùng, dinh dưỡng |
 
 Thực đơn máy lập chỉ tồn tại trong phiên đó; muốn giải thích sâu thì gọi `consultation.planned.explain("menu_plan_1")` sau `plan()`.

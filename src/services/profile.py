@@ -24,8 +24,8 @@ PLAUSIBLE = {"age": (None, 120, "tuổi"), "weight_kg": (25, 300, "kg"), "height
 LABELS = {
     "sex": {"female": "Nữ", "male": "Nam", "unspecified": "Không muốn nêu"},
     "activity": {"low": "Nhẹ (nhân viên văn phòng, giáo viên, bán hàng)",
-                 "moderate": "Trung bình (sinh viên, công nhân, nông dân ngoài mùa vụ)",
-                 "high": "Nặng (vận động viên, thợ mỏ, nông dân mùa thu hoạch)"},
+                 "moderate": "Vừa (sinh viên, phục vụ, thợ xây)",
+                 "high": "Nặng (lao động chân tay nặng nhọc, vận động viên)"},
     "goal": {"none": "Không có mục tiêu riêng", "prefer_protein": "Tăng đạm", "prefer_fiber": "Tăng chất xơ",
              "prefer_calcium": "Tăng canxi", "lose_weight": "Giảm cân"},
     "goal_priority": {"balanced": "Cân bằng với sở thích", "strict": "Ưu tiên tuyệt đối mục tiêu"},
