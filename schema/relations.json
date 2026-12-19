@@ -11,10 +11,10 @@
         "objects_per_subject": "1..1",
         "subjects_per_object": "0..*"
       },
-      "meaning": "Một thực phẩm thuộc đúng một nhóm phân loại chính trong bộ 6 nhóm của TH2.",
+      "meaning": "Một thực phẩm thuộc đúng một nhóm phân loại chính trong bộ 10 nhóm (6 nhóm của TH2 và 4 nhóm bổ sung cho bảng 2007: gia vị, đồ uống, đường/bánh kẹo, khác).",
       "edge_attributes": {},
       "constraints": [
-        "Mỗi food có một nhóm chính do thiết kế bài chọn; 6 nhóm được định nghĩa trong facts.entities.food_group.",
+        "Mỗi food có một nhóm chính do thiết kế bài chọn; 10 nhóm được định nghĩa trong facts.entities.food_group; R15 chỉ đếm 6 nhóm chính.",
         "Không suy ra giàu protein từ group_protein."
       ],
       "source_ids": [

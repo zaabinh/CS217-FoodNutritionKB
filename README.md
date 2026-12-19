@@ -4,7 +4,8 @@ Bài thực hành Nhóm 1, môn Các hệ cơ sở tri thức (CS217.R11). Repo 
 Concepts–Attributes–Relations–Facts–Rules: món ăn lấy từ công thức monngonmoingay.com (SOT01), dinh dưỡng thực phẩm
 lấy từ Bảng thành phần thực phẩm Việt Nam 2007 (SOT02), CSDL Viện Dinh dưỡng và USDA. Từ đó sinh bữa, thực đơn và hồ sơ
 giả lập, rồi engine suy diễn (luật R01–R20) gợi ý món theo dị ứng, chế độ ăn và mục tiêu. **File này là hướng dẫn chạy
-duy nhất.** Đặc tả gốc nằm ở `data/pipeline.md` (không commit).
+duy nhất.** Đặc tả gốc nằm ở `data/pipeline.md` (không commit). Tổng quan KB (mô hình, luật, quy mô, hiện trạng):
+[docs/KNOWLEDGE_BASE_DESCRIPTION.md](docs/KNOWLEDGE_BASE_DESCRIPTION.md).
 
 ```mermaid
 flowchart LR
@@ -175,7 +176,8 @@ Lịch sử từng vòng và các quyết định: [docs/reports/](docs/reports/
 cd tests && PYTHONIOENCODING=utf-8 PYTHONPATH=../.tmp/pdf_libs python -m unittest discover -s .
 python tests/update_case_results.py            # chạy TC01–TC24, ghi actual_result vào tests/test_cases.md
 python src/validate_kb.py --kb build/v1/kb
-python src/demo_queries.py --kb build/v1/kb recommend user_001 --level meal --meal-type lunch --people 3
+python src/demo_queries.py --kb build/v1/kb recommend user_001 --level menu --top 3
+# bối cảnh bữa: thêm --meal-type lunch --people 3 --available <food_id>...; thiếu --available nghĩa là kho rỗng
 ```
 
 Test chạy trên fixture (`tests/fixture_kb.py`, `tests/fixtures/`) và không gọi website hay model.
@@ -191,6 +193,7 @@ src/          engine suy diễn, validator, truy vấn demo, đóng gói (packag
 schema/       12 Concepts, 17 Relations, luật R01–R20 + R12R, nguồn, danh mục
 curation/     mọi quyết định duyệt (tracked): alias, hệ số, nguồn phụ, hồ sơ, đề xuất của sub-agent
 tests/        unit test, TC01–TC24 (test_cases.md), fixture
+docs/KNOWLEDGE_BASE_DESCRIPTION.md  tổng quan KB cho người mới đọc
 docs/kb/      tài liệu KB: concepts/relations/rules/sources (gen_docs.py sinh), model.md, kb_organization.md
 docs/reports/ lịch sử tiến độ và báo cáo: CHECKPOINT, FINAL_REPORT, P3_USDA_ESTIMATE, P3_SOT02_COMPARISON, SOT02_AUDIT
 kb/           KB cũ (TH2), chỉ thay khi build PASS
