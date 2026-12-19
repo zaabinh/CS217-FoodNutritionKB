@@ -167,7 +167,10 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   (SR Legacy FDC 170106, portion 86058); ớt hiểm và sả cây không có khẩu phần USDA phù hợp, vẫn chặn -> **148 món**, P3 chặt 15.
   Crawl API công khai viendinhduong.vn vào `data/raw/viendinhduong/` (853 thực phẩm, 327 mã không có trong bảng 2007; 1092 món
   chỉ có dinh dưỡng theo khẩu phần, không có nguyên liệu). Giá trị trên mã trùng khác bảng 2007 (năng lượng lệch 294/526):
-  là phiên bản khác, chưa dùng trong tính toán, đang đối chiếu tên chặn món với 327 mã mới để người duyệt.
+  là phiên bản khác, không thay bảng 2007.
+- **Vòng 8 (19/12, người duyệt)**: thứ tự nguồn SOT02 2007 -> mã mới của Viện -> USDA (chỉ đường ước lượng; P3 chặt giữ
+  SOT02). Sub-agent ghép 95/1053 tên chặn với mã mới (`build/review/vdd_candidates.csv`); người duyệt nhận nước đá, loại 4 dòng
+  sai trạng thái (nui luộc, mì Quảng, hành khô, xốt cà chua). Còn 82 dòng chờ duyệt (ước tính tối đa +16 món nếu nhận hết).
 
 ## Commit và bước tiếp theo
 

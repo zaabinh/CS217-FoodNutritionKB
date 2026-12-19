@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from estimate_dishes import CURATION, ROOT, amount_grams, estimate, load_usda, nutrient_profile
+from estimate_dishes import CURATION, ROOT, amount_grams, estimate, load_usda, load_vdd, nutrient_profile
 
 
 class EstimateTests(unittest.TestCase):
@@ -51,6 +51,26 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual((line["grams"], line["method"]), (179.0, "mass_edible_ratio"))
         alias["cà rốt"]["edible_as_listed"] = True
         self.assertEqual(estimate(recipe, alias, local, {}, {}, {}, {})["ingredients"][0]["grams"], 200)
+
+    def test_vdd_food_second_then_usda_fills_gaps(self):
+        import json, tempfile
+        raw = {"data": [{"code": "4005", "name_vi": "Cà chua", "energy": 20, "nutrition": []},
+                        {"code": "12079", "name_vi": "Kem tươi", "energy": 1, "nutrition": [
+                            {"key": "total-lipid-fat", "value": 35.5}, {"key": "calcium", "value": 27}]},
+                        {"code": "14057", "name_vi": "Nước đá", "energy": 1, "nutrition": [{"key": "protein", "value": 0}]}]}
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "foods.json"
+            path.write_text(json.dumps(raw), encoding="utf-8")
+            foods = load_vdd(path, {"4005"})
+        self.assertEqual(set(foods), {"12079", "14057"})          # mã trùng bảng 2007 không lấy từ Viện
+        self.assertNotIn("ENERC", foods["12079"]["values"])       # 1 kcal với 35,5 g béo = ô trống
+        self.assertEqual(foods["14057"]["values"]["ENERC"], 1.0)
+        recipe = {"url": "k", "ingredients": [{"name": "Kem tươi", "pos": 0, "raw": "Kem tươi 100g",
+                                               "amounts": [{"value": 100, "unit": "g"}]}]}
+        sr = {"01053": {"values": {"ENERC": 340, "FAT": 36.0}, "name": "Cream"}}
+        line = estimate(recipe, {}, foods, {}, {"kem tươi": "01053"}, sr, {}, {"kem tươi": "12079"})["ingredients"][0]
+        self.assertEqual((line["sot02"], line["local_source"], line["usda_nutrients"][:1]), ("12079", "viendinhduong", ["ENERC"]))
+        self.assertEqual(estimate(recipe, {}, foods, {}, {}, {}, {}, {"kem tươi": "12079"})["totals"]["FAT"], 35.5)
 
     def test_recipe_with_unmatched_food_keeps_only_counted_mass(self):
         recipe = {"url": "example", "ingredients": [

@@ -1,4 +1,8 @@
-"""Thử chính sách tính dinh dưỡng theo gram trên cache SOT01. Kết quả ở build/estimate/."""
+"""Thử chính sách tính dinh dưỡng theo gram trên cache SOT01. Kết quả ở build/estimate/.
+
+Thứ tự nguồn (người duyệt 19/12/2026): SOT02 2007 -> mã mới của CSDL Viện Dinh dưỡng (viendinhduong.vn, chỉ các mã
+không có trong bảng 2007, chỉ tên người duyệt nhận trong curation/vdd_aliases.csv) -> USDA SR28 cho chỉ số còn thiếu.
+"""
 import argparse
 import csv
 import hashlib
@@ -41,6 +45,44 @@ def missing_amount_category(c):
 def main_line_ok(row):
     """Nguyên liệu chính tính được, hoặc thiếu lượng thuộc nhóm được cho qua."""
     return "grams" in row or row.get("missing_amount_category") in SKIPPABLE_MISSING
+
+
+# Khóa chỉ số của API viendinhduong.vn -> thẻ SOT02; FIBC và DFE khớp giá trị bảng 2007 trên mã trùng (272/291, 195/202).
+VDD_KEYS = {"energy": "ENERC", "protein": "PROTCNT", "total-lipid-fat": "FAT", "carbohydrate-by-difference": "CHOCDF",
+            "fibre-total-dietary": "FIBC", "ca": "CA", "calcium": "CA", "fe": "FE", "zn": "ZN", "vit-a-rae": "VITA_RAE",
+            "thiamin": "THIA", "riboflavin": "RIBF", "niacin": "NIA", "vit-b6": "VITB6A", "folate-total": "DFE",
+            "vit-b12": "VITB12", "vit-c": "VITC"}
+VDD_FOODS = ROOT / "data/raw/viendinhduong/foods.json"
+
+
+def load_vdd(path, known_codes):
+    """Mã mới (không có trong bảng 2007) của CSDL Viện -> {mã: {"values", "name_vi", "source"}}; thiếu file thì rỗng."""
+    if not path.exists():
+        return {}
+    foods = {}
+    for x in json.loads(path.read_text(encoding="utf-8"))["data"]:
+        if x["code"] in known_codes:
+            continue
+        values = {VDD_KEYS[n["key"]]: float(n["value"]) for n in x["nutrition"]
+                  if n["key"] in VDD_KEYS and n.get("value") is not None}
+        energy = x.get("energy")
+        macros = sum(values.get(t, 0) for t in ("PROTCNT", "FAT", "CHOCDF"))
+        # API ghi 0/1 kcal khi ô năng lượng trống (vd kem tươi 35,5 g béo): coi là thiếu, không tự tính lại.
+        if energy is not None and not (energy <= 1 and macros > 1):
+            values["ENERC"] = float(energy)
+        foods[x["code"]] = {"values": values, "name_vi": x["name_vi"], "source": "viendinhduong", "edible_portion_ratio": None}
+    return foods
+
+
+def read_vdd_aliases(path, foods):
+    """Tên người duyệt nhận (decision=accept) -> mã mới của Viện."""
+    if not path.exists():
+        return {}
+    rows = [r for r in csv.DictReader(path.open(encoding="utf-8")) if r["decision"] == "accept"]
+    unknown = [r["vdd_code"] for r in rows if r["vdd_code"] not in foods]
+    if unknown:
+        raise ValueError(f"vdd_aliases.csv có mã không thuộc mã mới của Viện: {unknown}")
+    return {key(r["key"]): r["vdd_code"] for r in rows}
 
 
 PREP = re.compile(r" (?:băm(?: nhỏ| nhuyễn)?|cắt (?:nhỏ|lát|khúc|hạt lựu|sợi)|thái (?:nhỏ|lát|sợi)|đập dập)$")
@@ -135,7 +177,7 @@ def nutrient_profile(local, usda):
     return values, zeroed, supplemented
 
 
-def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
+def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd_aliases=None):
     lines, totals, missing = [], dict.fromkeys(TAGS, 0.0), set()
     for c in components(recipe):
         name = c["key"]
@@ -148,9 +190,12 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
         code = a.get("code") if a.get("match") == "exact" else None
         if not code and len(local_names.get(name, [])) == 1:
             code = local_names[name][0]
+        if not code:
+            code = (vdd_aliases or {}).get(name)
         ndb = sr_names.get(name) or sr_names.get(PREP.sub("", name))
         food = sr.get(ndb, {})
-        row.update(sot02=code, ndb_no=ndb, usda_name=food.get("name"), has_amount=bool(c["amounts"]))
+        row.update(sot02=code, local_source=local.get(code, {}).get("source", "vietnam_fct_2007") if code else None,
+                   ndb_no=ndb, usda_name=food.get("name"), has_amount=bool(c["amounts"]))
         convs = {a.get("unit"): unit_conversion(conversions, code, a.get("unit"), name) for a in c["amounts"]} if code else {}
         approved = {unit: conv["g_per_unit"] for unit, conv in convs.items() if conv}
         g, method = amount_grams(c["amounts"], approved, food.get("portions", {}))
@@ -207,6 +252,8 @@ def main():
     alias_doc = read(CURATION / "ingredient_aliases.json")
     if alias_doc["_meta"]["source_sha256"] != index["meta"]["sha256"]:
         raise ValueError("Alias và SOT02 khác phiên bản")
+    local = {**load_vdd(VDD_FOODS, set(index["foods"])), **index["foods"]}
+    vdd_aliases = read_vdd_aliases(CURATION / "vdd_aliases.csv", local)
     local_names = defaultdict(list)
     for code, food in index["foods"].items():
         local_names[key(food["name_vi"])].append(code)
@@ -215,7 +262,7 @@ def main():
     recipes = [json.loads(line) for line in cache.read_text(encoding="utf-8").splitlines() if line]
     out = BUILD / "estimate"
     out.mkdir(parents=True, exist_ok=True)
-    dishes = [estimate(r, alias_doc["aliases"], index["foods"], local_names, sr_names, sr, conversions) for r in recipes]
+    dishes = [estimate(r, alias_doc["aliases"], local, local_names, sr_names, sr, conversions, vdd_aliases) for r in recipes]
     with (out / "dishes.jsonl").open("w", encoding="utf-8") as f:
         for d in dishes:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
@@ -251,6 +298,7 @@ def main():
                                                        "all_quantified")},
              "all_16_on_counted_part": sum(None not in d["totals"].values() for d in counted),
              "usda_only_food_lines": sum(not r["sot02"] for r in lines),
+             "vdd_food_lines": sum(r["local_source"] == "viendinhduong" for r in lines), "vdd_aliases": len(vdd_aliases),
              "usda_portion_lines": sum("sr28_portion" in r["method"] for r in lines),
              "ml_1_to_1_lines": sum("ml_1_to_1" in r["method"] for r in lines),
              "edible_ratio_lines": sum(r["method"] == "mass_edible_ratio" for r in lines),

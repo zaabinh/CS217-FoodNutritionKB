@@ -1,6 +1,6 @@
 # FINAL REPORT — Dựng lại FoodNutritionKB theo `data/pipeline.md`
 
-**Thử nghiệm SOT02 + USDA SR28.** Khi bỏ chặn theo dòng, 2.354/2.490 món có ước tính theo gram; **128 món đủ nguyên liệu chính** (`main_complete`). Sau khi nhân tỷ lệ ăn được cho gram ghi khi mua và áp các alias người duyệt (19/12), P3 chính thức có **13 món đạt** (47 mã SOT02), còn xa quota 150. [Báo cáo thử nghiệm](docs/P3_USDA_ESTIMATE.md)
+**Thử nghiệm SOT02 + USDA SR28.** Khi bỏ chặn theo dòng, 2.369/2.490 món có ước tính theo gram; **148 món đủ nguyên liệu chính** (`main_complete`). Sau khi nhân tỷ lệ ăn được cho gram ghi khi mua, áp các alias người duyệt và hệ số ớt sừng 45 g/trái (19/12), P3 chính thức có **15 món đạt** (49 mã SOT02), còn xa quota 150. [Báo cáo thử nghiệm](docs/P3_USDA_ESTIMATE.md)
 
 **Trạng thái bản dựng: `BLOCKED`** (dish, meal, menu). Engine, luật, validator, pipeline và 30 hồ sơ đã xong và đạt kiểm thử. Quota món không đạt được từ hai nguồn được phép, nên `kb/` cũ **không** bị thay và `package_kb.py` **không** chạy (mục 9.3). Bản dựng riêng: `build/kb/`, báo cáo máy: `build/build_report.json`. Chi tiết từng phase: [CHECKPOINT.md](CHECKPOINT.md).
 
@@ -41,7 +41,7 @@ SOT02 2007 thiếu nhiều nguyên liệu phổ biến (sả, ớt hiểm, nấm
 | Meal | 0 | 120 | −120 (45 ô template × thời điểm × diet đều trống) |
 | Menu | 0 | 30 (20/6/4) | −30 |
 | UserProfile | 30 (27 tổ hợp + 3 biên) | 30 | 0 |
-| Kiểm thử | 134 unit test OK; 24/24 ca đặc tả PASS | giữ suite cũ, mở rộng | — |
+| Kiểm thử | 137 unit test OK; 24/24 ca đặc tả PASS | giữ suite cũ, mở rộng | — |
 
 Validator trên `build/kb`: **0 lỗi, 0 cảnh báo** (79 thực thể, 66 cạnh). Dựng lại từ cùng snapshot cho `build/kb`, `dishes.json`, `meals_menus.json` và `users_approved.json` **giống hệt từng byte**.
 
