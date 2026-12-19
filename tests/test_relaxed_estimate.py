@@ -4,9 +4,28 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from estimate_dishes import CURATION, ROOT, amount_grams, estimate, load_usda, nutrient_profile
+from estimate_dishes import FDC_ARCHIVE, load_household, household_measures
+from recipe_parser import parse_line
 
 
 class EstimateTests(unittest.TestCase):
+    @unittest.skipUnless(FDC_ARCHIVE.exists(), "cần USDA Food Portions")
+    def test_household_measures_by_food_form_and_size(self):
+        portions = load_household(FDC_ARCHIVE, {"19335", "11215", "11282"})
+        for name, ndb, qty, unit, grams in [
+                ("Đường", "19335", "0,5 cốc", "cup", 100),
+                ("Tỏi", "11215", "2 tép", "tép", 6),
+                ("Đường", "19335", "2 muỗng cà phê", "m", 8.4),
+                ("Hành tây", "11282", "1 củ nhỏ", "củ", 70),
+                ("Hành tây cắt lát", "11282", "1 cup", "cup", 115)]:
+            line = parse_line(f"{name} {qty}")
+            measures = household_measures(portions[ndb], ndb, line["name"].lower(), line["size"])
+            factor, proof = measures[line["amounts"][0]["unit"]]
+            self.assertEqual(line["amounts"][0]["unit"], unit)
+            self.assertEqual(factor * line["amounts"][0]["value"], grams)
+            self.assertTrue(proof["portion_id"])
+        self.assertNotIn("cup", household_measures(portions["11282"], "11282", "hành tây", None))
+
     def test_mass_volume_and_food_specific_portion(self):
         def amount(value, unit):
             return {"value": value, "unit": unit}

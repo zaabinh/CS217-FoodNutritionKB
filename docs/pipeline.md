@@ -4,6 +4,10 @@
 
 ## Nguồn
 
+| Loại dữ liệu | Nguồn | Công dụng |
+|---|---|---|
+| Household Measures | [USDA Food Portions, SR Legacy 2018-04](https://fdc.nal.usda.gov/download-datasets/) | Đổi muỗng canh, muỗng cà phê, cốc đong, tép tỏi và củ sang gram theo thực phẩm và kích cỡ trong bản ước tính. |
+
 - **SOT02**: Bảng thành phần thực phẩm Việt Nam 2007 (Viện Dinh dưỡng; 526 thực phẩm, 14 nhóm), trích từ `data/raw/BangTPthucphamVN.pdf` bằng pypdf (không OCR) thành `data/nutrition_raw.csv`. Dùng 16 chỉ số theo tagname: ENERC, PROTCNT, FAT, CHOCDF, FIBC, CA, FE, ZN, VITA_RAE, THIA, RIBF, NIA, VITB6A, DFE, VITB12, VITC; công thức từng chỉ số trong `data/nutrient_mapping.csv` (FIBC, DFE đang `definition_unresolved` -> null). Ô `-` giữ `null`, không lấp 0. Kiểm tra và quy ước PDF: [SOT02_AUDIT.md](SOT02_AUDIT.md). SMILING 2013 (164 mã) chỉ còn là bản lưu trữ `data/archive/smiling_2013/` (để chuyển alias theo tên) và fixture hồi quy `tests/fixtures/archive/`.
 - **SOT01**: monngonmoingay.com, URL lấy từ sitemap `monan` (2.490 URL). Crawler lịch sự: 1 luồng, nghỉ ≥ 2 giây, timeout 15 giây, thử lại 2 lần, tôn trọng `Retry-After`, dừng khi gặp 403 hoặc 3 lần 429. Điều khoản website cấm sao chép nội dung nên HTML cache và `build/recipes.jsonl` chỉ nằm trong `build/` (gitignore); KB chỉ lưu dữ kiện (tên món, URL, mã SOT02, gram), không lưu quy trình hay văn bản công thức.
 - Nguồn chuyên môn (DGA 2020–2025, Health Canada EER/RDA/AMDR, WHO BMI, FDA, NHLBI, FAO/INFOODS): xem [sources.md](sources.md).

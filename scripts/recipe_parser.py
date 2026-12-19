@@ -90,12 +90,13 @@ UNIT_ALIASES = {
     "g": "g", "gr": "g", "gram": "g", "gam": "g", "kg": "kg", "mg": "mg",
     "ml": "ml", "l": "l", "lít": "l", "lit": "l",
     "M": "M", "m": "m", "muỗng canh": "M", "muỗng cà phê": "m", "muỗng cafe": "m",
+    "cốc": "cup", "cup": "cup",
 }
 NUM = r"\d+(?:[.,]\d+)?(?:/\d+)?"
 QTY_RE = re.compile(
     rf"(?P<num>{NUM})(?:\s*[-–]\s*(?P<num2>{NUM}))?\s*"
     r"(?P<unit>kg|mg|ml|gram|gam|gr|g|lít|lit|l|muỗng canh|muỗng cà phê|muỗng cafe|M|m"
-    r"|quả|trái|củ|cây|nhánh|tép|lá|bó|miếng|lát|con|ổ|gói|hộp|chén|bát|cái|cọng|khúc|tai|búp|thanh|viên|ly|tô|lon|chai|hũ|bịch|túi|nắm)?"
+    r"|quả|trái|củ|cây|nhánh|tép|lá|bó|miếng|lát|con|ổ|gói|hộp|cốc|cup|chén|bát|cái|cọng|khúc|tai|búp|thanh|viên|ly|tô|lon|chai|hũ|bịch|túi|nắm)?"
     r"(?![A-Za-zÀ-ỹ])"
 )
 
