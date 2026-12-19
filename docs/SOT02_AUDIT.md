@@ -77,16 +77,16 @@ khối lượng quả, củ, muỗng hoặc lượng dầu hấp thụ.
   phần xơ đã trừ; có thể tính `Glucid + Celluloza` theo phép khử đại số từ
   công thức của sách, chỉ khi cả hai có số. Giữ glucid gốc riêng; kiểm Atwater
   bằng glucid gốc, không dùng CHOCDF sau cộng xơ.
-- Celluloza (Fiber) chỉ mô tả phương pháp khối lượng, không nêu quy trình
-  xơ thô acid/kiềm hoặc AOAC tổng xơ. **Chưa xác minh tương đương FIBC**;
-  để FIBC null, giữ Celluloza riêng, không đổi thành FIBTG hay dùng prefer_fiber.
+- Celluloza (Fiber) chỉ mô tả phương pháp khối lượng, không nêu quy trình xơ thô acid/kiềm hay AOAC tổng xơ.
+  **Quyết định 19/12/2026: FIBC = Celluloza** (người duyệt chấp nhận). Bằng chứng: SMILING 2013, cũng do Viện Dinh dưỡng
+  biên soạn, ghi FIBC bằng đúng Celluloza 2007 ở 155/155 mã trùng tên. Vẫn là xơ thô, không đổi thành FIBTG hay dùng prefer_fiber.
 - Dòng Vitamin A ghi **Retinol**, không phải RAE hoặc RE tổng. Sách mô tả
   HPLC và carotenoid riêng. Tính RAE = retinol + beta-caroten/12 + alpha-caroten/24
   + beta-cryptoxanthin/24 khi đủ bốn thành phần, cùng µg/100 g; thiếu một đầu vào
   thì null. Không dùng retinol đơn lẻ hoặc RE như RAE tổng.
-- Có hai dòng **Folat (Folate)** và **Vitamin B9 (Folic acid)**. Phần hướng dẫn
-  không xác nhận Folat là food folate hay total folate. **Chưa đủ định nghĩa
-  để tính DFE**, không tự cộng gây đếm đôi hoặc gán Folat trực tiếp vào DFE.
+- Có hai dòng **Folat (Folate)** và **Vitamin B9 (Folic acid)**. **Quyết định 19/12/2026: DFE = Folat**, lấy nguyên số
+  (người duyệt chấp nhận). Bằng chứng: SMILING 2013 ghi DFE bằng Folat 2007 ở 84/87 mã trùng tên. Folic acid bằng 0 hoặc `-` ở
+  cả 526 mã nên không cộng 1,7 × folic acid; không đếm đôi.
 
 Nguồn kiểm chứng định nghĩa/công thức, không lấy số liệu thực phẩm từ các nguồn này:
 

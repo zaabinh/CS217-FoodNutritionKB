@@ -25,6 +25,10 @@ DIRECT = [("ENERC", "Energy", "kcal"), ("PROTCNT", "Protein", "g"), ("FAT", "Fat
           ("VITC", "Ascorbic acid", "mg")]
 TAGS = ["ENERC", "PROTCNT", "FAT", "CHOCDF", "FIBC", "CA", "FE", "ZN", "VITA_RAE",
         "THIA", "RIBF", "NIA", "VITB6A", "DFE", "VITB12", "VITC"]
+# Người duyệt chấp nhận 19/12/2026, dựa trên SMILING 2013 (cùng Viện Dinh dưỡng) ghi FIBC = Celluloza ở 155/155 và
+# DFE = Folat ở 84/87 mã trùng tên. Vitamin B9 (folic acid) bằng 0 hoặc "-" ở cả 526 mã nên không cộng 1,7 × folic acid.
+EQUIVALENT = [("FIBC", "Celluloza", "g", "Celluloza (Fiber) = xơ thô, như SMILING 2013 ghi FIBC (155/155 mã trùng)"),
+              ("DFE", "Folat", "µg", "Folat (Folate) = DFE, như SMILING 2013 (84/87 mã trùng); folic acid = 0/'-' ở 526 mã")]
 METADATA = ["food_code", "food_name_vi", "food_name_en", "food_group", "food_state",
             "refuse_percent", "edible_portion_ratio", "source_page", "source_id"]
 
@@ -71,9 +75,11 @@ def nutrient_values(rows):
             values[tag] = round(sum(numbers), 8) if tag == "CHOCDF" else round(
                 numbers[0] + numbers[1] / 12 + numbers[2] / 24 + numbers[3] / 24, 8)
         provenance[tag] = {"status": "derived" if values[tag] is not None else "missing_input", "inputs": inputs}
-    for tag, reason in (("FIBC", "Celluloza: chưa xác nhận phương pháp xơ thô tương đương FIBC"),
-                        ("DFE", "Folat chưa xác nhận food folate hay total folate; không cộng trùng folic acid")):
-        provenance[tag] = {"status": "definition_unresolved", "reason": reason}
+    # Tương đương đã duyệt (xem EQUIVALENT): lấy nguyên số của dòng nguồn, không quy đổi.
+    for tag, marker, unit, _ in EQUIVALENT:
+        row = source_row(rows, marker, unit)
+        values[tag] = parse_number(row["value_text"]) if row else None
+        provenance[tag] = {"status": "accepted_equivalence" if row else "missing_row", "inputs": [row] if row else []}
     return values, provenance
 
 
@@ -139,13 +145,11 @@ def mapping_rows():
         {"source_column": "Retinol; Beta-caroten; Alpha-caroten; Beta-cryptoxanthin", "tagname": "VITA_RAE",
          "source_unit": "µg", "target_unit": "µg RAE", "formula": "retinol + beta/12 + alpha/24 + crypto/24; cần đủ 4",
          "source": f"PDF trang 10; {HC} (nutrients j)", "status": "derived"},
-        {"source_column": "Celluloza (Fiber)", "tagname": "FIBC", "source_unit": "g", "target_unit": "g",
-         "formula": "null; chưa xác nhận phương pháp xơ thô", "source": "PDF trang 10, chỉ ghi phương pháp khối lượng",
-         "status": "definition_unresolved"},
-        {"source_column": "Folat (Folate); Vitamin B9 (Folic acid)", "tagname": "DFE", "source_unit": "µg",
-         "target_unit": "µg DFE", "formula": "null; chưa rõ Folat là total hay food folate",
-         "source": f"PDF trang 10; {HC} (folate)", "status": "definition_unresolved"},
     ])
+    rows.extend({"source_column": f"{marker} ({'Fiber' if tag == 'FIBC' else 'Folate'})", "tagname": tag,
+                 "source_unit": unit, "target_unit": "µg DFE" if tag == "DFE" else unit, "formula": "identity",
+                 "source": f"PDF trang 10; {note}", "status": "accepted_equivalence"}
+                for tag, marker, unit, note in EQUIVALENT)
     return sorted(rows, key=lambda r: TAGS.index(r["tagname"]))
 
 

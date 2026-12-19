@@ -70,8 +70,8 @@ class ExtractionTests(unittest.TestCase):
         values, _ = nutrient_values(rows)
         self.assertAlmostEqual(values["CHOCDF"], 75.1)
         self.assertEqual(values["VITA_RAE"], 25)
-        self.assertIsNone(values["DFE"])
-        self.assertIsNone(values["FIBC"])
+        # Tương đương đã duyệt: FIBC = Celluloza, DFE = Folat (nguyên số, không cộng folic acid).
+        self.assertEqual((values["FIBC"], values["DFE"]), (0.6, 20))
         self.assertIsNone(nutrient_values(rows[:-4])[0]["VITA_RAE"])
         self.assertEqual(parse_number("0"), 0)
         self.assertIsNone(parse_number("-"))
@@ -122,7 +122,6 @@ class ExtractionTests(unittest.TestCase):
                         self.assertEqual(actual[tag], "", (code, tag))
                     else:
                         self.assertAlmostEqual(float(actual[tag]), number, places=7, msg=f"{code}:{tag}")
-                self.assertEqual((actual["FIBC"], actual["DFE"]), ("", ""))
 
     def test_combined_unit_and_number_still_keeps_kilojoules(self):
         skip_unless_pinned_pypdf(self)

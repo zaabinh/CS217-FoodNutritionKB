@@ -1,13 +1,17 @@
 # Hướng dẫn phân loại thành phần công thức (đề xuất bởi model, duyệt bằng code)
 
 Tài liệu này là prompt cố định cho sub-agent phân loại tên thành phần SOT01 (`build/unclassified*.json`).
+Phiên bản hiện hành đối chiếu **BTP Việt Nam 2007** (526 mã); đề xuất ghi vào `curation/proposals/vn2007/`.
+Đề xuất cũ `curation/proposals/ingredients_*.json` dùng bản hướng dẫn cho SMILING 2013 (xem lịch sử git).
 Model **chỉ đề xuất** vai trò và alias SOT02; `scripts/merge_aliases.py` kiểm tra từng đề xuất trước khi ghi vào
 `curation/ingredient_aliases.json`. Không đặt lượng mặc định, không tự tạo mã, không coi hỗn hợp là một nguyên liệu đơn.
 
 ## Đầu vào
 
 - Danh sách tên: `key` (tên đã chuẩn hóa chữ thường), `count`, tối đa 3 `examples` (dòng gốc, nhóm dòng, tên món).
-- Bảng SOT02 164 mã: `build/sot02_index.json` (`foods[code].name_vi`, `name_en`, `group`). Giá trị trên 100 g phần ăn được.
+- Bảng SOT02 526 mã (BTP Việt Nam 2007): `build/sot02_index.json` (`foods[code].name_vi`, `name_en`, `group`,
+  `sub_group`, `food_state`). Giá trị trên 100 g phần ăn được. Tên trong bảng dùng từ miền Bắc: lạc = đậu phộng,
+  lợn = heo, vừng = mè, đậu phụ = đậu hũ, dứa = thơm, ngô = bắp, mỳ/mì; đối chiếu theo nghĩa, không theo chữ.
 
 ## Đầu ra: một đối tượng JSON cho mỗi `key`
 
@@ -35,12 +39,14 @@ Model **chỉ đề xuất** vai trò và alias SOT02; `scripts/merge_aliases.py
 ### match, code, candidates — đối chiếu SOT02 cùng loại **và cùng trạng thái**
 
 - `exact`: đúng **một** mã cùng thực phẩm, cùng trạng thái chế biến (sống/khô/tươi) như dòng công thức; `code` là mã đó.
-  Ví dụ "đậu hũ"/"đậu phụ" -> 3025; "cà chua" -> 4005; "tỏi băm" -> 4103 (băm/cắt không đổi trạng thái).
-- `state_mismatch`: có mã cùng thực phẩm nhưng khác trạng thái: cơm chín vs gạo sống 1004, đậu phộng rang vs 3017
-  khô, đậu hũ chiên vs 3025, tôm khô vs tôm tươi. `code` null, `candidates` các mã gần nhất.
-- `ambiguous`: hợp với nhiều mã mà không chọn chắc được (ví dụ "cá" chung chung, "thịt heo" không rõ nạc/mỡ, "gạo nếp"
-  1001/1002), `code` null, `candidates` đủ các mã.
-- `not_in_sot02`: SOT02 không có thực phẩm này (muối, nước mắm, hành tím, hành tây, gừng, sả, ớt, nấm rơm, nước...).
+  Ví dụ "đậu hũ"/"đậu phụ" -> 3025; "cà chua" -> 4005; "tỏi băm" -> 4103 (băm/cắt không đổi trạng thái);
+  "hành tây" -> 4039; "gừng" -> 13003 (tươi), "bột gừng" -> 13002; "muối" -> 13005; "đậu phộng" -> 3017 (lạc hạt khô).
+- `state_mismatch`: có mã cùng thực phẩm nhưng khác trạng thái: cơm chín vs gạo tẻ máy 1004, đậu phộng rang vs 3017
+  (lạc hạt), đậu hũ chiên vs 3025, tôm khô 8053 vs tôm tươi 8051/8052. `code` null, `candidates` các mã gần nhất.
+- `ambiguous`: hợp với nhiều mã mà không chọn chắc được (ví dụ "cá" chung chung, "thịt heo" không rõ nạc/mỡ 7016/7017/7018,
+  "gạo nếp" 1001/1002, "nước mắm" 13014–13018 khi không rõ loại), `code` null, `candidates` đủ các mã.
+- `not_in_sot02`: SOT02 không có thực phẩm này (ví dụ sả, nước lọc, nhiều loại cá/hải sản không có trong bảng).
+  Luôn tra đủ 526 tên trước khi kết luận; không suy từ phiên bản SMILING cũ.
   `code` null. Không chọn mã "gần giống" khác loại.
 - Sản phẩm thương hiệu, hỗn hợp, xốt, gia vị pha sẵn: không bao giờ `exact` (thường `not_in_sot02`), `brand_product: true`
   nếu là sản phẩm có thương hiệu/đóng gói pha sẵn.

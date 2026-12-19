@@ -67,7 +67,8 @@ class Sot02Index(unittest.TestCase):
         self.assertEqual(len(idx["foods"]), 526)
         self.assertEqual(idx["meta"]["coverage"]["ENERC"], 526)
         self.assertEqual(idx["foods"]["1001"]["source_page"], 14)
-        self.assertIsNone(idx["foods"]["1001"]["values"]["DFE"])
+        self.assertIsNone(idx["foods"]["1001"]["values"]["DFE"])  # Folat "-" trên trang 14
+        self.assertEqual(idx["foods"]["1001"]["values"]["FIBC"], 0.6)  # Celluloza 0.6 trên trang 14
 
 
 class Sitemap(unittest.TestCase):

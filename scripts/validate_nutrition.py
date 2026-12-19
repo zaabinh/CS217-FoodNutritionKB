@@ -149,7 +149,8 @@ def render(report):
     files = sheets(pdf, tiles, "sample", output, 4, 240, 740, 4)
     outlier_tiles = []
     markers = {tag: [marker] for tag, marker, _ in DIRECT}
-    markers.update(CHOCDF=["Carbohydrate", "Celluloza"], VITA_RAE=["Retinol", "Beta-caroten", "Alpha-caroten", "Beta-cryptoxanthin"])
+    markers.update(CHOCDF=["Carbohydrate", "Celluloza"], VITA_RAE=["Retinol", "Beta-caroten", "Alpha-caroten", "Beta-cryptoxanthin"],
+                   FIBC=["Celluloza"], DFE=["Folat"])
     for tag, stats in report["statistics"].items():
         for outlier in stats["outliers"]:
             number = int(outlier["page"])
