@@ -26,6 +26,22 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual(supplemented, ["THIA"])
         self.assertIsNone(nutrient_profile(local, None)[0]["DFE"])
 
+    def test_main_complete_lets_listed_seasonings_through(self):
+        def line(pos, name, raw, amounts=(), group=None, kind="line"):
+            return {"name": name, "pos": pos, "raw": raw, "amounts": list(amounts), "group": group, "kind": kind}
+        tofu = line(0, "Đậu phụ", "Đậu phụ 200g", [{"value": 200, "unit": "g"}])
+        local = {"3025": {"values": {"ENERC": 95}}}
+        aliases = {"đậu phụ": {"role": "required", "match": "exact", "code": "3025", "edible_as_listed": True},
+                   "dầu ăn": {"role": "required", "match": "exact", "code": "6002"},
+                   "cà chua": {"role": "required", "match": "exact", "code": "4005"}}
+        listed = {"url": "a", "ingredients": [tofu, {**line(1, "Gia vị", "Gia vị: Dầu ăn", group="seasoning_list"),
+                                                    "items": ["Dầu ăn"]}]}
+        self.assertTrue(estimate(listed, aliases, local, {}, {}, {}, {})["main_complete"])
+        single = {"url": "b", "ingredients": [tofu, line(1, "Cà chua", "Cà chua")]}
+        dish = estimate(single, aliases, local, {}, {}, {}, {})
+        self.assertFalse(dish["main_complete"])
+        self.assertEqual(dish["ingredients"][1]["missing_amount_category"], "Dòng đơn khác, không ghi số")
+
     def test_purchased_grams_use_edible_ratio_once(self):
         recipe = {"url": "e", "ingredients": [{"name": "Cà rốt", "pos": 0, "raw": "Cà rốt 200g",
                                                "amounts": [{"value": 200, "unit": "g"}]}]}

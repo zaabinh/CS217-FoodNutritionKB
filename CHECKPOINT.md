@@ -155,6 +155,11 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   FOOD_DES Refuse khi chỉ ghép USDA). **P3 chính thức: 9/2490 món đạt** (36 mã), BLOCKED theo quota 150.
   Ước tính theo gram: 2316 món, 2531 dòng dùng tỷ lệ ăn được (`docs/P3_USDA_ESTIMATE.md`).
 
+- **Vòng 5 (19/12, người duyệt)**: chọn món theo `estimate_dishes.main_complete`: đủ nguyên liệu chính, cho qua dòng thiếu
+  lượng thuộc 4 nhóm (danh sách ghép, sản phẩm liên kết, danh sách "Gia vị", ăn kèm/rau nêm/dụng cụ) -> **89 món**.
+  Chặn còn lại trên dòng chính: đơn vị không hệ số 4071 (ớt sừng/ớt hiểm theo trái, nước dừa, sả cây), chưa ghép thực phẩm
+  2385 (giò sống 150), dòng có chữ số nhưng không đọc được lượng 895, lượng chung 527 (hành tỏi băm 283).
+
 ## Commit và bước tiếp theo
 
 - Commit (local, không push): `5e43c41` P0–P2, `a24d17e` P4, `8a22043` P3/P5/P6 code, `2ad8c86` P7 build_kb/CLI, `1854b27` docs, `5549ef6` README, `c1c56f6` alias batch 8, `b0a95bf` sửa `rank()` rỗng, `7796453` 30 hồ sơ; commit cuối: xem `git log -1`.

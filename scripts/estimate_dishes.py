@@ -18,6 +18,31 @@ TAGS = [n[1] for n in NUTRIENTS]
 # SR28 has total dietary fibre (291), not crude fibre (FIBC).
 SR_TAGS = dict(zip("208 203 204 205 301 303 309 320 404 405 406 415 435 418 401".split(),
                    [t for t in TAGS if t != "FIBC"], strict=True))
+# Dòng thiếu lượng được cho qua khi chọn món (quyết định người duyệt 19/12/2026); món vẫn cần đủ nguyên liệu chính.
+SKIPPABLE_MISSING = {"Danh sách ghép nhiều mục, không ghi số", "Dòng sản phẩm liên kết, không ghi số",
+                     "Danh sách có nhãn Gia vị, không ghi số", "Nhóm ăn kèm, rau nêm hoặc dụng cụ, không ghi số"}
+
+
+def missing_amount_category(c):
+    """Nhóm nguyên nhân của dòng không ghi lượng; thứ tự kiểm tra khớp missing_amount_causes.csv."""
+    if re.search(r"\d", c["raw"]):
+        return "Dòng gốc có chữ số hoặc phân số"
+    if c["kind"] == "product":
+        return "Dòng sản phẩm liên kết, không ghi số"
+    if c["group"] == "seasoning_list":
+        return "Danh sách có nhãn Gia vị, không ghi số"
+    if c["group"] in ("accompaniment", "garnish", "tool"):
+        return "Nhóm ăn kèm, rau nêm hoặc dụng cụ, không ghi số"
+    if c["group"] == "list":
+        return "Danh sách ghép nhiều mục, không ghi số"
+    return "Dòng đơn khác, không ghi số"
+
+
+def main_line_ok(row):
+    """Nguyên liệu chính tính được, hoặc thiếu lượng thuộc nhóm được cho qua."""
+    return "grams" in row or row.get("missing_amount_category") in SKIPPABLE_MISSING
+
+
 PREP = re.compile(r" (?:băm(?: nhỏ| nhuyễn)?|cắt (?:nhỏ|lát|khúc|hạt lựu|sợi)|thái (?:nhỏ|lát|sợi)|đập dập)$")
 
 
@@ -137,6 +162,8 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
             row["skip"] = "shared_ingredients"
         elif g is None:
             row["skip"] = method
+            if method == "missing_amount":
+                row["missing_amount_category"] = missing_amount_category(c)
         elif not code and not ndb:
             row["skip"] = "unresolved_food"
         else:
@@ -156,6 +183,8 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions):
             "all_listed": bool(used) and len(used) == len(lines),
             "all_quantified": bool(used) and all("grams" in r for r in lines if r["has_amount"]),
             "has_required": any(r["role"] == "required" for r in used),
+            "main_complete": any(r["role"] == "required" for r in used) and
+                             all(main_line_ok(r) for r in lines if r["role"] in ("required", "unknown")),
             "all_required": any(r["role"] == "required" for r in used) and
                             all("grams" in r for r in lines if r["role"] in ("required", "unknown")),
             "totals": totals, "unresolved_tags": sorted(missing), "totals_if_all_missing_zero": zero_scenario,
@@ -191,7 +220,8 @@ def main():
         for d in dishes:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")
     with (out / "dishes.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        cols = ["name", "url", "counted_grams", "counted", "listed", "has_required", "all_required", "all_listed"]
+        cols = ["name", "url", "counted_grams", "counted", "listed", "has_required", "main_complete", "all_required",
+                "all_listed"]
         w = csv.DictWriter(f, cols + TAGS)
         w.writeheader()
         for d in dishes:
@@ -217,7 +247,8 @@ def main():
     stats = {"recipes": len(recipes), "strict": read(BUILD / "dish_stats.json")["valid"], "any": len(counted),
              "relaxed_without_new_sr28_lookup": without_usda,
              "unique_canonical_counted": len({d["canonical"] for d in counted}),
-             **{k: sum(d[k] for d in counted) for k in ("all_listed", "has_required", "all_required", "all_quantified")},
+             **{k: sum(d[k] for d in counted) for k in ("all_listed", "has_required", "main_complete", "all_required",
+                                                       "all_quantified")},
              "all_16_on_counted_part": sum(None not in d["totals"].values() for d in counted),
              "usda_only_food_lines": sum(not r["sot02"] for r in lines),
              "usda_portion_lines": sum("sr28_portion" in r["method"] for r in lines),

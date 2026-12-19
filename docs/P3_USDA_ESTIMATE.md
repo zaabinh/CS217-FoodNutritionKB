@@ -7,6 +7,7 @@
 | Đạt P3 chính thức | 9 |
 | Bỏ chặn theo dòng, gram ghi trên công thức, mL:g = 1:1, dùng SOT02 và hệ số đã duyệt sẵn | 2.167 |
 | Cùng chính sách, thêm danh tính, khẩu lượng và dinh dưỡng USDA SR28 | 2.316 |
+| Đủ nguyên liệu chính: mọi dòng vai trò bắt buộc hoặc chưa phân loại đều tính được, trừ dòng không ghi lượng thuộc 4 nhóm được cho qua (danh sách ghép, sản phẩm liên kết, danh sách "Gia vị", ăn kèm/rau nêm/dụng cụ) | 89 |
 | Tính được mọi dòng có ghi định lượng, có thể thiếu dòng không ghi lượng | 86 |
 | Tính được mọi dòng nguyên liệu ăn được đã liệt kê | 0 |
 | Chưa tính được dòng nào | 174 |
@@ -19,6 +20,7 @@ Các mức trên có giao nhau. Mỗi công thức có kết quả có URL canon
 - Gram ghi khi mua (alias `edible_as_listed=false`) nhân tỷ lệ ăn được đúng một lần: `edible_portion_ratio` của mã SOT02, hoặc `1 − Refuse/100` của FOOD_DES SR28 khi nguyên liệu chỉ ghép USDA (quyết định người duyệt 19/12/2026; 2.531 dòng). Khẩu lượng theo quả/muỗng đã là phần ăn được nên không nhân. Thiếu tỷ lệ hoặc chưa có alias thì giữ giả định gram là lượng ăn được. Chưa tính dầu hấp thụ. Đổi 1 mL = 1 g và 1 L = 1.000 g. Với đơn vị gia dụng, dùng gram/khẩu lượng đúng thực phẩm trong SR28, sau đó đến hệ số hiện có. Muỗng canh bằng ba muỗng cà phê khi cần suy từ đơn vị kia. Sữa đặc dùng 306 g/cup chia 16. Hành lá dùng khẩu lượng hành đã cắt nhỏ.
 - Mỗi chỉ số bằng tổng `gram × hàm lượng trên 100 g / 100` của các dòng tính được. Chia tổng đó cho tổng gram được tính để xuất trên 1 g. Mẫu số chỉ gồm nguyên liệu đầu vào có đóng góp. Khối lượng thành phẩm sau nấu chưa được đo.
 - Dùng giá trị SOT02 trước, kể cả số 0 có sẵn. Với nguyên liệu đã ghép USDA, lấy chỉ số còn thiếu từ `NUT_DATA`, rồi gán 0 nếu USDA cũng thiếu. FIBC là xơ thô, USDA 291 là tổng chất xơ. Các ô 0 theo giả định đều có cờ. Với nguyên liệu chỉ ghép được SOT02 còn khuyết chỉ số, CSV tổng để trống chỉ số đó. CSV theo gram cung cấp thêm trường hợp gán mọi ô còn thiếu bằng 0 và ghi rõ chỉ số bị ảnh hưởng.
+- Chọn món (người duyệt 19/12/2026): `main_complete` khi có ít nhất một nguyên liệu chính tính được và mọi dòng chính còn lại hoặc tính được, hoặc thiếu lượng thuộc một trong 4 nhóm `SKIPPABLE_MISSING`. Dòng gia vị nêm không chặn. Nhóm thiếu lượng ghi ở `missing_amount_category`, cùng cách phân loại với `missing_amount_causes.csv`.
 - Không chia lượng ghi chung, tự chọn mã khi danh tính còn mâu thuẫn hoặc cấp khối lượng mặc định cho nguyên liệu thiếu lượng. Dòng bỏ qua có lý do trong JSONL. Tính cả công thức khi thiếu số suất vì phép tính dùng khối lượng nguyên liệu.
 
 ## Độ phủ
