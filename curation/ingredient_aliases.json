@@ -780,11 +780,9 @@
   },
   "hành tím bào": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -799,7 +797,8 @@
    "evidence": "hành tím = hành củ tươi 4037 (tên miền Bắc)",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
@@ -3353,11 +3352,9 @@
   },
   "hành tím củ nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -3372,7 +3369,8 @@
    "evidence": "hành tím = hành củ tươi 4037; còn vỏ",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
@@ -17306,11 +17304,9 @@
   },
   "hành tím băm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -17325,7 +17321,8 @@
    "evidence": "Hành tím = hành củ tươi 4037, băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
@@ -23463,11 +23460,9 @@
   },
   "hành tím củ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -23482,7 +23477,8 @@
    "evidence": "Hành tím củ = hành củ tươi 4037",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
@@ -29751,11 +29747,9 @@
   },
   "hành tím xay": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -29770,7 +29764,8 @@
    "evidence": "hành tím xay = hành củ tươi 4037",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_5.json",
    "source_edition": "vietnam_fct_2007"
@@ -30130,11 +30125,9 @@
   },
   "hành tím lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -30149,7 +30142,8 @@
    "evidence": "Hành tím = hành củ tươi 4037",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
@@ -34525,11 +34519,9 @@
   },
   "hành tím": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -34544,7 +34536,8 @@
    "evidence": "Hành tím = hành củ tươi 4037",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
@@ -43491,11 +43484,9 @@
   },
   "hành tím bằm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -43510,7 +43501,8 @@
    "evidence": "hành tím = hành củ tươi 4037",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_1.json",
    "source_edition": "vietnam_fct_2007"
@@ -47278,11 +47270,9 @@
   },
   "hành tím bắc": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -47297,7 +47287,8 @@
    "evidence": "Hành tím Bắc = 4037 HÀNH CỦ TƯƠI",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_0.json",
    "source_edition": "vietnam_fct_2007"
@@ -52505,11 +52496,9 @@
   },
   "hành tím đập dập": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -52524,7 +52513,8 @@
    "evidence": "hành tím = hành củ tươi 4037; còn vỏ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_10.json",
    "source_edition": "vietnam_fct_2007"
@@ -55482,11 +55472,9 @@
   },
   "hành củ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -55501,7 +55489,8 @@
    "evidence": "hành củ = 4037 HÀNH CỦ TƯƠI; còn vỏ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_10.json",
    "source_edition": "vietnam_fct_2007"
@@ -55596,11 +55585,9 @@
   },
   "hành tím giã nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -55615,7 +55602,8 @@
    "evidence": "hành tím = hành củ tươi 4037; giã",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_10.json",
    "source_edition": "vietnam_fct_2007"
@@ -71160,11 +71148,9 @@
   },
   "củ hành tím băm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -71179,7 +71165,8 @@
    "evidence": "hành tím = hành củ tươi 4037, băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_13.json",
    "source_edition": "vietnam_fct_2007"
@@ -76531,11 +76518,9 @@
   },
   "hành củ thái lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -76550,7 +76535,8 @@
    "evidence": "hành củ = hành củ tươi 4037; thái lát không đổi trạng thái",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
@@ -77504,11 +77490,9 @@
   },
   "hành tím 1m": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -77523,18 +77507,17 @@
    "evidence": "hành tím = hành củ tươi 4037; cắt/băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím băm nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -77549,7 +77532,8 @@
    "evidence": "hành tím = hành củ tươi 4037; cắt/băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
@@ -77580,11 +77564,9 @@
   },
   "hành tím cát lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -77599,18 +77581,17 @@
    "evidence": "hành tím = hành củ tươi 4037; cắt/băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím căt lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77625,18 +77606,17 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím cắt lác": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77651,18 +77631,17 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím cắt mỏng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77677,18 +77656,17 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím củ bào mỏng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -77703,18 +77681,17 @@
    "evidence": "hành tím = hành củ tươi 4037; cắt/băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím củ bóc vỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -77729,7 +77706,8 @@
    "evidence": "hành tím = hành củ tươi 4037; đã bóc vỏ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
@@ -77785,11 +77763,9 @@
   },
   "hành tím loại củ nhỏ dài": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77804,18 +77780,17 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím nguyên củ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77830,18 +77805,17 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím nhỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77856,7 +77830,8 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
@@ -77936,11 +77911,9 @@
   },
   "hành tím thái lát mỏng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -77955,7 +77928,8 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
@@ -77987,11 +77961,9 @@
   },
   "hành tím xay nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -78006,18 +77978,17 @@
    "evidence": "hành tím = hành củ tươi 4037; cắt/băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím đập dập 4 củ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -78032,18 +78003,17 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím đập giập": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": false,
    "multi": false,
    "brand_product": false,
@@ -78058,7 +78028,8 @@
    "evidence": "hành tím = hành củ tươi 4037; ghi theo củ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_14.json",
    "source_edition": "vietnam_fct_2007"
@@ -107173,11 +107144,9 @@
   },
   "đầu hành tím băm": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -107192,7 +107161,8 @@
    "evidence": "Hành tím = hành củ tươi 4037, băm không đổi trạng thái",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_19.json",
    "source_edition": "vietnam_fct_2007"
@@ -113529,11 +113499,9 @@
   },
   "hành tím cắt lát 3 củ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -113547,7 +113515,9 @@
    "diet_status": "complete",
    "evidence": "Hành tím (thường là hành khô) gần hành củ tươi 4037, không chắc trạng thái",
    "confidence": 0.6,
-   "review_notes": [],
+   "review_notes": [
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
+   ],
    "proposal_file": "vn2007/ingredients_3.json",
    "source_edition": "vietnam_fct_2007"
   },
@@ -115871,11 +115841,9 @@
   },
   "hành tím thái lát": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -115890,7 +115858,8 @@
    "evidence": "Hành tím thái lát = hành củ tươi 4037",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_4.json",
    "source_edition": "vietnam_fct_2007"
@@ -119909,11 +119878,9 @@
   },
   "hành tím bào 30g": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -119928,7 +119895,8 @@
    "evidence": "hành tím = hành củ tươi 4037; đã bào",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_6.json",
    "source_edition": "vietnam_fct_2007"
@@ -121931,11 +121899,9 @@
   },
   "hành tím bào mỏng": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -121950,7 +121916,8 @@
    "evidence": "Hành tím = hành củ tươi 4037; đã bào",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_7.json",
    "source_edition": "vietnam_fct_2007"
@@ -123993,11 +123960,9 @@
   },
   "hành tím lột vỏ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -124012,7 +123977,8 @@
    "evidence": "Hành tím = hành củ tươi 4037, đã lột vỏ",
    "confidence": 0.85,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_8.json",
    "source_edition": "vietnam_fct_2007"
@@ -126182,11 +126148,9 @@
   },
   "hành tím băm nhuyễn": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -126201,18 +126165,17 @@
    "evidence": "Hành tím là hành củ tươi 4037, băm",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"
   },
   "hành tím lột vỏ nguyên củ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "4037"
-   ],
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -126227,7 +126190,8 @@
    "evidence": "Hành tím lột vỏ là hành củ tươi 4037",
    "confidence": 0.8,
    "review_notes": [
-    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ"
+    "alias_overrides_2007: HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+    "alias_overrides_2007 accept: Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
    ],
    "proposal_file": "vn2007/ingredients_9.json",
    "source_edition": "vietnam_fct_2007"

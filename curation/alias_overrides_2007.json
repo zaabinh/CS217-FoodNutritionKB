@@ -19,6 +19,10 @@
   "6002": {
    "key_regex": "^dầu (điều|diều)",
    "reason": "Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+  },
+  "4037": {
+   "key_regex": "^(củ |đầu )?hành (tím|củ)",
+   "reason": "Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
   }
  }
 }
