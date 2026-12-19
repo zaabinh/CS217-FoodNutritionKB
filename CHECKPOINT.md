@@ -9,8 +9,24 @@
 - Nguồn đúng được sao chép từ `data/pdf/` sang `data/raw/BangTPthucphamVN.pdf`;
   SHA-256 `6c4838ba5623df6d62b2bf4ef1a82968bbfad8a10980247c32b7e60c0c9ca281`.
 - Nguồn và kết quả cũ lưu ở `data/archive/smiling_2013/`, có manifest SHA-256.
-- Phase 2 đang triển khai pypdf: tách glyph theo tọa độ/cột, xử lý TCVN3 và
-  text in đè; hai test PDF thật đã đạt. Không OCR hoặc thêm số liệu nguồn khác.
+- Phase 2 PASSED: pypdf 7.4.1 trích 526/526 thực phẩm, `validate_nutrition.py` PASS (0 lỗi, 31 cảnh báo, 9 Atwater);
+  32 mẫu đối chiếu ảnh khớp đủ 16 chỉ số (`tests/fixtures/vietnam_fct_visual_checks.json`). Commit `305b441`.
+- Refactor `31ae408`: `remap_sot02_aliases.py` gộp vào `merge_aliases.py` (dựng lại alias từ đề xuất -> chuyển tên
+  trùng sang 2007 -> nhận đề xuất mã 2007 ở `curation/proposals/vn2007/`; kết quả giống hệt bản remap cũ);
+  `render_nutrition_audit.py` -> `validate_nutrition.py --render`; bỏ `compare_sot02.py` (một lần, kết quả ở
+  `docs/P3_SOT02_COMPARISON.md`). Test PDF bỏ qua có lý do khi pypdf khác bản ghim.
+- **P3 trên SOT02 2007: vẫn BLOCKED, 0/2490 công thức hợp lệ** (2413 loại, 77 review). Dòng chặn: `not_in_sot02` 8399,
+  `unclassified` 5120, `missing_conversion` 3246 (1169 thiếu tỷ lệ ăn được), `ambiguous_match` 1643, `missing_amount` 1252,
+  `state_mismatch` 765. Nguyên nhân chính: 1300 alias vẫn `not_in_sot02` mang từ bảng 2013 (chỉ chuyển tên trùng
+  chính xác), trong khi bảng 2007 có hành tây 4039, gừng tươi 13003, tỏi 4103, ớt 4061–4063, cà rốt 4007, nấm, nước mắm, trứng gà 9001.
+  Cận trên (lạc quan, chưa xác minh): giải quyết hết lỗi danh tính -> ≤ 390 công thức; thêm tỷ lệ ăn được từ thải bỏ -> ≤ 651.
+  Cận trên chỉ bằng phân loại tên chưa phân loại vẫn là 0.
+- Nutrient mapping 2007 (`data/nutrient_mapping.csv`): 12 direct, CHOCDF và VITA_RAE derived, FIBC và DFE
+  `definition_unresolved` (0/526). Đối chiếu 156 mã trùng tên với SMILING 2013 (cùng Viện Dinh dưỡng biên soạn):
+  FIBC 2013 = Celluloza 2007 ở 155/155, DFE 2013 = Folat 2007 ở 84/87, CHOCDF 2013 = Glucid (không cộng xơ) ở 145/156.
+  Bằng chứng để người duyệt quyết định FIBC/DFE; chưa sửa mapping. Lệch CA (14 mã) là số 2013 đã sửa, đã đối chiếu ảnh 4018, 4040.
+- Tiếp theo: sub-agent phân loại lại tên `not_in_sot02`/`ambiguous`/chưa phân loại theo mã 2007 -> `curation/proposals/vn2007/`
+  -> `merge_aliases.py` -> `build_dishes.py`; quyết định dùng `refuse_percent` cho gram có vỏ/xương và FIBC/DFE.
 - Các mục phía dưới là **baseline lịch sử SMILING**, chưa phải kết quả SOT02 mới.
 
 Đọc file này cùng `data/pipeline.md` để tiếp tục khi phiên bị gián đoạn. Cập nhật sau mỗi phase và mỗi batch crawl.

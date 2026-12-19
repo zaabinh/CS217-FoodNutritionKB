@@ -13,7 +13,7 @@ Bài thực hành 2 — Nhóm 1, môn Các hệ cơ sở tri thức (CS217.R11).
 
 ## Mô hình và các tệp
 
-Mô hình **Concepts–Attributes–Relations–Facts–Rules**. Repo đang ở giai đoạn **dựng lại CSTT theo `data/pipeline.md`**: Food lấy từ bảng thành phần thực phẩm Việt Nam SMILING (SOT02, 164 mã, 16 chỉ số), món ăn từ công thức monngonmoingay.com (SOT01), 30 hồ sơ mới do model con sinh. Trạng thái từng phase, quyết định và số liệu: [CHECKPOINT.md](CHECKPOINT.md); kết quả cuối: [FINAL_REPORT.md](FINAL_REPORT.md).
+Mô hình **Concepts–Attributes–Relations–Facts–Rules**. Repo đang ở giai đoạn **dựng lại CSTT theo `data/pipeline.md`**: Food lấy từ Bảng thành phần thực phẩm Việt Nam 2007 (SOT02, 526 thực phẩm, trích từ PDF; 16 chỉ số), món ăn từ công thức monngonmoingay.com (SOT01), 30 hồ sơ mới do model con sinh. Trạng thái từng phase, quyết định và số liệu: [CHECKPOINT.md](CHECKPOINT.md); kết quả cuối: [FINAL_REPORT.md](FINAL_REPORT.md).
 
 | Tệp | Nội dung |
 |---|---|
@@ -41,7 +41,7 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**. Repo đang ở 
 - [x] Crawl đủ 2490/2490 URL SOT01, parse 2490 trang; 2085 alias nguyên liệu (2083 tên do 9 lượt model con đề xuất, đã kiểm bằng code, + 2 override có lý do)
 - [x] 30 hồ sơ mới (27 tổ hợp + 3 ca biên) do model con sinh, đạt kiểm tra bằng code ngay lượt đầu
 - [x] `build/kb`: validator 0 lỗi, 0 cảnh báo; dựng lại cho kết quả giống hệt từng byte
-- [ ] **Quota Dish/Meal/Menu: BLOCKED** — 0/2490 công thức hợp lệ: mọi công thức đều có nguyên liệu bắt buộc ngoài SOT02 (164 mã), thiếu lượng hoặc thiếu hệ số quy đổi có nguồn, nên 0 Dish, 0 Meal, 0 Menu (chi tiết trong FINAL_REPORT.md)
+- [ ] **Quota Dish/Meal/Menu: BLOCKED** — 0/2490 công thức hợp lệ: sau khi đổi SOT02 sang BTP 2007 vẫn 0: alias chưa được phân loại lại theo mã 2007 (1300 tên còn `not_in_sot02` từ bảng 2013), thiếu lượng hoặc thiếu hệ số quy đổi có nguồn, nên 0 Dish, 0 Meal, 0 Menu (chi tiết trong FINAL_REPORT.md)
 - [ ] Thay `kb/` bằng bản dựng mới và đóng gói — chưa làm vì bản dựng chưa PASS
 
 ## Cách chạy

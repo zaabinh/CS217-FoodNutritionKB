@@ -4,18 +4,22 @@
 
 ## Nguồn
 
-- **SOT02**: SMILING D3.5-a, bảng thành phần thực phẩm Việt Nam (164 mã), đọc từ `data/csv/nutrition_raw.csv` (hoặc `data/nutrition_raw.csv`). Dùng 16 chỉ số theo tagname: ENERC, PROTCNT, FAT, CHOCDF, FIBC, CA, FE, ZN, VITA_RAE, THIA, RIBF, NIA, VITB6A, DFE, VITB12, VITC. Ô trống giữ `null` (`status=unknown`), không lấp 0. FIBC là xơ thô nên mục tiêu `prefer_fiber` trả `unsupported_goal`.
+- **SOT02**: Bảng thành phần thực phẩm Việt Nam 2007 (Viện Dinh dưỡng; 526 thực phẩm, 14 nhóm), trích từ `data/raw/BangTPthucphamVN.pdf` bằng pypdf (không OCR) thành `data/nutrition_raw.csv`. Dùng 16 chỉ số theo tagname: ENERC, PROTCNT, FAT, CHOCDF, FIBC, CA, FE, ZN, VITA_RAE, THIA, RIBF, NIA, VITB6A, DFE, VITB12, VITC; công thức từng chỉ số trong `data/nutrient_mapping.csv` (FIBC, DFE đang `definition_unresolved` -> null). Ô `-` giữ `null`, không lấp 0. Kiểm tra và quy ước PDF: [SOT02_AUDIT.md](SOT02_AUDIT.md). SMILING 2013 (164 mã) chỉ còn là bản lưu trữ `data/archive/smiling_2013/` (để chuyển alias theo tên) và fixture hồi quy `tests/fixtures/archive/`.
 - **SOT01**: monngonmoingay.com, URL lấy từ sitemap `monan` (2.490 URL). Crawler lịch sự: 1 luồng, nghỉ ≥ 2 giây, timeout 15 giây, thử lại 2 lần, tôn trọng `Retry-After`, dừng khi gặp 403 hoặc 3 lần 429. Điều khoản website cấm sao chép nội dung nên HTML cache và `build/recipes.jsonl` chỉ nằm trong `build/` (gitignore); KB chỉ lưu dữ kiện (tên món, URL, mã SOT02, gram), không lưu quy trình hay văn bản công thức.
 - Nguồn chuyên môn (DGA 2020–2025, Health Canada EER/RDA/AMDR, WHO BMI, FDA, NHLBI, FAO/INFOODS): xem [sources.md](sources.md).
 
 ## Các bước và lệnh
 
 ```bash
+pip install -r requirements-data.txt          # pypdf (ghim phiên bản) chỉ cho bước trích PDF
+python scripts/extract_vietnam_fct.py         # PDF -> data/raw/BangTPthucphamVN.json (chữ, font, tọa độ, ô bảng)
+python scripts/normalize_vietnam_fct.py       # -> data/nutrition_raw.csv, nutrient_mapping.csv, nutrition_extra.csv
+python scripts/validate_nutrition.py          # -> build/nutrition_validation.json; --render thêm ảnh đối chiếu (PyMuPDF)
 python scripts/crawl_sot01.py                 # cache + resume; --limit N để chạy thử
-python scripts/prepare_data.py                # build/sot02_index.json, build/recipes.jsonl, build/source_stats.json
+python scripts/prepare_data.py                # build/sot02_index.json (chỉ khi validation PASS), recipes.jsonl, source_stats.json
 python scripts/build_dishes.py --export-unclassified build/unclassified.json
-#   -> sub-agent phân loại theo curation/CLASSIFY_INGREDIENTS.md, ghi curation/proposals/ingredients_<k>.json
-python scripts/merge_aliases.py               # kiểm tra đề xuất -> curation/ingredient_aliases.json
+#   -> sub-agent phân loại theo curation/CLASSIFY_INGREDIENTS.md với mã 2007, ghi curation/proposals/vn2007/ingredients_<k>.json
+python scripts/merge_aliases.py               # đề xuất 2013 -> chuyển tên trùng sang 2007 + đề xuất 2007 -> curation/ingredient_aliases.json
 python scripts/build_dishes.py                # build/dishes.json, build/review.jsonl, build/dish_stats.json
 python scripts/generate_meals_menus.py        # build/meals_menus.json (seed 217)
 python scripts/generate_users.py prompts      # yêu cầu cho model con (3 lượt × 10 hồ sơ)

@@ -2,6 +2,19 @@
 
 **Trạng thái bản dựng: `BLOCKED`** (dish, meal, menu). Engine, luật, validator, pipeline và 30 hồ sơ đã xong và đạt kiểm thử. Quota món không đạt được từ hai nguồn được phép, nên `kb/` cũ **không** bị thay và `package_kb.py` **không** chạy (mục 9.3). Bản dựng riêng: `build/kb/`, báo cáo máy: `build/build_report.json`. Chi tiết từng phase: [CHECKPOINT.md](CHECKPOINT.md).
 
+## Cập nhật 19/12/2026: SOT02 đổi sang BTP Việt Nam 2007
+
+Bảng mới có 526 thực phẩm và tỷ lệ thải bỏ, nhưng P3 **vẫn BLOCKED với 0/2490 công thức hợp lệ**. Alias mới chỉ chuyển các tên trùng chính xác; còn 1300 tên giữ trạng thái `not_in_sot02` từ bảng 2013, dù bảng 2007 đã có nhiều nguyên liệu chặn hàng đầu.
+
+Nếu giải quyết được, cận trên lạc quan là:
+
+| Trường hợp | Số công thức tối đa |
+|---|---:|
+| Hết lỗi danh tính | ≤ 390 |
+| Thêm tỷ lệ phần ăn được | ≤ 651 |
+
+Hai mức này chưa được xác minh. Chi tiết, nutrient mapping và bước tiếp theo: [CHECKPOINT.md](CHECKPOINT.md). Phần dưới là kết quả trên SMILING 2013.
+
 ## 1. Kết quả so với đích (mục 1)
 
 | Hạng mục | Thực tế (`build/kb`) | Đích | Chênh |
