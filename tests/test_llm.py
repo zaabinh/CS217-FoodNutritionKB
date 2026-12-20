@@ -171,7 +171,8 @@ class Checker(unittest.TestCase):
             ("Chất xơ đến từ {fiber}, còn rau củ và trái cây có {leaf}, {fruit}.", "source_fiber", "vegetables", "fruits"),
             ("{protein} cho bạn đủ đạm. {carb} cung cấp phần lớn bột đường.", "source_protein", "source_carbohydrate", "goal"),
             ("{fiber} có nhiều chất xơ, hỗ trợ tiêu hóa; thực đơn cũng có {fruit}.", "source_fiber", "fruits"),
-            ("Buổi sáng có {breakfast}; trưa có {lunch}, còn tối có {dinner}.", "breakfast", "lunch", "dinner")):
+            ("Buổi sáng có {breakfast}; trưa có {lunch}, còn tối có {dinner}.", "breakfast", "lunch", "dinner"),
+            ("Bạn có đủ các nhóm thực phẩm: sáng là {breakfast}; trưa gồm {lunch}; tối là {dinner}.", "groups", "breakfast", "lunch", "dinner")):
             self.assertEqual(self.verdict(text.format(**SAID), *ids), [], text)
 
     def test_foods_in_a_dish_name_prove_nothing_about_nutrients(self):

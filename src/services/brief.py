@@ -232,7 +232,7 @@ def menu_brief(consultation, plan: dict) -> Brief:
                           ("R14",), must=bool(missing), warn=bool(missing)))
     facts += _taste(plan) + _balance(plan) + _safety(consultation, "các món trong thực đơn")
     facts += [Fact(f"note_{i}", note, must=True, warn=True) for i, note in enumerate(plan["notes"], 1) if not any(c.isdigit() for c in note)]
-    facts += [Fact(m["slot"], f"{m['name']} có {'; '.join(d['name'] for d in m['dishes'])}.", owner=f"{m['name'].lower()}|{m['name'].split()[-1]}(?= có)") for m in plan["meals"]]
+    facts += [Fact(m["slot"], f"{m['name']} có {'; '.join(d['name'] for d in m['dishes'])}.", owner=f"{m['name'].lower()}|{m['name'].split()[-1]}(?=:| có| là| gồm)") for m in plan["meals"]]
     return Brief("thực đơn này cho người dùng những gì", tuple(f for f in facts if f), vocabulary(kb), dish_names(kb),
                  ("energy", "goal", *(f"source_{k}" for k in OWNER), "vegetables", "fruits", "likes", "allergy", "avoid", "diet"))
 
