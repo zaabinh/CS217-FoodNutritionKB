@@ -143,6 +143,12 @@ def explain_user_values(res) -> list[str]:
     kb = res.kb
     lines = []
     for name, info in res.user_values.items():
+        if name == "needs":   # R19: một dòng mỗi chỉ số, null kèm lý do
+            for code, n in info["value"].items():
+                shown = _fmt(n["value"]) if n["value"] is not None else (
+                    f"{_fmt(n['low'])}–{_fmt(n['high'])}" if n.get("low") is not None else f"null ({n['reason']})")
+                lines.append(f"  nhu cầu {code} = {shown} {n['unit']} ({info['rule_id']}; {n['source_id']})")
+            continue
         value = "chưa xác định" if info["value"] is None else f"{info['value']} {info.get('unit') or ''}".strip()
         lines.append(f"  {name} = {value} ({info['rule_id']} {rule_name(kb, info['rule_id'])}; {info['detail']})")
     return lines
@@ -163,6 +169,8 @@ def _criterion_text(kb, rule_id, info) -> str:
         return f"phủ {info['value']}/{info['required']} nhóm{missing}"
     if "likes" in info:
         return f"điểm sở thích {info['value']:+d}"
+    if "repeated" in info:
+        return f"lặp {info['value']} món" + (f" ({', '.join(info['repeated'])})" if info["repeated"] else "")
     return str(info)
 
 
@@ -183,6 +191,16 @@ def explain_ranking(kb: KnowledgeBase, ranking: dict, res=None, top: int | None 
             ratio = res.item_values.get(item, {}).get("energy_ratio")
             if ratio is not None:
                 lines.append(f"       năng lượng đáp ứng {ratio * 100:.0f}% mục tiêu ước tính (R12)")
+            ctx = res.context_checks.get(item) if res.context else None
+            if ctx and ctx.get("prepare_g"):
+                need = ", ".join(f"{kb.name(f)} {_fmt(g)} g" for f, g in ctx["prepare_g"].items())
+                lines.append(f"       cần chuẩn bị cho {res.context['people_count']} người: {need}")
+    for x in ranking.get("context_excluded", []):
+        c = x["context"]
+        why = [] if c.get("meal_type_ok", True) else [f"không hợp bữa {res.context['meal_type']}"]
+        if c.get("missing_ingredients"):
+            why.append("thiếu " + ", ".join(c["missing_ingredients"]))
+        lines.append(f"  (bối cảnh) bỏ {x['id']}: {'; '.join(why) or 'không khớp'}")
     for d in ranking["decisions"][: (len(order) - 1 if top else None)]:
         if d.get("tie"):
             lines.append(f"  - {d['higher']} trước {d['lower']}: đồng hạng mọi tiêu chí, xếp theo ID ({d['rule_id']})")

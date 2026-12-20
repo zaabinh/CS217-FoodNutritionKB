@@ -1,0 +1,968 @@
+[
+ {
+  "code": "4039",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170000,
+  "portion_id": 85860,
+  "amount": 1,
+  "modifier": "medium (2-1/2\" dia)",
+  "gram_weight": 110,
+  "size_assumption": "medium chosen among several sizes",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 170000 'Onions, raw', portion '1 medium (2-1/2\" dia)' = 110 g. Same food (common bulb onion, raw); trái and củ both mean one whole bulb."
+ },
+ {
+  "code": "9001",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 171287,
+  "portion_id": 88378,
+  "amount": 1,
+  "modifier": "medium",
+  "gram_weight": 44,
+  "size_assumption": "medium chosen among several sizes (SR also has large 50 g); Vietnamese eggs are often sold larger",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 171287 'Egg, whole, raw, fresh', portion '1 medium' = 44 g. Same food, whole raw hen egg; SR edible weight excludes shell."
+ },
+ {
+  "code": "4005",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170457,
+  "portion_id": 86686,
+  "amount": 1,
+  "modifier": "medium whole (2-3/5\" dia)",
+  "gram_weight": 123,
+  "size_assumption": "medium chosen among several sizes (2-3/5\" dia); some recipes mean cherry tomatoes (cà chua bi, SR 1 cherry = 17 g)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170457 'Tomatoes, red, ripe, raw, year round average', portion '1 medium whole (2-3/5\" dia)' = 123 g. Same food, red ripe tomato, raw."
+ },
+ {
+  "code": "4007",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170393,
+  "portion_id": 86559,
+  "amount": 1,
+  "modifier": "medium",
+  "gram_weight": 61,
+  "size_assumption": "medium chosen among several sizes; Vietnamese market carrots may be larger",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170393 'Carrots, raw', portion '1 medium' = 61 g. Same food, raw carrot, one whole root."
+ },
+ {
+  "code": "4027",
+  "unit": "trái",
+  "source": null,
+  "reason": "Dưa leo in Vietnam is the short Asian cucumber; SR's only whole measure is a US slicing cucumber 8-1/4\" = 301 g, clearly larger."
+ },
+ {
+  "code": "13003",
+  "unit": "củ",
+  "source": null,
+  "reason": "SR Ginger root, raw has only tsp/slices; no whole-rhizome measure."
+ },
+ {
+  "code": "4005",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170457,
+  "portion_id": 86686,
+  "amount": 1,
+  "modifier": "medium whole (2-3/5\" dia)",
+  "gram_weight": 123,
+  "size_assumption": "medium chosen among several sizes (2-3/5\" dia); some recipes mean cherry tomatoes (cà chua bi, SR 1 cherry = 17 g)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170457 'Tomatoes, red, ripe, raw, year round average', portion '1 medium whole (2-3/5\" dia)' = 123 g. Same food, red ripe tomato, raw."
+ },
+ {
+  "code": "1007",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169998,
+  "portion_id": 85848,
+  "amount": 1,
+  "modifier": "ear, medium (6-3/4\" to 7-1/2\" long) yields",
+  "gram_weight": 102,
+  "size_assumption": "medium chosen among several sizes (6-3/4\" to 7-1/2\" long); weight is the kernel yield of one ear",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 169998 'Corn, sweet, yellow, raw', portion '1 ear, medium (6-3/4\" to 7-1/2\" long) yields' = 102 g. Recipes say bắp Mỹ = yellow sweet corn, raw; VN code is per 100 g kernels, SR ear weight is kernel yield."
+ },
+ {
+  "code": "14006",
+  "unit": "trái",
+  "source": null,
+  "reason": "'Trái/quả dừa' means the water of one coconut; SR does not weigh coconut water per fruit."
+ },
+ {
+  "code": "9007",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 172191,
+  "portion_id": 90057,
+  "amount": 1,
+  "modifier": "egg",
+  "gram_weight": 9,
+  "size_assumption": "only one whole-item measure in SR (1 egg)",
+  "confidence": 0.9,
+  "evidence": "SR Legacy fdc 172191 'Egg, quail, whole, fresh, raw', portion '1 egg' = 9 g. Same food, whole raw quail egg."
+ },
+ {
+  "code": "2014",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170028,
+  "portion_id": 85927,
+  "amount": 1,
+  "modifier": "medium (2+-1/4\" to 3-1/4\" dia.)",
+  "gram_weight": 213,
+  "size_assumption": "medium chosen among several sizes (2-1/4\" to 3-1/4\" dia); one recipe notes 2 củ ~250 g, i.e. smaller",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170028 'Potatoes, white, flesh and skin, raw', portion '1 medium (2+-1/4\" to 3-1/4\" dia.)' = 213 g. Same food, white potato raw; SR weight includes skin."
+ },
+ {
+  "code": "4027",
+  "unit": "quả",
+  "source": null,
+  "reason": "Dưa leo in Vietnam is the short Asian cucumber; SR's only whole measure is a US slicing cucumber 8-1/4\" = 301 g, clearly larger."
+ },
+ {
+  "code": "4045",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 171715,
+  "portion_id": 89248,
+  "amount": 1,
+  "modifier": "medium (3-5/8\" long)",
+  "gram_weight": 91,
+  "size_assumption": "medium chosen among several sizes (3-5/8\" long)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 171715 'Carambola, (starfruit), raw', portion '1 medium (3-5/8\" long)' = 91 g. Same food, carambola raw."
+ },
+ {
+  "code": "10001",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Milk, cow, whole",
+  "density_g_ml": 1.0399999618530273,
+  "confidence": 0.85,
+  "evidence": "FAO/INFOODS Density DB v2.0 row 'Milk, cow, whole' = 1.0399999618530273 g/ml. VN code is fresh fluid cow milk."
+ },
+ {
+  "code": "5003",
+  "unit": "trái",
+  "source": null,
+  "reason": "Vietnamese 'chanh' is a small lime (chanh ta/chanh xanh); SR Lemons raw are lemon fruits of a different size; Limes raw is a different food from the code 'Lemon'."
+ },
+ {
+  "code": "4063",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170427,
+  "portion_id": 86627,
+  "amount": 1,
+  "modifier": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+  "gram_weight": 119,
+  "size_assumption": "medium chosen among several sizes (2-3/4\" long, 2-1/2\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 170427 'Peppers, sweet, green, raw', portion '1 medium (approx 2-3/4\" long, 2-1/2\" dia)' = 119 g. Same food, green sweet (bell) pepper raw; recipes say ớt chuông xanh."
+ },
+ {
+  "code": "4009",
+  "unit": "trái",
+  "source": null,
+  "reason": "Cà tím is the slim Asian eggplant; SR only has a whole globe eggplant (~1-1/4 lb, 548 g), clearly larger."
+ },
+ {
+  "code": "4021",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168451,
+  "portion_id": 83116,
+  "amount": 1,
+  "modifier": "radish (7\" long)",
+  "gram_weight": 338,
+  "size_assumption": "only one whole-item measure in SR (1 radish, 7\" long)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168451 'Radishes, oriental, raw', portion '1 radish (7\" long)' = 338 g. Củ cải trắng is oriental radish (daikon), raw."
+ },
+ {
+  "code": "4103",
+  "unit": "củ",
+  "source": null,
+  "reason": "'Củ tỏi' is a whole garlic bulb; SR Garlic, raw only has cloves/tsp/cup."
+ },
+ {
+  "code": "4062",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169383,
+  "portion_id": 84762,
+  "amount": 1,
+  "modifier": "pepper, large (3-3/4\" long, 3\" dia)",
+  "gram_weight": 186,
+  "size_assumption": "only one whole-item measure in SR: only 'large' exists (3-3/4\" long, 3\" dia), no medium",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169383 'Peppers, sweet, yellow, raw', portion '1 pepper, large (3-3/4\" long, 3\" dia)' = 186 g. Same food, yellow sweet (bell) pepper raw; recipes say ớt chuông vàng."
+ },
+ {
+  "code": "5003",
+  "unit": "quả",
+  "source": null,
+  "reason": "Vietnamese 'chanh' is a small lime (chanh ta/chanh xanh); SR Lemons raw are lemon fruits of a different size; Limes raw is a different food from the code 'Lemon'."
+ },
+ {
+  "code": "9004",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 172189,
+  "portion_id": 90055,
+  "amount": 1,
+  "modifier": "egg",
+  "gram_weight": 70,
+  "size_assumption": "only one whole-item measure in SR (1 egg)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 172189 'Egg, duck, whole, fresh, raw', portion '1 egg' = 70 g. Same food, whole fresh raw duck egg."
+ },
+ {
+  "code": "9003",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 172183,
+  "portion_id": 90043,
+  "amount": 1,
+  "modifier": "large",
+  "gram_weight": 33,
+  "size_assumption": "only one whole-item measure in SR: only 'large' exists (white of one large egg)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 172183 'Egg, white, raw, fresh', portion '1 large' = 33 g. Same food, raw hen egg white; 'lòng trắng 1 quả' = white of one egg."
+ },
+ {
+  "code": "14006",
+  "unit": "ml",
+  "source": null,
+  "reason": "FAO/INFOODS Density DB v2.0 has no coconut water row (only coconut oil and chips)."
+ },
+ {
+  "code": "5002",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169097,
+  "portion_id": 84230,
+  "amount": 1,
+  "modifier": "fruit (2-5/8\" dia)",
+  "gram_weight": 131,
+  "size_assumption": "no 'medium' in SR; chose the plain '1 fruit (2-5/8\" dia)' which lies between small 96 g and large 184 g",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169097 'Oranges, raw, all commercial varieties', portion '1 fruit (2-5/8\" dia)' = 131 g. Same food, orange raw (edible flesh, all commercial varieties)."
+ },
+ {
+  "code": "5009",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 167762,
+  "portion_id": 81925,
+  "amount": 1,
+  "modifier": "medium (1-1/4\" dia)",
+  "gram_weight": 12,
+  "size_assumption": "medium chosen among several sizes (1-1/4\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 167762 'Strawberries, raw', portion '1 medium (1-1/4\" dia)' = 12 g. Same food, strawberry raw."
+ },
+ {
+  "code": "13007",
+  "unit": "củ",
+  "source": null,
+  "reason": "No turmeric rhizome food in SR Legacy."
+ },
+ {
+  "code": "13009",
+  "unit": "củ",
+  "source": null,
+  "reason": "No galangal (Alpinia) food in SR Legacy."
+ },
+ {
+  "code": "4096",
+  "unit": "củ",
+  "source": null,
+  "reason": "SR Kohlrabi, raw has only cup/slice; no whole-bulb measure."
+ },
+ {
+  "code": "14006",
+  "unit": "l",
+  "source": null,
+  "reason": "FAO/INFOODS Density DB v2.0 has no coconut water row (only coconut oil and chips)."
+ },
+ {
+  "code": "4019",
+  "unit": "trái",
+  "source": null,
+  "reason": "Code is unripe (green) common banana; SR Bananas raw is ripe and Plantains green is a different fruit (267 g); no same-food same-state measure."
+ },
+ {
+  "code": "9002",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 172184,
+  "portion_id": 90045,
+  "amount": 1,
+  "modifier": "large",
+  "gram_weight": 17,
+  "size_assumption": "only one whole-item measure in SR: only 'large' exists (yolk of one large egg)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 172184 'Egg, yolk, raw, fresh', portion '1 large' = 17 g. Same food, raw hen egg yolk; 'lòng đỏ 1 quả' = yolk of one egg."
+ },
+ {
+  "code": "4055",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168393,
+  "portion_id": 83024,
+  "amount": 1,
+  "modifier": "balsam-pear",
+  "gram_weight": 124,
+  "size_assumption": "only one whole-item measure in SR (1 balsam-pear)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168393 'Balsam-pear (bitter gourd), pods, raw', portion '1 balsam-pear' = 124 g. Same food, bitter gourd pods raw (khổ qua)."
+ },
+ {
+  "code": "5023",
+  "unit": "trái",
+  "source": null,
+  "reason": "'Lê' in Vietnamese recipes is often Asian/Chinese pear (lê giòn); SR generic Pears raw (medium 178 g) vs Pears asian raw (122 or 275 g, no medium) are ambiguous."
+ },
+ {
+  "code": "5009",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 167762,
+  "portion_id": 81925,
+  "amount": 1,
+  "modifier": "medium (1-1/4\" dia)",
+  "gram_weight": 12,
+  "size_assumption": "medium chosen among several sizes (1-1/4\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 167762 'Strawberries, raw', portion '1 medium (1-1/4\" dia)' = 12 g. Same food, strawberry raw."
+ },
+ {
+  "code": "5051",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 171688,
+  "portion_id": 89193,
+  "amount": 1,
+  "modifier": "medium (3\" dia)",
+  "gram_weight": 182,
+  "size_assumption": "medium chosen among several sizes (3\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 171688 'Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)', portion '1 medium (3\" dia)' = 182 g. Same food, apple raw with skin (generic, not cultivar-specific)."
+ },
+ {
+  "code": "4002",
+  "unit": "trái",
+  "source": null,
+  "reason": "SR Waxgourd 1 waxgourd = 5700 g (large Chinese preserving melon); Vietnamese bí đao is a much smaller slim winter melon."
+ },
+ {
+  "code": "4029",
+  "unit": "trái",
+  "source": null,
+  "reason": "SR Beans, snap, green, raw has only '10 beans (4\" long)' = 55 g and cups; no single-item portion."
+ },
+ {
+  "code": "4009",
+  "unit": "quả",
+  "source": null,
+  "reason": "Cà tím is the slim Asian eggplant; SR only has a whole globe eggplant (~1-1/4 lb, 548 g), clearly larger."
+ },
+ {
+  "code": "5051",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 171688,
+  "portion_id": 89193,
+  "amount": 1,
+  "modifier": "medium (3\" dia)",
+  "gram_weight": 182,
+  "size_assumption": "medium chosen among several sizes (3\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 171688 'Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)', portion '1 medium (3\" dia)' = 182 g. Same food, apple raw with skin (generic, not cultivar-specific)."
+ },
+ {
+  "code": "5002",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169097,
+  "portion_id": 84230,
+  "amount": 1,
+  "modifier": "fruit (2-5/8\" dia)",
+  "gram_weight": 131,
+  "size_assumption": "no 'medium' in SR; chose the plain '1 fruit (2-5/8\" dia)' which lies between small 96 g and large 184 g",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169097 'Oranges, raw, all commercial varieties', portion '1 fruit (2-5/8\" dia)' = 131 g. Same food, orange raw (edible flesh, all commercial varieties)."
+ },
+ {
+  "code": "4001",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169232,
+  "portion_id": 84486,
+  "amount": 1,
+  "modifier": "gourd",
+  "gram_weight": 771,
+  "size_assumption": "only one whole-item measure in SR (1 gourd)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 169232 'Gourd, white-flowered (calabash), raw', portion '1 gourd' = 771 g. Same food, calabash (bầu) raw; consistent with recipe note 'Bầu sao 1 trái (700g)'."
+ },
+ {
+  "code": "4023",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170073,
+  "portion_id": 86002,
+  "amount": 1,
+  "modifier": "medium",
+  "gram_weight": 659,
+  "size_assumption": "medium chosen among several sizes",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170073 'Yambean (jicama), raw', portion '1 medium' = 659 g. Củ đậu/củ sắn is yambean (jicama, Pachyrhizus), raw."
+ },
+ {
+  "code": "4117",
+  "unit": "củ",
+  "source": null,
+  "reason": "No pickled shallot/scallion (kiệu muối) food in SR Legacy."
+ },
+ {
+  "code": "4063",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170427,
+  "portion_id": 86627,
+  "amount": 1,
+  "modifier": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+  "gram_weight": 119,
+  "size_assumption": "medium chosen among several sizes (2-3/4\" long, 2-1/2\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 170427 'Peppers, sweet, green, raw', portion '1 medium (approx 2-3/4\" long, 2-1/2\" dia)' = 119 g. Same food, green sweet (bell) pepper raw; recipes say ớt chuông xanh."
+ },
+ {
+  "code": "2008",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168482,
+  "portion_id": 83167,
+  "amount": 1,
+  "modifier": "sweetpotato, 5\" long",
+  "gram_weight": 130,
+  "size_assumption": "only one whole-item measure in SR (1 sweetpotato, 5\" long)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168482 'Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)', portion '1 sweetpotato, 5\" long' = 130 g. Same food (sweet potato raw); SR is orange-flesh US type, VN code is white sweet potato; root size taken as comparable."
+ },
+ {
+  "code": "5023",
+  "unit": "quả",
+  "source": null,
+  "reason": "'Lê' in Vietnamese recipes is often Asian/Chinese pear (lê giòn); SR generic Pears raw (medium 178 g) vs Pears asian raw (122 or 275 g, no medium) are ambiguous."
+ },
+ {
+  "code": "4058",
+  "unit": "trái",
+  "source": null,
+  "reason": "SR only has 'baby ear' for cooked boiled sweet corn (8 g); no raw baby corn food, so state differs."
+ },
+ {
+  "code": "13008",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168570,
+  "portion_id": 83347,
+  "amount": 1,
+  "modifier": "pepper",
+  "gram_weight": 0.5,
+  "size_assumption": "only one whole-item measure in SR (1 pepper)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168570 'Peppers, hot chile, sun-dried', portion '1 pepper' = 0.5 g. Recipes count whole dried chillies (ớt khô N trái); SR sun-dried hot chile, 1 pepper. VN code is the dried powder of the same food, nutrient basis per 100 g dried."
+ },
+ {
+  "code": "14006",
+  "unit": "quả",
+  "source": null,
+  "reason": "'Trái/quả dừa' means the water of one coconut; SR does not weigh coconut water per fruit."
+ },
+ {
+  "code": "5056",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168153,
+  "portion_id": 82567,
+  "amount": 1,
+  "modifier": "fruit (2\" dia)",
+  "gram_weight": 69,
+  "size_assumption": "only one whole-item measure in SR (1 fruit, 2\" dia; NLEA serving ignored)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168153 'Kiwifruit, green, raw', portion '1 fruit (2\" dia)' = 69 g. Same food, green kiwifruit raw; recipes say kiwi xanh."
+ },
+ {
+  "code": "5037",
+  "unit": "trái",
+  "source": null,
+  "reason": "SR Grapes, red or green (European) raw has only '10 grapes' = 49 g, cup and NLEA serving; no single-grape portion."
+ },
+ {
+  "code": "5037",
+  "unit": "quả",
+  "source": null,
+  "reason": "SR Grapes, red or green (European) raw has only '10 grapes' = 49 g, cup and NLEA serving; no single-grape portion."
+ },
+ {
+  "code": "5056",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168153,
+  "portion_id": 82567,
+  "amount": 1,
+  "modifier": "fruit (2\" dia)",
+  "gram_weight": 69,
+  "size_assumption": "only one whole-item measure in SR (1 fruit, 2\" dia; NLEA serving ignored)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168153 'Kiwifruit, green, raw', portion '1 fruit (2\" dia)' = 69 g. Same food, green kiwifruit raw; recipes say kiwi xanh."
+ },
+ {
+  "code": "3032",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Soy drink",
+  "density_g_ml": 1.08,
+  "confidence": 0.8,
+  "evidence": "FAO/INFOODS Density DB v2.0 row 'Soy drink' = 1.08 g/ml. Same food, soy milk beverage; DB row is not specific about soybean concentration."
+ },
+ {
+  "code": "14014",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Wine, table, white",
+  "density_g_ml": 0.9925456657467501,
+  "confidence": 0.9,
+  "evidence": "FAO/INFOODS Density DB v2.0 row 'Wine, table, white' = 0.9925456657467501 g/ml. Same food, white table wine (~9.5-12% alcohol)."
+ },
+ {
+  "code": "5046",
+  "unit": "trái",
+  "source": null,
+  "reason": "Quất/tắc is calamondin; SR has Kumquats (different species) and Tangerines (much larger); no same-food measure."
+ },
+ {
+  "code": "9001",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 171287,
+  "portion_id": 88378,
+  "amount": 1,
+  "modifier": "medium",
+  "gram_weight": 44,
+  "size_assumption": "medium chosen among several sizes (SR also has large 50 g); Vietnamese eggs are often sold larger",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 171287 'Egg, whole, raw, fresh', portion '1 medium' = 44 g. Same food, whole raw hen egg; SR edible weight excludes shell."
+ },
+ {
+  "code": "5001",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 167754,
+  "portion_id": 81904,
+  "amount": 1,
+  "modifier": "fruit without refuse",
+  "gram_weight": 609,
+  "size_assumption": "only one whole-item measure in SR (1 fruit without refuse)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 167754 'Pummelo, raw', portion '1 fruit without refuse' = 609 g. Same food, pummelo raw; SR weight is the edible portion of one fruit."
+ },
+ {
+  "code": "1007",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169998,
+  "portion_id": 85848,
+  "amount": 1,
+  "modifier": "ear, medium (6-3/4\" to 7-1/2\" long) yields",
+  "gram_weight": 102,
+  "size_assumption": "medium chosen among several sizes (6-3/4\" to 7-1/2\" long); weight is the kernel yield of one ear",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 169998 'Corn, sweet, yellow, raw', portion '1 ear, medium (6-3/4\" to 7-1/2\" long) yields' = 102 g. Recipes say bắp Mỹ = yellow sweet corn, raw; VN code is per 100 g kernels, SR ear weight is kernel yield."
+ },
+ {
+  "code": "6001",
+  "unit": "trái",
+  "source": null,
+  "reason": "Code 6001 is butter but recipes mean avocado fruit (bơ trái); food mismatch - the ingredient code should be fixed first."
+ },
+ {
+  "code": "5007",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 173944,
+  "portion_id": 93515,
+  "amount": 1,
+  "modifier": "medium (7\" to 7-7/8\" long)",
+  "gram_weight": 118,
+  "size_assumption": "medium chosen among several sizes (7\" to 7-7/8\" long)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 173944 'Bananas, raw', portion '1 medium (7\" to 7-7/8\" long)' = 118 g. Chuối tiêu/chuối già (Cavendish dessert banana), raw."
+ },
+ {
+  "code": "4039",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170000,
+  "portion_id": 85860,
+  "amount": 1,
+  "modifier": "medium (2-1/2\" dia)",
+  "gram_weight": 110,
+  "size_assumption": "medium chosen among several sizes",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 170000 'Onions, raw', portion '1 medium (2-1/2\" dia)' = 110 g. Same food (common bulb onion, raw); trái and củ both mean one whole bulb."
+ },
+ {
+  "code": "4003",
+  "unit": "quả",
+  "source": null,
+  "reason": "SR Pumpkin, raw has only cup; Vietnamese bí đỏ/bí Nhật (kabocha) also differs in size."
+ },
+ {
+  "code": "4059",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169250,
+  "portion_id": 84525,
+  "amount": 1,
+  "modifier": "root (9-1/2\" long)",
+  "gram_weight": 115,
+  "size_assumption": "only one whole-item measure in SR (1 root, 9-1/2\" long)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169250 'Lotus root, raw', portion '1 root (9-1/2\" long)' = 115 g. Same food, lotus root raw (củ sen)."
+ },
+ {
+  "code": "7057",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168267,
+  "portion_id": 82783,
+  "amount": 1,
+  "modifier": "heart",
+  "gram_weight": 226,
+  "size_assumption": "only one whole-item measure in SR (1 heart)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168267 'Pork, fresh, variety meats and by-products, heart, raw', portion '1 heart' = 226 g. Same food, pork heart raw."
+ },
+ {
+  "code": "9007",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 172191,
+  "portion_id": 90057,
+  "amount": 1,
+  "modifier": "egg",
+  "gram_weight": 9,
+  "size_assumption": "only one whole-item measure in SR (1 egg)",
+  "confidence": 0.9,
+  "evidence": "SR Legacy fdc 172191 'Egg, quail, whole, fresh, raw', portion '1 egg' = 9 g. Same food, whole raw quail egg."
+ },
+ {
+  "code": "4054",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168414,
+  "portion_id": 83058,
+  "amount": 1,
+  "modifier": "gourd",
+  "gram_weight": 178,
+  "size_assumption": "only one whole-item measure in SR (1 gourd)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168414 'Gourd, dishcloth (towelgourd), raw', portion '1 gourd' = 178 g. Mướp (hương) is luffa = dishcloth/towel gourd, raw."
+ },
+ {
+  "code": "5046",
+  "unit": "quả",
+  "source": null,
+  "reason": "Quất/tắc is calamondin; SR has Kumquats (different species) and Tangerines (much larger); no same-food measure."
+ },
+ {
+  "code": "4054",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168414,
+  "portion_id": 83058,
+  "amount": 1,
+  "modifier": "gourd",
+  "gram_weight": 178,
+  "size_assumption": "only one whole-item measure in SR (1 gourd)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168414 'Gourd, dishcloth (towelgourd), raw', portion '1 gourd' = 178 g. Mướp (hương) is luffa = dishcloth/towel gourd, raw."
+ },
+ {
+  "code": "4045",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 171715,
+  "portion_id": 89248,
+  "amount": 1,
+  "modifier": "medium (3-5/8\" long)",
+  "gram_weight": 91,
+  "size_assumption": "medium chosen among several sizes (3-5/8\" long)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 171715 'Carambola, (starfruit), raw', portion '1 medium (3-5/8\" long)' = 91 g. Same food, carambola raw."
+ },
+ {
+  "code": "5055",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169910,
+  "portion_id": 85652,
+  "amount": 1,
+  "modifier": "fruit without refuse",
+  "gram_weight": 336,
+  "size_assumption": "only one whole-item measure in SR (1 fruit without refuse)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169910 'Mangos, raw', portion '1 fruit without refuse' = 336 g. Same food, ripe mango raw; edible portion of one fruit."
+ },
+ {
+  "code": "5007",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 173944,
+  "portion_id": 93515,
+  "amount": 1,
+  "modifier": "medium (7\" to 7-7/8\" long)",
+  "gram_weight": 118,
+  "size_assumption": "medium chosen among several sizes (7\" to 7-7/8\" long)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 173944 'Bananas, raw', portion '1 medium (7\" to 7-7/8\" long)' = 118 g. Chuối tiêu/chuối già (Cavendish dessert banana), raw."
+ },
+ {
+  "code": "5040",
+  "unit": "trái",
+  "source": null,
+  "reason": "SR Guavas, common, raw '1 fruit without refuse' = 55 g; Vietnamese ổi (e.g. 'ổi xanh 3 trái to') is clearly larger."
+ },
+ {
+  "code": "4003",
+  "unit": "trái",
+  "source": null,
+  "reason": "SR Pumpkin, raw has only cup; Vietnamese bí đỏ/bí Nhật (kabocha) also differs in size."
+ },
+ {
+  "code": "4004",
+  "unit": "trái",
+  "source": null,
+  "reason": "Cà bát is a Vietnamese round eggplant; SR only has the whole US globe eggplant (548 g), different size."
+ },
+ {
+  "code": "4114",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169379,
+  "portion_id": 84745,
+  "amount": 1,
+  "modifier": "medium (3-3/4\" long)",
+  "gram_weight": 65,
+  "size_assumption": "medium chosen among several sizes (3-3/4\" long)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169379 'Pickles, cucumber, sour', portion '1 medium (3-3/4\" long)' = 65 g. Dưa chuột muối chua = sour (brine) cucumber pickle; SR 'Pickles, cucumber, sour'."
+ },
+ {
+  "code": "9010",
+  "unit": "quả",
+  "source": null,
+  "reason": "No embryonated duck egg (trứng vịt lộn/balut) in SR Legacy."
+ },
+ {
+  "code": "4032",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170476,
+  "portion_id": 86733,
+  "amount": 1,
+  "modifier": "pod",
+  "gram_weight": 16,
+  "size_assumption": "only one whole-item measure in SR (1 pod)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170476 'Winged beans, immature seeds, raw', portion '1 pod' = 16 g. Same food, young winged bean pods raw."
+ },
+ {
+  "code": "7030",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168270,
+  "portion_id": 82789,
+  "amount": 1,
+  "modifier": "kidney",
+  "gram_weight": 233,
+  "size_assumption": "only one whole-item measure in SR (1 kidney)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168270 'Pork, fresh, variety meats and by-products, kidneys, raw', portion '1 kidney' = 233 g. Same food, pork kidney raw (cật heo)."
+ },
+ {
+  "code": "6002",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Oil, other than palmoil",
+  "density_g_ml": 0.92,
+  "confidence": 0.8,
+  "evidence": "FAO/INFOODS Density DB v2.0 row 'Oil, other than palmoil' = 0.92 g/ml. VN code is mixed vegetable oil (peanut, sesame, rice bran); generic non-palm oil row; single-oil rows range 0.914-0.927."
+ },
+ {
+  "code": "4007",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170393,
+  "portion_id": 86559,
+  "amount": 1,
+  "modifier": "medium",
+  "gram_weight": 61,
+  "size_assumption": "medium chosen among several sizes; Vietnamese market carrots may be larger",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170393 'Carrots, raw', portion '1 medium' = 61 g. Same food, raw carrot, one whole root."
+ },
+ {
+  "code": "4063",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170427,
+  "portion_id": 86627,
+  "amount": 1,
+  "modifier": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+  "gram_weight": 119,
+  "size_assumption": "medium chosen among several sizes (2-3/4\" long, 2-1/2\" dia)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 170427 'Peppers, sweet, green, raw', portion '1 medium (approx 2-3/4\" long, 2-1/2\" dia)' = 119 g. Same food, green sweet (bell) pepper raw; recipes say ớt chuông xanh."
+ },
+ {
+  "code": "4062",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169383,
+  "portion_id": 84762,
+  "amount": 1,
+  "modifier": "pepper, large (3-3/4\" long, 3\" dia)",
+  "gram_weight": 186,
+  "size_assumption": "only one whole-item measure in SR: only 'large' exists (3-3/4\" long, 3\" dia), no medium",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 169383 'Peppers, sweet, yellow, raw', portion '1 pepper, large (3-3/4\" long, 3\" dia)' = 186 g. Same food, yellow sweet (bell) pepper raw; recipes say ớt chuông vàng."
+ },
+ {
+  "code": "4004",
+  "unit": "quả",
+  "source": null,
+  "reason": "Cà bát is a Vietnamese round eggplant; SR only has the whole US globe eggplant (548 g), different size."
+ },
+ {
+  "code": "4030",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169222,
+  "portion_id": 84460,
+  "amount": 1,
+  "modifier": "pod",
+  "gram_weight": 12,
+  "size_assumption": "only one whole-item measure in SR (1 pod)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 169222 'Yardlong bean, raw', portion '1 pod' = 12 g. Same food, yardlong bean pod raw (đậu đũa)."
+ },
+ {
+  "code": "4027",
+  "unit": "củ",
+  "source": null,
+  "reason": "Dưa leo in Vietnam is the short Asian cucumber; SR's only whole measure is a US slicing cucumber 8-1/4\" = 301 g, clearly larger."
+ },
+ {
+  "code": "4001",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169232,
+  "portion_id": 84486,
+  "amount": 1,
+  "modifier": "gourd",
+  "gram_weight": 771,
+  "size_assumption": "only one whole-item measure in SR (1 gourd)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 169232 'Gourd, white-flowered (calabash), raw', portion '1 gourd' = 771 g. Same food, calabash (bầu) raw; consistent with recipe note 'Bầu sao 1 trái (700g)'."
+ },
+ {
+  "code": "4055",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168393,
+  "portion_id": 83024,
+  "amount": 1,
+  "modifier": "balsam-pear",
+  "gram_weight": 124,
+  "size_assumption": "only one whole-item measure in SR (1 balsam-pear)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 168393 'Balsam-pear (bitter gourd), pods, raw', portion '1 balsam-pear' = 124 g. Same food, bitter gourd pods raw (khổ qua)."
+ },
+ {
+  "code": "2010",
+  "unit": "củ",
+  "source": null,
+  "reason": "Recipes mean khoai môn (taro) while code is Chinese yam; SR Taro raw and Yam raw have only cup measures."
+ },
+ {
+  "code": "4019",
+  "unit": "quả",
+  "source": null,
+  "reason": "Code is unripe (green) common banana; SR Bananas raw is ripe and Plantains green is a different fruit (267 g); no same-food same-state measure."
+ },
+ {
+  "code": "9004",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 172189,
+  "portion_id": 90055,
+  "amount": 1,
+  "modifier": "egg",
+  "gram_weight": 70,
+  "size_assumption": "only one whole-item measure in SR (1 egg)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 172189 'Egg, duck, whole, fresh, raw', portion '1 egg' = 70 g. Same food, whole fresh raw duck egg."
+ },
+ {
+  "code": "8053",
+  "unit": "củ",
+  "source": null,
+  "reason": "'Củ' is not a meaningful count unit for dried shrimp (likely a typo); nothing to weigh."
+ },
+ {
+  "code": "4005",
+  "unit": "củ",
+  "source": "usda_sr_legacy",
+  "fdc_id": 170457,
+  "portion_id": 86686,
+  "amount": 1,
+  "modifier": "medium whole (2-3/5\" dia)",
+  "gram_weight": 123,
+  "size_assumption": "medium chosen among several sizes (2-3/5\" dia); some recipes mean cherry tomatoes (cà chua bi, SR 1 cherry = 17 g)",
+  "confidence": 0.8,
+  "evidence": "SR Legacy fdc 170457 'Tomatoes, red, ripe, raw, year round average', portion '1 medium whole (2-3/5\" dia)' = 123 g. Same food, red ripe tomato, raw."
+ },
+ {
+  "code": "5043",
+  "unit": "trái",
+  "source": null,
+  "reason": "No ambarella (cóc) food in SR Legacy."
+ },
+ {
+  "code": "7057",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168267,
+  "portion_id": 82783,
+  "amount": 1,
+  "modifier": "heart",
+  "gram_weight": 226,
+  "size_assumption": "only one whole-item measure in SR (1 heart)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168267 'Pork, fresh, variety meats and by-products, heart, raw', portion '1 heart' = 226 g. Same food, pork heart raw."
+ }
+]

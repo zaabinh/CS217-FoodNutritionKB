@@ -1,0 +1,8 @@
+[
+ {
+  "code": "4061",
+  "unit": "trái",
+  "source": null,
+  "reason": "4061|trái covers both ớt sừng (long red chili) and ớt hiểm/ớt xiêm (bird's eye, ~1-3 g/pod) because conversions are keyed by SOT02 code|unit. SR Legacy rows: FDC 170106 'Peppers, hot chili, red, raw' portion 86058 1 pepper = 45 g (also 170497 green raw 86763 = 45 g); smallest fresh pod rows are serrano 169395/84788 = 6.1 g and jalapeno 168576/83357 = 14 g. No USDA row matches bird's eye chili size, and one 45 g/pod factor would overstate ớt hiểm lines many times over. Needs separate per-variety factors (pipeline keys by code only), so no single 4061|trái factor is proposed."
+ }
+]

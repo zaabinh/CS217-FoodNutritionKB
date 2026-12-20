@@ -1,0 +1,16 @@
+[
+ {
+  "code": "4061",
+  "unit": "trái",
+  "key_regex": "^(trái )?ớt sừng",
+  "source": "usda_sr_legacy",
+  "fdc_id": "170106",
+  "portion_id": "86058",
+  "amount": 1,
+  "modifier": "pepper",
+  "gram_weight": 45,
+  "confidence": 0.9,
+  "size_assumption": "Một trái ớt sừng = 1 pepper 'Peppers, hot chili, red, raw'; USDA không ghi cỡ.",
+  "evidence": "Người duyệt nhận 45 g/trái cho ớt sừng (19/12/2026). Chỉ áp cho tên bắt đầu bằng 'ớt sừng'; ớt hiểm/ớt xiêm cùng mã 4061 nhỏ hơn nhiều nên không dùng hệ số này."
+ }
+]

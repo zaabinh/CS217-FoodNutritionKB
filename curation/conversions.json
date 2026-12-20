@@ -1,0 +1,1121 @@
+{
+ "_meta": {
+  "description": "Hệ số đổi đơn vị đã duyệt, khóa '<mã SOT02>|<đơn vị>', g_per_unit là gram phần ăn được trên một đơn vị. Model con đề xuất, scripts/merge_conversions.py đối chiếu nguồn.",
+  "entries": 117
+ },
+ "conversions": {
+  "10001|M": {
+   "g_per_unit": 15.6,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Milk, cow, whole' 1.0399999618530273 g/mL × 15 mL/muỗng (M)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Milk, cow, whole' = 1.0399999618530273 g/ml. VN code is fresh fluid cow milk.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "10001|m": {
+   "g_per_unit": 5.2,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Milk, cow, whole' 1.0399999618530273 g/mL × 5 mL/muỗng (m)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Milk, cow, whole' = 1.0399999618530273 g/ml. VN code is fresh fluid cow milk.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "10001|ml": {
+   "g_per_unit": 1.04,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Milk, cow, whole' 1.0399999618530273 g/mL",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Milk, cow, whole' = 1.0399999618530273 g/ml. VN code is fresh fluid cow milk.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "10004|M": {
+   "g_per_unit": 15.465,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Yoghurt, plain, unsweetened' 1.031 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Yoghurt, plain, unsweetened' 1.031 g/mL (DK; the row the checker keeps, a duplicate FNDDS row says 1.06); same food as sữa chua (whole-milk yogurt); Vietnamese sữa chua is often sweetened.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "10004|m": {
+   "g_per_unit": 5.155,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Yoghurt, plain, unsweetened' 1.031 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Yoghurt, plain, unsweetened' 1.031 g/mL (DK; the row the checker keeps, a duplicate FNDDS row says 1.06); same food as sữa chua (whole-milk yogurt); Vietnamese sữa chua is often sweetened.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "10004|ml": {
+   "g_per_unit": 1.031,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Yoghurt, plain, unsweetened' 1.031 g/mL",
+   "evidence": "Density DB 'Yoghurt, plain, unsweetened' 1.031 g/mL (DK; the row the checker keeps, a duplicate FNDDS row says 1.06); same food as sữa chua (whole-milk yogurt); Vietnamese sữa chua is often sweetened.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1007|M": {
+   "g_per_unit": 9.15,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Corn/maize, green, sweet corn, raw' 0.61 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Corn/maize, green, sweet corn, raw' 0.61 g/mL (KEN); same food as bắp hạt (fresh sweet corn kernels, raw); row does not say kernels explicitly.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1007|m": {
+   "g_per_unit": 3.05,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Corn/maize, green, sweet corn, raw' 0.61 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Corn/maize, green, sweet corn, raw' 0.61 g/mL (KEN); same food as bắp hạt (fresh sweet corn kernels, raw); row does not say kernels explicitly.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1007|ml": {
+   "g_per_unit": 0.61,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Corn/maize, green, sweet corn, raw' 0.61 g/mL",
+   "evidence": "Density DB 'Corn/maize, green, sweet corn, raw' 0.61 g/mL (KEN); same food as bắp hạt (fresh sweet corn kernels, raw); row does not say kernels explicitly.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1007|quả": {
+   "g_per_unit": 102.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169998 'Corn, sweet, yellow, raw', food_portion 85848: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields = 102 g",
+   "size_assumption": "medium chosen among several sizes (6-3/4\" to 7-1/2\" long); weight is the kernel yield of one ear",
+   "evidence": "SR Legacy fdc 169998 'Corn, sweet, yellow, raw', portion '1 ear, medium (6-3/4\" to 7-1/2\" long) yields' = 102 g. Recipes say bắp Mỹ = yellow sweet corn, raw; VN code is per 100 g kernels, SR ear weight is kernel yield.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1007|trái": {
+   "g_per_unit": 102.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169998 'Corn, sweet, yellow, raw', food_portion 85848: 1 ear, medium (6-3/4\" to 7-1/2\" long) yields = 102 g",
+   "size_assumption": "medium chosen among several sizes (6-3/4\" to 7-1/2\" long); weight is the kernel yield of one ear",
+   "evidence": "SR Legacy fdc 169998 'Corn, sweet, yellow, raw', portion '1 ear, medium (6-3/4\" to 7-1/2\" long) yields' = 102 g. Recipes say bắp Mỹ = yellow sweet corn, raw; VN code is per 100 g kernels, SR ear weight is kernel yield.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1018|M": {
+   "g_per_unit": 10.05,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wheat, flour, white' 0.67 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Wheat, flour, white' 0.67 g/mL (RC); same food as bột mì / bột mì đa dụng (white wheat flour, dry); other 'Wheat, flour' rows range 0.48-0.67.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1018|m": {
+   "g_per_unit": 3.35,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wheat, flour, white' 0.67 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Wheat, flour, white' 0.67 g/mL (RC); same food as bột mì / bột mì đa dụng (white wheat flour, dry); other 'Wheat, flour' rows range 0.48-0.67.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "1018|ml": {
+   "g_per_unit": 0.67,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wheat, flour, white' 0.67 g/mL",
+   "evidence": "Density DB 'Wheat, flour, white' 0.67 g/mL (RC); same food as bột mì / bột mì đa dụng (white wheat flour, dry); other 'Wheat, flour' rows range 0.48-0.67.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "12013|M": {
+   "g_per_unit": 10.5,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Sugar, granulated' 0.7 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); đường cát is white granulated (sand) sugar; 'Sugar, white' rows give 0.88-0.9.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "12013|m": {
+   "g_per_unit": 3.5,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Sugar, granulated' 0.7 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); đường cát is white granulated (sand) sugar; 'Sugar, white' rows give 0.88-0.9.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "12013|ml": {
+   "g_per_unit": 0.7,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Sugar, granulated' 0.7 g/mL",
+   "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); đường cát is white granulated (sand) sugar; 'Sugar, white' rows give 0.88-0.9.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "12014|M": {
+   "g_per_unit": 10.5,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Sugar, granulated' 0.7 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); same food as SOT02 12014 'Granulated sugar' (đường); 'Sugar, white' rows give 0.88-0.9.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "12014|m": {
+   "g_per_unit": 3.5,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Sugar, granulated' 0.7 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); same food as SOT02 12014 'Granulated sugar' (đường); 'Sugar, white' rows give 0.88-0.9.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "12014|ml": {
+   "g_per_unit": 0.7,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Sugar, granulated' 0.7 g/mL",
+   "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); same food as SOT02 12014 'Granulated sugar' (đường); 'Sugar, white' rows give 0.88-0.9.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "13008|trái": {
+   "g_per_unit": 0.5,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168570 'Peppers, hot chile, sun-dried', food_portion 83347: 1 pepper = 0.5 g",
+   "size_assumption": "only one whole-item measure in SR (1 pepper)",
+   "evidence": "SR Legacy fdc 168570 'Peppers, hot chile, sun-dried', portion '1 pepper' = 0.5 g. Recipes count whole dried chillies (ớt khô N trái); SR sun-dried hot chile, 1 pepper. VN code is the dried powder of the same food, nutrient basis per 100 g dried.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "14013|M": {
+   "g_per_unit": 14.875095,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wine, table, red' 0.9916726523485297 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Wine, table, red' 0.9917 g/mL (USDA); same food as rượu vang đỏ.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "14013|m": {
+   "g_per_unit": 4.958365,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wine, table, red' 0.9916726523485297 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Wine, table, red' 0.9917 g/mL (USDA); same food as rượu vang đỏ.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "14013|ml": {
+   "g_per_unit": 0.991673,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wine, table, red' 0.9916726523485297 g/mL",
+   "evidence": "Density DB 'Wine, table, red' 0.9917 g/mL (USDA); same food as rượu vang đỏ.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "14014|M": {
+   "g_per_unit": 14.88819,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wine, table, white' 0.9925456657467501 g/mL × 15 mL/muỗng (M)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Wine, table, white' = 0.9925456657467501 g/ml. Same food, white table wine (~9.5-12% alcohol).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "14014|m": {
+   "g_per_unit": 4.96273,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wine, table, white' 0.9925456657467501 g/mL × 5 mL/muỗng (m)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Wine, table, white' = 0.9925456657467501 g/ml. Same food, white table wine (~9.5-12% alcohol).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "14014|ml": {
+   "g_per_unit": 0.992546,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Wine, table, white' 0.9925456657467501 g/mL",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Wine, table, white' = 0.9925456657467501 g/ml. Same food, white table wine (~9.5-12% alcohol).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "2008|củ": {
+   "g_per_unit": 130.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168482 'Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)', food_portion 83167: 1 sweetpotato, 5\" long = 130 g",
+   "size_assumption": "only one whole-item measure in SR (1 sweetpotato, 5\" long)",
+   "evidence": "SR Legacy fdc 168482 'Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)', portion '1 sweetpotato, 5\" long' = 130 g. Same food (sweet potato raw); SR is orange-flesh US type, VN code is white sweet potato; root size taken as comparable.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "2014|củ": {
+   "g_per_unit": 213.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170028 'Potatoes, white, flesh and skin, raw', food_portion 85927: 1 medium (2+-1/4\" to 3-1/4\" dia.) = 213 g",
+   "size_assumption": "medium chosen among several sizes (2-1/4\" to 3-1/4\" dia); one recipe notes 2 củ ~250 g, i.e. smaller",
+   "evidence": "SR Legacy fdc 170028 'Potatoes, white, flesh and skin, raw', portion '1 medium (2+-1/4\" to 3-1/4\" dia.)' = 213 g. Same food, white potato raw; SR weight includes skin.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "2020|M": {
+   "g_per_unit": 8.25,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Cassava,flour' 0.550000011920929 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Cassava,flour' 0.55 g/mL (KEN); same food as SOT02 2020 'Cassava flour' (bột sắn/bột năng), dry powder as spooned; DB does not separate cassava starch from cassava flour.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "2020|m": {
+   "g_per_unit": 2.75,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Cassava,flour' 0.550000011920929 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Cassava,flour' 0.55 g/mL (KEN); same food as SOT02 2020 'Cassava flour' (bột sắn/bột năng), dry powder as spooned; DB does not separate cassava starch from cassava flour.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "2020|ml": {
+   "g_per_unit": 0.55,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Cassava,flour' 0.550000011920929 g/mL",
+   "evidence": "Density DB 'Cassava,flour' 0.55 g/mL (KEN); same food as SOT02 2020 'Cassava flour' (bột sắn/bột năng), dry powder as spooned; DB does not separate cassava starch from cassava flour.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "3017|M": {
+   "g_per_unit": 10.35,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Peanuts, shelled' 0.69 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Peanuts, shelled' 0.69 g/mL (ASI); same food as đậu phộng used as shelled dried peanut kernels.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "3017|m": {
+   "g_per_unit": 3.45,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Peanuts, shelled' 0.69 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Peanuts, shelled' 0.69 g/mL (ASI); same food as đậu phộng used as shelled dried peanut kernels.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "3017|ml": {
+   "g_per_unit": 0.69,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Peanuts, shelled' 0.69 g/mL",
+   "evidence": "Density DB 'Peanuts, shelled' 0.69 g/mL (ASI); same food as đậu phộng used as shelled dried peanut kernels.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "3032|M": {
+   "g_per_unit": 16.2,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Soy drink' 1.08 g/mL × 15 mL/muỗng (M)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Soy drink' = 1.08 g/ml. Same food, soy milk beverage; DB row is not specific about soybean concentration.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "3032|m": {
+   "g_per_unit": 5.4,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Soy drink' 1.08 g/mL × 5 mL/muỗng (m)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Soy drink' = 1.08 g/ml. Same food, soy milk beverage; DB row is not specific about soybean concentration.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "3032|ml": {
+   "g_per_unit": 1.08,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Soy drink' 1.08 g/mL",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Soy drink' = 1.08 g/ml. Same food, soy milk beverage; DB row is not specific about soybean concentration.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4001|quả": {
+   "g_per_unit": 771.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169232 'Gourd, white-flowered (calabash), raw', food_portion 84486: 1 gourd = 771 g",
+   "size_assumption": "only one whole-item measure in SR (1 gourd)",
+   "evidence": "SR Legacy fdc 169232 'Gourd, white-flowered (calabash), raw', portion '1 gourd' = 771 g. Same food, calabash (bầu) raw; consistent with recipe note 'Bầu sao 1 trái (700g)'.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4001|trái": {
+   "g_per_unit": 771.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169232 'Gourd, white-flowered (calabash), raw', food_portion 84486: 1 gourd = 771 g",
+   "size_assumption": "only one whole-item measure in SR (1 gourd)",
+   "evidence": "SR Legacy fdc 169232 'Gourd, white-flowered (calabash), raw', portion '1 gourd' = 771 g. Same food, calabash (bầu) raw; consistent with recipe note 'Bầu sao 1 trái (700g)'.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4005|củ": {
+   "g_per_unit": 123.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170457 'Tomatoes, red, ripe, raw, year round average', food_portion 86686: 1 medium whole (2-3/5\" dia) = 123 g",
+   "size_assumption": "medium chosen among several sizes (2-3/5\" dia); some recipes mean cherry tomatoes (cà chua bi, SR 1 cherry = 17 g)",
+   "evidence": "SR Legacy fdc 170457 'Tomatoes, red, ripe, raw, year round average', portion '1 medium whole (2-3/5\" dia)' = 123 g. Same food, red ripe tomato, raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4005|quả": {
+   "g_per_unit": 123.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170457 'Tomatoes, red, ripe, raw, year round average', food_portion 86686: 1 medium whole (2-3/5\" dia) = 123 g",
+   "size_assumption": "medium chosen among several sizes (2-3/5\" dia); some recipes mean cherry tomatoes (cà chua bi, SR 1 cherry = 17 g)",
+   "evidence": "SR Legacy fdc 170457 'Tomatoes, red, ripe, raw, year round average', portion '1 medium whole (2-3/5\" dia)' = 123 g. Same food, red ripe tomato, raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4005|trái": {
+   "g_per_unit": 123.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170457 'Tomatoes, red, ripe, raw, year round average', food_portion 86686: 1 medium whole (2-3/5\" dia) = 123 g",
+   "size_assumption": "medium chosen among several sizes (2-3/5\" dia); some recipes mean cherry tomatoes (cà chua bi, SR 1 cherry = 17 g)",
+   "evidence": "SR Legacy fdc 170457 'Tomatoes, red, ripe, raw, year round average', portion '1 medium whole (2-3/5\" dia)' = 123 g. Same food, red ripe tomato, raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4007|M": {
+   "g_per_unit": 8.1,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Carrot, raw, chopped' 0.54 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Carrot, raw, chopped' 0.54 g/mL (KEN); same food and preparation as cà rốt cắt nhỏ/cắt hạt lựu/băm (raw, chopped).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4007|củ": {
+   "g_per_unit": 61.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170393 'Carrots, raw', food_portion 86559: 1 medium = 61 g",
+   "size_assumption": "medium chosen among several sizes; Vietnamese market carrots may be larger",
+   "evidence": "SR Legacy fdc 170393 'Carrots, raw', portion '1 medium' = 61 g. Same food, raw carrot, one whole root.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4007|m": {
+   "g_per_unit": 2.7,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Carrot, raw, chopped' 0.54 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Carrot, raw, chopped' 0.54 g/mL (KEN); same food and preparation as cà rốt cắt nhỏ/cắt hạt lựu/băm (raw, chopped).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4007|ml": {
+   "g_per_unit": 0.54,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Carrot, raw, chopped' 0.54 g/mL",
+   "evidence": "Density DB 'Carrot, raw, chopped' 0.54 g/mL (KEN); same food and preparation as cà rốt cắt nhỏ/cắt hạt lựu/băm (raw, chopped).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4007|trái": {
+   "g_per_unit": 61.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170393 'Carrots, raw', food_portion 86559: 1 medium = 61 g",
+   "size_assumption": "medium chosen among several sizes; Vietnamese market carrots may be larger",
+   "evidence": "SR Legacy fdc 170393 'Carrots, raw', portion '1 medium' = 61 g. Same food, raw carrot, one whole root.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4021|củ": {
+   "g_per_unit": 338.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168451 'Radishes, oriental, raw', food_portion 83116: 1 radish (7\" long) = 338 g",
+   "size_assumption": "only one whole-item measure in SR (1 radish, 7\" long)",
+   "evidence": "SR Legacy fdc 168451 'Radishes, oriental, raw', portion '1 radish (7\" long)' = 338 g. Củ cải trắng is oriental radish (daikon), raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4023|củ": {
+   "g_per_unit": 659.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170073 'Yambean (jicama), raw', food_portion 86002: 1 medium = 659 g",
+   "size_assumption": "medium chosen among several sizes",
+   "evidence": "SR Legacy fdc 170073 'Yambean (jicama), raw', portion '1 medium' = 659 g. Củ đậu/củ sắn is yambean (jicama, Pachyrhizus), raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4029|trái": {
+   "g_per_unit": 5.5,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169961 'Beans, snap, green, raw', food_portion 85759: 10 beans (4\" long) = 55 g",
+   "size_assumption": "SR '10 beans (4\" long)' = 55 g, i.e. 5.5 g per pod",
+   "evidence": "SR Legacy fdc 169961 'Beans, snap, green, raw', portion '10 beans (4\" long)' = 55 g; per pod = gram_weight / 10.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4030|trái": {
+   "g_per_unit": 12.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169222 'Yardlong bean, raw', food_portion 84460: 1 pod = 12 g",
+   "size_assumption": "only one whole-item measure in SR (1 pod)",
+   "evidence": "SR Legacy fdc 169222 'Yardlong bean, raw', portion '1 pod' = 12 g. Same food, yardlong bean pod raw (đậu đũa).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4032|trái": {
+   "g_per_unit": 16.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170476 'Winged beans, immature seeds, raw', food_portion 86733: 1 pod = 16 g",
+   "size_assumption": "only one whole-item measure in SR (1 pod)",
+   "evidence": "SR Legacy fdc 170476 'Winged beans, immature seeds, raw', portion '1 pod' = 16 g. Same food, young winged bean pods raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4038|M": {
+   "g_per_unit": 6.6,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Leaves, onion, spring onion, raw' 0.44 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Leaves, onion, spring onion, raw' 0.44 g/mL (KEN); same plant as SOT02 4038 Welsh/spring onion, raw; row does not state the cut and names leaves while many recipe lines use the minced white base.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4038|m": {
+   "g_per_unit": 2.2,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Leaves, onion, spring onion, raw' 0.44 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Leaves, onion, spring onion, raw' 0.44 g/mL (KEN); same plant as SOT02 4038 Welsh/spring onion, raw; row does not state the cut and names leaves while many recipe lines use the minced white base.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4038|ml": {
+   "g_per_unit": 0.44,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Leaves, onion, spring onion, raw' 0.44 g/mL",
+   "evidence": "Density DB 'Leaves, onion, spring onion, raw' 0.44 g/mL (KEN); same plant as SOT02 4038 Welsh/spring onion, raw; row does not state the cut and names leaves while many recipe lines use the minced white base.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4039|M": {
+   "g_per_unit": 8.25,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Onions, raw, cubed' 0.55 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Onions, raw, cubed' 0.55 g/mL (RC); same food (fresh bulb onion, raw) cut in cubes = cắt hạt lựu; 'Onions, chopped/minced' rows (ASI) are dehydrated onion, so not used; minced (băm) lines may pack denser.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4039|củ": {
+   "g_per_unit": 110.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170000 'Onions, raw', food_portion 85860: 1 medium (2-1/2\" dia) = 110 g",
+   "size_assumption": "medium chosen among several sizes",
+   "evidence": "SR Legacy fdc 170000 'Onions, raw', portion '1 medium (2-1/2\" dia)' = 110 g. Same food (common bulb onion, raw); trái and củ both mean one whole bulb.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4039|m": {
+   "g_per_unit": 2.75,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Onions, raw, cubed' 0.55 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Onions, raw, cubed' 0.55 g/mL (RC); same food (fresh bulb onion, raw) cut in cubes = cắt hạt lựu; 'Onions, chopped/minced' rows (ASI) are dehydrated onion, so not used; minced (băm) lines may pack denser.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4039|ml": {
+   "g_per_unit": 0.55,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Onions, raw, cubed' 0.55 g/mL",
+   "evidence": "Density DB 'Onions, raw, cubed' 0.55 g/mL (RC); same food (fresh bulb onion, raw) cut in cubes = cắt hạt lựu; 'Onions, chopped/minced' rows (ASI) are dehydrated onion, so not used; minced (băm) lines may pack denser.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4039|trái": {
+   "g_per_unit": 110.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170000 'Onions, raw', food_portion 85860: 1 medium (2-1/2\" dia) = 110 g",
+   "size_assumption": "medium chosen among several sizes",
+   "evidence": "SR Legacy fdc 170000 'Onions, raw', portion '1 medium (2-1/2\" dia)' = 110 g. Same food (common bulb onion, raw); trái and củ both mean one whole bulb.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4045|quả": {
+   "g_per_unit": 91.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 171715 'Carambola, (starfruit), raw', food_portion 89248: 1 medium (3-5/8\" long) = 91 g",
+   "size_assumption": "medium chosen among several sizes (3-5/8\" long)",
+   "evidence": "SR Legacy fdc 171715 'Carambola, (starfruit), raw', portion '1 medium (3-5/8\" long)' = 91 g. Same food, carambola raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4045|trái": {
+   "g_per_unit": 91.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 171715 'Carambola, (starfruit), raw', food_portion 89248: 1 medium (3-5/8\" long) = 91 g",
+   "size_assumption": "medium chosen among several sizes (3-5/8\" long)",
+   "evidence": "SR Legacy fdc 171715 'Carambola, (starfruit), raw', portion '1 medium (3-5/8\" long)' = 91 g. Same food, carambola raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4054|quả": {
+   "g_per_unit": 178.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168414 'Gourd, dishcloth (towelgourd), raw', food_portion 83058: 1 gourd = 178 g",
+   "size_assumption": "only one whole-item measure in SR (1 gourd)",
+   "evidence": "SR Legacy fdc 168414 'Gourd, dishcloth (towelgourd), raw', portion '1 gourd' = 178 g. Mướp (hương) is luffa = dishcloth/towel gourd, raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4054|trái": {
+   "g_per_unit": 178.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168414 'Gourd, dishcloth (towelgourd), raw', food_portion 83058: 1 gourd = 178 g",
+   "size_assumption": "only one whole-item measure in SR (1 gourd)",
+   "evidence": "SR Legacy fdc 168414 'Gourd, dishcloth (towelgourd), raw', portion '1 gourd' = 178 g. Mướp (hương) is luffa = dishcloth/towel gourd, raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4055|quả": {
+   "g_per_unit": 124.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168393 'Balsam-pear (bitter gourd), pods, raw', food_portion 83024: 1 balsam-pear = 124 g",
+   "size_assumption": "only one whole-item measure in SR (1 balsam-pear)",
+   "evidence": "SR Legacy fdc 168393 'Balsam-pear (bitter gourd), pods, raw', portion '1 balsam-pear' = 124 g. Same food, bitter gourd pods raw (khổ qua).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4055|trái": {
+   "g_per_unit": 124.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168393 'Balsam-pear (bitter gourd), pods, raw', food_portion 83024: 1 balsam-pear = 124 g",
+   "size_assumption": "only one whole-item measure in SR (1 balsam-pear)",
+   "evidence": "SR Legacy fdc 168393 'Balsam-pear (bitter gourd), pods, raw', portion '1 balsam-pear' = 124 g. Same food, bitter gourd pods raw (khổ qua).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4059|củ": {
+   "g_per_unit": 115.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169250 'Lotus root, raw', food_portion 84525: 1 root (9-1/2\" long) = 115 g",
+   "size_assumption": "only one whole-item measure in SR (1 root, 9-1/2\" long)",
+   "evidence": "SR Legacy fdc 169250 'Lotus root, raw', portion '1 root (9-1/2\" long)' = 115 g. Same food, lotus root raw (củ sen).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4061|trái|^(trái )?ớt sừng": {
+   "g_per_unit": 45.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170106 'Peppers, hot chili, red, raw', food_portion 86058: 1 pepper = 45 g",
+   "size_assumption": "Một trái ớt sừng = 1 pepper 'Peppers, hot chili, red, raw'; USDA không ghi cỡ.",
+   "evidence": "Người duyệt nhận 45 g/trái cho ớt sừng (19/12/2026). Chỉ áp cho tên bắt đầu bằng 'ớt sừng'; ớt hiểm/ớt xiêm cùng mã 4061 nhỏ hơn nhiều nên không dùng hệ số này.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4062|củ": {
+   "g_per_unit": 186.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169383 'Peppers, sweet, yellow, raw', food_portion 84762: 1 pepper, large (3-3/4\" long, 3\" dia) = 186 g",
+   "size_assumption": "only one whole-item measure in SR: only 'large' exists (3-3/4\" long, 3\" dia), no medium",
+   "evidence": "SR Legacy fdc 169383 'Peppers, sweet, yellow, raw', portion '1 pepper, large (3-3/4\" long, 3\" dia)' = 186 g. Same food, yellow sweet (bell) pepper raw; recipes say ớt chuông vàng.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4062|trái": {
+   "g_per_unit": 186.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169383 'Peppers, sweet, yellow, raw', food_portion 84762: 1 pepper, large (3-3/4\" long, 3\" dia) = 186 g",
+   "size_assumption": "only one whole-item measure in SR: only 'large' exists (3-3/4\" long, 3\" dia), no medium",
+   "evidence": "SR Legacy fdc 169383 'Peppers, sweet, yellow, raw', portion '1 pepper, large (3-3/4\" long, 3\" dia)' = 186 g. Same food, yellow sweet (bell) pepper raw; recipes say ớt chuông vàng.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4063|củ": {
+   "g_per_unit": 119.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170427 'Peppers, sweet, green, raw', food_portion 86627: 1 medium (approx 2-3/4\" long, 2-1/2\" dia) = 119 g",
+   "size_assumption": "medium chosen among several sizes (2-3/4\" long, 2-1/2\" dia)",
+   "evidence": "SR Legacy fdc 170427 'Peppers, sweet, green, raw', portion '1 medium (approx 2-3/4\" long, 2-1/2\" dia)' = 119 g. Same food, green sweet (bell) pepper raw; recipes say ớt chuông xanh.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4063|quả": {
+   "g_per_unit": 119.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170427 'Peppers, sweet, green, raw', food_portion 86627: 1 medium (approx 2-3/4\" long, 2-1/2\" dia) = 119 g",
+   "size_assumption": "medium chosen among several sizes (2-3/4\" long, 2-1/2\" dia)",
+   "evidence": "SR Legacy fdc 170427 'Peppers, sweet, green, raw', portion '1 medium (approx 2-3/4\" long, 2-1/2\" dia)' = 119 g. Same food, green sweet (bell) pepper raw; recipes say ớt chuông xanh.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4063|trái": {
+   "g_per_unit": 119.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 170427 'Peppers, sweet, green, raw', food_portion 86627: 1 medium (approx 2-3/4\" long, 2-1/2\" dia) = 119 g",
+   "size_assumption": "medium chosen among several sizes (2-3/4\" long, 2-1/2\" dia)",
+   "evidence": "SR Legacy fdc 170427 'Peppers, sweet, green, raw', portion '1 medium (approx 2-3/4\" long, 2-1/2\" dia)' = 119 g. Same food, green sweet (bell) pepper raw; recipes say ớt chuông xanh.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "4114|quả": {
+   "g_per_unit": 65.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169379 'Pickles, cucumber, sour', food_portion 84745: 1 medium (3-3/4\" long) = 65 g",
+   "size_assumption": "medium chosen among several sizes (3-3/4\" long)",
+   "evidence": "SR Legacy fdc 169379 'Pickles, cucumber, sour', portion '1 medium (3-3/4\" long)' = 65 g. Dưa chuột muối chua = sour (brine) cucumber pickle; SR 'Pickles, cucumber, sour'.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5001|trái": {
+   "g_per_unit": 609.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 167754 'Pummelo, raw', food_portion 81904: 1 fruit without refuse = 609 g",
+   "size_assumption": "only one whole-item measure in SR (1 fruit without refuse)",
+   "evidence": "SR Legacy fdc 167754 'Pummelo, raw', portion '1 fruit without refuse' = 609 g. Same food, pummelo raw; SR weight is the edible portion of one fruit.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5002|quả": {
+   "g_per_unit": 131.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169097 'Oranges, raw, all commercial varieties', food_portion 84230: 1 fruit (2-5/8\" dia) = 131 g",
+   "size_assumption": "no 'medium' in SR; chose the plain '1 fruit (2-5/8\" dia)' which lies between small 96 g and large 184 g",
+   "evidence": "SR Legacy fdc 169097 'Oranges, raw, all commercial varieties', portion '1 fruit (2-5/8\" dia)' = 131 g. Same food, orange raw (edible flesh, all commercial varieties).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5002|trái": {
+   "g_per_unit": 131.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169097 'Oranges, raw, all commercial varieties', food_portion 84230: 1 fruit (2-5/8\" dia) = 131 g",
+   "size_assumption": "no 'medium' in SR; chose the plain '1 fruit (2-5/8\" dia)' which lies between small 96 g and large 184 g",
+   "evidence": "SR Legacy fdc 169097 'Oranges, raw, all commercial varieties', portion '1 fruit (2-5/8\" dia)' = 131 g. Same food, orange raw (edible flesh, all commercial varieties).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5003|quả": {
+   "g_per_unit": 67.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168155 'Limes, raw', food_portion 82570: 1 fruit (2\" dia) = 67 g",
+   "size_assumption": "single SR whole-fruit size, 2\" dia lime; owner accepted lime for chanh",
+   "evidence": "SR Legacy fdc 168155 'Limes, raw', portion '1 fruit (2\" dia)' = 67 g. Vietnamese chanh is lime; one whole fruit.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5003|trái": {
+   "g_per_unit": 67.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168155 'Limes, raw', food_portion 82570: 1 fruit (2\" dia) = 67 g",
+   "size_assumption": "single SR whole-fruit size, 2\" dia lime; owner accepted lime for chanh",
+   "evidence": "SR Legacy fdc 168155 'Limes, raw', portion '1 fruit (2\" dia)' = 67 g. Vietnamese chanh is lime; one whole fruit.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5007|quả": {
+   "g_per_unit": 118.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 173944 'Bananas, raw', food_portion 93515: 1 medium (7\" to 7-7/8\" long) = 118 g",
+   "size_assumption": "medium chosen among several sizes (7\" to 7-7/8\" long)",
+   "evidence": "SR Legacy fdc 173944 'Bananas, raw', portion '1 medium (7\" to 7-7/8\" long)' = 118 g. Chuối tiêu/chuối già (Cavendish dessert banana), raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5007|trái": {
+   "g_per_unit": 118.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 173944 'Bananas, raw', food_portion 93515: 1 medium (7\" to 7-7/8\" long) = 118 g",
+   "size_assumption": "medium chosen among several sizes (7\" to 7-7/8\" long)",
+   "evidence": "SR Legacy fdc 173944 'Bananas, raw', portion '1 medium (7\" to 7-7/8\" long)' = 118 g. Chuối tiêu/chuối già (Cavendish dessert banana), raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5009|quả": {
+   "g_per_unit": 12.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 167762 'Strawberries, raw', food_portion 81925: 1 medium (1-1/4\" dia) = 12 g",
+   "size_assumption": "medium chosen among several sizes (1-1/4\" dia)",
+   "evidence": "SR Legacy fdc 167762 'Strawberries, raw', portion '1 medium (1-1/4\" dia)' = 12 g. Same food, strawberry raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5009|trái": {
+   "g_per_unit": 12.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 167762 'Strawberries, raw', food_portion 81925: 1 medium (1-1/4\" dia) = 12 g",
+   "size_assumption": "medium chosen among several sizes (1-1/4\" dia)",
+   "evidence": "SR Legacy fdc 167762 'Strawberries, raw', portion '1 medium (1-1/4\" dia)' = 12 g. Same food, strawberry raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5037|quả": {
+   "g_per_unit": 4.9,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 174683 'Grapes, red or green (European type, such as Thompson seedless), raw', food_portion 94749: 10 grapes = 49 g",
+   "size_assumption": "SR '10 grapes' = 49 g, i.e. 4.9 g per grape (European seedless type)",
+   "evidence": "SR Legacy fdc 174683 'Grapes, red or green (European type, such as Thompson seedless), raw', portion '10 grapes' = 49 g; per grape = gram_weight / 10.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5037|trái": {
+   "g_per_unit": 4.9,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 174683 'Grapes, red or green (European type, such as Thompson seedless), raw', food_portion 94749: 10 grapes = 49 g",
+   "size_assumption": "SR '10 grapes' = 49 g, i.e. 4.9 g per grape (European seedless type)",
+   "evidence": "SR Legacy fdc 174683 'Grapes, red or green (European type, such as Thompson seedless), raw', portion '10 grapes' = 49 g; per grape = gram_weight / 10.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5051|quả": {
+   "g_per_unit": 182.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 171688 'Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)', food_portion 89193: 1 medium (3\" dia) = 182 g",
+   "size_assumption": "medium chosen among several sizes (3\" dia)",
+   "evidence": "SR Legacy fdc 171688 'Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)', portion '1 medium (3\" dia)' = 182 g. Same food, apple raw with skin (generic, not cultivar-specific).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5051|trái": {
+   "g_per_unit": 182.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 171688 'Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)', food_portion 89193: 1 medium (3\" dia) = 182 g",
+   "size_assumption": "medium chosen among several sizes (3\" dia)",
+   "evidence": "SR Legacy fdc 171688 'Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)', portion '1 medium (3\" dia)' = 182 g. Same food, apple raw with skin (generic, not cultivar-specific).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5055|trái": {
+   "g_per_unit": 336.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 169910 'Mangos, raw', food_portion 85652: 1 fruit without refuse = 336 g",
+   "size_assumption": "only one whole-item measure in SR (1 fruit without refuse)",
+   "evidence": "SR Legacy fdc 169910 'Mangos, raw', portion '1 fruit without refuse' = 336 g. Same food, ripe mango raw; edible portion of one fruit.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5056|quả": {
+   "g_per_unit": 69.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168153 'Kiwifruit, green, raw', food_portion 82567: 1 fruit (2\" dia) = 69 g",
+   "size_assumption": "only one whole-item measure in SR (1 fruit, 2\" dia; NLEA serving ignored)",
+   "evidence": "SR Legacy fdc 168153 'Kiwifruit, green, raw', portion '1 fruit (2\" dia)' = 69 g. Same food, green kiwifruit raw; recipes say kiwi xanh.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "5056|trái": {
+   "g_per_unit": 69.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168153 'Kiwifruit, green, raw', food_portion 82567: 1 fruit (2\" dia) = 69 g",
+   "size_assumption": "only one whole-item measure in SR (1 fruit, 2\" dia; NLEA serving ignored)",
+   "evidence": "SR Legacy fdc 168153 'Kiwifruit, green, raw', portion '1 fruit (2\" dia)' = 69 g. Same food, green kiwifruit raw; recipes say kiwi xanh.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6001|M": {
+   "g_per_unit": 13.665,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Butter' 0.911 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Butter' 0.911 g/mL (TB); same food as bơ lạt/bơ tươi (unsalted butter).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6001|m": {
+   "g_per_unit": 4.555,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Butter' 0.911 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Butter' 0.911 g/mL (TB); same food as bơ lạt/bơ tươi (unsalted butter).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6001|ml": {
+   "g_per_unit": 0.911,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Butter' 0.911 g/mL",
+   "evidence": "Density DB 'Butter' 0.911 g/mL (TB); same food as bơ lạt/bơ tươi (unsalted butter).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6002|M": {
+   "g_per_unit": 13.8,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Oil, other than palmoil' 0.92 g/mL × 15 mL/muỗng (M)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Oil, other than palmoil' = 0.92 g/ml. VN code is mixed vegetable oil (peanut, sesame, rice bran); generic non-palm oil row; single-oil rows range 0.914-0.927.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6002|m": {
+   "g_per_unit": 4.6,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Oil, other than palmoil' 0.92 g/mL × 5 mL/muỗng (m)",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Oil, other than palmoil' = 0.92 g/ml. VN code is mixed vegetable oil (peanut, sesame, rice bran); generic non-palm oil row; single-oil rows range 0.914-0.927.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6002|ml": {
+   "g_per_unit": 0.92,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Oil, other than palmoil' 0.92 g/mL",
+   "evidence": "FAO/INFOODS Density DB v2.0 row 'Oil, other than palmoil' = 0.92 g/ml. VN code is mixed vegetable oil (peanut, sesame, rice bran); generic non-palm oil row; single-oil rows range 0.914-0.927.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6004|M": {
+   "g_per_unit": 13.785,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Lard' 0.919 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Lard' 0.919 g/mL (TB); same food as mỡ nước / mỡ heo nước (rendered pork lard).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6004|m": {
+   "g_per_unit": 4.595,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Lard' 0.919 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Lard' 0.919 g/mL (TB); same food as mỡ nước / mỡ heo nước (rendered pork lard).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6004|ml": {
+   "g_per_unit": 0.919,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Lard' 0.919 g/mL",
+   "evidence": "Density DB 'Lard' 0.919 g/mL (TB); same food as mỡ nước / mỡ heo nước (rendered pork lard).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6005|M": {
+   "g_per_unit": 14.4,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Butter, margarine' 0.96 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Butter, margarine' 0.96 g/mL (RC); same food as bơ margarine (SOT02 butter-margarine blend).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6005|m": {
+   "g_per_unit": 4.8,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Butter, margarine' 0.96 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Butter, margarine' 0.96 g/mL (RC); same food as bơ margarine (SOT02 butter-margarine blend).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6005|ml": {
+   "g_per_unit": 0.96,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Butter, margarine' 0.96 g/mL",
+   "evidence": "Density DB 'Butter, margarine' 0.96 g/mL (RC); same food as bơ margarine (SOT02 butter-margarine blend).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6014|M": {
+   "g_per_unit": 13.77,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Oil, vegetable, olive' 0.918 g/mL × 15 mL/muỗng (M)",
+   "evidence": "Density DB 'Oil, vegetable, olive' 0.918 g/mL (TB); same food as dầu oliu/dầu olive.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6014|m": {
+   "g_per_unit": 4.59,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Oil, vegetable, olive' 0.918 g/mL × 5 mL/muỗng (m)",
+   "evidence": "Density DB 'Oil, vegetable, olive' 0.918 g/mL (TB); same food as dầu oliu/dầu olive.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "6014|ml": {
+   "g_per_unit": 0.918,
+   "basis": "edible_portion",
+   "source_id": "source_fao_density",
+   "locator": "Density DB v2.0: 'Oil, vegetable, olive' 0.918 g/mL",
+   "evidence": "Density DB 'Oil, vegetable, olive' 0.918 g/mL (TB); same food as dầu oliu/dầu olive.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "7030|quả": {
+   "g_per_unit": 233.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168270 'Pork, fresh, variety meats and by-products, kidneys, raw', food_portion 82789: 1 kidney = 233 g",
+   "size_assumption": "only one whole-item measure in SR (1 kidney)",
+   "evidence": "SR Legacy fdc 168270 'Pork, fresh, variety meats and by-products, kidneys, raw', portion '1 kidney' = 233 g. Same food, pork kidney raw (cật heo).",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "7057|quả": {
+   "g_per_unit": 226.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168267 'Pork, fresh, variety meats and by-products, heart, raw', food_portion 82783: 1 heart = 226 g",
+   "size_assumption": "only one whole-item measure in SR (1 heart)",
+   "evidence": "SR Legacy fdc 168267 'Pork, fresh, variety meats and by-products, heart, raw', portion '1 heart' = 226 g. Same food, pork heart raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "7057|trái": {
+   "g_per_unit": 226.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 168267 'Pork, fresh, variety meats and by-products, heart, raw', food_portion 82783: 1 heart = 226 g",
+   "size_assumption": "only one whole-item measure in SR (1 heart)",
+   "evidence": "SR Legacy fdc 168267 'Pork, fresh, variety meats and by-products, heart, raw', portion '1 heart' = 226 g. Same food, pork heart raw.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9001|quả": {
+   "g_per_unit": 44.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 171287 'Egg, whole, raw, fresh', food_portion 88378: 1 medium = 44 g",
+   "size_assumption": "medium chosen among several sizes (SR also has large 50 g); Vietnamese eggs are often sold larger",
+   "evidence": "SR Legacy fdc 171287 'Egg, whole, raw, fresh', portion '1 medium' = 44 g. Same food, whole raw hen egg; SR edible weight excludes shell.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9001|trái": {
+   "g_per_unit": 44.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 171287 'Egg, whole, raw, fresh', food_portion 88378: 1 medium = 44 g",
+   "size_assumption": "medium chosen among several sizes (SR also has large 50 g); Vietnamese eggs are often sold larger",
+   "evidence": "SR Legacy fdc 171287 'Egg, whole, raw, fresh', portion '1 medium' = 44 g. Same food, whole raw hen egg; SR edible weight excludes shell.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9002|quả": {
+   "g_per_unit": 17.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 172184 'Egg, yolk, raw, fresh', food_portion 90045: 1 large = 17 g",
+   "size_assumption": "only one whole-item measure in SR: only 'large' exists (yolk of one large egg)",
+   "evidence": "SR Legacy fdc 172184 'Egg, yolk, raw, fresh', portion '1 large' = 17 g. Same food, raw hen egg yolk; 'lòng đỏ 1 quả' = yolk of one egg.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9003|quả": {
+   "g_per_unit": 33.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 172183 'Egg, white, raw, fresh', food_portion 90043: 1 large = 33 g",
+   "size_assumption": "only one whole-item measure in SR: only 'large' exists (white of one large egg)",
+   "evidence": "SR Legacy fdc 172183 'Egg, white, raw, fresh', portion '1 large' = 33 g. Same food, raw hen egg white; 'lòng trắng 1 quả' = white of one egg.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9004|quả": {
+   "g_per_unit": 70.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 172189 'Egg, duck, whole, fresh, raw', food_portion 90055: 1 egg = 70 g",
+   "size_assumption": "only one whole-item measure in SR (1 egg)",
+   "evidence": "SR Legacy fdc 172189 'Egg, duck, whole, fresh, raw', portion '1 egg' = 70 g. Same food, whole fresh raw duck egg.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9004|trái": {
+   "g_per_unit": 70.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 172189 'Egg, duck, whole, fresh, raw', food_portion 90055: 1 egg = 70 g",
+   "size_assumption": "only one whole-item measure in SR (1 egg)",
+   "evidence": "SR Legacy fdc 172189 'Egg, duck, whole, fresh, raw', portion '1 egg' = 70 g. Same food, whole fresh raw duck egg.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9007|quả": {
+   "g_per_unit": 9.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 172191 'Egg, quail, whole, fresh, raw', food_portion 90057: 1 egg = 9 g",
+   "size_assumption": "only one whole-item measure in SR (1 egg)",
+   "evidence": "SR Legacy fdc 172191 'Egg, quail, whole, fresh, raw', portion '1 egg' = 9 g. Same food, whole raw quail egg.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  },
+  "9007|trái": {
+   "g_per_unit": 9.0,
+   "basis": "edible_portion",
+   "source_id": "source_usda_sr_legacy",
+   "locator": "FDC 172191 'Egg, quail, whole, fresh, raw', food_portion 90057: 1 egg = 9 g",
+   "size_assumption": "only one whole-item measure in SR (1 egg)",
+   "evidence": "SR Legacy fdc 172191 'Egg, quail, whole, fresh, raw', portion '1 egg' = 9 g. Same food, whole raw quail egg.",
+   "status": "approved",
+   "reviewed": "2026-12-19"
+  }
+ }
+}

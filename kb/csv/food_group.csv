@@ -1,0 +1,11 @@
+﻿id,name,criterion,_meta
+group_starch,Tinh bột/ngũ cốc,"SOT02 Grains & grain products, Starchy roots & other starchy plant foods.","{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_protein,Thực phẩm protein,"SOT02 Meat, fish & eggs; Legumes, nuts & seeds. Không khẳng định mọi thành viên giàu protein.","{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_vegetables,Rau củ,SOT02 Vegetables.,"{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_fruits,Trái cây,SOT02 Fruits.,"{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_dairy,Sữa và sản phẩm sữa,SOT02 Dairy products.,"{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_fats_oils,Chất béo và dầu,SOT02 Added fats.,"{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_sugars_snacks,"Đường, bánh kẹo và đồ ăn vặt","SOT02 nhóm Added sugars, Sweetened snacks & desserts, Savory snacks. Không tính vào độ phủ R15.","{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_condiments,"Gia vị, nước chấm","SOT02 Condiments; CSDL Viện 'Gia vị, nước chấm'; USDA Spices/Soups-Sauces. Không tính vào nhóm phủ thực đơn.","{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_beverages,Đồ uống,SOT02 Beverages; CSDL Viện 'Nước giải khát'; USDA Beverages. Không tính vào nhóm phủ thực đơn.,"{""source_ids"": [""source_design"", ""source_sot02""]}"
+group_other,"Đồ hộp, thức ăn truyền thống và món hỗn hợp",SOT02 Canned foods; CSDL Viện 'Thức ăn truyền thống'; thành phần hỗn hợp nên không gán nhóm cơ bản.,"{""source_ids"": [""source_design"", ""source_sot02""]}"

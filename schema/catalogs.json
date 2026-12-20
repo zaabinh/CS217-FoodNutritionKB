@@ -1,0 +1,472 @@
+{
+  "note": "Danh mục tái dùng sau kiểm tra (allergen, diet_pattern) hoặc định nghĩa theo pipeline mục 7 (role, template).",
+  "allergen": [
+    {
+      "id": "allergen_milk",
+      "name": "Sữa",
+      "description": "Sữa và sản phẩm có protein sữa.",
+      "_meta": {
+        "source_ids": [
+          "source_th2",
+          "source_fda"
+        ]
+      }
+    },
+    {
+      "id": "allergen_egg",
+      "name": "Trứng",
+      "description": "Trứng và thành phần từ trứng.",
+      "_meta": {
+        "source_ids": [
+          "source_th2",
+          "source_fda"
+        ]
+      }
+    },
+    {
+      "id": "allergen_soy",
+      "name": "Đậu nành",
+      "description": "Đậu nành và đậu hũ từ đậu nành.",
+      "_meta": {
+        "source_ids": [
+          "source_th2",
+          "source_fda"
+        ]
+      }
+    },
+    {
+      "id": "allergen_peanut",
+      "name": "Đậu phộng",
+      "description": "Đậu phộng, không gộp chung với các loại hạt khác.",
+      "_meta": {
+        "source_ids": [
+          "source_th2",
+          "source_fda"
+        ]
+      }
+    },
+    {
+      "id": "allergen_shellfish",
+      "name": "Hải sản giáp xác",
+      "description": "Phạm vi mẫu gồm tôm, tương ứng crustacean shellfish của FDA; không bao quát mọi nhuyễn thể.",
+      "_meta": {
+        "source_ids": [
+          "source_th2",
+          "source_fda"
+        ]
+      }
+    }
+  ],
+  "diet_pattern": [
+    {
+      "id": "diet_ordinary",
+      "name": "Ăn thông thường",
+      "policy_description": "Không loại theo nguồn gốc; dị ứng và cần tránh vẫn bắt buộc xét riêng.",
+      "policy_status": "complete",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "diet_vegetarian",
+      "name": "Ăn chay lacto-ovo",
+      "policy_description": "Cho phép thực vật, trứng, sữa; loại thịt, cá và hải sản. Phô mai không rõ rennet: chưa xác định.",
+      "policy_status": "complete",
+      "_meta": {
+        "source_ids": [
+          "source_vegetarian",
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "diet_vegan",
+      "name": "Thuần chay",
+      "policy_description": "Chỉ thực phẩm từ thực vật; loại trứng, sữa, thịt, hải sản và thành phần động vật khác.",
+      "policy_status": "complete",
+      "_meta": {
+        "source_ids": [
+          "source_vegan",
+          "source_design"
+        ]
+      }
+    }
+  ],
+  "food_group": [
+    {
+      "id": "group_starch",
+      "name": "Tinh bột/ngũ cốc",
+      "criterion": "SOT02 Grains & grain products, Starchy roots & other starchy plant foods.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_protein",
+      "name": "Thực phẩm protein",
+      "criterion": "SOT02 Meat, fish & eggs; Legumes, nuts & seeds. Không khẳng định mọi thành viên giàu protein.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_vegetables",
+      "name": "Rau củ",
+      "criterion": "SOT02 Vegetables.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_fruits",
+      "name": "Trái cây",
+      "criterion": "SOT02 Fruits.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_dairy",
+      "name": "Sữa và sản phẩm sữa",
+      "criterion": "SOT02 Dairy products.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_fats_oils",
+      "name": "Chất béo và dầu",
+      "criterion": "SOT02 Added fats.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_sugars_snacks",
+      "name": "Đường, bánh kẹo và đồ ăn vặt",
+      "criterion": "SOT02 nhóm Added sugars, Sweetened snacks & desserts, Savory snacks. Không tính vào độ phủ R15.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_condiments",
+      "name": "Gia vị, nước chấm",
+      "criterion": "SOT02 Condiments; CSDL Viện 'Gia vị, nước chấm'; USDA Spices/Soups-Sauces. Không tính vào nhóm phủ thực đơn.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_beverages",
+      "name": "Đồ uống",
+      "criterion": "SOT02 Beverages; CSDL Viện 'Nước giải khát'; USDA Beverages. Không tính vào nhóm phủ thực đơn.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    },
+    {
+      "id": "group_other",
+      "name": "Đồ hộp, thức ăn truyền thống và món hỗn hợp",
+      "criterion": "SOT02 Canned foods; CSDL Viện 'Thức ăn truyền thống'; thành phần hỗn hợp nên không gán nhóm cơ bản.",
+      "_meta": {
+        "source_ids": [
+          "source_design",
+          "source_sot02"
+        ]
+      }
+    }
+  ],
+  "meal_role": [
+    {
+      "id": "role_staple",
+      "name": "Tinh bột",
+      "code": "staple",
+      "description": "Ví dụ: Cơm trắng",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_main_dish",
+      "name": "Món chính",
+      "code": "main_dish",
+      "description": "Ví dụ: Cá kho",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_vegetable_dish",
+      "name": "Món rau",
+      "code": "vegetable_dish",
+      "description": "Ví dụ: Rau luộc",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_soup",
+      "name": "Món canh",
+      "code": "soup",
+      "description": "Ví dụ: Canh bí",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_rice_plate",
+      "name": "Cơm hoàn chỉnh",
+      "code": "rice_plate",
+      "description": "Ví dụ: Cơm gà",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_noodle_dish",
+      "name": "Bún, phở, mì",
+      "code": "noodle_dish",
+      "description": "Ví dụ: Phở bò",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_light_dish",
+      "name": "Món nhẹ",
+      "code": "light_dish",
+      "description": "Ví dụ: Bánh mì, xôi",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_porridge",
+      "name": "Cháo",
+      "code": "porridge",
+      "description": "Ví dụ: Cháo gà",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_salad",
+      "name": "Salad món chính",
+      "code": "salad",
+      "description": "Ví dụ: Salad gà",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_side_dish",
+      "name": "Món kèm",
+      "code": "side_dish",
+      "description": "Ví dụ: Trứng luộc",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_dessert",
+      "name": "Tráng miệng",
+      "code": "dessert",
+      "description": "Ví dụ: Trái cây",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "role_beverage",
+      "name": "Đồ uống",
+      "code": "beverage",
+      "description": "Ví dụ: Sữa đậu nành",
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      }
+    }
+  ],
+  "meal_template": [
+    {
+      "id": "mt01",
+      "name": "Vietnamese Rice Meal",
+      "meal_times": [
+        "lunch",
+        "dinner"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      },
+      "required_roles": [
+        "staple",
+        "main_dish"
+      ],
+      "optional_roles": [
+        "vegetable_dish",
+        "soup",
+        "dessert"
+      ]
+    },
+    {
+      "id": "mt02",
+      "name": "Rice Plate Meal",
+      "meal_times": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      },
+      "required_roles": [
+        "rice_plate"
+      ],
+      "optional_roles": [
+        "soup",
+        "vegetable_dish",
+        "beverage"
+      ]
+    },
+    {
+      "id": "mt03",
+      "name": "Noodle Meal",
+      "meal_times": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      },
+      "required_roles": [
+        "noodle_dish"
+      ],
+      "optional_roles": [
+        "side_dish",
+        "beverage"
+      ]
+    },
+    {
+      "id": "mt04",
+      "name": "Light Meal",
+      "meal_times": [
+        "breakfast",
+        "lunch"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      },
+      "required_roles": [
+        "light_dish"
+      ],
+      "optional_roles": [
+        "dessert",
+        "beverage"
+      ]
+    },
+    {
+      "id": "mt05",
+      "name": "Porridge Meal",
+      "meal_times": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      },
+      "required_roles": [
+        "porridge"
+      ],
+      "optional_roles": [
+        "side_dish",
+        "beverage"
+      ]
+    },
+    {
+      "id": "mt06",
+      "name": "Salad Meal",
+      "meal_times": [
+        "lunch",
+        "dinner"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_design"
+        ]
+      },
+      "required_roles": [
+        "salad"
+      ],
+      "optional_roles": [
+        "staple",
+        "side_dish",
+        "dessert"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3638 @@
+{
+ "_meta": {
+  "description": "Quyết định duyệt của agent chính cho đề xuất mã BTP 2007: mã có tên Việt/Anh mâu thuẫn hoặc các lượt model con bất đồng thì không nhận exact; đề xuất exact vào mã này bị hạ xuống ambiguous (giữ mã làm ứng viên). scripts/merge_aliases.py áp sau curation/proposals/vn2007/.",
+  "decided": "2026-12-19",
+  "accept_description": "accept_single_candidate: tên ambiguous có đúng một ứng viên là mã này và khớp key_regex được nâng thành exact theo quyết định người duyệt; áp sau demote_exact_codes.",
+  "reviewer_aliases_description": "Alias người duyệt chốt từng tên (qua check() của merge_aliases), thắng mọi đề xuất."
+ },
+ "demote_exact_codes": {
+  "4061": "ỚT ĐỎ TO / 'Chili pepper, peppers red' đứng cạnh 4062/4063 là ớt chuông: không phân định ớt sừng, ớt hiểm hay ớt chuông đỏ",
+  "4037": "HÀNH CỦ TƯƠI / 'Onion, Welsh' (hành hoa): tên Anh mâu thuẫn với hành tím/hành củ",
+  "4082": "RAU MÙI TÀU / 'Parsley, curley': tên Việt (ngò gai) và tên Anh (ngò tây) mâu thuẫn",
+  "8048": "SÒ / 'Oyster': tên Việt (sò) và tên Anh (hàu) mâu thuẫn",
+  "3026": "ĐẬU PHỤ CHÚC / 'Curd tofu concentrated': các lượt bất đồng (exact, state_mismatch, ambiguous) cho tàu hũ ky"
+ },
+ "accept_single_candidate": {
+  "4061": [
+   {
+    "key_regex": "^ớt(?!.*(chuông|hiểm))",
+    "reason": "Người duyệt 19/12/2026: ớt đỏ (ớt sừng, ớt băm) là 4061 ỚT ĐỎ TO; ớt chuông là thực phẩm khác"
+   },
+   {
+    "key_regex": "^(trái )?ớt (hiểm|xiêm)(?!.*(khô|muối|giấm|bột|sừng|ngọt|chuông|đà lạt))",
+    "also_from": [
+     "not_in_sot02"
+    ],
+    "reason": "Người duyệt 19/12/2026: ớt hiểm/ớt xiêm tươi (đỏ, xanh) cũng dùng 4061 ỚT ĐỎ TO (ưu tiên SOT02 trước USDA)"
+   }
+  ],
+  "6002": {
+   "key_regex": "^dầu (điều|diều)",
+   "reason": "Người duyệt 19/12/2026: dầu điều (dầu ăn ngâm hạt điều màu) là 6002 DẦU THẢO MỘC"
+  },
+  "4037": {
+   "key_regex": "^(củ |đầu )?hành (tím|củ)",
+   "reason": "Người duyệt 19/12/2026: hành tím (củ, băm, bào, lát) là 4037 HÀNH CỦ TƯƠI; bảng 2007 không có dòng shallot tươi"
+  }
+ },
+ "reviewer_aliases": [
+  {
+   "key": "thịt cua",
+   "role": "required",
+   "match": "exact",
+   "code": "8033",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_shellfish"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: thịt cua (đã tách) dùng cua bể 8033",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nạm bò",
+   "role": "required",
+   "match": "exact",
+   "code": "7004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: nạm bò (thịt có mỡ, gân) dùng thịt bò loại II 7004",
+   "confidence": 1.0
+  },
+  {
+   "key": "gạo nếp",
+   "role": "required",
+   "match": "exact",
+   "code": "1002",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: gạo nếp thường dùng gạo nếp máy 1002",
+   "confidence": 1.0
+  },
+  {
+   "key": "nạc cá lóc",
+   "role": "required",
+   "match": "exact",
+   "code": "8022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá lóc = cá quả 8022, phần nạc",
+   "confidence": 1.0
+  },
+  {
+   "key": "hạt sen",
+   "role": "required",
+   "match": "exact",
+   "code": "4040",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: hạt sen trong công thức lấy tim, luộc/nấu chín ngay: hạt sen tươi 4040",
+   "confidence": 1.0
+  },
+  {
+   "key": "măng tươi luộc",
+   "role": "required",
+   "match": "exact",
+   "code": "4053",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: măng tươi đã luộc dùng măng tre 4053 (trạng thái luộc xấp xỉ tươi)",
+   "confidence": 1.0
+  },
+  {
+   "key": "tôm đất",
+   "role": "required",
+   "match": "exact",
+   "code": "8051",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_shellfish"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: tôm đất (nước lợ/biển) dùng tôm biển 8051",
+   "confidence": 1.0
+  },
+  {
+   "key": "đậu trắng",
+   "role": "required",
+   "match": "exact",
+   "code": "3008",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: đậu trắng hạt 3008",
+   "confidence": 1.0
+  },
+  {
+   "key": "tôm đông lạnh",
+   "role": "required",
+   "match": "exact",
+   "code": "8051",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_shellfish"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: tôm đông lạnh dùng tôm biển 8051",
+   "confidence": 1.0
+  },
+  {
+   "key": "giò sống",
+   "role": "required",
+   "match": "exact",
+   "code": "7069",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: giò sống (chả lụa sống) dùng giò lụa 7069",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt ba chỉ",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: thịt ba chỉ dùng thịt lợn nửa nạc nửa mỡ 7018, như ba rọi",
+   "confidence": 1.0
+  },
+  {
+   "key": "cá chẻm",
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "multi": false,
+   "brand_product": false,
+   "role": "required",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá chẽm (Lates calcarifer) không có trong SOT02; USDA SR28 15091 sea bass",
+   "confidence": 1.0
+  },
+  {
+   "key": "nấm mèo",
+   "role": "required",
+   "match": "exact",
+   "code": "4121",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm mèo -> 4121 MỘC NHĨ",
+   "confidence": 1.0
+  },
+  {
+   "key": "nấm hương",
+   "role": "required",
+   "match": "exact",
+   "code": "4122",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm hương -> 4122 NẤM HƯƠNG KHÔ",
+   "confidence": 1.0
+  },
+  {
+   "key": "nấm đông cô",
+   "role": "required",
+   "match": "exact",
+   "code": "4122",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: nấm đông cô -> 4122 NẤM HƯƠNG KHÔ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò phi lê",
+   "role": "required",
+   "match": "exact",
+   "code": "7005",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt bò phi lê -> 7005 THỊT BÒ, LƯNG, NẠC",
+   "confidence": 1.0
+  },
+  {
+   "key": "dừa tươi",
+   "role": "required",
+   "match": "exact",
+   "code": "14006",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: dừa tươi -> 14006 NƯỚC DỪA NON TƯƠI",
+   "confidence": 1.0
+  },
+  {
+   "key": "dừa xiêm",
+   "role": "required",
+   "match": "exact",
+   "code": "14006",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: dừa xiêm -> 14006 NƯỚC DỪA NON TƯƠI",
+   "confidence": 1.0
+  },
+  {
+   "key": "đầu hành lá",
+   "role": "required",
+   "match": "exact",
+   "code": "4037",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: đầu hành lá -> 4037 HÀNH CỦ TƯƠI",
+   "confidence": 1.0
+  },
+  {
+   "key": "bông hẹ",
+   "role": "required",
+   "match": "exact",
+   "code": "4042",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bông hẹ -> 4042 HẸ LÁ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nạc dăm",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nạc dăm -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nạc dăm xay",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nạc dăm xay -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt xay",
+   "role": "required",
+   "match": "exact",
+   "code": "7018",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt xay -> 7018 THỊT LỢN NỬA NẠC, NỬA MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "cá thác lác",
+   "role": "required",
+   "match": "exact",
+   "code": "8013",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: cá thác lác -> 8013 CÁ LÁC",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt nguội",
+   "role": "required",
+   "match": "exact",
+   "code": "7066",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt nguội -> 7066 DĂM BÔNG LỢN",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò xay",
+   "role": "required",
+   "match": "exact",
+   "code": "7004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: thịt bò xay -> 7004 THỊT BÒ LOẠI II",
+   "confidence": 1.0
+  },
+  {
+   "key": "bắp bò",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bắp bò -> 7003 THỊT BÒ LOẠI I",
+   "confidence": 1.0
+  },
+  {
+   "key": "bắp bò hoa",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bắp bò hoa -> 7003 THỊT BÒ LOẠI I",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỡ heo",
+   "role": "required",
+   "match": "exact",
+   "code": "7016",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: mỡ heo -> 7016 THỊT LỢN MỠ",
+   "confidence": 1.0
+  },
+  {
+   "key": "phô mai",
+   "role": "required",
+   "match": "exact",
+   "code": "10009",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_milk"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: phô mai -> 10009 PHO MÁT",
+   "confidence": 1.0
+  },
+  {
+   "key": "phô mai lát",
+   "role": "required",
+   "match": "exact",
+   "code": "10009",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_milk"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: phô mai lát -> 10009 PHO MÁT",
+   "confidence": 1.0
+  },
+  {
+   "key": "đùi gà",
+   "role": "required",
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: đùi gà -> 7013 THỊT GÀ TA",
+   "confidence": 1.0
+  },
+  {
+   "key": "ức gà",
+   "role": "required",
+   "match": "exact",
+   "code": "7013",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: ức gà -> 7013 THỊT GÀ TA",
+   "confidence": 1.0
+  },
+  {
+   "key": "xà lách lolo",
+   "role": "required",
+   "match": "exact",
+   "code": "4090",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: xà lách lolo -> 4090 RAU SÀ LÁCH",
+   "confidence": 1.0
+  },
+  {
+   "key": "xoài keo",
+   "role": "required",
+   "match": "exact",
+   "code": "5055",
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: xoài keo -> 5055 XOÀI CHÍN",
+   "confidence": 1.0
+  },
+  {
+   "key": "bún tàu",
+   "role": "required",
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bún tàu -> 2015 MIẾN DONG",
+   "confidence": 1.0
+  },
+  {
+   "key": "dầu tv",
+   "role": "required",
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: dầu TV = dầu thực vật, lấy Dầu hỗn hợp 6002 (Vegetable oil, mixed varieties, 897 kcal)",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỡ",
+   "role": "required",
+   "match": "exact",
+   "code": "6004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mỡ = mỡ lợn, nước 6004 (Lard, liquid)",
+   "confidence": 1.0
+  },
+  {
+   "key": "đậu phụ rán",
+   "role": "required",
+   "match": "exact",
+   "code": "3027",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_soy"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: đậu phụ rán lấy đậu phụ nướng 3027 (tương tự, cùng cách với đậu hũ chiên)",
+   "confidence": 1.0
+  },
+  {
+   "key": "mì chính",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mì chính = bột ngọt, gia vị nêm",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò không ghi loại lấy THỊT BÒ LOẠI I 7003 (Viện DD ghi 'Thịt bò loại I')",
+   "confidence": 1.0
+  },
+  {
+   "key": "cơm tẻ",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: cơm tẻ (chín) tính theo gạo tẻ máy 1004; hệ số 0.5236 g gạo/g cơm = 180.1/344 kcal, 180.1 kcal/100 g cơm tẻ đọc từ bảng Viện DD (HAN-121063: 240 g = 432.3 kcal; HAN-121069: 175 g = 315.2 kcal)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "nước dùng",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng gà",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng heo",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng bò",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng chay",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng rau củ",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng hầm từ xương",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng nấu từ xương gà",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng nấu từ xương heo",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "ngô nếp luộc",
+   "role": "required",
+   "match": "exact",
+   "code": "1023",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: NGÔ NẾP LUỘC 1023",
+   "confidence": 1.0
+  },
+  {
+   "key": "ngô nếp",
+   "role": "required",
+   "match": "exact",
+   "code": "1023",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: ngô nếp (cả bắp, món luộc Viện DD) -> NGÔ NẾP LUỘC 1023",
+   "confidence": 1.0
+  },
+  {
+   "key": "sắn",
+   "role": "required",
+   "match": "exact",
+   "code": "2004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: sắn -> CỦ SẮN 2004",
+   "confidence": 1.0
+  },
+  {
+   "key": "khoai tây chiên",
+   "role": "required",
+   "match": "exact",
+   "code": "2024",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: khoai tây chiên -> KHOAI TÂY LÁT CHIÊN 2024",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò fillet",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò fillet -> THỊT BÒ LOẠI I 7003",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò mông sống",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò mông sống -> THỊT BÒ LOẠI I 7003",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt lợn nạc vai",
+   "role": "required",
+   "match": "exact",
+   "code": "7017",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt lợn nạc vai -> THỊT LỢN NẠC 7017",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước canh",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước canh coi như nước, không tính năng lượng (như nước dùng)",
+   "confidence": 1.0
+  },
+  {
+   "key": "gia vị*",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: dòng gia vị không ghi lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "muối vừng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: muối vừng là gia vị chấm",
+   "confidence": 1.0
+  },
+  {
+   "key": "muối trong dưa cải bẹ*",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: muối trong dưa cải là gia vị",
+   "confidence": 1.0
+  },
+  {
+   "key": "củ từ",
+   "role": "required",
+   "match": "exact",
+   "code": "2007",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Đề xuất 20/12/2026: củ từ -> CỦ TỪ 2007; món Củ từ luộc Viện DD 200 g = 180 kcal khớp 92 kcal/100 g",
+   "confidence": 0.95
+  },
+  {
+   "key": "bánh mì",
+   "role": "required",
+   "match": "exact",
+   "code": "1012",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: bánh mì -> BÁNH MỲ 1012",
+   "confidence": 1.0
+  },
+  {
+   "key": "bánh mì trắng",
+   "role": "required",
+   "match": "exact",
+   "code": "1012",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: bánh mì trắng -> BÁNH MỲ 1012",
+   "confidence": 1.0
+  },
+  {
+   "key": "bánh mì baguette",
+   "role": "required",
+   "match": "exact",
+   "code": "1012",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: bánh mì baguette -> BÁNH MỲ 1012",
+   "confidence": 1.0
+  },
+  {
+   "key": "bánh mì sandwich",
+   "role": "required",
+   "match": "exact",
+   "code": "1012",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: bánh mì sandwich -> BÁNH MỲ 1012",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỳ",
+   "role": "required",
+   "match": "exact",
+   "code": "1022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mỳ -> MỲ SỢI 1022",
+   "confidence": 1.0
+  },
+  {
+   "key": "mì",
+   "role": "required",
+   "match": "exact",
+   "code": "1022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mì -> MỲ SỢI 1022",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỳ khô",
+   "role": "required",
+   "match": "exact",
+   "code": "1022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mỳ khô -> MỲ SỢI 1022",
+   "confidence": 1.0
+  },
+  {
+   "key": "mì sợi",
+   "role": "required",
+   "match": "exact",
+   "code": "1022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mì sợi -> MỲ SỢI 1022",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỳ trứng",
+   "role": "required",
+   "match": "exact",
+   "code": "1022",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mỳ trứng -> MỲ SỢI 1022",
+   "confidence": 1.0
+  },
+  {
+   "key": "miến",
+   "role": "required",
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: miến -> MIẾN DONG 2015",
+   "confidence": 1.0
+  },
+  {
+   "key": "miến khô",
+   "role": "required",
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: miến khô -> MIẾN DONG 2015",
+   "confidence": 1.0
+  },
+  {
+   "key": "miến dong",
+   "role": "required",
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: miến dong -> MIẾN DONG 2015",
+   "confidence": 1.0
+  },
+  {
+   "key": "miến đậu xanh",
+   "role": "required",
+   "match": "exact",
+   "code": "2015",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: miến đậu xanh -> MIẾN DONG 2015",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước chấm pha",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước canh rau",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "bột nêm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.95
+  },
+  {
+   "key": "nước canh bí xanh",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "gia vị",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.95
+  },
+  {
+   "key": "nước cốt tỏi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước nghệ tươi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước cốt gừng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "chanh, ớt",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước hành tím",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "tỏi, ớt",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước cốt hành tím",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước nghệ",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "bột nghệ, tỏi, riềng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.9
+  },
+  {
+   "key": "chanh, ớt, tỏi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.9
+  },
+  {
+   "key": "dấm tỏi ớt",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.9
+  },
+  {
+   "key": "mắm tôm + đường",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước canh ngải cứu",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước chao",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước chấm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.95
+  },
+  {
+   "key": "nước cốt nghệ tươi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "nước luộc hến",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước lạnh",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.95
+  },
+  {
+   "key": "nước mắm cá ớt",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước xương nấu bí",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước ấm",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 0.95
+  },
+  {
+   "key": "quất, ớt",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 0.85
+  },
+  {
+   "key": "chén nước dùng gà",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Nước dùng/nước luộc, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nươc dùng gà",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Nước dùng/nước luộc, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước dùng chay nấu từ: củ sắn, cải thảo, su su bắp mỹ, củ cải trắng",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Nước dùng/nước luộc, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước hầm xương",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Nước dùng/nước luộc, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "nước luộc cua",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Nước dùng/nước luộc, tính là nước.",
+   "confidence": 0.9
+  },
+  {
+   "key": "xôi trắng",
+   "role": "required",
+   "match": "exact",
+   "code": "1002",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Xôi là gạo nếp đồ chín; dùng gạo nếp sống thì cần hệ số khối lượng như cơm tẻ.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cháo trắng",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cháo là gạo nấu loãng; dùng gạo sống cần hệ số khối lượng lớn.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "nước gừng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cơm nguội",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm tẻ dùng mã 1004 kèm hệ số khối lượng như người duyệt đã duyệt.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "nước sốt",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "củ nén",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "lá cà ri",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước riêu cua",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước thịt kho",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "chao đỏ",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "lá cà ri tươi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cam thảo",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "gừng nướng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước thịt",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cơm gạo nhật",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm dùng mã gạo kèm hệ số khối lượng như cơm tẻ.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm trắng dẻo",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm dùng mã gạo kèm hệ số khối lượng như cơm tẻ.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "nước trà xanh",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "rượu rum",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cơm tấm",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm dùng mã gạo kèm hệ số khối lượng như cơm tẻ.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "củ nén đập dập",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng + cà chua",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước soda",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước sốt thịt bò",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước sốt trộn",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước sốt ếch",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước trà cúc",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước trà hoa cúc",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước trộn",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước xốt cua",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "sốt me",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "trà hoa cúc",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phần nước dùng/nước canh, tính là nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "ớt hiểm khô trái đỏ",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "ớt đỏ chưng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "bột baking soda",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phụ gia làm nở, dùng lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "bột nổi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phụ gia làm nở, dùng lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "bột nở",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Phụ gia làm nở, dùng lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cary dầu",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cà ri dạng sốt/dầu dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "chao môn trắng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Chao là gia vị lên men dùng nêm chấm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cà ri đỏ",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cà ri dạng sốt/dầu dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "cơm dẻo",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo tẻ → gạo tẻ máy (hệ số cơm).; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm gạo dẻo",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo tẻ → gạo tẻ máy (hệ số cơm).; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm gạo lứt",
+   "role": "required",
+   "match": "exact",
+   "code": "1005",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo lứt → gạo lứt.; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm gạo thái hạt dài",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo tẻ → gạo tẻ máy (hệ số cơm).; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm nấu từ gạo dẻo của nhật",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo tẻ → gạo tẻ máy (hệ số cơm).; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm trắng nấu khô",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo tẻ → gạo tẻ máy (hệ số cơm).; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "cơm tấm gạo tài nguyên",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gạo tẻ → gạo tẻ máy (hệ số cơm).; gram cơm/xôi chín quy về gạo sống x0.5236 (hệ số cơm tẻ Viện DD)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "hỗn hợp cà ry xanh thái",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Cà ri dạng sốt/dầu dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "lá cà ry",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Lá cà ri dùng tạo mùi.",
+   "confidence": 1.0
+  },
+  {
+   "key": "màu dành dành",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "màu gạch tôm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "màu hoa đậu biếc",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "màu lá cẩm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "màu nước dành dành",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "mắm bò hóc",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Mắm cá dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "mắm chay",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Mắm chay là gia vị.",
+   "confidence": 1.0
+  },
+  {
+   "key": "mắm cá linh",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Mắm cá dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "mắm cá lóc ngon",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Mắm cá dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "mắm sặc",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Mắm cá dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước cơm",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước cơm, gần nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước cơm sôi",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước cơm, gần nước.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dành dành",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước kim chi",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước kim chi dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước lá cẩm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước lá dứa",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước lá dứa tạo màu mùi.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước từ lá chùm ngây",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước từ lá cẩm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "quả dành dành",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Nước/màu tạo màu, lượng nhỏ.",
+   "confidence": 1.0
+  },
+  {
+   "key": "tai chua",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Tai chua tạo vị chua.",
+   "confidence": 1.0
+  },
+  {
+   "key": "tinh dầu chuối",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Tinh dầu tạo mùi.",
+   "confidence": 1.0
+  },
+  {
+   "key": "tương hột băm nhỏ",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Tương dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "tương hột ngon",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Tương dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "tương đậu hàn quốc",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Tương dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "vỏ chanh vàng băm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Vỏ chanh tạo mùi.",
+   "confidence": 1.0
+  },
+  {
+   "key": "ớt hiểm trái khô ngậm mềm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Ớt khô dùng nêm.",
+   "confidence": 1.0
+  },
+  {
+   "key": "ớt khô ngâm mềm",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "unknown",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026 (bảng alias_review_low): Ớt khô dùng nêm.",
+   "confidence": 1.0
+  }
+ ]
+}

@@ -17,6 +17,11 @@ Một luật có dạng::
 - ``{"goal_nutrient": ["?u", "?n"]}``
 - ``{"nutrient_value": ["?f", "?n"], "truth": "known|unknown"}``
 - ``{"status": "?x", "value": "rejected|requires_review|eligible_in_model"}``
+- ``{"skipped_seasoning": ["?x", "?v"], "list": "allergen_ids|diet_compatible", "status_key": "...",
+  "truth": "true|false|unknown"}``: gia vị bỏ qua trong ``dish._meta.skipped_seasonings``.
+  true: ?v thuộc danh sách; false: trạng thái complete và ?v không thuộc; unknown: trạng thái
+  unknown và ?v không thuộc. Dùng để xét dị ứng/chế độ ăn độc lập với định lượng (pipeline 4.3).
+- ``{"user_value": "energy_target", "op": OP, "value": V}``: giá trị dẫn xuất theo người (R11/R12/R19).
 
 Biến bắt đầu bằng ``?``; ``?u`` luôn được gán sẵn là người dùng đang xét.
 Thêm luật mới chỉ cần JSON nếu dùng các điều kiện/hành động có ở đây;
@@ -30,22 +35,27 @@ import re
 
 STATUS_VALUES = ("rejected", "requires_review", "eligible_in_model")
 TRUTH_VALUES = ("true", "false", "unknown")
-CONDITION_KINDS = ("rel", "each", "attr", "expr", "goal_nutrient", "nutrient_value", "status")
+CONDITION_KINDS = ("rel", "each", "attr", "expr", "goal_nutrient", "nutrient_value", "status", "skipped_seasoning",
+                   "user_value")
 OPS = ("eq", "ne", "in", "not_in", "lt", "le", "gt", "ge", "missing", "present")
 RULE_KINDS = ("hard", "soft", "calculation")
 
 # action -> (pha hợp lệ, tham số bắt buộc trong "then")
 ACTIONS = {
-    "set_status": ({"hard_constraints"}, ("value", "reason")),
-    "set_status_unless_rejected": ({"hard_constraints"}, ("value", "reason")),
+    "set_status": ({"hard_constraints", "goal_checks"}, ("value", "reason")),
+    "set_status_unless_rejected": ({"hard_constraints", "goal_checks"}, ("value", "reason")),
+    "check_meal_template": ({"hard_constraints"}, ("check", "value", "reason")),
     "propagate_status": ({"propagation"}, ("via",)),
     "aggregate_nutrients": ({"aggregation"}, ("steps",)),
-    "lookup_table": ({"aggregation"}, ("output", "inputs", "columns", "rows", "match", "select")),
-    "energy_target": ({"aggregation"}, ("requirement", "output")),
+    "energy_requirement": ({"aggregation"}, ("output", "dga_table", "eer")),
+    "energy_target": ({"aggregation"}, ("requirement", "output", "goal_attr")),
     "set_eligible": ({"eligibility"}, ("value", "reason", "concepts")),
+    "needs_coverage": ({"reporting"}, ("concept", "references")),
     "goal_metric": ({"ranking"}, ("goals",)),
     "preference_score": ({"ranking"}, ("relation", "attribute", "weights")),
     "group_coverage": ({"ranking"}, ("applies_to", "membership_relation", "groups")),
+    "meal_energy_split": ({"ranking"}, ("config",)),
+    "dish_repetition": ({"ranking"}, ("applies_to",)),
 }
 MATCHING_ACTIONS = ("set_status", "set_status_unless_rejected")
 
@@ -143,9 +153,8 @@ class _Ctx:
         for concept_id, items in raw["facts"].get("entities", {}).items():
             for item in items:
                 self.entities[item.get("id")] = concept_id
-        goal_attr = next((a for a in self.concepts.get("user_profile", {}).get("attributes", [])
-                          if a.get("name") == "nutrition_goal"), {})
-        self.goals = set(goal_attr.get("enum", []))
+        attrs = {a.get("name"): a for a in self.concepts.get("user_profile", {}).get("attributes", [])}
+        self.goals = {name: set(a.get("enum", [])) for name, a in attrs.items() if name.endswith("_goal")}
 
 
 def _check_term(term, ctx, problems, where):
@@ -217,6 +226,18 @@ def _check_condition(cond, ctx, problems, where, bound):
                     bound.add(t)
         if cond.get("truth", "known") not in ("known", "unknown"):
             problems.append(f"{where}: truth của nutrient_value phải là known/unknown")
+    elif kind == "skipped_seasoning":
+        args = cond["skipped_seasoning"]
+        if not (isinstance(args, list) and len(args) == 2 and is_var(args[0])):
+            problems.append(f"{where}: skipped_seasoning cần [?dish, giá trị]")
+        else:
+            bound.update(a for a in args if is_var(a))
+        if cond.get("list") not in ("allergen_ids", "diet_compatible") or not cond.get("status_key"):
+            problems.append(f"{where}: skipped_seasoning cần list thuộc allergen_ids/diet_compatible và status_key")
+        if cond.get("truth", "true") not in TRUTH_VALUES:
+            problems.append(f"{where}: truth phải thuộc {TRUTH_VALUES}")
+    elif kind == "user_value":
+        _check_op(cond, problems, where)
     elif kind == "status":
         if cond.get("value") not in STATUS_VALUES:
             problems.append(f"{where}: value của status phải thuộc {STATUS_VALUES}")
@@ -293,20 +314,24 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
             elif step.get("weight_attr") and step["weight_attr"] not in rel.get("edge_attributes", {}):
                 problems.append(f"steps[{i}]: {step['weight_attr']!r} không phải thuộc tính cạnh của {step['via']}")
     elif action == "goal_metric":
+        goal_attr = then.get("goal_attr", "nutrition_goal")
         for goal, spec in then.get("goals", {}).items():
-            if goal not in ctx.goals:
-                problems.append(f"goals: mục tiêu {goal!r} không có trong enum nutrition_goal")
+            if goal not in ctx.goals.get(goal_attr, set()):
+                problems.append(f"goals: mục tiêu {goal!r} không có trong enum {goal_attr}")
             if ctx.entities.get(spec.get("nutrient")) != "nutrient":
                 problems.append(f"goals.{goal}: nutrient {spec.get('nutrient')!r} không tồn tại")
             if spec.get("direction") not in ("desc", "asc"):
                 problems.append(f"goals.{goal}: direction phải là desc/asc")
             for concept, mode in spec.get("by_concept", {}).items():
-                if concept not in ctx.concepts or mode.get("mode") != "closest_to":
-                    problems.append(f"goals.{goal}.by_concept.{concept}: chỉ hỗ trợ mode closest_to cho concept có thật")
+                if concept not in ctx.concepts or mode.get("mode") not in ("closest_to", "reference_fraction"):
+                    problems.append(f"goals.{goal}.by_concept.{concept}: chỉ hỗ trợ closest_to/reference_fraction")
     elif action == "preference_score":
-        rel = ctx.relations.get(then.get("relation"))
-        if rel is None or then.get("attribute") not in rel.get("edge_attributes", {}):
-            problems.append("preference_score: relation/attribute không khớp relations.json")
+        for key in ("relation", "dish_relation"):
+            if key == "dish_relation" and key not in then:
+                continue
+            rel = ctx.relations.get(then.get(key))
+            if rel is None or then.get("attribute") not in rel.get("edge_attributes", {}):
+                problems.append(f"preference_score: {key}/attribute không khớp relations.json")
     elif action == "group_coverage":
         if then.get("membership_relation") not in ctx.relations:
             problems.append("group_coverage: membership_relation không tồn tại")
@@ -318,18 +343,17 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
                 problems.append(f"exclude_groups[{i}]: nhóm không nằm trong groups")
             for j, conds in enumerate(ex_spec.get("when_any", [])):
                 _check_conditions(conds, ctx, problems, f"exclude_groups[{i}].when_any[{j}]", {"?u"})
-    elif action == "lookup_table":
-        columns = then.get("columns", [])
-        for i, row in enumerate(then.get("rows", [])):
-            if not isinstance(row, list) or len(row) != len(columns):
-                problems.append(f"rows[{i}]: cần {len(columns)} cột")
-        for m in then.get("match", []):
-            if m.get("input") not in then.get("inputs", {}):
-                problems.append(f"match: input {m.get('input')!r} không khai báo")
-        select = then.get("select", {})
-        for col in select.get("map", {}).values():
-            if col not in columns:
-                problems.append(f"select.map: cột {col!r} không có trong columns")
+    elif action == "check_meal_template":
+        if then.get("check") not in ("structure", "time"):
+            problems.append("check_meal_template: check phải là structure/time")
+    elif action == "energy_requirement":
+        for method in ("dga_table", "eer"):
+            spec = then.get(method, {})
+            for i, row in enumerate(spec.get("rows", [])):
+                if len(row) != len(spec.get("columns", [])):
+                    problems.append(f"{method}.rows[{i}]: cần {len(spec.get('columns', []))} cột")
+            if not spec.get("activity_values"):
+                problems.append(f"{method}: thiếu activity_values")
     elif action == "set_eligible":
         for c in then.get("concepts", []):
             if c not in ctx.concepts:

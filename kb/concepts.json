@@ -3,76 +3,240 @@
     {
       "id": "food",
       "display_name": "Food",
-      "description": "Thực phẩm hoặc nguyên liệu, phân biệt theo trạng thái bản ghi.",
+      "description": "Thực phẩm SOT02 (một mã SMILING) được ít nhất một món hợp lệ sử dụng; trạng thái theo bản ghi SOT02.",
       "syntax": "food(id)",
-      "notation": "food(food_rice_cooked)",
+      "notation": "food(food_3025)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "food_state", "type": "string", "required": true},
-        {"name": "origin", "type": "string", "required": true, "enum": ["plant", "dairy", "egg", "meat", "seafood", "unknown"]},
-        {"name": "allergen_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
-        {"name": "diet_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "sot02_code",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "food_state",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "origin",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "plant",
+            "dairy",
+            "egg",
+            "meat",
+            "seafood",
+            "insect",
+            "unknown"
+          ]
+        },
+        {
+          "name": "allergen_status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        },
+        {
+          "name": "diet_status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        }
       ],
-      "example_id": "food_rice_cooked",
-      "related_rule_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R13", "R14", "R15"],
+      "example_id": "food_3025",
+      "related_rule_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R13",
+        "R14",
+        "R15"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
       "id": "food_group",
       "display_name": "FoodGroup",
-      "description": "Nhóm phân loại chính do bài thiết kế; không phải ngưỡng giàu chất.",
+      "description": "Nhóm phân loại chính do bài thiết kế, ánh xạ từ FOOD_GROUP của SOT02; không phải ngưỡng giàu chất.",
       "syntax": "food_group(id)",
       "notation": "food_group(group_starch)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "criterion", "type": "string", "required": true}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "criterion",
+          "type": "string",
+          "required": true
+        }
       ],
       "example_id": "group_starch",
-      "related_rule_ids": ["R15"],
+      "related_rule_ids": [
+        "R15"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
       "id": "nutrient",
       "display_name": "Nutrient",
-      "description": "Đại lượng dinh dưỡng; năng lượng được đưa chung vào danh mục theo yêu cầu.",
+      "description": "Chỉ số dinh dưỡng trong danh mục 16 tagname INFOODS của SOT02 (pipeline mục 2).",
       "syntax": "nutrient(id)",
       "notation": "nutrient(nutrient_protein)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "unit", "type": "string", "required": true, "enum": ["kcal", "g", "mg"]},
-        {"name": "usda_nutrient_id", "type": "integer", "required": true, "minimum": 1}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "kcal",
+            "g",
+            "mg",
+            "µg",
+            "µg RAE",
+            "µg DFE"
+          ]
+        },
+        {
+          "name": "tagname",
+          "type": "string",
+          "required": true
+        }
       ],
       "example_id": "nutrient_protein",
-      "related_rule_ids": ["R06", "R07", "R08", "R12", "R14"],
+      "related_rule_ids": [
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R12",
+        "R14",
+        "R19"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
       "id": "nutrient_content",
       "display_name": "NutrientContent",
-      "description": "Bản ghi hàm lượng của một food và một nutrient.",
+      "description": "Bản ghi hàm lượng của một food và một nutrient trên 100 g phần ăn được; mỗi cặp đúng một bản ghi.",
       "syntax": "nutrient_content(id)",
-      "notation": "nutrient_content(nc_rice_cooked_protein)",
+      "notation": "nutrient_content(nc_3025_protcnt)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "value", "type": ["number", "null"], "required": true, "minimum": 0},
-        {"name": "basis_g", "type": "number", "required": true, "const": 100, "unit": "g"},
-        {"name": "status", "type": "string", "required": true, "enum": ["known", "unknown"]},
-        {"name": "source_id", "type": "string", "required": true},
-        {"name": "source_record_id", "type": ["string", "null"], "required": true}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": [
+            "number",
+            "null"
+          ],
+          "required": true,
+          "minimum": 0
+        },
+        {
+          "name": "basis_g",
+          "type": "number",
+          "required": true,
+          "const": 100,
+          "unit": "g"
+        },
+        {
+          "name": "status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "known",
+            "unknown"
+          ]
+        },
+        {
+          "name": "source_id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "source_record_id",
+          "type": [
+            "string",
+            "null"
+          ],
+          "required": true
+        }
       ],
-      "example_id": "nc_rice_cooked_protein",
-      "related_rule_ids": ["R05", "R06", "R07", "R08"],
+      "example_id": "nc_3025_protcnt",
+      "related_rule_ids": [
+        "R05",
+        "R06",
+        "R07",
+        "R08"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
@@ -82,32 +246,124 @@
       "syntax": "allergen(id)",
       "notation": "allergen(allergen_milk)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "description", "type": "string", "required": true}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true
+        }
       ],
       "example_id": "allergen_milk",
-      "related_rule_ids": ["R01", "R15"],
+      "related_rule_ids": [
+        "R01",
+        "R15"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
       "id": "dish",
       "display_name": "Dish",
-      "description": "Công thức phối hợp các nguyên liệu đã ở đúng trạng thái trong Food.",
+      "description": "Công thức từ SOT01 (Món Ngon Mỗi Ngày) đã đạt điều kiện nhận món: số suất rõ ràng, mọi nguyên liệu bắt buộc khớp SOT02 và có định lượng gram. Gia vị bỏ qua ghi ở _meta.skipped_seasonings.",
       "syntax": "dish(id)",
-      "notation": "dish(dish_rice_chicken)",
+      "notation": "dish(dish_0001)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "servings", "type": "integer", "required": true, "minimum": 1},
-        {"name": "recipe_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "servings",
+          "type": "integer",
+          "required": true,
+          "minimum": 1
+        },
+        {
+          "name": "recipe_status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "required": true
+        }
       ],
-      "example_id": "dish_rice_chicken",
-      "related_rule_ids": ["R02", "R05", "R06", "R07", "R08", "R09", "R10", "R13", "R14"],
+      "example_id": "dish_0001",
+      "related_rule_ids": [
+        "R02",
+        "R05",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R13",
+        "R14"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
+      },
+      "meta_schema": {
+        "skipped_seasonings": {
+          "type": "list",
+          "item_required_fields": [
+            "name",
+            "reason",
+            "dom_pos",
+            "allergen_ids",
+            "allergen_status",
+            "diet_compatible",
+            "diet_status"
+          ],
+          "reason_enum": [
+            "no_amount",
+            "range_amount",
+            "missing_conversion",
+            "not_in_sot02",
+            "ambiguous_match",
+            "state_mismatch",
+            "brand_product"
+          ],
+          "meaning": "Gia vị nêm không được tính vào REL04/R06 nhưng vẫn được xét dị ứng/chế độ ăn (R01, R03, R05)."
+        },
+        "component_dishes": {
+          "type": "list",
+          "item_required_fields": [
+            "url",
+            "name",
+            "grams"
+          ],
+          "meaning": "Món ghép (người duyệt 20/12/2026): dòng thành phần là một món khác đã tính đủ (vd cơm phần = cơm + cá thu kho + canh). Nguyên liệu của món con được cộng vào REL04 theo tỷ lệ gram dòng / tổng gram món con, nên R01–R06 xét như nguyên liệu thường."
+        }
       }
     },
     {
@@ -115,16 +371,46 @@
       "display_name": "Meal",
       "description": "Bữa ăn cụ thể; breakfast/lunch/dinner là loại, không phải ID bữa.",
       "syntax": "meal(id)",
-      "notation": "meal(meal_ordinary_breakfast)",
+      "notation": "meal(meal_001)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "meal_type", "type": "string", "required": true, "enum": ["breakfast", "lunch", "dinner"]}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "meal_type",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ]
+        }
       ],
-      "example_id": "meal_ordinary_breakfast",
-      "related_rule_ids": ["R02", "R06", "R07", "R08", "R09", "R10", "R13", "R14"],
+      "example_id": "meal_001",
+      "related_rule_ids": [
+        "R02",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R16",
+        "R17"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
@@ -132,36 +418,180 @@
       "display_name": "Menu",
       "description": "Thực đơn một ngày trong phạm vi thiết kế này.",
       "syntax": "menu(id)",
-      "notation": "menu(menu_ordinary)",
+      "notation": "menu(menu_01)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "scope", "type": "string", "required": true, "const": "one_day"}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "required": true,
+          "const": "one_day"
+        }
       ],
-      "example_id": "menu_ordinary",
-      "related_rule_ids": ["R02", "R06", "R07", "R08", "R09", "R10", "R12", "R13", "R14", "R15"],
+      "example_id": "menu_01",
+      "related_rule_ids": [
+        "R02",
+        "R06",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R12",
+        "R14",
+        "R15",
+        "R18",
+        "R19",
+        "R20"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
       "id": "user_profile",
       "display_name": "UserProfile",
-      "description": "Hồ sơ đầu vào giả lập; các khai báo không phải tri thức chuyên môn.",
+      "description": "Hồ sơ giả lập (model con sinh, agent chính kiểm tra). Đặc điểm cá nhân trong profile; mục tiêu cân nặng và mục tiêu dinh dưỡng là hai trường riêng; bối cảnh ăn KHÔNG lưu ở đây.",
       "syntax": "user_profile(id)",
-      "notation": "user_profile(user_minh)",
+      "notation": "user_profile(user_001)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "context", "type": "object", "required": true, "properties": {"age": {"type": "integer", "minimum": 18}, "sex": {"type": "string", "enum": ["female", "male", "unspecified"]}, "activity": {"type": "string", "enum": ["low", "moderate", "high"]}, "weight_kg": {"type": "number", "exclusive_minimum": 0, "unit": "kg"}, "height_cm": {"type": "number", "exclusive_minimum": 0, "unit": "cm"}}, "required_fields": ["age", "sex", "activity"]},
-        {"name": "nutrition_goal", "type": "string", "required": true, "enum": ["prefer_protein", "prefer_fiber", "prefer_calcium", "none", "lose_weight"]},
-        {"name": "allergy_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
-        {"name": "avoid_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "profile",
+          "type": "object",
+          "required": true,
+          "properties": {
+            "age": {
+              "type": "integer",
+              "minimum": 18,
+              "maximum": 100,
+              "unit": "năm"
+            },
+            "sex": {
+              "type": "string",
+              "enum": [
+                "female",
+                "male",
+                "unspecified"
+              ]
+            },
+            "activity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high",
+                "inactive",
+                "low_active",
+                "active",
+                "very_active"
+              ],
+              "meaning": "low/moderate/high = thang DGA (R11 tra bảng); inactive..very_active = mức PAL của EER (R11 phương trình). Không tự quy đổi giữa hai thang."
+            },
+            "weight_kg": {
+              "type": "number",
+              "exclusive_minimum": 0,
+              "maximum": 300,
+              "unit": "kg"
+            },
+            "height_cm": {
+              "type": "number",
+              "exclusive_minimum": 0,
+              "maximum": 250,
+              "unit": "cm"
+            }
+          },
+          "required_fields": [
+            "age",
+            "sex",
+            "activity"
+          ]
+        },
+        {
+          "name": "weight_goal",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "maintain_weight",
+            "lose_weight",
+            "gain_weight"
+          ]
+        },
+        {
+          "name": "nutrition_goal",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "none",
+            "prefer_protein",
+            "prefer_calcium",
+            "prefer_fiber"
+          ],
+          "meaning": "prefer_fiber là yêu cầu cũ: SOT02 không có FIBTG nên trả unsupported_goal (R05)."
+        },
+        {
+          "name": "allergy_status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        },
+        {
+          "name": "avoid_status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        }
       ],
-      "example_id": "user_minh",
-      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15"],
+      "example_id": "user_001",
+      "related_rule_ids": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R07",
+        "R08",
+        "R09",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R19"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     },
     {
@@ -171,17 +601,141 @@
       "syntax": "diet_pattern(id)",
       "notation": "diet_pattern(diet_vegan)",
       "attributes": [
-        {"name": "id", "type": "string", "required": true},
-        {"name": "name", "type": "string", "required": true},
-        {"name": "policy_description", "type": "string", "required": true},
-        {"name": "policy_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "policy_description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "policy_status",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "complete",
+            "unknown"
+          ]
+        }
       ],
       "example_id": "diet_vegan",
-      "related_rule_ids": ["R03", "R05", "R15"],
+      "related_rule_ids": [
+        "R03",
+        "R05",
+        "R15"
+      ],
       "_meta": {
-        "source_ids": ["source_th1", "source_th2", "source_design"]
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "meal_role",
+      "display_name": "MealRole",
+      "description": "Vai trò của món trong một bữa (12 vai trò của pipeline mục 7.1).",
+      "syntax": "meal_role(id)",
+      "notation": "meal_role(role_staple)",
+      "example_id": "role_staple",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "staple",
+            "main_dish",
+            "vegetable_dish",
+            "soup",
+            "rice_plate",
+            "noodle_dish",
+            "light_dish",
+            "porridge",
+            "salad",
+            "side_dish",
+            "dessert",
+            "beverage"
+          ]
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "related_rule_ids": [
+        "R16",
+        "R17"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
+      }
+    },
+    {
+      "id": "meal_template",
+      "display_name": "MealTemplate",
+      "description": "Mẫu cấu trúc bữa MT01–MT06: vai trò bắt buộc/tùy chọn và thời điểm hợp lệ.",
+      "syntax": "meal_template(id)",
+      "notation": "meal_template(mt01)",
+      "example_id": "mt01",
+      "attributes": [
+        {
+          "name": "id",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "meal_times",
+          "type": "list",
+          "required": true,
+          "items_enum": [
+            "breakfast",
+            "lunch",
+            "dinner"
+          ]
+        }
+      ],
+      "related_rule_ids": [
+        "R16",
+        "R17"
+      ],
+      "_meta": {
+        "source_ids": [
+          "source_th1",
+          "source_th2",
+          "source_design"
+        ]
       }
     }
   ],
-  "convention": "3-6 thuộc tính nghiệp vụ/concept; _meta là metadata dùng chung. Các liên kết nằm ở facts, không lưu ID quan hệ lặp trong thuộc tính."
+  "convention": "3-6 thuộc tính nghiệp vụ/concept; _meta là metadata dùng chung (nguồn, bằng chứng). Liên kết nằm ở facts, không lưu ID quan hệ lặp trong thuộc tính. Vai trò món chỉ lưu bằng REL13."
 }

@@ -1,0 +1,394 @@
+[
+ {
+  "code": "4103",
+  "unit": "ml",
+  "source": null,
+  "reason": "Density DB has only 'Garlic, flakes' and 'Garlic, powder' (dehydrated); no fresh minced garlic row."
+ },
+ {
+  "code": "13003",
+  "unit": "ml",
+  "source": null,
+  "reason": "No ginger row in Density DB."
+ },
+ {
+  "code": "2020",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Cassava,flour",
+  "density_g_ml": 0.550000011920929,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Cassava,flour' 0.55 g/mL (KEN); same food as SOT02 2020 'Cassava flour' (bột sắn/bột năng), dry powder as spooned; DB does not separate cassava starch from cassava flour."
+ },
+ {
+  "code": "4038",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Leaves, onion, spring onion, raw",
+  "density_g_ml": 0.44,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Leaves, onion, spring onion, raw' 0.44 g/mL (KEN); same plant as SOT02 4038 Welsh/spring onion, raw; row does not state the cut and names leaves while many recipe lines use the minced white base."
+ },
+ {
+  "code": "4104",
+  "unit": "ml",
+  "source": null,
+  "reason": "No leek row in Density DB; spring onion row is a different food."
+ },
+ {
+  "code": "3020",
+  "unit": "ml",
+  "source": null,
+  "reason": "No sesame seed row in Density DB (only sesame oil)."
+ },
+ {
+  "code": "12026",
+  "unit": "ml",
+  "source": null,
+  "reason": "No honey row in Density DB."
+ },
+ {
+  "code": "10008",
+  "unit": "ml",
+  "source": null,
+  "reason": "No sweetened condensed milk row; 'Milk, evaporated' has no column B value and is a different product."
+ },
+ {
+  "code": "14006",
+  "unit": "ml",
+  "source": null,
+  "reason": "No coconut water row in Density DB; water rows are a different food."
+ },
+ {
+  "code": "4039",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Onions, raw, cubed",
+  "density_g_ml": 0.55,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Onions, raw, cubed' 0.55 g/mL (RC); same food (fresh bulb onion, raw) cut in cubes = cắt hạt lựu; 'Onions, chopped/minced' rows (ASI) are dehydrated onion, so not used; minced (băm) lines may pack denser."
+ },
+ {
+  "code": "4007",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Carrot, raw, chopped",
+  "density_g_ml": 0.54,
+  "confidence": 0.85,
+  "evidence": "Density DB 'Carrot, raw, chopped' 0.54 g/mL (KEN); same food and preparation as cà rốt cắt nhỏ/cắt hạt lựu/băm (raw, chopped)."
+ },
+ {
+  "code": "1018",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Wheat, flour, white",
+  "density_g_ml": 0.67,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Wheat, flour, white' 0.67 g/mL (RC); same food as bột mì / bột mì đa dụng (white wheat flour, dry); other 'Wheat, flour' rows range 0.48-0.67."
+ },
+ {
+  "code": "6001",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Butter",
+  "density_g_ml": 0.911,
+  "confidence": 0.85,
+  "evidence": "Density DB 'Butter' 0.911 g/mL (TB); same food as bơ lạt/bơ tươi (unsalted butter)."
+ },
+ {
+  "code": "13007",
+  "unit": "ml",
+  "source": null,
+  "reason": "No turmeric row in Density DB."
+ },
+ {
+  "code": "6012",
+  "unit": "ml",
+  "source": null,
+  "reason": "'Oil, seasame seed (at 15.6 C)' has no column B density (only specific gravity 0.923); only generic 'Oil, other than palmoil' exists."
+ },
+ {
+  "code": "4081",
+  "unit": "ml",
+  "source": null,
+  "reason": "No coriander row in Density DB."
+ },
+ {
+  "code": "1017",
+  "unit": "ml",
+  "source": null,
+  "reason": "No rice flour row in Density DB."
+ },
+ {
+  "code": "4101",
+  "unit": "ml",
+  "source": null,
+  "reason": "No dill row in Density DB."
+ },
+ {
+  "code": "8053",
+  "unit": "ml",
+  "source": null,
+  "reason": "No dried shrimp row; only boiled prawns, a different state."
+ },
+ {
+  "code": "6004",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Lard",
+  "density_g_ml": 0.919,
+  "confidence": 0.85,
+  "evidence": "Density DB 'Lard' 0.919 g/mL (TB); same food as mỡ nước / mỡ heo nước (rendered pork lard)."
+ },
+ {
+  "code": "13009",
+  "unit": "ml",
+  "source": null,
+  "reason": "No galangal row in Density DB."
+ },
+ {
+  "code": "4018",
+  "unit": "ml",
+  "source": null,
+  "reason": "No celery row in Density DB."
+ },
+ {
+  "code": "7063",
+  "unit": "ml",
+  "source": null,
+  "reason": "No pâté/liver paste row in Density DB."
+ },
+ {
+  "code": "4075",
+  "unit": "ml",
+  "source": null,
+  "reason": "No basil row in Density DB."
+ },
+ {
+  "code": "6014",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Oil, vegetable, olive",
+  "density_g_ml": 0.918,
+  "confidence": 0.95,
+  "evidence": "Density DB 'Oil, vegetable, olive' 0.918 g/mL (TB); same food as dầu oliu/dầu olive."
+ },
+ {
+  "code": "8059",
+  "unit": "ml",
+  "source": null,
+  "reason": "No shrimp floss row in Density DB."
+ },
+ {
+  "code": "1007",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Corn/maize, green, sweet corn, raw",
+  "density_g_ml": 0.61,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Corn/maize, green, sweet corn, raw' 0.61 g/mL (KEN); same food as bắp hạt (fresh sweet corn kernels, raw); row does not say kernels explicitly."
+ },
+ {
+  "code": "9003",
+  "unit": "ml",
+  "source": null,
+  "reason": "No egg white row in Density DB."
+ },
+ {
+  "code": "3017",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Peanuts, shelled",
+  "density_g_ml": 0.69,
+  "confidence": 0.85,
+  "evidence": "Density DB 'Peanuts, shelled' 0.69 g/mL (ASI); same food as đậu phộng used as shelled dried peanut kernels."
+ },
+ {
+  "code": "14013",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Wine, table, red",
+  "density_g_ml": 0.9916726523485297,
+  "confidence": 0.95,
+  "evidence": "Density DB 'Wine, table, red' 0.9917 g/mL (USDA); same food as rượu vang đỏ."
+ },
+ {
+  "code": "10004",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Yoghurt, plain, unsweetened",
+  "density_g_ml": 1.031,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Yoghurt, plain, unsweetened' 1.031 g/mL (DK; the row the checker keeps, a duplicate FNDDS row says 1.06); same food as sữa chua (whole-milk yogurt); Vietnamese sữa chua is often sweetened."
+ },
+ {
+  "code": "12014",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Sugar, granulated",
+  "density_g_ml": 0.7,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); same food as SOT02 12014 'Granulated sugar' (đường); 'Sugar, white' rows give 0.88-0.9."
+ },
+ {
+  "code": "12013",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Sugar, granulated",
+  "density_g_ml": 0.7,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Sugar, granulated' 0.7 g/mL (ASI); đường cát is white granulated (sand) sugar; 'Sugar, white' rows give 0.88-0.9."
+ },
+ {
+  "code": "9008",
+  "unit": "ml",
+  "source": null,
+  "reason": "No fish roe row in Density DB."
+ },
+ {
+  "code": "4094",
+  "unit": "ml",
+  "source": null,
+  "reason": "No mint row in Density DB."
+ },
+ {
+  "code": "4023",
+  "unit": "ml",
+  "source": null,
+  "reason": "No jicama row in Density DB."
+ },
+ {
+  "code": "6005",
+  "unit": "ml",
+  "source": "fao_density_v2",
+  "density_food_name": "Butter, margarine",
+  "density_g_ml": 0.96,
+  "confidence": 0.8,
+  "evidence": "Density DB 'Butter, margarine' 0.96 g/mL (RC); same food as bơ margarine (SOT02 butter-margarine blend)."
+ },
+ {
+  "code": "4005",
+  "unit": "ml",
+  "source": null,
+  "reason": "No tomato row in Density DB."
+ },
+ {
+  "code": "4021",
+  "unit": "ml",
+  "source": null,
+  "reason": "No radish row in Density DB."
+ },
+ {
+  "code": "4046",
+  "unit": "ml",
+  "source": null,
+  "reason": "No lolot leaf row in Density DB."
+ },
+ {
+  "code": "3001",
+  "unit": "ml",
+  "source": null,
+  "reason": "Only 'Coconut Chips' (dried); no fresh grated mature coconut row."
+ },
+ {
+  "code": "7074",
+  "unit": "ml",
+  "source": null,
+  "reason": "No pork floss row in Density DB."
+ },
+ {
+  "code": "4121",
+  "unit": "ml",
+  "source": null,
+  "reason": "No wood-ear mushroom row in Density DB."
+ },
+ {
+  "code": "1016",
+  "unit": "ml",
+  "source": null,
+  "reason": "No glutinous rice flour row in Density DB."
+ },
+ {
+  "code": "3010",
+  "unit": "ml",
+  "source": null,
+  "reason": "Only 'Greengram, raw' 0.79 (whole mung bean); recipe uses dehulled split mung bean (đậu xanh cà vỏ), a different preparation."
+ },
+ {
+  "code": "12025",
+  "unit": "ml",
+  "source": null,
+  "reason": "No maltose/malt syrup row in Density DB."
+ },
+ {
+  "code": "5044",
+  "unit": "ml",
+  "source": null,
+  "reason": "No dragon fruit row in Density DB."
+ },
+ {
+  "code": "5003",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168155,
+  "portion_id": 82570,
+  "amount": 1,
+  "modifier": "fruit (2\" dia)",
+  "gram_weight": 67,
+  "size_assumption": "single SR whole-fruit size, 2\" dia lime; owner accepted lime for chanh",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168155 'Limes, raw', portion '1 fruit (2\" dia)' = 67 g. Vietnamese chanh is lime; one whole fruit."
+ },
+ {
+  "code": "5003",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 168155,
+  "portion_id": 82570,
+  "amount": 1,
+  "modifier": "fruit (2\" dia)",
+  "gram_weight": 67,
+  "size_assumption": "single SR whole-fruit size, 2\" dia lime; owner accepted lime for chanh",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 168155 'Limes, raw', portion '1 fruit (2\" dia)' = 67 g. Vietnamese chanh is lime; one whole fruit."
+ },
+ {
+  "code": "5037",
+  "unit": "quả",
+  "source": "usda_sr_legacy",
+  "fdc_id": 174683,
+  "portion_id": 94749,
+  "amount": 10,
+  "modifier": "grapes",
+  "gram_weight": 49,
+  "size_assumption": "SR '10 grapes' = 49 g, i.e. 4.9 g per grape (European seedless type)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 174683 'Grapes, red or green (European type, such as Thompson seedless), raw', portion '10 grapes' = 49 g; per grape = gram_weight / 10."
+ },
+ {
+  "code": "5037",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 174683,
+  "portion_id": 94749,
+  "amount": 10,
+  "modifier": "grapes",
+  "gram_weight": 49,
+  "size_assumption": "SR '10 grapes' = 49 g, i.e. 4.9 g per grape (European seedless type)",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 174683 'Grapes, red or green (European type, such as Thompson seedless), raw', portion '10 grapes' = 49 g; per grape = gram_weight / 10."
+ },
+ {
+  "code": "4029",
+  "unit": "trái",
+  "source": "usda_sr_legacy",
+  "fdc_id": 169961,
+  "portion_id": 85759,
+  "amount": 10,
+  "modifier": "beans (4\" long)",
+  "gram_weight": 55,
+  "size_assumption": "SR '10 beans (4\" long)' = 55 g, i.e. 5.5 g per pod",
+  "confidence": 0.85,
+  "evidence": "SR Legacy fdc 169961 'Beans, snap, green, raw', portion '10 beans (4\" long)' = 55 g; per pod = gram_weight / 10."
+ }
+]

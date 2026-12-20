@@ -1,0 +1,80 @@
+key,decision,code,name_vi,evidence
+chân nấm đông cô khô,reject,4122,NẤM HƯƠNG KHÔ,Chân nấm đông cô khô là phần chân của nấm hương khô 4122
+"nấm rơm, chả lụa chay",accept,4125,NẤM RƠM,"gộp nấm rơm 4125 và chả lụa chay (sản phẩm chế biến, không có) chung một lượng"
+"nấm các loại: rơm, kim châm",accept,4125,NẤM RƠM,gộp nấm rơm 4125 và nấm kim châm (không có) chung một lượng
+"nấm các loại: linh chi nâu, nấm rơm búp, nấm đùi gà, nấm bào ngư, nấm kim châm mỗi loại",accept,4125,NẤM RƠM,"gộp linh chi nâu, nấm rơm (4125), đùi gà, bào ngư, kim châm; chỉ nấm rơm có mã"
+"nấm rơm, nấm đùi gà",accept,4125,NẤM RƠM,gộp nấm rơm 4125 và nấm đùi gà (không có) chung một lượng
+dâu,accept,5009,DÂU TÂY,Dâu nhiều khả năng là dâu tây 5009 nhưng không chắc
+xoài tứ quý xanh,reject,5033,"MUỖM, QUÉO","Xoài xanh gần muỗm/quéo xanh 5033, khác giống"
+nho móng tay,accept,5037,NHO NGỌT,"nho móng tay là giống nho ngọt, gần nho ngọt 5037 nhưng không chắc"
+dầu điều,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu
+dầu diều,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu
+dầu điều 5g - 1m,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu
+dầu điều 2m,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu
+dầu điều 5g 1m,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",dầu điều (dầu ăn ngâm hạt điều màu) gần 6002 nhưng không rõ loại dầu
+tương ớt dầu ăn,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",Gộp tương ớt (xốt pha sẵn) và dầu ăn 6002 do mất xuống dòng
+dầu ăn hạt nêm,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",mảnh gộp dầu ăn 6002 và hạt nêm (không có mã)
+dầu ăn (hay mỡ gà),accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",chọn một: dầu ăn 6002 hoặc mỡ gà (không có mã)
+mỡ có tóp mỡ,accept,6004,MỠ LỢN NƯỚC,"Mỡ nước kèm tóp mỡ, gần mỡ lợn nước 6004"
+mỡ + tóp mỡ,accept,6004,MỠ LỢN NƯỚC,gộp mỡ nước 6004 và tóp mỡ chung một lượng | SOT02 2007: đối chiếu tên Việt chính xác; None -> None
+đùi dê,accept,7011,"THỊT DÊ, NẠC","Đùi dê còn xương, da; 7011 là thịt dê nạc"
+cánh gà,accept,7013,THỊT GÀ TA,Cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+thịt ức gà,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+đùi gà,accept,7013,THỊT GÀ TA,đùi gà là phần thịt gà; 7013 là thịt gà trung bình; còn xương
+ức gà,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+đùi gà góc tư,accept,7013,THỊT GÀ TA,"Đùi gà góc tư còn xương, khác thịt gà trung bình 7013"
+gà má đùi rút xương,accept,7013,THỊT GÀ TA,"Đùi gà rút xương, khác thịt gà trung bình 7013"
+thịt gà băm,accept,7013,THỊT GÀ TA,"Thịt gà băm (đùi) so với thịt gà ta trung bình 7013, không rõ phần"
+đùi gà công nghiệp,accept,7013,THỊT GÀ TA,Đùi gà công nghiệp khác gà ta 7013; còn xương
+ức gà không da,accept,7013,THỊT GÀ TA,"Ức gà không da so với thịt gà ta trung bình 7013, không có mã ức riêng"
+ức gà phi lê,accept,7013,THỊT GÀ TA,Ức gà phi lê so với thịt gà ta trung bình 7013
+fillet gà,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+thịt má đùi,accept,7013,THỊT GÀ TA,Má đùi gà còn xương; chỉ có thịt gà ta 7013 trung bình
+thịt ức gà xay,accept,7013,THỊT GÀ TA,ức gà xay khác thịt gà trung bình 7013
+cánh gà : 2 cánh,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+cánh gà 120g: 4 cái,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+cách gà công nghiệp,accept,7013,THỊT GÀ TA,"gõ sai ""cánh gà"" công nghiệp, còn xương; chỉ có thịt gà ta 7013"
+cánh gà: 4 cánh khoàng 600g,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+thịt má đùi gà lóc xương,accept,7013,THỊT GÀ TA,Má đùi gà lóc xương gần 7013 THỊT GÀ TA nhưng khác phần
+cánh gà: 5 cánh,accept,7013,THỊT GÀ TA,"Cánh gà còn xương, da, khác thịt gà trung bình 7013"
+cánh gà: 8 cánh loại nhỏ,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+cánh gà khúc giữa,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+cánh gà: 4 cánh,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+thịt đùi gà ta góc tư,accept,7013,THỊT GÀ TA,Đùi gà ta góc tư gần 7013 THỊT GÀ TA nhưng khác phần; còn xương
+thịt má đùi gà rút xương,accept,7013,THỊT GÀ TA,"Đùi gà rút xương, khác thịt gà trung bình 7013"
+đùi gà góc 4 2 cái,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013; còn xương
+đùi tỏi gà: 600g chọn cái vừa,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013; còn xương
+đùi gà gốc,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà trung bình 7013; còn xương
+"gà ác mổ kín, làm sạch",accept,7013,THỊT GÀ TA,Gà ác khác giống gà ta 7013; nguyên con
+gà phi lê,accept,7013,THỊT GÀ TA,Gà phi lê khác thịt gà ta trung bình 7013
+thịt đùi gà,accept,7013,THỊT GÀ TA,Đùi gà gần 7013 THỊT GÀ TA nhưng khác phần; còn xương
+cánh gà 4 cánh,accept,7013,THỊT GÀ TA,cánh gà còn xương; chỉ có thịt gà ta 7013 trung bình
+má đùi gà công nghiệp có xương,accept,7013,THỊT GÀ TA,Đùi gà công nghiệp có xương; 7013 là thịt gà ta trung bình
+ức gà phi lê lớn,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+thịt gà phi lê,accept,7013,THỊT GÀ TA,Gà phi lê (ức) gần 7013 THỊT GÀ TA nhưng khác phần
+đùi gà góc tư lóc bỏ xương,accept,7013,THỊT GÀ TA,Đùi gà rút xương khác thịt gà ta trung bình 7013
+gà đùi,accept,7013,THỊT GÀ TA,đùi gà là một phần thịt gà; 7013 là thịt gà trung bình; còn xương
+gà má đùi gà rút xương,accept,7013,THỊT GÀ TA,má đùi gà rút xương là phần thịt gà; 7013 là thịt gà trung bình
+gà góc tư,accept,7013,THỊT GÀ TA,góc tư gà (đùi tỏi) còn xương; chỉ có thịt gà ta 7013 trung bình
+đùi gà tỏi,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013; còn xương
+đùi gà 1 cái,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013; còn xương
+thịt gà má đùi lọc xương,accept,7013,THỊT GÀ TA,Má đùi gà lọc xương gần 7013 THỊT GÀ TA (trung bình) nhưng khác phần
+phi lê đùi gà,accept,7013,THỊT GÀ TA,phi lê đùi gà khác thịt gà ta trung bình 7013; tính theo cái
+gà da giòn bình định,accept,7013,THỊT GÀ TA,Gà da giòn là giống gà khác gà ta 7013; còn xương
+thịt má đùi gà bỏ xương,accept,7013,THỊT GÀ TA,Má đùi gà bỏ xương gần 7013 THỊT GÀ TA nhưng khác phần
+đùi gà góc,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013; còn xương
+ức gà thái chỉ,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+đùi gà rút xương,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013
+ức gà: 1/2 cái 1 miếng,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+"thịt đùi gà không da, cắt sợi",accept,7013,THỊT GÀ TA,Đùi gà không da gần 7013 THỊT GÀ TA nhưng khác phần
+má đùi gà: 2 miếng 400g,accept,7013,THỊT GÀ TA,Má đùi gà còn xương; 7013 là thịt gà ta trung bình
+đùi gà lóc bỏ xương,accept,7013,THỊT GÀ TA,đùi gà khác thịt gà ta trung bình 7013
+ức gà file,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+ức gà có da,accept,7013,THỊT GÀ TA,ức gà có da khác thịt gà trung bình 7013
+thịt ức gà 300g cắt hạt lựu 1cm,accept,7013,THỊT GÀ TA,Ức gà khác thịt gà ta trung bình 7013
+thịt ức gà phi lê,accept,7013,THỊT GÀ TA,Ức gà phi lê khác thịt gà ta trung bình 7013
+thịt gà góc tư,accept,7013,THỊT GÀ TA,Gà góc tư (đùi tỏi) gần 7013 THỊT GÀ TA nhưng khác phần; còn xương
+mỡ thịt cắt nhỏ,accept,7016,THỊT LỢN MỠ,Mỡ thịt (mỡ lợn sống) gần thịt lợn mỡ 7016
+mỡ gáy cắt hạt lựu,accept,7016,THỊT LỢN MỠ,mỡ gáy là mỡ lưng gần như toàn mỡ; 7016 THỊT LỢN MỠ có cả nạc
+mỡ gáy cắt hạt lựu nhỏ 2 ly 70g,accept,7016,THỊT LỢN MỠ,Mỡ gáy sống gần thịt lợn mỡ 7016 nhưng béo hơn
+cá thác lác,accept,8013,CÁ LÁC,"Cá thác lác có thể là 8013 CÁ LÁC, không chắc"

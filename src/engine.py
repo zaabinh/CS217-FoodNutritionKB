@@ -6,7 +6,10 @@ Engine không chứa tri thức miền: mọi luật được đọc từ ``kb/r
 
 Thứ tự xử lý đọc từ ``rules.json#evaluation_plan``:
   validate_structure -> hard_constraints + propagation (lặp tới điểm cố định)
-  -> aggregation -> eligibility -> ranking (khi truy vấn so sánh ứng viên).
+  -> aggregation (R06, R11, R12) -> goal_checks + propagation (R12R) -> eligibility (R10)
+  -> reporting (R19) -> ranking (khi truy vấn so sánh ứng viên).
+Bối cảnh ăn (meal_type, available_ingredients, people_count) truyền qua ``infer(..., context)``;
+kết quả bối cảnh lưu riêng ở ``context_checks``, tách khỏi lỗi an toàn thực phẩm.
 Trong một pha, luật priority lớn được xét trước; cùng priority thì theo mã luật.
 Mỗi kết luận lưu một Justification: mã luật, lý do, tiền đề (ID Facts) và
 thành phần con (nếu được lan truyền) để giải thích.
@@ -18,13 +21,42 @@ import re
 from collections import defaultdict
 from dataclasses import dataclass
 
-from kb_loader import TRUE, KnowledgeBase
+from kb_loader import FALSE, TRUE, UNKNOWN, KnowledgeBase
+from meal_templates import roles_for_time, structure_problems, time_problems
+from nutrition_needs import derive_nutrition_needs
 from rule_dsl import MATCHING_ACTIONS, CompiledExpr, compare, is_var
 from validate_kb import errors_only, validate
 
 REJECTED, REVIEW, ELIGIBLE = "rejected", "requires_review", "eligible_in_model"
 SEVERITY = {REJECTED: 2, REVIEW: 1, ELIGIBLE: 0}
 QUERY_PHASES = {"ranking"}
+MODES = ("default", "legacy_demo")
+CONTEXT_KEYS = ("meal_type", "available_ingredients", "people_count")
+MEAL_TYPES = ("breakfast", "lunch", "dinner")
+
+
+def validate_context(kb: KnowledgeBase, context: dict | None) -> dict | None:
+    """Chuẩn hóa bối cảnh ăn; None giữ truy vấn cũ. Ném ValueError khi sai dạng.
+
+    Yêu cầu đúng ba trường. available_ingredients: ID Food (khử trùng, ID lạ báo lỗi, rỗng = không có gì).
+    people_count: số nguyên dương, không nhận bool.
+    """
+    if context is None:
+        return None
+    if not isinstance(context, dict) or set(context) != set(CONTEXT_KEYS):
+        raise ValueError(f"context cần đúng ba trường {CONTEXT_KEYS}, nhận {sorted(context) if isinstance(context, dict) else context!r}")
+    if context["meal_type"] not in MEAL_TYPES:
+        raise ValueError(f"meal_type phải thuộc {MEAL_TYPES}")
+    n = context["people_count"]
+    if isinstance(n, bool) or not isinstance(n, int) or n <= 0:
+        raise ValueError("people_count phải là số nguyên dương")
+    available = context["available_ingredients"]
+    if not isinstance(available, list):
+        raise ValueError("available_ingredients phải là danh sách ID Food")
+    unknown = [f for f in available if kb.concept_of.get(f) != "food"]
+    if unknown:
+        raise ValueError(f"ID Food không tồn tại: {unknown}")
+    return {"meal_type": context["meal_type"], "available_ingredients": sorted(set(available)), "people_count": n}
 
 
 class KBValidationError(Exception):
@@ -65,6 +97,11 @@ class InferenceResult:
         self.nutrient_inputs: dict[str, list] = {}
         self.user_values: dict[str, dict] = {}
         self.item_values: dict[str, dict] = defaultdict(dict)
+        self.uncounted: dict[str, list] = {}
+        self.estimate_label: str | None = None
+        self.coverage: dict[str, dict] = {}
+        self.context: dict | None = None
+        self.context_checks: dict[str, dict] = {}
         self.firings: list[dict] = []
         self.notes: list[dict] = []
 
@@ -142,7 +179,19 @@ class InferenceResult:
 
 
 class Engine:
-    def __init__(self, kb: KnowledgeBase, validate_first: bool = True):
+    """Bộ máy suy diễn.
+
+    mode: "default" hoặc "legacy_demo" (R12 max(nhu cầu − 500, sàn), R14 cấp Dish ít kcal hơn).
+    approved_targets: {user_id: {"weight_goal", "kcal", "source", "label"}} — bảng mục tiêu kcal đã duyệt
+    cho thử nghiệm, tách khỏi hồ sơ; mặc định không dùng (None).
+    """
+
+    def __init__(self, kb: KnowledgeBase, validate_first: bool = True, mode: str = "default",
+                 approved_targets: dict | None = None):
+        if mode not in MODES:
+            raise ValueError(f"mode phải thuộc {MODES}")
+        self.mode = mode
+        self.approved_targets = approved_targets or {}
         if validate_first:
             errors = errors_only(validate(kb.raw))
             if errors:
@@ -205,6 +254,14 @@ class Engine:
                     else:
                         stack.append(child)
         return sorted(out)
+
+    def dishes_of(self, item: str) -> list[str]:
+        """Các dish (không trùng) trong item; dish trả về chính nó, food trả rỗng."""
+        concept = self.kb.concept_of.get(item)
+        if concept == "dish":
+            return [item]
+        meals = [item] if concept == "meal" else [e["object_id"] for e in self.kb.objects("contains_meal", item)]
+        return sorted({e["object_id"] for m in meals for e in self.kb.objects("contains_dish", m)})
 
     def goal_specs(self) -> list[tuple[str, dict]]:
         return [(r["id"], r["exec"]["then"]["goals"]) for r in self._rules_in(QUERY_PHASES)
@@ -310,6 +367,32 @@ class Engine:
                         if is_var(n_t):
                             nb[n_t] = nid
                         yield nb, [record["id"] if record else f"thiếu bản ghi {fid}/{nid}"]
+        elif "skipped_seasoning" in cond:
+            x_t, v_t = cond["skipped_seasoning"]
+            truth, lst, status_key = cond.get("truth", TRUE), cond["list"], cond["status_key"]
+            dishes = [self._val(x_t, b)] if self._val(x_t, b) is not None else [d["id"] for d in kb.items("dish")]
+            v = self._val(v_t, b)
+            for did in dishes:
+                for s in (kb.attr(did, "_meta.skipped_seasonings") or []):
+                    values = s.get(lst) or []
+                    if v is None:
+                        candidates = values if truth == TRUE else []
+                    else:
+                        known = s.get(status_key) == "complete"
+                        hit = (v in values) if truth == TRUE else (v not in values and known == (truth == FALSE))
+                        candidates = [v] if hit else []
+                    for value in candidates:
+                        nb = dict(b)
+                        if is_var(x_t):
+                            nb[x_t] = did
+                        if is_var(v_t):
+                            nb[v_t] = value
+                        yield nb, [f"{did}._meta.skipped_seasonings[{s.get('dom_pos')}]={s.get('name')}"
+                                   f" {lst}={values} {status_key}={s.get(status_key)}"]
+        elif "user_value" in cond:
+            value = res.user_values.get(cond["user_value"], {}).get("value")
+            if compare(cond["op"], value, cond.get("value")):
+                yield b, [f"{cond['user_value']}={'null' if value is None else value}"]
         elif "status" in cond:
             x_t = cond["status"]
             x = self._val(x_t, b)
@@ -326,9 +409,11 @@ class Engine:
         handler = {
             "propagate_status": self._fire_propagate,
             "aggregate_nutrients": self._fire_aggregate,
-            "lookup_table": self._fire_lookup,
+            "energy_requirement": self._fire_energy_requirement,
             "energy_target": self._fire_energy_target,
             "set_eligible": self._fire_eligible,
+            "check_meal_template": self._fire_check_meal_template,
+            "needs_coverage": self._fire_needs_coverage,
         }.get(action)
         return handler(rule, res) if handler else False
 
@@ -419,25 +504,65 @@ class Engine:
                     totals = {n: (t / divisor if t is not None else None) for n, t in totals.items()}
                 res.nutrients[pid] = totals
                 res.missing[pid] = dict(missing)
+                carry = rule["exec"]["then"].get("carry_meta")
+                if carry:
+                    # Gia vị bỏ qua: không gán 0, chỉ ghi "chưa bao gồm" và lan lên Meal/Menu.
+                    names = [s["name"] for s in (parent.get("_meta", {}).get(carry["list"]) or [])]
+                    for i in inputs:
+                        names.extend(res.uncounted.get(i["child"], []))
+                    res.uncounted[pid] = sorted(set(names))
                 res.nutrient_basis[pid] = step.get("basis", basis.get(step["concept"]))
                 res.nutrient_inputs[pid] = inputs
+        res.estimate_label = rule["exec"]["then"].get("estimate_label")
         self._log(res, rule, None, "tổng hợp dinh dưỡng cho dish/meal/menu")
         return True
 
-    def _fire_lookup(self, rule, res) -> bool:
+    def _fire_energy_requirement(self, rule, res) -> bool:
+        """R11: chọn phương pháp theo thang activity. DGA (low/moderate/high) tra bảng; EER (PAL) tính phương trình.
+
+        Không tự quy đổi giữa hai thang; thiếu biến bắt buộc của phương pháp đã chọn thì value=None kèm lý do.
+        """
         then = rule["exec"]["then"]
         if then["output"] in res.user_values:
             return False
-        b = {"?u": res.user_id}
-        values, premises = {}, []
-        for name, ref in then["inputs"].items():
-            values[name] = self._resolve_path(ref, b)
-            premises.append(f"{res.user_id}.{ref.partition('.')[2]}={values[name]}")
+        uid, b = res.user_id, {"?u": res.user_id}
+        activity = self.kb.attr(uid, "profile.activity")
+        dga, eer = then["dga_table"], then["eer"]
+        if activity in dga["activity_values"]:
+            out = self._dga_lookup(dga, b)
+            out.update(method="dga_table", source_id=dga["source_id"])
+        elif activity in eer["activity_values"]:
+            v = {k: self._resolve_path(ref, b) for k, ref in eer["inputs"].items()}
+            row = next((dict(zip(eer["columns"], r)) for r in eer["rows"]
+                        if r[0] == v["sex"] and r[1] == activity), None)
+            missing = [k for k in ("age", "height_cm", "weight_kg") if v.get(k) is None]
+            premises = [f"{uid}.profile.{k}={v.get(k)}" for k in eer["inputs"]]
+            if row is None:
+                value, detail = None, f"không có hệ số EER cho giới {v['sex']!r}"
+            elif missing:
+                value, detail = None, f"EER thiếu {', '.join(missing)}"
+            elif v["age"] < eer["min_age"]:
+                value, detail = None, f"EER chỉ áp dụng tuổi ≥ {eer['min_age']}"
+            else:
+                value = row["a"] + row["b"] * v["age"] + row["c"] * v["height_cm"] + row["d"] * v["weight_kg"]
+                detail = (f"{row['a']} + ({row['b']})×{v['age']} + {row['c']}×{v['height_cm']} + "
+                          f"{row['d']}×{v['weight_kg']} ({v['sex']}, {activity})")
+            out = {"value": value, "premises": premises, "detail": detail, "method": "eer", "source_id": eer["source_id"]}
+        else:
+            out = {"value": None, "premises": [f"{uid}.profile.activity={activity}"], "method": None, "source_id": None,
+                   "detail": f"activity {activity!r} không thuộc thang DGA hoặc EER"}
+        res.user_values[then["output"]] = dict(out, unit=then.get("unit"), rule_id=rule["id"])
+        self._log(res, rule, uid, f"{then['output']}={out['value']} ({out['method']})")
+        return True
+
+    def _dga_lookup(self, spec, b) -> dict:
+        values = {name: self._resolve_path(ref, b) for name, ref in spec["inputs"].items()}
+        premises = [f"{b['?u']}.{ref.partition('.')[2]}={values[name]}" for name, ref in spec["inputs"].items()]
         row_found = None
-        for row in then["rows"]:
-            r = dict(zip(then["columns"], row))
+        for row in spec["rows"]:
+            r = dict(zip(spec["columns"], row))
             ok = True
-            for m in then["match"]:
+            for m in spec["match"]:
                 v = values.get(m["input"])
                 if "column" in m:
                     ok = ok and v == r[m["column"]]
@@ -447,42 +572,57 @@ class Engine:
             if ok:
                 row_found = r
                 break
-        column = then["select"]["map"].get(values.get(then["select"]["input"]))
+        column = spec["select"]["map"].get(values.get(spec["select"]["input"]))
         value = row_found[column] if row_found and column else None
         if value is None:
             detail = "không có hàng phù hợp trong bảng (ví dụ giới tính chưa xác định)"
         else:
             span = "+" if row_found.get("age_max") is None else f"–{row_found['age_max']}"
             detail = f"hàng {row_found.get('sex')} {row_found.get('age_min')}{span} tuổi, cột {column}"
-        res.user_values[then["output"]] = {"value": value, "unit": then.get("unit"), "rule_id": rule["id"],
-                                           "premises": premises, "detail": detail}
-        self._log(res, rule, res.user_id, f"{then['output']}={value}")
-        return True
+        return {"value": value, "premises": premises, "detail": detail}
 
     def _fire_energy_target(self, rule, res) -> bool:
+        """R12: giữ cân -> bằng nhu cầu. Giảm/tăng -> chỉ mục tiêu đã duyệt đúng chiều; không có thì null.
+
+        legacy_demo: lose_weight dùng max(nhu cầu − 500, sàn theo giới) như bản cũ (chỉ để hồi quy).
+        """
         then = rule["exec"]["then"]
         if then["output"] in res.user_values:
             return False
         kb, uid = self.kb, res.user_id
         requirement = res.user_values.get(then["requirement"], {}).get("value")
-        goal = kb.attr(uid, "nutrition_goal")
-        sex = kb.attr(uid, "context.sex")
-        adjust = then.get("adjustments", {}).get(goal)
+        goal = kb.attr(uid, then["goal_attr"])
+        sex = kb.attr(uid, "profile.sex")
+        premises = [f"{uid}.{then['goal_attr']}={goal}", f"{then['requirement']}={requirement}"]
+        legacy = then.get("legacy_demo", {}).get(goal) if self.mode == "legacy_demo" else None
+        approved = self.approved_targets.get(uid)
+        method = None
         if requirement is None:
             value, detail = None, f"chưa có {then['requirement']}"
-        elif adjust:
-            floor = adjust.get("floor_kcal_by_sex", {}).get(sex)
+        elif goal == then["maintain_value"]:
+            value, detail, method = requirement, f"giữ cân: bằng {then['requirement']}", "maintain"
+        elif legacy:
+            floor = legacy["floor_kcal_by_sex"].get(sex)
             if floor is None:
                 value, detail = None, f"không có sàn năng lượng cho giới tính {sex!r}"
             else:
-                value = max(requirement - adjust["deficit_kcal"], floor)
-                detail = f"max({requirement} − {adjust['deficit_kcal']}, sàn {floor}) cho mục tiêu {goal}"
+                value = max(requirement - legacy["deficit_kcal"], floor)
+                detail, method = f"legacy_demo: max({requirement} − {legacy['deficit_kcal']}, sàn {floor})", "legacy_demo"
+        elif approved and approved.get("weight_goal") == goal:
+            kcal, want = approved.get("kcal"), then["direction"].get(goal)
+            right_way = kcal is not None and ((want == "below" and kcal < requirement) or
+                                              (want == "above" and kcal > requirement))
+            if right_way:
+                value, method = kcal, "approved_target"
+                detail = f"mục tiêu đã duyệt {kcal} ({approved.get('label')}; nguồn {approved.get('source')})"
+                premises.append(f"approved_targets[{uid}]")
+            else:
+                value, detail = None, f"mục tiêu đã duyệt {kcal} không đúng chiều {want} so với {requirement}"
         else:
-            value, detail = requirement, f"bằng {then['requirement']} (mục tiêu {goal})"
+            value, detail = None, f"{goal}: chưa có mục tiêu kcal đã duyệt; giữ {then['requirement']} để tham khảo"
         res.user_values[then["output"]] = {"value": value, "unit": then.get("unit"), "rule_id": rule["id"],
-                                           "premises": [f"{uid}.nutrition_goal={goal}", f"{uid}.context.sex={sex}",
-                                                        f"{then['requirement']}={requirement}"],
-                                           "detail": detail}
+                                           "premises": premises, "detail": detail, "method": method,
+                                           "reference_requirement": requirement}
         ratio = then.get("ratio")
         if ratio:
             for item in kb.items(ratio["concept"]):
@@ -490,6 +630,47 @@ class Engine:
                 res.item_values[item["id"]][ratio["output"]] = (
                     energy / value if energy is not None and value else None)
         self._log(res, rule, uid, f"{then['output']}={value}")
+        return True
+
+    def _fire_check_meal_template(self, rule, res) -> bool:
+        then = rule["exec"]["then"]
+        check = structure_problems if then["check"] == "structure" else time_problems
+        changed = False
+        for meal in self.kb.items("meal"):
+            for problem in check(self.kb, meal["id"]):
+                just = Justification(rule["id"], then["value"], then["reason"], problem, (meal["id"],))
+                if res.add(meal["id"], just):
+                    changed = True
+                    self._log(res, rule, meal["id"], f"{then['value']}: {problem}")
+        return changed
+
+    def _fire_needs_coverage(self, rule, res) -> bool:
+        """R19: nhu cầu theo hồ sơ (derive_nutrition_needs) và độ phủ của từng Menu; chỉ báo cáo, không chấm."""
+        then = rule["exec"]["then"]
+        if "needs" in res.user_values:
+            return False
+        profile = self.kb.attr(res.user_id, "profile") or {}
+        target = res.user_values.get("energy_target", {}).get("value")
+        needs = derive_nutrition_needs(profile, target)
+        res.user_values["needs"] = {"value": needs, "rule_id": rule["id"], "unit": "theo từng chỉ số",
+                                    "premises": [f"{res.user_id}.profile", f"energy_target={target}"],
+                                    "detail": "derive_nutrition_needs(profile, energy_target)"}
+        for item in self.kb.items(then["concept"]):
+            cov = {}
+            for code, nutrient in then["references"].items():
+                ref, actual = needs[code]["value"], res.nutrients.get(item["id"], {}).get(nutrient)
+                cov[code] = {"actual": actual, "reference": ref,
+                             "fraction": (actual / ref) if actual is not None and ref else None,
+                             "shortfall": (max(ref - actual, 0) if actual is not None and ref else None)}
+            energy = res.nutrients.get(item["id"], {}).get("nutrient_energy")
+            for code, nutrient, kcal in (("protein_amdr_g", "nutrient_protein", 4),
+                                         ("carbohydrate_amdr_g", "nutrient_carbohydrate", 4),
+                                         ("lipid_amdr_g", "nutrient_lipid", 9)):
+                grams = res.nutrients.get(item["id"], {}).get(nutrient)
+                cov[code] = {"energy_share": (grams * kcal / energy) if grams is not None and energy else None,
+                             "range": [needs[code]["low"], needs[code]["high"]]}
+            res.coverage[item["id"]] = cov
+        self._log(res, rule, res.user_id, "nhu cầu và độ phủ menu")
         return True
 
     def _fire_eligible(self, rule, res) -> bool:
@@ -505,10 +686,12 @@ class Engine:
         return changed
 
     # ----- suy diễn -------------------------------------------------------
-    def infer(self, user_id: str) -> InferenceResult:
+    def infer(self, user_id: str, context: dict | None = None) -> InferenceResult:
+        """Suy diễn cho một người dùng; context (tùy chọn) đúng ba trường của pipeline mục 5.2."""
         if self.kb.concept_of.get(user_id) != "user_profile":
             raise KeyError(f"{user_id!r} không phải user_profile trong CSTT")
         res = InferenceResult(self.kb, user_id)
+        res.context = validate_context(self.kb, context)
         for phases, fixed_point in self.plan:
             if QUERY_PHASES.intersection(phases):
                 continue
@@ -519,7 +702,55 @@ class Engine:
                     changed |= self._fire(rule, res)
                 if not fixed_point or not changed:
                     break
+        if res.context is not None:
+            self._apply_context(res)
         return res
+
+    # ----- bối cảnh ăn ----------------------------------------------------
+    def _prepare(self, meal_id: str, people: int) -> dict:
+        """Lượng cần nấu theo Food: amount_g × servings_in_meal × people / dish.servings, cộng theo Food."""
+        need = defaultdict(float)
+        for cd in self.kb.objects("contains_dish", meal_id):
+            self._add_dish(need, cd["object_id"], cd["attributes"]["servings"], people)
+        return dict(need)
+
+    def _add_dish(self, need, dish_id, servings_in_meal, people):
+        dish = self.kb.entity(dish_id)
+        for e in self.kb.objects("uses_ingredient", dish_id):
+            need[e["object_id"]] += e["attributes"]["amount_g"] * servings_in_meal * people / dish["servings"]
+
+    def _apply_context(self, res):
+        """Ghi context_checks cho dish/meal/menu: khớp thời điểm, nguyên liệu thiếu, lượng chuẩn bị.
+
+        Không đổi trạng thái an toàn; chỉ kiểm tra required_ids ⊆ available_ids (không kết luận đủ gram).
+        """
+        ctx, kb = res.context, self.kb
+        available, people, meal_type = set(ctx["available_ingredients"]), ctx["people_count"], ctx["meal_type"]
+        roles = roles_for_time(kb, meal_type)
+        for concept in ("dish", "meal", "menu"):
+            for item in kb.items(concept):
+                iid = item["id"]
+                need = defaultdict(float)
+                if concept == "dish":
+                    time_ok = bool(roles & {e["object_id"] for e in kb.objects("has_meal_role", iid)})
+                    self._add_dish(need, iid, 1, people)
+                    selected = None
+                elif concept == "meal":
+                    time_ok, selected = item["meal_type"] == meal_type, iid
+                    need.update(self._prepare(iid, people))
+                else:
+                    selected = next((e["object_id"] for e in kb.objects("contains_meal", iid)
+                                     if kb.attr(e["object_id"], "meal_type") == meal_type), None)
+                    time_ok = selected is not None
+                    if selected:
+                        need.update(self._prepare(selected, people))
+                required = sorted(need)
+                missing = sorted(set(required) - available)
+                res.context_checks[iid] = {
+                    "meal_type_ok": time_ok, "selected_meal": selected, "required_ingredients": required,
+                    "missing_ingredients": missing, "ingredients_ok": not missing,
+                    "prepare_g": {f: round(g, 3) for f, g in sorted(need.items())}, "people_count": people,
+                    "matches": time_ok and not missing}
 
     # ----- xếp hạng --------------------------------------------------------
     def _scorer(self, rule, res, concept):
@@ -527,16 +758,27 @@ class Engine:
         then = rule["exec"]["then"]
         action = then["action"]
         if action == "goal_metric":
-            spec = then["goals"].get(kb.attr(uid, "nutrition_goal"))
+            spec = then["goals"].get(kb.attr(uid, then.get("goal_attr", "nutrition_goal")))
             if spec is None:
                 return None
             nutrient, mode = spec["nutrient"], spec.get("by_concept", {}).get(concept)
+            if "legacy_concepts" in spec and mode is None:
+                # Mục tiêu cả ngày không dùng cho một món; nhánh ít kcal ở Dish chỉ để hồi quy.
+                if not (self.mode == "legacy_demo" and concept in spec["legacy_concepts"]):
+                    return None
             unit = kb.nutrient_unit(nutrient)
 
             def score(item):
                 value = res.nutrients.get(item, {}).get(nutrient)
                 if value is None:
                     return -math.inf, {"value": None, "nutrient": nutrient}
+                if mode and mode["mode"] == "reference_fraction":
+                    ref = res.user_values.get("needs", {}).get("value", {}).get(mode["reference"], {}).get("value")
+                    if not ref:
+                        return -math.inf, {"value": value, "reference": None, "nutrient": nutrient}
+                    frac = min(value / ref, 1.0)  # chặn ở 1 để không thưởng vô hạn
+                    return frac, {"value": round(value, 3), "unit": unit, "nutrient": nutrient, "reference": ref,
+                                  "fraction": round(frac, 4)}
                 if mode:
                     target = res.user_values.get(mode["target"], {}).get("value")
                     if target is None:
@@ -552,16 +794,32 @@ class Engine:
 
             def score(item):
                 total, likes, dislikes = 0, [], []
-                for food in self.foods_of(item):
-                    edge = kb.edge(then["relation"], uid, food)
+                # Mỗi Food và mỗi Dish đếm một lần (foods_of/dishes_of đã khử trùng).
+                pairs = [(f, then["relation"]) for f in self.foods_of(item)]
+                if then.get("dish_relation"):
+                    pairs += [(d, then["dish_relation"]) for d in self.dishes_of(item)]
+                for target, relation in pairs:
+                    edge = kb.edge(relation, uid, target)
                     pref = edge["attributes"].get(then["attribute"]) if edge else None
                     total += weights.get(pref, default)
                     if pref == "like":
-                        likes.append(food)
+                        likes.append(target)
                     elif pref == "dislike":
-                        dislikes.append(food)
+                        dislikes.append(target)
                 return total, {"value": total, "likes": likes, "dislikes": dislikes}
             return score
+        if action == "dish_repetition":
+            if concept not in then["applies_to"]:
+                return None
+
+            def score(item):
+                dishes = [e["object_id"] for m in kb.objects("contains_meal", item)
+                          for e in kb.objects("contains_dish", m["object_id"])]
+                repeats = len(dishes) - len(set(dishes))
+                return -repeats, {"value": repeats, "repeated": sorted({d for d in dishes if dishes.count(d) > 1})}
+            return score
+        if action == "meal_energy_split":
+            return None  # chưa có cấu hình phân bổ có nguồn: R18 bỏ qua
         if action == "group_coverage":
             if concept not in then["applies_to"]:
                 return None
@@ -588,11 +846,17 @@ class Engine:
         kb = self.kb
         if item_ids is None:
             item_ids = [x["id"] for x in kb.items(concept)]
-        concepts = {kb.concept_of.get(i) for i in item_ids}
+        # Danh sách rỗng (CSTT chưa có ứng viên) vẫn hợp lệ nếu đã nêu concept: trả xếp hạng rỗng.
+        concepts = {kb.concept_of.get(i) for i in item_ids} or {concept}
         if len(concepts) != 1 or None in concepts:
             raise ValueError(f"chỉ so sánh ứng viên cùng một concept đã khai báo, nhận {sorted(map(str, concepts))}")
         concept = concepts.pop()
         eligible = [i for i in item_ids if res.status(i) == ELIGIBLE]
+        context_excluded = []
+        if res.context is not None:
+            context_excluded = [{"id": i, "context": res.context_checks[i]} for i in eligible
+                                if i in res.context_checks and not res.context_checks[i]["matches"]]
+            eligible = [i for i in eligible if i not in {x["id"] for x in context_excluded}]
         criteria = []
         for rule in self._rules_in(QUERY_PHASES):
             scorer = self._scorer(rule, res, concept)
@@ -620,7 +884,8 @@ class Engine:
             "scores": {i: {rid: info for rid, _, info in scores[i]} for i in eligible},
             "decisions": decisions,
             "excluded": [{"id": i, "status": res.status(i), "reasons": res.reasons(i)}
-                         for i in item_ids if i not in eligible],
+                         for i in item_ids if res.status(i) != ELIGIBLE],
+            "context_excluded": context_excluded,
         }
 
     def _tie_break_rule(self) -> str:
@@ -629,8 +894,8 @@ class Engine:
                 return rule["id"]
         return "id_asc"
 
-    def recommend(self, user_id: str, concept: str = "menu") -> tuple[InferenceResult, dict]:
-        res = self.infer(user_id)
+    def recommend(self, user_id: str, concept: str = "menu", context: dict | None = None) -> tuple[InferenceResult, dict]:
+        res = self.infer(user_id, context)
         return res, self.rank(res, concept=concept)
 
 
