@@ -150,5 +150,18 @@ class VddRecipeTests(unittest.TestCase):
                           ("Gia vị", [])])
 
 
+
+class FoodAttributeDecisionTests(unittest.TestCase):
+    def test_accepted_rows_override_group_rule(self):
+        from kb_facts import approved_attributes
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "food_attributes.csv"
+            path.write_text("decision (accept/reject),code,origin,allergen_ids,diet_compatible\n"
+                            "accept,6002,plant,allergen_peanut,diet_ordinary;diet_vegetarian;diet_vegan\n"
+                            ",13005,plant,,diet_ordinary;diet_vegetarian;diet_vegan\n", encoding="utf-8")
+            got = approved_attributes(path)
+        self.assertEqual(got, {"6002": ("plant", ["allergen_peanut"], ["diet_ordinary", "diet_vegetarian", "diet_vegan"])})
+
+
 if __name__ == "__main__":
     unittest.main()

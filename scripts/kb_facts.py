@@ -9,12 +9,15 @@ Bằng chứng dị ứng/chế độ ăn của Food suy từ nhóm SOT02 và t�
 """
 from __future__ import annotations
 
+import csv
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "schema"
+FOOD_DECISIONS = ROOT / "curation" / "food_attributes.csv"
 
 GROUP_MAP = {
     "Grains & grain products": "group_starch",
@@ -59,12 +62,28 @@ def food_state(name_en):
     return "as_sold"
 
 
+@lru_cache(maxsize=None)
+def approved_attributes(path=FOOD_DECISIONS):
+    """{mã: (origin, allergen_ids, diet_ids)} từ các dòng accept của curation/food_attributes.csv (người duyệt)."""
+    if not Path(path).exists():
+        return {}
+    out = {}
+    for row in csv.DictReader(Path(path).open(encoding="utf-8-sig")):
+        if (row.get("decision") or row.get("decision (accept/reject)") or "").strip() == "accept":
+            split = lambda v: [x.strip() for x in v.split(";") if x.strip()]
+            out[row["code"]] = (row["origin"], split(row["allergen_ids"]), split(row["diet_compatible"]))
+    return out
+
+
 def food_attributes(code, entry):
     """(origin, allergen_ids, allergen_status, diet_ids, diet_status) theo luật tường minh.
 
     origin: nhóm Meat,fish & eggs -> egg (mã trứng) / seafood (8xxx) / meat (7xxx); Dairy -> dairy; còn lại plant.
     Dị ứng trong danh mục 5 tác nhân: sữa (nhóm Dairy), trứng, đậu nành, đậu phộng, giáp xác theo danh sách mã.
     """
+    if code in approved_attributes():   # người duyệt đã chốt origin/dị ứng/diet: trạng thái complete
+        origin, allergens, diets = approved_attributes()[code]
+        return origin, allergens, "complete", diets, "complete"
     if entry.get("source_edition") in GROUP_NUMBER_SOURCES:
         # Bảng dinh dưỡng không phải bằng chứng hoàn chỉnh dị ứng/diet; không tái dùng danh sách mã 2013.
         group_number = entry["source_group"]
