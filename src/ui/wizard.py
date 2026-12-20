@@ -9,7 +9,7 @@ import streamlit as st
 from engine import ELIGIBLE
 from services.profile import NEEDS_BMI, PLAUSIBLE
 from ui import blocks, data, state
-from ui.fmt import NUTRIENT, num
+from ui.fmt import NUTRIENT, num, plain_letters
 
 SAMPLES = Path(__file__).resolve().parents[2] / "examples" / "profiles"
 SAMPLE_NOTE = {"gym": "vận động nhiều, tăng cơ", "milk_allergy": "dị ứng sữa", "vegan_active": "thuần chay, ít món",
@@ -116,7 +116,7 @@ def restrictions(options: dict) -> None:
 
 
 def foods(label: str, name: str, options: dict) -> None:
-    names = {x["id"]: x["name"] for x in options["foods"]}
+    names = {x["id"]: x["name"] for x in sorted(options["foods"], key=lambda x: plain_letters(x["name"]))}
     st.multiselect(label, list(names), key=field(name), on_change=save, args=(name,), format_func=names.get,
                    placeholder="Gõ để tìm thực phẩm")
 

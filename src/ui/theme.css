@@ -62,7 +62,7 @@ input:focus-visible{outline:none!important}        /* ô nhập đã có viền 
 [class*="st-key-meal_"]{padding:1.7rem 1.6rem 1.8rem;gap:.15rem;height:100%}
 .st-key-meal_sun{background:var(--sun);color:var(--sun-ink)} .st-key-meal_tomato{background:var(--tomato);color:var(--tomato-ink)} .st-key-meal_taro{background:var(--taro);color:var(--taro-ink)}
 .meal-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem} .meal-top h3{white-space:nowrap;font:800 1.7rem/1.1 "Bricolage Grotesque",sans-serif;color:inherit} .meal-top p{font-weight:700;white-space:nowrap}
-.plates{display:flex;align-items:flex-end;margin:.9rem 0 1.1rem;height:13.5rem} .plates .lead{width:min(62%,13.5rem);flex:none} .plates .extra{width:min(36%,8rem);flex:none;margin-left:-6%} .plates.three .lead{width:min(51%,13.5rem)} .plates.three .extra{width:min(30%,7.5rem)}
+.plates{display:flex;align-items:flex-end;margin:.9rem 0 1.1rem;height:13.5rem} .plates .lead{width:min(62%,13.5rem);flex:none} .plates .extra{width:min(36%,8rem);flex:none;margin-left:-6%} .plates.three .lead{width:min(51%,13.5rem)} .plates.three .extra{width:min(30%,7.5rem)} .plates.four .lead{width:min(44%,12rem)} .plates.four .extra{width:min(26%,6.5rem);margin-left:-7%}
 :is([class*="st-key-meal_"],[class*="st-key-tile_"]) button{color:inherit!important;padding:0;min-height:0;text-align:left;justify-content:flex-start}
 :is([class*="st-key-meal_"],[class*="st-key-tile_"]) button p{font:700 1.12rem/1.25 "Bricolage Grotesque",sans-serif;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:.2em}
 :is([class*="st-key-meal_"],[class*="st-key-tile_"]) button:hover p{text-decoration-color:currentColor}
@@ -87,6 +87,8 @@ i.sun{background:var(--sun)} i.tomato{background:var(--tomato)} i.taro{backgroun
 .verdict{padding:.7rem 1rem!important;margin-bottom:.9rem!important;border-radius:16px} .verdict.ok{background:#DDF3CD} .verdict.no{background:#FFDDD3}
 .bars.thin{gap:.55rem} .bars.thin li{grid-template-columns:minmax(7rem,11rem) 1fr 4rem} .bars.thin i{height:.8rem;background:var(--leaf)} .bars.thin .bad i{background:#D9431E} .bars.thin .bad{color:#A32A12;font-weight:700}
 .nutri{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem} .nutri dt{color:var(--soft);font-size:.9rem} .nutri dd{font:700 1.25rem "Bricolage Grotesque",sans-serif}
+
+.recipe{color:var(--soft);font-size:.92rem;margin-top:1.1rem!important} .recipe a{display:block;color:var(--ink);font-weight:700;margin-bottom:.2rem}
 
 /* suy luận */
 .logic{background:var(--ink);color:#E9F5E1;border-radius:36px;padding:2rem;margin-top:1rem} .logic h3{font:800 1.6rem/1.2 "Bricolage Grotesque",sans-serif;color:#fff;margin-bottom:1rem} .logic.small{padding:1.5rem;border-radius:24px}

@@ -6,13 +6,18 @@ from ui.plate import image, plate_svg
 
 SLOTS = {"breakfast": "sun", "lunch": "tomato", "dinner": "taro"}
 NOTHING = {"R18": "Không lệch quá mức", "R08": "Không có món thích hay không thích"}      # luật không có gì để nói
+LAYOUT = {0: "", 1: "", 2: " three"}      # bày đĩa theo số món đi kèm
 SCALE_MAX = 1.25          # thước năng lượng kéo tới 125% mục tiêu
 
 
+BROTH, PORRIDGE = "#F9DFA0", "#FAF3DF"
+
+
 def dish_plate(kb, dish: str, detail: float = 1.0, title: bool = True) -> str:
+    liquid = BROTH if kb.attr(dish, "role") == "soup" else PORRIDGE if kb.name(dish).startswith("Cháo") else None
     items = [(kb.name(e["object_id"]), kb.group_of(e["object_id"]), e["attributes"]["amount_g"])
              for e in kb.objects("uses_ingredient", dish)]
-    return image(plate_svg(items, dish, detail), esc(kb.name(dish)) if title else "")
+    return image(plate_svg(items, dish, detail, liquid), esc(kb.name(dish)) if title else "")
 
 
 def logo() -> str:
@@ -58,13 +63,13 @@ def goal_panel(title: str, items: list[dict], message: str | None = None) -> str
 # ----- thực đơn -----------------------------------------------------------------------
 def meal_head(meal: dict, kb) -> str:
     main, *others = meal["dishes"]
-    plates = f'<div class="plates{" three" if len(others) > 1 else ""}"><div class="lead">{dish_plate(kb, main["id"])}</div>'
+    plates = f'<div class="plates{LAYOUT.get(len(others), " four")}"><div class="lead">{dish_plate(kb, main["id"])}</div>'
     plates += "".join(f'<div class="extra">{dish_plate(kb, d["id"], .6)}</div>' for d in others) + "</div>"
     return f'<div class="meal-top"><h3>{esc(meal["name"])}</h3><p>{num(meal["energy"])} kcal</p></div>{plates}'
 
 
 def dish_line(dish: dict) -> str:
-    return f'<p class="line">{portion(dish["portion"])}, {num(dish["energy"])} kcal</p>'
+    return f'<p class="line">{portion(dish["portion"], dish["role"])}, {num(dish["energy"])} kcal</p>'
 
 
 def energy_scale(plan: dict, own: bool, band=(0.9, 1.1)) -> str:
@@ -162,12 +167,21 @@ def logic_panel(result: dict, plans: list[dict], rules: list[tuple[str, str]], c
 
 # ----- món ăn -------------------------------------------------------------------------
 def ingredients(kb, dish: str, blamed: set[str]) -> str:
-    edges = sorted(kb.objects("uses_ingredient", dish), key=lambda e: -e["attributes"]["amount_g"])
-    top = max(e["attributes"]["amount_g"] for e in edges)
-    rows = "".join(f'<li class="{"bad" if e["object_id"] in blamed else ""}"><span>{esc(short(kb.name(e["object_id"])))}</span>'
-                   f'<i style="width:{e["attributes"]["amount_g"] / top * 100:.0f}%"></i><b>{num(e["attributes"]["amount_g"])} g</b></li>'
-                   for e in edges)
-    return f'<div class="facts"><h3>Nguyên liệu</h3><ul class="bars thin">{rows}</ul></div>'
+    servings = kb.attr(dish, "servings")
+    amounts = sorted(((e["object_id"], e["attributes"]["amount_g"] / servings) for e in kb.objects("uses_ingredient", dish)), key=lambda x: -x[1])
+    top = amounts[0][1]
+    rows = "".join(f'<li class="{"bad" if food in blamed else ""}"><span>{esc(short(kb.name(food)))}</span>'
+                   f'<i style="width:{grams / top * 100:.0f}%"></i><b>{num(grams)} g</b></li>' for food, grams in amounts)
+    return f'<div class="facts"><h3>Nguyên liệu một phần</h3><ul class="bars thin">{rows}</ul></div>'
+
+
+def recipe(kb, dish: str) -> str:
+    """Đường dẫn tới công thức gốc, kèm chỗ hệ thống tự ước lượng."""
+    url, note = kb.attr(dish, "recipe_url"), kb.attr(dish, "note")
+    if not url:
+        return ""
+    return (f'<p class="recipe"><a href="{esc(url)}" target="_blank" rel="noopener">Xem cách nấu ở Món Ngon Mỗi Ngày</a>'
+            f'{esc(note or "")}</p>')
 
 
 def nutrients(cells: dict) -> str:
