@@ -314,15 +314,15 @@ def diet_rank(dish, foods):
     return 0 if "diet_vegan" in diets else (1 if "diet_vegetarian" in diets else 2)
 
 
-def select(dishes, foods):
-    """Chọn theo quota từng role: ưu tiên vegan/vegetarian, hạng A trước B, rồi URL."""
+def select(dishes, foods, limit=True):
+    """Chọn theo quota từng role: ưu tiên vegan/vegetarian, hạng A trước B, rồi URL. limit=False: lấy hết, cùng thứ tự."""
     by_role = defaultdict(list)
     for d in dishes:
         by_role[d["primary_role"]].append(d)
     chosen = []
     for role, quota in QUOTA.items():
         pool = sorted(by_role.get(role, []), key=lambda d: (diet_rank(d, foods), d["grade"], d["url"]))
-        chosen += pool[:quota]
+        chosen += pool[:quota] if limit else pool
     return chosen
 
 

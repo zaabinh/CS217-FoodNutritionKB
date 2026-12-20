@@ -163,7 +163,7 @@ def main(argv=None):
         seen |= {d["canonical"], sig}
         dishes.append(d)
     foods = food_entries(codes_ndb, index, vdd, vdd_groups(vdd_raw, index), sr, usda_names)
-    chosen = select(dishes, foods)
+    chosen = select(dishes, foods, limit=False)   # người duyệt 20/12: mọi món đã pass vào KB; quota role là mức tối thiểu
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "dishes.json").write_text(json.dumps({"dishes": chosen, "valid_total": len(dishes), "foods": foods},
                                                      ensure_ascii=False, indent=1), encoding="utf-8")

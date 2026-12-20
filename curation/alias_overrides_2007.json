@@ -1040,6 +1040,240 @@
    "diet_status": "complete",
    "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
    "confidence": 1.0
+  },
+  {
+   "key": "ngô nếp luộc",
+   "role": "required",
+   "match": "exact",
+   "code": "1023",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: NGÔ NẾP LUỘC 1023",
+   "confidence": 1.0
+  },
+  {
+   "key": "ngô nếp",
+   "role": "required",
+   "match": "exact",
+   "code": "1023",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: ngô nếp (cả bắp, món luộc Viện DD) -> NGÔ NẾP LUỘC 1023",
+   "confidence": 1.0
+  },
+  {
+   "key": "sắn",
+   "role": "required",
+   "match": "exact",
+   "code": "2004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: sắn -> CỦ SẮN 2004",
+   "confidence": 1.0
+  },
+  {
+   "key": "khoai tây chiên",
+   "role": "required",
+   "match": "exact",
+   "code": "2024",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: khoai tây chiên -> KHOAI TÂY LÁT CHIÊN 2024",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò fillet",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò fillet -> THỊT BÒ LOẠI I 7003",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò mông sống",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò mông sống -> THỊT BÒ LOẠI I 7003",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt lợn nạc vai",
+   "role": "required",
+   "match": "exact",
+   "code": "7017",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt lợn nạc vai -> THỊT LỢN NẠC 7017",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước canh",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước canh coi như nước, không tính năng lượng (như nước dùng)",
+   "confidence": 1.0
+  },
+  {
+   "key": "gia vị*",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: dòng gia vị không ghi lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "muối vừng",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: muối vừng là gia vị chấm",
+   "confidence": 1.0
+  },
+  {
+   "key": "muối trong dưa cải bẹ*",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: muối trong dưa cải là gia vị",
+   "confidence": 1.0
+  },
+  {
+   "key": "củ từ",
+   "role": "required",
+   "match": "exact",
+   "code": "2007",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Đề xuất 20/12/2026: củ từ -> CỦ TỪ 2007; món Củ từ luộc Viện DD 200 g = 180 kcal khớp 92 kcal/100 g",
+   "confidence": 0.95
   }
  ]
 }

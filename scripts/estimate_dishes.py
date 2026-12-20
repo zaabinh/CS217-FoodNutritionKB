@@ -192,6 +192,8 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd
             code = local_names[name][0]
         if not code:
             code = (vdd_aliases or {}).get(name)
+            if code and role == "unknown":
+                role = row["role"] = "required"   # tên người duyệt ghép mã Viện DD là nguyên liệu chính
         ndb = sr_names.get(name) or sr_names.get(PREP.sub("", name))
         food = sr.get(ndb, {})
         row.update(sot02=code, local_source=local.get(code, {}).get("source", "vietnam_fct_2007") if code else None,

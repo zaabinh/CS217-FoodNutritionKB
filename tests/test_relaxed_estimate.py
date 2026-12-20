@@ -76,7 +76,9 @@ class EstimateTests(unittest.TestCase):
         sr = {"01053": {"values": {"ENERC": 340, "FAT": 36.0}, "name": "Cream"}}
         line = estimate(recipe, {}, foods, {}, {"kem tươi": "01053"}, sr, {}, {"kem tươi": "12079"})["ingredients"][0]
         self.assertEqual((line["sot02"], line["local_source"], line["usda_nutrients"][:1]), ("12079", "viendinhduong", ["ENERC"]))
-        self.assertEqual(estimate(recipe, {}, foods, {}, {}, {}, {}, {"kem tươi": "12079"})["totals"]["FAT"], 35.5)
+        only_vdd = estimate(recipe, {}, foods, {}, {}, {}, {}, {"kem tươi": "12079"})
+        self.assertEqual(only_vdd["totals"]["FAT"], 35.5)
+        self.assertEqual((only_vdd["ingredients"][0]["role"], only_vdd["main_complete"]), ("required", True))
 
     def test_recipe_with_unmatched_food_keeps_only_counted_mass(self):
         recipe = {"url": "example", "ingredients": [

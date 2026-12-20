@@ -4,7 +4,7 @@
   "proposed_by": "sub-agent claude-opus-5-5",
   "guide_sha256": "b4b63c8458f182713a94f6a2cc03fced24383ec22ec08dd81f67d81093f5512f",
   "merged_at": "2026-12-20",
-  "entries": 5642,
+  "entries": 5652,
   "source_edition": "vietnam_fct_2007",
   "source_sha256": "94cd219348aeb557604e926fb157d5434211203830c2ec51e17f50d22251d512",
   "migration": "Tên trùng chính xác; chưa phân loại thêm tên còn thiếu; không tái dùng hàm lượng 2013"
@@ -12913,13 +12913,10 @@
    "source_edition": "vietnam_fct_2007"
   },
   "khoai tây chiên": {
-   "role": "seasoning",
-   "match": "state_mismatch",
-   "code": null,
-   "candidates": [
-    "2014",
-    "2024"
-   ],
+   "role": "required",
+   "match": "exact",
+   "code": "2024",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -12931,10 +12928,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "khoai tây chiên que khác khoai tây sống 2014 và lát chiên 2024",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 20/12/2026: khoai tây chiên -> KHOAI TÂY LÁT CHIÊN 2024",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_1.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "lá gừng cắt nhuyễn": {
@@ -53070,13 +53067,9 @@
   },
   "thịt bò fillet": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7005",
-    "7003",
-    "7004"
-   ],
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -53086,10 +53079,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "bò fillet nạc nhưng không rõ 7005/7003/7004",
-   "confidence": 0.6,
+   "evidence": "Người duyệt 20/12/2026: thịt bò fillet -> THỊT BÒ LOẠI I 7003",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_10.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt nguội chay": {
@@ -127506,6 +127499,222 @@
    "confidence": 1.0,
    "review_notes": [],
    "mass_factor": 0.5236,
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "ngô nếp luộc": {
+   "role": "required",
+   "match": "exact",
+   "code": "1023",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: NGÔ NẾP LUỘC 1023",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "ngô nếp": {
+   "role": "required",
+   "match": "exact",
+   "code": "1023",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: ngô nếp (cả bắp, món luộc Viện DD) -> NGÔ NẾP LUỘC 1023",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "sắn": {
+   "role": "required",
+   "match": "exact",
+   "code": "2004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: sắn -> CỦ SẮN 2004",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "thịt bò mông sống": {
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò mông sống -> THỊT BÒ LOẠI I 7003",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "thịt lợn nạc vai": {
+   "role": "required",
+   "match": "exact",
+   "code": "7017",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt lợn nạc vai -> THỊT LỢN NẠC 7017",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "nước canh": {
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước canh coi như nước, không tính năng lượng (như nước dùng)",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "gia vị*": {
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: dòng gia vị không ghi lượng",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "muối vừng": {
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: muối vừng là gia vị chấm",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "muối trong dưa cải bẹ*": {
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: muối trong dưa cải là gia vị",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "củ từ": {
+   "role": "required",
+   "match": "exact",
+   "code": "2007",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Đề xuất 20/12/2026: củ từ -> CỦ TỪ 2007; món Củ từ luộc Viện DD 200 g = 180 kcal khớp 92 kcal/100 g",
+   "confidence": 0.95,
+   "review_notes": [],
    "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   }

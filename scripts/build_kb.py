@@ -66,6 +66,8 @@ def main(argv=None):
     quota_gap = {k: {"actual": counts.get(k, 0), "target": t, "missing": max(t - counts.get(k, 0), 0)}
                  for k, t in TARGETS.items()}
     blocked = [k for k, v in quota_gap.items() if v["missing"]]
+    if any(v["missing"] for v in (dish_stats.get("quota") or {}).values()):
+        blocked.append("dish_roles")   # đủ tổng số món vẫn chưa đạt nếu một role thiếu so với mức tối thiểu
     report = {
         "status": "BLOCKED" if blocked or errors else "PASS",
         "blocked_on": blocked,
