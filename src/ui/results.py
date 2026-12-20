@@ -1,14 +1,18 @@
 """Trang kết quả: thực đơn trong ngày, danh sách món, và phần xem suy luận."""
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import streamlit as st
 
 from engine import ELIGIBLE
 from explain import rule_name
+from llm.narrate import AI
 from services.advisor import NOTICE
+from services.brief import dish_brief, menu_brief, why_menu
 from services.profile import ProfileError
 from ui import blocks, data, state
-from ui.fmt import NUTRIENT, esc, num, percent, plain, sentence
+from wording import NUTRIENT, esc, num, percent, plain, sentence
 
 PAGE = 24          # số món hiện mỗi lần ở danh sách món
 
@@ -45,6 +49,44 @@ def about(answers: dict, options: dict) -> str:
     return ", ".join(parts) + "."
 
 
+# ----- lời giải thích của AI ---------------------------------------------------------------
+def explain(brief, key: str, show) -> Callable[[], None]:
+    """Hiện lời giải thích có sẵn bằng ``show(story)``, trả về hàm gọi AI để chạy sau khi trang đã vẽ xong.
+
+    AI chỉ được gọi sau khi người dùng đồng ý một lần; từ đó các thực đơn và món sau tự có lời AI.
+    Trong lúc chờ, và khi AI hỏng, phần liệt kê của hệ thống vẫn nằm nguyên.
+    """
+    place, controls = st.empty(), st.container(key=f"ask_ai_{key}")
+    on, known = st.session_state.get("ai", False), data.told(brief)
+
+    def draw(narration):
+        good = on and narration and narration.source == AI
+        place.html(show(blocks.told(narration, brief, st.session_state.logic) if good else ""))
+
+    def call():
+        if not on:
+            controls.button("Nhờ AI giải thích", key=f"ai_{key}", icon=":material/chat:", on_click=switch_ai, args=(True,))
+            controls.html("<small>Dị ứng, kiểu ăn, mục tiêu, sở thích và tên món sẽ được gửi tới OpenAI. Tên và số đo của bạn thì không.</small>")
+            return
+        if known is None:
+            with controls, st.spinner("AI đang viết lời giải thích"):
+                draw(narration := data.tell(brief))
+        else:
+            narration = known
+        if narration.source == AI:
+            controls.button("Tắt AI", key=f"off_{key}", type="tertiary", on_click=switch_ai, args=(False,))
+        else:
+            controls.html(f"<small>Chưa dùng được AI: {esc(narration.reason)}. Trên đây là lời giải thích của hệ thống.</small>")
+            controls.button("Thử lại với AI", key=f"retry_{key}", type="tertiary", on_click=data.forget, args=(brief,))
+
+    draw(known)
+    return call
+
+
+def switch_ai(on: bool) -> None:
+    st.session_state.ai = on
+
+
 # ----- chi tiết một món --------------------------------------------------------------------
 def open_dish(consultation, dish: str) -> None:
     st.dialog(consultation.kb.name(dish), width="large")(dish_detail)(consultation, dish)
@@ -55,10 +97,14 @@ def dish_detail(consultation, dish: str) -> None:
     blamed = {step["path"][0]["id"] for step in detail["trace"] if len(step["path"]) > 1}
     left, right = st.columns([2, 3], gap="medium")
     left.html(f'<div class="hero-plate {"no" if detail["reasons"] else ""}">{blocks.dish_plate(kb, dish)}</div>')
-    right.html(blocks.verdict(detail) + blocks.ingredients(kb, dish, blamed))
+    brief, blocked = dish_brief(consultation, dish), bool(detail["reasons"])
+    with right:
+        call_ai = explain(brief, "dish", lambda story: blocks.verdict(brief.facts, blocked, story))
+        st.html(blocks.ingredients(kb, dish, blamed))
     st.html(blocks.nutrients(detail["nutrients"]) + blocks.recipe(kb, dish))
     if st.session_state.logic:
         st.html(blocks.trace(detail))
+    call_ai()
 
 
 # ----- thực đơn ------------------------------------------------------------------------------
@@ -121,11 +167,14 @@ def menu_view(profile: dict, consultation, goal_name: str) -> None:
     day_strip(plan, planned)
     st.html(blocks.energy_scale(plan, basis["kind"] == "own"))
     left, right = st.columns(2, gap="large")
-    left.html(blocks.why_plan(plan, goal_name))
-    right.html(blocks.macro_bars(plan["macros"]))
+    with left:
+        brief = menu_brief(consultation, plan)
+        call_ai = explain(brief, "menu", lambda story: blocks.fact_list("Thực đơn này cho bạn gì", brief.gives(), story))
+    right.html(blocks.macro_bars(plan["macros"], plan["nutrients"]) + blocks.fact_list("Vì sao hệ thống chọn", why_menu(plan, goal_name)))
     if st.session_state.logic:
         st.html(blocks.logic_panel(result, plans, ranking_rules(planned, plans), usable_counts(consultation),
                                    consultation.result.user_values))
+    call_ai()
 
 
 # ----- danh sách món --------------------------------------------------------------------------

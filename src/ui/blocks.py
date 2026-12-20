@@ -1,8 +1,8 @@
 """Các khối HTML của giao diện. Hàm ở đây nhận dữ liệu và trả về chuỗi, không gọi Streamlit."""
 from __future__ import annotations
 
-from ui.fmt import NUTRIENT, derivation, esc, listing, num, percent, plain, portion, sentence, short
 from ui.plate import glass_svg, image, plate_svg
+from wording import NUTRIENT, derivation, esc, listing, num, percent, plain, portion, sentence, short
 
 SLOTS = {"breakfast": "sun", "lunch": "tomato", "dinner": "taro"}
 NOTHING = {"R18": "Không lệch quá mức", "R08": "Không có món thích hay không thích"}      # luật không có gì để nói
@@ -89,52 +89,40 @@ def energy_scale(plan: dict, own: bool, band=(0.9, 1.1)) -> str:
             f'<u style="left:{low:.2f}%;width:{high - low:.2f}%"></u>{parts}<s style="left:{100 / top:.2f}%"></s></div></div>')
 
 
-def macro_bars(macros: list[dict]) -> str:
-    """Tỷ lệ đạm, béo, bột đường; dải đậm là khoảng khuyến nghị."""
-    rows = []
+def macro_bars(macros: list[dict], nutrients: dict) -> str:
+    """Lượng và tỷ lệ đạm, béo, bột đường; dải đậm là khoảng khuyến nghị. Dưới cùng là chất xơ và canxi."""
+    rows, others = [], []
+    for key in ("fiber", "calcium"):
+        if nutrients[key]["value"] is not None:
+            others.append(f'<b>{num(nutrients[key]["value"])} {nutrients[key]["unit"]}</b> {NUTRIENT[key].lower()}')
     for m in macros:
         note = "trong khoảng" if m["inside"] else "cao hơn" if m["share"] > m["high"] else "thấp hơn"
-        rows.append(f'<li class="{"ok" if m["inside"] else "out"}"><span>{NUTRIENT[m["id"]]}</span><div class="range">'
+        rows.append(f'<li class="{"ok" if m["inside"] else "out"}"><span>{NUTRIENT[m["id"]]}</span><b>{num(nutrients[m["id"]]["value"])} g</b><div class="range">'
                     f'<u style="left:{m["low"] * 125:.1f}%;width:{(m["high"] - m["low"]) * 125:.1f}%"></u>'
                     f'<s style="left:{min(m["share"] * 125, 100):.1f}%"></s></div>'
                     f'<b>{percent(m["share"])}</b><em>{note} {percent(m["low"]).rstrip("%")}–{percent(m["high"])}</em></li>')
-    return f'<div class="facts"><h3>Cân đối chất</h3><ul class="macros">{"".join(rows)}</ul></div>'
+    return (f'<div class="facts"><h3>Cân đối chất</h3><ul class="macros">{"".join(rows)}</ul>'
+            + (f'<p class="others">Cả ngày còn có {" và ".join(others)}.</p>' if others else "") + "</div>")
 
 
-def goal_line(goal: dict | None, name: str) -> str | None:
-    """Một câu về mức đạt mục tiêu của thực đơn, theo cách luật so sánh mục tiêu đó."""
-    if not goal or goal["value"] is None:
-        return None
-    what = NUTRIENT[goal["nutrient"]]
-    if "low" in goal:
-        by_share = "share" in goal
-        value, scale, unit = (goal["share"], 100, "% năng lượng") if by_share else (goal["value"], 1, f" {goal['unit']}")
-        if goal["high"] is None:
-            place = "chưa tới" if goal["distance"] else "đủ"
-            return f"{what} {num(value * scale)}{unit}, {place} mức {num(goal['low'] * scale)}{unit} cần cho mục tiêu {name}."
-        place = "nằm trong" if not goal["distance"] else "thấp hơn" if value < goal["low"] else "cao hơn"
-        wanted = f"{num(goal['low'] * scale)}–{num(goal['high'] * scale)}{unit}"
-        return f"{what} {num(value * scale)}{unit}, {place} khoảng {wanted} cần cho mục tiêu {name}."
-    if goal.get("target"):
-        return f"Lệch {num(goal['distance'])} kcal so với mức {num(goal['target'])} kcal cho mục tiêu {name}."
-    return f"Cả ngày có {num(goal['value'])} {goal['unit']} {what.lower()}, chất bạn muốn tăng." if "direction" in goal else None
+def told(narration, brief, logic: bool) -> str:
+    """Lời AI viết. Khi xem suy luận thì mỗi câu kèm mã luật, và nêu các lỗi khiến bản nháp bị trả lại."""
+    rules = {f.id: f.rules for f in brief.facts}
+
+    def chips(line):
+        return "".join(f"<code>{r}</code>" for r in dict.fromkeys(r for x in line.facts for r in rules[x])) if logic else ""
+
+    text = " ".join(f"{esc(line.text)}{chips(line)}" for line in narration.lines)
+    drafts = "".join(f"<li>{esc(p)}</li>" for p in narration.rejected) if logic else ""
+    checked = f", đã đối chiếu {narration.report.names} tên món, thực phẩm và chất" if narration.report.names else ""
+    return (f'<p class="told">{text}</p><small class="note">AI viết lại từ kết quả của hệ thống{checked}.</small>'
+            + (f'<div class="drafts"><b>Bản nháp bị trả lại vì</b><ul>{drafts}</ul></div>' if drafts else ""))
 
 
-def why_plan(plan: dict, goal_name: str) -> str:
-    lines = [x for x in [goal_line(plan["goal"], goal_name)] if x]
-    if plan["likes"]:
-        lines.append(f"Có thứ bạn thích: {listing(map(short, plan['likes']))}.")
-    if plan["dislikes"]:
-        lines.append(f"Có thứ bạn không thích lắm: {listing(map(short, plan['dislikes']))}.")
-    groups = plan["groups"]
-    if groups:
-        full = not groups["missing"]
-        lines.append(f"Đủ cả {groups['required']} nhóm thực phẩm." if full else
-                     f"Có {groups['covered']} trong {groups['required']} nhóm thực phẩm, thiếu {', '.join(groups['missing']).lower()}.")
-    if plan["trade_off"]:
-        lines.append("Đổi lại, " + plain(plan["trade_off"]["text"]).split(";")[0] + ".")
-    notes = "".join(f'<li class="warn">{esc(n)}</li>' for n in plan["notes"])
-    return f'<div class="facts"><h3>Vì sao là thực đơn này</h3><ul class="reasons">{"".join(f"<li>{esc(x)}</li>" for x in lines)}{notes}</ul></div>'
+def fact_list(title: str, facts, story: str = "") -> str:
+    """Các dữ kiện dạng danh sách; có lời AI thì hiện lời AI thay cho danh sách."""
+    rows = "".join(f'<li{" class=warn" if f.warn else ""}>{esc(f.text)}</li>' for f in facts)
+    return f'<div class="facts"><h3>{esc(title)}</h3>{story or f"<ul class=reasons>{rows}</ul>"}</div>'
 
 
 def needs(values: dict) -> str:
@@ -198,11 +186,14 @@ def nutrients(cells: dict) -> str:
     return f'<div class="facts"><h3>Dinh dưỡng một phần</h3><dl class="nutri">{rows}</dl></div>'
 
 
-def verdict(detail: dict) -> str:
-    if not detail["reasons"]:
-        return '<p class="verdict ok">Món này hợp với bạn: không chạm vào dị ứng, kiểu ăn hay thứ bạn tránh.</p>'
-    text = " ".join(sentence(plain(r["text"])) for r in detail["reasons"])
-    return f'<p class="verdict no">{esc(text)}</p>'
+def verdict(facts, blocked: bool, story: str = "") -> str:
+    """Món này ăn được không, cho bạn gì hoặc vì sao bị loại: lời AI nếu có, không thì lấy từ dish_brief."""
+    wanted = [f for f in facts if f.must or f.id in ("instead", "allergy", "avoid", "diet")]
+    if blocked and len(wanted) > 1:
+        wanted = wanted[1:]                           # lý do đã đủ rõ là món không hợp
+    gives = "".join(f"<li>{esc(f.text)}</li>" for f in facts if f.dishes)
+    body = story or f"<p>{esc(' '.join(f.text for f in wanted))}</p>" + (f"<ul class=reasons>{gives}</ul>" if gives else "")
+    return f'<div class="verdict {"no" if blocked else "ok"}">{body}</div>'
 
 
 def trace(detail: dict) -> str:
