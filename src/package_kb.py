@@ -16,8 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ZIP_NAME = "CS217_TH2_Nhom1_KnowledgeBase.zip"
-INCLUDE = ["README.md", "kb/*.json", "docs/*.md", "src/*.py", "src/services/*.py", "src/rulebase/*.py", "src/ui/*", "examples/**/*.json",
-           "tests/*.py", "tests/*.md", "tools/*.py", "data/*", "streamlit_app.py", "requirements-ui.txt", ".streamlit/config.toml", "static/**/*"]
+INCLUDE = ["README.md", "kb/*.json", "docs/*.md", "src/*.py", "src/services/*.py", "src/rulebase/*.py", "src/llm/*.py", "src/ui/*", "examples/**/*.json",
+           "tests/*.py", "tests/*.md", "tools/*.py", "data/*", "streamlit_app.py", "requirements-ui.txt", ".env.example", ".streamlit/config.toml", "static/**/*"]
 STEPS = [
     ("validate_kb.txt", [sys.executable, "src/validate_kb.py"]),
     ("check_rules.txt", [sys.executable, "src/check_rules.py"]),
