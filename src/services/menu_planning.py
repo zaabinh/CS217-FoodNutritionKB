@@ -71,7 +71,7 @@ def _aim(consultation, goal: dict) -> dict:
         return {"aim": "share", "goal_range": (mode["low"], mode["high"]), "goal_macro": list(mode["factors"]).index(goal["nutrient"])}
     if mode.get("mode") == "within":
         wanted = consultation.result.user_values.get(mode["target"], {}).get("value") or {"low": 0.0, "high": 0.0}
-        return {"aim": "range", "goal_range": (wanted["low"], wanted["high"])}
+        return {"aim": "range", "goal_range": (wanted["low"], float("inf") if wanted["high"] is None else wanted["high"])}
     return {"aim": "more"}
 
 
@@ -126,10 +126,10 @@ def _usable_dishes(consultation) -> dict[str, list[str]]:
     return out
 
 
-def _patterns(planning: dict, options: dict[str, list[Combo]]) -> list[Pattern]:
+def _patterns(planning: dict, options: dict[str, list[Combo]], loose: bool = False) -> list[Pattern]:
     """Các khuôn bữa ghép được từ món còn lại; ``options``: vai trò -> món kèm từng mức khẩu phần.
 
-    Không khuôn nào đủ món bắt buộc thì chỉ còn món kèm, ăn với cơm nếu có.
+    Không khuôn nào đủ món bắt buộc, hoặc ``loose``, thì thêm khuôn chỉ có món kèm, ăn với cơm nếu có.
     """
     def pick(roles):
         return [c for role in roles for c in options.get(role, [])]
@@ -140,26 +140,35 @@ def _patterns(planning: dict, options: dict[str, list[Combo]]) -> list[Pattern]:
         if all(parts):
             bases = [reduce(Combo.join, combination) for combination in product(*parts)]
             out.append(Pattern(bases, pick(pattern["optional_roles"]), pattern["max_dishes"]))
-    if out:
+    if out and not loose:
         return out
     optional = {role: None for p in planning["meal_patterns"] for role in p["optional_roles"]}
     largest = max(p["max_dishes"] for p in planning["meal_patterns"])
-    return [Pattern(pick(planning.get("repeatable_roles", [])) or pick(optional), pick(optional), largest - 1)]
+    return [*out, Pattern(pick(planning.get("fallback_roles", [])) or pick(optional), pick(optional), largest - 1)]
 
 
 def _search(consultation, limit: int) -> Outcome:
     kb, encoder, wishes = consultation.kb, _Encoder(consultation), _wishes(consultation)
     planning = kb.raw["rules"]["planning"]
-    sizes, slots = planning["portions"], []
-    wishes.repeatable = {d: bit for d, bit in encoder.dish_bit.items() if kb.attr(d, "role") in planning.get("repeatable_roles", [])}
+    sizes, by_slot = planning["portions"], {}
+    wishes.repeatable = {d: bit for d, bit in encoder.dish_bit.items() if d in planning.get("repeatable_dishes", [])}
     for slot_id, dishes in _usable_dishes(consultation).items():
-        slot, options = kb.entity(slot_id), {}
+        options = by_slot[slot_id] = {}
         for dish in dishes:
             role = kb.attr(dish, "role")
-            portions = sizes.get(role, sizes["other"]) if wishes.target else [1]
+            portions = sizes.get(dish) or sizes.get(role, sizes["other"]) if wishes.target else [1]
             options.setdefault(role, []).extend(encoder.combo(dish, p) for p in portions)
-        slots.append(Slot(slot_id, _patterns(planning, options), (slot["energy_share_min"], slot["energy_share_max"])))
-    return plan_day(slots, wishes, limit)
+
+    def day(loose):
+        shares = {s: (kb.attr(s, "energy_share_min"), kb.attr(s, "energy_share_max")) for s in by_slot}
+        return plan_day([Slot(s, _patterns(planning, options, loose), shares[s]) for s, options in by_slot.items()], wishes, limit)
+
+    def gap(outcome):
+        return min((off_band(sum(m.energy for m in plan), wishes) for plan in outcome.plans), default=float("inf"))
+
+    # quá ít món chính để ba bữa vừa không lặp món vừa đủ năng lượng thì cho phép bữa chỉ có món kèm
+    strict = day(loose=False)
+    return min(strict, day(loose=True), key=gap) if gap(strict) else strict
 
 
 # ----- kiểm chứng bằng engine -----------------------------------------------------
