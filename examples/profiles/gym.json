@@ -1,0 +1,15 @@
+{
+    "name": "Karry",
+    "age": 20,
+    "sex": "male",
+    "activity": "high",
+    "weight_kg": 71,
+    "height_cm": 175,
+    "diet": "ordinary",
+    "goal": "build_muscle",
+    "allergies": [],
+    "avoid": [],
+    "likes": [
+        "beef_cooked"
+    ]
+}

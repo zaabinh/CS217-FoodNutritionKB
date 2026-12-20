@@ -9,13 +9,14 @@
       "attributes": [
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
+        {"name": "common_name", "type": "string", "required": true},
         {"name": "food_state", "type": "string", "required": true},
         {"name": "origin", "type": "string", "required": true, "enum": ["plant", "dairy", "egg", "meat", "seafood", "unknown"]},
         {"name": "allergen_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
         {"name": "diet_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
       ],
       "example_id": "food_rice_cooked",
-      "related_rule_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R13", "R14", "R15"],
+      "related_rule_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R12", "R13", "R14", "R21"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -32,7 +33,7 @@
         {"name": "criterion", "type": "string", "required": true}
       ],
       "example_id": "group_starch",
-      "related_rule_ids": ["R15"],
+      "related_rule_ids": ["R14"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -50,7 +51,7 @@
         {"name": "usda_nutrient_id", "type": "integer", "required": true, "minimum": 1}
       ],
       "example_id": "nutrient_protein",
-      "related_rule_ids": ["R06", "R07", "R08", "R12", "R14"],
+      "related_rule_ids": ["R06", "R07", "R11", "R13", "R17", "R18", "R20", "R22"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -70,7 +71,7 @@
         {"name": "source_record_id", "type": ["string", "null"], "required": true}
       ],
       "example_id": "nc_rice_cooked_protein",
-      "related_rule_ids": ["R05", "R06", "R07", "R08"],
+      "related_rule_ids": ["R05", "R06", "R07"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -78,7 +79,7 @@
     {
       "id": "allergen",
       "display_name": "Allergen",
-      "description": "Tác nhân dị ứng trong danh mục 5 của bài.",
+      "description": "Tác nhân dị ứng trong danh mục 9 nhóm chính của FDA.",
       "syntax": "allergen(id)",
       "notation": "allergen(allergen_milk)",
       "attributes": [
@@ -87,7 +88,7 @@
         {"name": "description", "type": "string", "required": true}
       ],
       "example_id": "allergen_milk",
-      "related_rule_ids": ["R01", "R15"],
+      "related_rule_ids": ["R01", "R14"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -102,10 +103,13 @@
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
         {"name": "servings", "type": "integer", "required": true, "minimum": 1},
-        {"name": "recipe_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {"name": "role", "type": "string", "required": true, "enum": ["main", "staple", "savory", "side", "soup", "dessert", "drink"]},
+        {"name": "recipe_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
+        {"name": "recipe_url", "type": "string", "required": false},
+        {"name": "note", "type": "string", "required": false}
       ],
       "example_id": "dish_rice_chicken",
-      "related_rule_ids": ["R02", "R05", "R06", "R07", "R08", "R09", "R10", "R13", "R14"],
+      "related_rule_ids": ["R02", "R05", "R06", "R07", "R08", "R09", "R12", "R13"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -122,7 +126,7 @@
         {"name": "meal_type", "type": "string", "required": true, "enum": ["breakfast", "lunch", "dinner"]}
       ],
       "example_id": "meal_ordinary_breakfast",
-      "related_rule_ids": ["R02", "R06", "R07", "R08", "R09", "R10", "R13", "R14"],
+      "related_rule_ids": ["R02", "R06", "R07", "R08", "R09", "R12", "R13"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -139,9 +143,28 @@
         {"name": "scope", "type": "string", "required": true, "const": "one_day"}
       ],
       "example_id": "menu_ordinary",
-      "related_rule_ids": ["R02", "R06", "R07", "R08", "R09", "R10", "R12", "R13", "R14", "R15"],
+      "related_rule_ids": ["R02", "R06", "R07", "R08", "R09", "R11", "R12", "R13", "R14", "R15", "R16", "R17", "R18"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
+      }
+    },
+    {
+      "id": "meal_slot",
+      "display_name": "Meal slot",
+      "description": "Khung bữa trong ngày mà một món phù hợp để dùng.",
+      "syntax": "meal_slot(id)",
+      "notation": "meal_slot(slot_breakfast)",
+      "attributes": [
+        {"name": "id", "type": "string", "required": true},
+        {"name": "name", "type": "string", "required": true},
+        {"name": "meal_type", "type": "string", "required": true, "enum": ["breakfast", "lunch", "dinner"]},
+        {"name": "energy_share_min", "type": "number", "required": true, "exclusive_minimum": 0},
+        {"name": "energy_share_max", "type": "number", "required": true, "exclusive_minimum": 0}
+      ],
+      "example_id": "slot_breakfast",
+      "related_rule_ids": [],
+      "_meta": {
+        "source_ids": ["source_design"]
       }
     },
     {
@@ -153,13 +176,13 @@
       "attributes": [
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
-        {"name": "context", "type": "object", "required": true, "properties": {"age": {"type": "integer", "minimum": 18}, "sex": {"type": "string", "enum": ["female", "male", "unspecified"]}, "activity": {"type": "string", "enum": ["low", "moderate", "high"]}, "weight_kg": {"type": "number", "exclusive_minimum": 0, "unit": "kg"}, "height_cm": {"type": "number", "exclusive_minimum": 0, "unit": "cm"}}, "required_fields": ["age", "sex", "activity"]},
-        {"name": "nutrition_goal", "type": "string", "required": true, "enum": ["prefer_protein", "prefer_fiber", "prefer_calcium", "none", "lose_weight"]},
+        {"name": "context", "type": "object", "required": true, "properties": {"age": {"type": "integer", "minimum": 18}, "sex": {"type": "string", "enum": ["female", "male", "unspecified"]}, "activity": {"type": "string", "enum": ["low", "moderate", "high"]}, "weight_kg": {"type": "number", "exclusive_minimum": 0, "unit": "kg"}, "height_cm": {"type": "number", "exclusive_minimum": 0, "unit": "cm"}, "goal_priority": {"type": "string", "enum": ["balanced", "strict"]}, "other_allergies": {"type": "string"}}, "required_fields": ["age", "sex", "activity"]},
+        {"name": "nutrition_goal", "type": "string", "required": true, "enum": ["prefer_protein", "prefer_fiber", "prefer_calcium", "none", "lose_weight", "gain_weight", "build_muscle", "prefer_low_fat"]},
         {"name": "allergy_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
         {"name": "avoid_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
       ],
       "example_id": "user_minh",
-      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15"],
+      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R20", "R21", "R22"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -177,7 +200,7 @@
         {"name": "policy_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
       ],
       "example_id": "diet_vegan",
-      "related_rule_ids": ["R03", "R05", "R15"],
+      "related_rule_ids": ["R03", "R05", "R14"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }

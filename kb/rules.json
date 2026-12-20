@@ -122,13 +122,18 @@
       "concept_ids": ["user_profile", "food", "dish", "nutrient_content", "diet_pattern"],
       "relation_names": ["follows_diet", "compatible_with_diet", "has_nutrient_content", "measures_nutrient", "uses_ingredient"],
       "source_ids": ["source_th2", "source_design"],
-      "if_any": ["Thiếu khai báo dị ứng/tránh của user hoặc thiếu hồ sơ chế độ", "HOẶC food allergen_status=unknown, kết quả chế độ đang chọn unknown, recipe_status=unknown", "HOẶC hàm lượng cần cho mục tiêu hoặc định lượng thành phần chưa biết"],
+      "if_any": ["Thiếu khai báo dị ứng/tránh của user hoặc thiếu hồ sơ chế độ", "HOẶC user khai dị ứng với chất ngoài danh mục của CSTT", "HOẶC food allergen_status=unknown, kết quả chế độ đang chọn unknown, recipe_status=unknown", "HOẶC hàm lượng cần cho mục tiêu hoặc định lượng thành phần chưa biết"],
       "exec": {
         "when_any": [
           {
             "detail": "user_allergy_status_unknown",
             "target": "?f",
             "when": [{"attr": "?u.allergy_status", "op": "eq", "value": "unknown"}, {"each": "food", "var": "?f"}]
+          },
+          {
+            "detail": "allergy_outside_catalog",
+            "target": "?f",
+            "when": [{"attr": "?u.context.other_allergies", "op": "present"}, {"each": "food", "var": "?f"}]
           },
           {
             "detail": "user_avoid_status_unknown",
@@ -213,60 +218,60 @@
     },
     {
       "id": "R07",
-      "name": "Ưu tiên protein theo mục tiêu",
+      "name": "Ưu tiên theo chất dinh dưỡng mục tiêu",
       "phase": "ranking",
       "priority": 20,
       "kind": "soft",
-      "if_all": ["u.nutrition_goal=prefer_protein", "R10 cho phép hai ứng viên cùng concept và cùng cơ sở so sánh tương ứng", "protein(x)>protein(y), các giá trị known"],
-      "then": {
-        "action": "prefer_candidate",
-        "preferred": "x",
-        "over": "y",
-        "reason": "higher_protein_at_same_basis"
-      },
+      "if_all": ["u.nutrition_goal ánh xạ tới chất dinh dưỡng n trong exec.then.goals", "R09 cho phép hai ứng viên x, y cùng concept và cùng cơ sở so sánh tương ứng", "N(x,n) và N(y,n) đều known; N(x,n)>N(y,n), riêng prefer_low_fat là N(x,n)<N(y,n)", "Với Menu: build_muscle coi đạm trong protein_range (R20) là đạt; prefer_fiber, prefer_calcium coi lượng trong fiber_range, calcium_range (R22) là đạt; prefer_low_fat coi lipid chiếm 15–20% năng lượng là đạt; chưa đạt thì Menu gần khoảng hơn xếp trước", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
+      "then": {"action": "prefer_candidate", "preferred": "x", "over": "y", "reason": "higher_selected_nutrient_at_same_basis"},
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu", "nutrient", "nutrient_content"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
-      "source_ids": ["source_th1", "source_design"],
+      "source_ids": ["source_th1", "source_issn_2017", "source_vn_rda_2016", "source_meal_share", "source_design"],
       "exec": {
         "then": {
           "action": "goal_metric",
-          "goals": {"prefer_protein": {"nutrient": "nutrient_protein", "direction": "desc"}}
-        }
-      }
-    },
-    {
-      "id": "R08",
-      "name": "Ưu tiên chất xơ hoặc canxi theo mục tiêu",
-      "phase": "ranking",
-      "priority": 20,
-      "kind": "soft",
-      "if_all": ["u.nutrition_goal thuộc prefer_fiber/prefer_calcium", "R10 cho phép hai ứng viên cùng cấp; metric là fiber/calcium tương ứng", "metric(x)>metric(y), các giá trị known"],
-      "then": {
-        "action": "prefer_candidate",
-        "preferred": "x",
-        "over": "y",
-        "reason": "higher_selected_nutrient_at_same_basis"
-      },
-      "concept_ids": ["user_profile", "food", "dish", "meal", "menu", "nutrient", "nutrient_content"],
-      "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
-      "source_ids": ["source_th1", "source_design"],
-      "exec": {
-        "then": {
-          "action": "goal_metric",
+          "tolerance": {"food": 0.1, "dish": 0.1, "meal": 0.1, "menu": 0.05},
+          "exact_when": [{"attr": "?u.context.goal_priority", "op": "eq", "value": "strict"}],
           "goals": {
-            "prefer_fiber": {"nutrient": "nutrient_fiber", "direction": "desc"},
-            "prefer_calcium": {"nutrient": "nutrient_calcium", "direction": "desc"}
+            "prefer_protein": {"nutrient": "nutrient_protein", "direction": "desc"},
+            "prefer_fiber": {
+              "nutrient": "nutrient_fiber",
+              "direction": "desc",
+              "by_concept": {"menu": {"mode": "within", "target": "fiber_range"}}
+            },
+            "prefer_calcium": {
+              "nutrient": "nutrient_calcium",
+              "direction": "desc",
+              "by_concept": {"menu": {"mode": "within", "target": "calcium_range"}}
+            },
+            "build_muscle": {
+              "nutrient": "nutrient_protein",
+              "direction": "desc",
+              "by_concept": {"menu": {"mode": "within", "target": "protein_range"}}
+            },
+            "prefer_low_fat": {
+              "nutrient": "nutrient_lipid",
+              "direction": "asc",
+              "by_concept": {
+                "menu": {
+                  "mode": "share_within",
+                  "factors": {"nutrient_protein": 4, "nutrient_lipid": 9, "nutrient_carbohydrate": 4},
+                  "low": 0.15,
+                  "high": 0.2
+                }
+              }
+            }
           }
         }
       }
     },
     {
-      "id": "R09",
+      "id": "R08",
       "name": "Xếp hạng theo sở thích sau mục tiêu",
       "phase": "ranking",
       "priority": 10,
       "kind": "soft",
-      "if_all": ["Ứng viên đã eligible theo R10", "Xét các food xuất hiện trong ứng viên; không đếm một food hai lần"],
+      "if_all": ["Ứng viên đã eligible theo R09", "Xét các food xuất hiện trong ứng viên; không đếm một food hai lần"],
       "then": {
         "action": "calculate_preference_score",
         "formula": "Σ (+1 nếu like; -1 nếu dislike; 0 nếu chưa khai báo)",
@@ -287,7 +292,7 @@
       }
     },
     {
-      "id": "R10",
+      "id": "R09",
       "name": "Xác nhận eligible trong phạm vi mô hình",
       "phase": "eligibility",
       "priority": 80,
@@ -298,7 +303,7 @@
         "target": "candidate for user u",
         "value": "eligible_in_model",
         "reason": "all_required_checks_passed",
-        "final_order": "Metric mục tiêu giảm dần, rồi preference_score giảm dần, rồi độ phủ nhóm thực phẩm (R15, chỉ Menu) giảm dần, rồi ID tăng dần."
+        "final_order": "Menu đủ năng lượng (R16), số chất trong mức chấp nhận (R18, chỉ Menu), nhóm ngang nhau theo mục tiêu (R07/R13), preference_score (R08), độ phủ nhóm (R14, chỉ Menu), số chất cân đối (R17, chỉ Menu), giá trị mục tiêu chính xác, rồi ID tăng dần."
       },
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu"],
       "relation_names": ["uses_ingredient", "contains_dish", "contains_meal", "follows_diet", "compatible_with_diet"],
@@ -314,105 +319,92 @@
       }
     },
     {
-      "id": "R11",
+      "id": "R10",
       "name": "Ước tính nhu cầu năng lượng theo tuổi, giới và mức vận động",
       "phase": "aggregation",
       "priority": 65,
       "kind": "calculation",
-      "if_all": ["u.context có age, sex thuộc {female, male} và activity", "Có hàng của bảng DGA 2020–2025 Table A2-2 ứng với giới và tuổi của u"],
+      "if_all": ["R19 chưa cho kết quả, tức thiếu cân nặng hoặc chiều cao", "u.context có age, sex thuộc {female, male} và activity", "Có hàng của Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016, ứng với giới và tuổi của u"],
       "then": {
         "action": "lookup_energy_requirement",
         "target": "user u",
         "output": "energy_requirement (kcal/ngày)",
-        "mapping": "activity low = Sedentary, moderate = Moderately Active, high = Active (ánh xạ thiết kế của nhóm)",
+        "mapping": "activity low/moderate/high = hoạt động thể lực nhẹ/trung bình/nặng theo Bảng 5 của nguồn",
+        "basis": "Người mẫu của nguồn (Bảng 2), không phải số đo của u",
         "on_missing": "null; không đoán khi sex = unspecified"
       },
       "concept_ids": ["user_profile"],
       "relation_names": [],
-      "source_ids": ["source_dga_energy", "source_design"],
+      "source_ids": ["source_vn_rda_2016"],
       "exec": {
         "then": {
           "action": "lookup_table",
           "output": "energy_requirement",
           "unit": "kcal/ngày",
+          "basis": "reference",
           "inputs": {"sex": "?u.context.sex", "age": "?u.context.age", "activity": "?u.context.activity"},
-          "columns": ["sex", "age_min", "age_max", "sedentary", "moderately_active", "active"],
+          "columns": ["sex", "age_min", "age_max", "light", "moderate", "heavy"],
           "match": [
             {"input": "sex", "column": "sex"},
             {"input": "age", "min_column": "age_min", "max_column": "age_max"}
           ],
           "select": {
             "input": "activity",
-            "map": {"low": "sedentary", "moderate": "moderately_active", "high": "active"}
+            "map": {"low": "light", "moderate": "moderate", "high": "heavy"}
           },
           "rows": [
-            ["male", 18, 18, 2400, 2800, 3200],
-            ["male", 19, 20, 2600, 2800, 3000],
-            ["male", 21, 25, 2400, 2800, 3000],
-            ["male", 26, 30, 2400, 2600, 3000],
-            ["male", 31, 35, 2400, 2600, 3000],
-            ["male", 36, 40, 2400, 2600, 2800],
-            ["male", 41, 45, 2200, 2600, 2800],
-            ["male", 46, 50, 2200, 2400, 2800],
-            ["male", 51, 55, 2200, 2400, 2800],
-            ["male", 56, 60, 2200, 2400, 2600],
-            ["male", 61, 65, 2000, 2400, 2600],
-            ["male", 66, 70, 2000, 2200, 2600],
-            ["male", 71, 75, 2000, 2200, 2600],
-            ["male", 76, null, 2000, 2200, 2400],
-            ["female", 18, 18, 1800, 2000, 2400],
-            ["female", 19, 20, 2000, 2200, 2400],
-            ["female", 21, 25, 2000, 2200, 2400],
-            ["female", 26, 30, 1800, 2000, 2400],
-            ["female", 31, 35, 1800, 2000, 2200],
-            ["female", 36, 40, 1800, 2000, 2200],
-            ["female", 41, 45, 1800, 2000, 2200],
-            ["female", 46, 50, 1800, 2000, 2200],
-            ["female", 51, 55, 1600, 1800, 2200],
-            ["female", 56, 60, 1600, 1800, 2200],
-            ["female", 61, 65, 1600, 1800, 2000],
-            ["female", 66, 70, 1600, 1800, 2000],
-            ["female", 71, 75, 1600, 1800, 2000],
-            ["female", 76, null, 1600, 1800, 2000]
+            ["male", 15, 19, 2500, 2820, 3140],
+            ["male", 20, 29, 2200, 2570, 2940],
+            ["male", 30, 49, 2010, 2350, 2680],
+            ["male", 50, 69, 2000, 2330, 2660],
+            ["male", 70, null, 1870, 2190, 2520],
+            ["female", 15, 19, 2110, 2380, 2650],
+            ["female", 20, 29, 1760, 2050, 2340],
+            ["female", 30, 49, 1730, 2010, 2300],
+            ["female", 50, 69, 1700, 1980, 2260],
+            ["female", 70, null, 1550, 1820, 2090]
           ]
         }
       }
     },
     {
-      "id": "R12",
+      "id": "R11",
       "name": "Mục tiêu năng lượng mỗi ngày và tỷ lệ đáp ứng của thực đơn",
       "phase": "aggregation",
       "priority": 60,
       "kind": "calculation",
-      "if_all": ["R11 đã cho energy_requirement(u)", "Nếu u.nutrition_goal = lose_weight thì đã biết giới tính để chọn mức sàn"],
+      "if_all": ["R19 hoặc R10 đã cho energy_requirement(u)", "Nếu u.nutrition_goal = lose_weight thì đã biết giới tính để chọn mức sàn"],
       "then": {
         "action": "calculate_energy_target",
         "target": "user u và từng menu",
-        "formula": "lose_weight: energy_target = max(energy_requirement − 500, 1200 nếu nữ / 1500 nếu nam); mục tiêu khác: energy_target = energy_requirement. Menu: energy_ratio = năng lượng Menu (R06) / energy_target.",
-        "use": "Chỉ hiển thị và dùng cho R14; không đổi trạng thái ứng viên. Không thay thế chỉ định của chuyên gia."
+        "formula": "lose_weight: energy_target = max(energy_requirement − 500, 1200 nếu nữ / 1500 nếu nam); gain_weight: energy_target = energy_requirement + 400; mục tiêu khác: energy_target = energy_requirement. Menu: energy_ratio = năng lượng Menu (R06) / energy_target.",
+        "use": "Hiển thị, dùng cho R13 và R15; không đổi trạng thái ứng viên. Không thay thế chỉ định của chuyên gia."
       },
       "concept_ids": ["user_profile", "menu", "nutrient"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
-      "source_ids": ["source_aha_2013", "source_design"],
+      "source_ids": ["source_aha_2013", "source_nhs_weight_gain", "source_design"],
       "exec": {
         "then": {
           "action": "energy_target",
           "requirement": "energy_requirement",
           "output": "energy_target",
           "unit": "kcal/ngày",
-          "adjustments": {"lose_weight": {"deficit_kcal": 500, "floor_kcal_by_sex": {"female": 1200, "male": 1500}}},
+          "adjustments": {
+            "lose_weight": {"change_kcal": -500, "floor_kcal_by_sex": {"female": 1200, "male": 1500}},
+            "gain_weight": {"change_kcal": 400}
+          },
           "ratio": {"concept": "menu", "nutrient": "nutrient_energy", "output": "energy_ratio"}
         }
       }
     },
     {
-      "id": "R13",
+      "id": "R12",
       "name": "Chặn mục tiêu giảm cân khi chưa xác nhận thừa cân",
       "phase": "hard_constraints",
       "priority": 90,
       "kind": "hard",
       "if_all": ["u.nutrition_goal = lose_weight"],
-      "if_any": ["Thiếu cân nặng hoặc chiều cao nên chưa tính được BMI", "HOẶC BMI = cân nặng (kg) / chiều cao² (m²) < 25, dưới ngưỡng thừa cân của WHO", "HOẶC giới tính chưa xác định nên không ước tính được năng lượng"],
+      "if_any": ["Thiếu cân nặng hoặc chiều cao nên chưa tính được BMI", "HOẶC BMI = cân nặng (kg) / chiều cao² (m²) < 23, dưới ngưỡng thừa cân của Bộ Y tế cho người Việt Nam", "HOẶC giới tính chưa xác định nên không ước tính được năng lượng"],
       "then": {
         "action": "set_status_unless_rejected",
         "target": "mọi food của u; R02 lan truyền lên dish/meal/menu",
@@ -422,7 +414,7 @@
       },
       "concept_ids": ["user_profile", "food"],
       "relation_names": [],
-      "source_ids": ["source_who_bmi", "source_aha_2013", "source_design"],
+      "source_ids": ["source_byt_obesity_2022", "source_aha_2013", "source_design"],
       "exec": {
         "when": [{"attr": "?u.nutrition_goal", "op": "eq", "value": "lose_weight"}],
         "when_any": [
@@ -438,7 +430,7 @@
             "detail": "bmi_below_threshold",
             "target": "?f",
             "when": [
-              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "lt", "value": 25},
+              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "lt", "value": 23},
               {"each": "food", "var": "?f"}
             ]
           },
@@ -459,16 +451,16 @@
       }
     },
     {
-      "id": "R14",
-      "name": "Ưu tiên năng lượng phù hợp mục tiêu giảm cân",
+      "id": "R13",
+      "name": "Ưu tiên năng lượng phù hợp mục tiêu giảm cân, tăng cân",
       "phase": "ranking",
       "priority": 20,
       "kind": "soft",
-      "if_all": ["u.nutrition_goal = lose_weight", "R10 cho phép hai ứng viên cùng concept và cùng cơ sở so sánh tương ứng", "Năng lượng của các ứng viên đều known"],
+      "if_all": ["u.nutrition_goal = lose_weight hoặc gain_weight", "R09 cho phép hai ứng viên cùng concept và cùng cơ sở so sánh tương ứng", "Năng lượng của các ứng viên đều known", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
       "then": {
         "action": "prefer_candidate",
-        "preferred": "Menu: |năng lượng − energy_target (R12)| nhỏ hơn; Food/Dish/Meal: năng lượng thấp hơn ở cùng cơ sở",
-        "reason": "energy_closer_to_target / lower_energy_at_same_basis"
+        "preferred": "Menu: |năng lượng − energy_target (R11)| nhỏ hơn; Food/Dish/Meal: năng lượng thấp hơn khi giảm cân, cao hơn khi tăng cân, ở cùng cơ sở",
+        "reason": "energy_closer_to_target / suitable_energy_at_same_basis"
       },
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu", "nutrient", "nutrient_content"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
@@ -476,10 +468,17 @@
       "exec": {
         "then": {
           "action": "goal_metric",
+          "tolerance": {"food": 0.1, "dish": 0.1, "meal": 0.1, "menu": 0.05},
+          "exact_when": [{"attr": "?u.context.goal_priority", "op": "eq", "value": "strict"}],
           "goals": {
             "lose_weight": {
               "nutrient": "nutrient_energy",
               "direction": "asc",
+              "by_concept": {"menu": {"mode": "closest_to", "target": "energy_target"}}
+            },
+            "gain_weight": {
+              "nutrient": "nutrient_energy",
+              "direction": "desc",
               "by_concept": {"menu": {"mode": "closest_to", "target": "energy_target"}}
             }
           }
@@ -487,12 +486,12 @@
       }
     },
     {
-      "id": "R15",
+      "id": "R14",
       "name": "Ưu tiên thực đơn cân bằng nhóm thực phẩm",
       "phase": "ranking",
       "priority": 5,
       "kind": "soft",
-      "if_all": ["Hai Menu đều eligible theo R10", "Đồng hạng theo mục tiêu (R07/R08/R14) và sở thích (R09)"],
+      "if_all": ["Hai Menu đều eligible theo R09", "Đồng hạng theo mục tiêu (R07/R13) và sở thích (R08)"],
       "then": {
         "action": "prefer_candidate",
         "preferred": "Menu phủ nhiều nhóm hơn trong 6 nhóm của bài (tương ứng 6 thành phần cốt lõi của DGA)",
@@ -526,12 +525,318 @@
           ]
         }
       }
+    },
+    {
+      "id": "R15",
+      "name": "Phân loại mức năng lượng của thực đơn",
+      "phase": "aggregation",
+      "priority": 55,
+      "kind": "calculation",
+      "if_all": ["R11 đã cho energy_ratio(u, menu)"],
+      "then": {
+        "action": "classify_energy",
+        "target": "từng menu cho user u",
+        "output": "energy_level: low nếu tỷ lệ < 90%, adequate nếu 90–110%, high nếu > 110%",
+        "use": "Nhãn dinh dưỡng, tách khỏi trạng thái hợp lệ; không loại thực đơn.",
+        "on_missing": "null khi chưa có energy_ratio"
+      },
+      "concept_ids": ["user_profile", "menu"],
+      "relation_names": [],
+      "source_ids": ["source_design"],
+      "exec": {
+        "then": {
+          "action": "classify_ratio",
+          "concept": "menu",
+          "input": "energy_ratio",
+          "output": "energy_level",
+          "bands": [
+            {"label": "low", "below": 0.9},
+            {"label": "adequate", "up_to": 1.1},
+            {"label": "high"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "R16",
+      "name": "Ưu tiên thực đơn đủ năng lượng",
+      "phase": "ranking",
+      "priority": 30,
+      "kind": "soft",
+      "if_all": ["Hai Menu đều eligible theo R09", "energy_level(x) = adequate và energy_level(y) ≠ adequate (R15)"],
+      "then": {
+        "action": "prefer_candidate",
+        "preferred": "x",
+        "over": "y",
+        "reason": "energy_adequate",
+        "use": "Xét trước mục tiêu (R07/R13), để tăng một chất không dẫn tới thực đơn thừa hoặc thiếu năng lượng."
+      },
+      "concept_ids": ["menu"],
+      "relation_names": [],
+      "source_ids": ["source_design"],
+      "exec": {
+        "then": {
+          "action": "prefer_level",
+          "applies_to": ["menu"],
+          "input": "energy_level",
+          "preferred": "adequate"
+        }
+      }
+    },
+    {
+      "id": "R17",
+      "name": "Ưu tiên thực đơn cân đối đạm, béo, bột đường",
+      "phase": "ranking",
+      "priority": 4,
+      "kind": "soft",
+      "if_all": ["Hai Menu đều eligible theo R09", "Ngang nhau theo R16, R07/R13, R08 và R14"],
+      "then": {
+        "action": "prefer_candidate",
+        "preferred": "Menu có nhiều chất nằm trong khoảng khuyến nghị hơn: protein 13–20%, lipid 20–25%, carbohydrate 55–65% năng lượng",
+        "formula": "share(n) = factor(n) × N(menu, n) / Σ factor × N, factor = 4/9/4 kcal/g",
+        "trace": "Ghi tỷ lệ từng chất; chất ngoài khoảng được cảnh báo, không loại thực đơn."
+      },
+      "concept_ids": ["menu", "nutrient"],
+      "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
+      "source_ids": ["source_vn_rda_2016", "source_design"],
+      "exec": {
+        "then": {
+          "action": "macro_balance",
+          "applies_to": ["menu"],
+          "meaning": "recommended",
+          "factors": {"nutrient_protein": 4, "nutrient_lipid": 9, "nutrient_carbohydrate": 4},
+          "ranges": {
+            "nutrient_protein": [0.13, 0.2],
+            "nutrient_lipid": [0.2, 0.25],
+            "nutrient_carbohydrate": [0.55, 0.65]
+          }
+        }
+      }
+    },
+    {
+      "id": "R18",
+      "name": "Hạ thứ hạng thực đơn lệch quá mức về đạm, béo, bột đường",
+      "phase": "ranking",
+      "priority": 25,
+      "kind": "soft",
+      "if_all": ["Hai Menu đều eligible theo R09", "Ngang nhau theo R16"],
+      "then": {
+        "action": "prefer_candidate",
+        "preferred": "Menu có nhiều chất nằm trong mức chấp nhận được hơn: protein 10–35%, lipid 15–35%, carbohydrate từ 45% năng lượng",
+        "use": "Xét trước mục tiêu (R07/R13), để tăng một chất không dẫn tới thực đơn mất cân đối nặng."
+      },
+      "concept_ids": ["menu", "nutrient"],
+      "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
+      "source_ids": ["source_meal_share", "source_design"],
+      "exec": {
+        "then": {
+          "action": "macro_balance",
+          "applies_to": ["menu"],
+          "meaning": "acceptable",
+          "factors": {"nutrient_protein": 4, "nutrient_lipid": 9, "nutrient_carbohydrate": 4},
+          "ranges": {
+            "nutrient_protein": [0.1, 0.35],
+            "nutrient_lipid": [0.15, 0.35],
+            "nutrient_carbohydrate": [0.45, 1]
+          }
+        }
+      }
+    },
+    {
+      "id": "R19",
+      "name": "Tính nhu cầu năng lượng theo số đo của người dùng",
+      "phase": "aggregation",
+      "priority": 66,
+      "kind": "calculation",
+      "if_all": ["u.context có weight_kg, height_cm, age, activity và sex thuộc {female, male}"],
+      "then": {
+        "action": "calculate_energy_requirement",
+        "target": "user u",
+        "output": "energy_requirement (kcal/ngày), làm tròn tới 10",
+        "formula": "REE = 10 × cân nặng (kg) + 6,25 × chiều cao (cm) − 5 × tuổi + 5 (nam) hoặc − 161 (nữ); energy_requirement = REE × hệ số hoạt động thể lực (Bảng 4 của nguồn Bộ Y tế)",
+        "on_missing": "Không kết luận; R10 tra bảng theo người mẫu"
+      },
+      "concept_ids": ["user_profile"],
+      "relation_names": [],
+      "source_ids": ["source_mifflin_1990", "source_vn_rda_2016"],
+      "exec": {
+        "then": {
+          "action": "energy_from_body",
+          "output": "energy_requirement",
+          "unit": "kcal/ngày",
+          "basis": "own",
+          "round_to": 10,
+          "coefficients": {"weight_kg": 10, "height_cm": 6.25, "age": -5},
+          "constant_by_sex": {"male": 5, "female": -161},
+          "activity_factors": {
+            "columns": ["age_min", "age_max", "low", "moderate", "high"],
+            "rows": [
+              [15, 19, 1.55, 1.75, 1.95],
+              [20, 29, 1.5, 1.75, 2],
+              [30, 49, 1.5, 1.75, 2],
+              [50, 69, 1.5, 1.75, 2],
+              [70, null, 1.45, 1.7, 1.95]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "R20",
+      "name": "Khoảng đạm cần đạt theo cân nặng khi tăng cơ",
+      "phase": "aggregation",
+      "priority": 58,
+      "kind": "calculation",
+      "if_all": ["u.nutrition_goal = build_muscle", "Có weight_kg của u; nếu không thì lấy cân nặng của người mẫu cùng giới, nhóm tuổi (Bảng 2 của nguồn Bộ Y tế)"],
+      "then": {
+        "action": "calculate_nutrient_range",
+        "target": "user u",
+        "output": "protein_range (g/ngày)",
+        "formula": "từ 1,4 × cân nặng đến 2,0 × cân nặng",
+        "use": "R07 dùng để xếp hạng Menu; không loại ứng viên."
+      },
+      "concept_ids": ["user_profile", "nutrient"],
+      "relation_names": [],
+      "source_ids": ["source_issn_2017", "source_vn_rda_2016", "source_design"],
+      "exec": {
+        "then": {
+          "action": "range_per_body_weight",
+          "goals": ["build_muscle"],
+          "output": "protein_range",
+          "unit": "g/ngày",
+          "low": 1.4,
+          "high": 2,
+          "reference_body": {
+            "columns": ["sex", "age_min", "age_max", "weight_kg", "height_cm"],
+            "rows": [
+              ["male", 15, 19, 59.5, 171.1],
+              ["male", 20, 29, 61.1, 170.6],
+              ["male", 30, 49, 60.2, 169.3],
+              ["male", 50, 69, 61.8, 167.6],
+              ["male", 70, null, 60, 165.1],
+              ["female", 15, 19, 53.6, 162.1],
+              ["female", 20, 29, 53, 158.8],
+              ["female", 30, 49, 53.1, 158.5],
+              ["female", 50, 69, 54.7, 157.6],
+              ["female", 70, null, 51.8, 153.4]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "R21",
+      "name": "Chặn mục tiêu tăng cân khi đã thừa cân",
+      "phase": "hard_constraints",
+      "priority": 90,
+      "kind": "hard",
+      "if_all": ["u.nutrition_goal = gain_weight"],
+      "if_any": ["Thiếu cân nặng hoặc chiều cao nên chưa tính được BMI", "HOẶC BMI = cân nặng (kg) / chiều cao² (m²) ≥ 23, đã thừa cân theo Bộ Y tế", "HOẶC giới tính chưa xác định nên không ước tính được năng lượng"],
+      "then": {
+        "action": "set_status_unless_rejected",
+        "target": "mọi food của u; R02 lan truyền lên dish/meal/menu",
+        "value": "requires_review",
+        "reason": "weight_gain_not_supported",
+        "trace": "Ghi BMI đã tính hoặc thuộc tính còn thiếu; khuyến nghị hỏi chuyên gia."
+      },
+      "concept_ids": ["user_profile", "food"],
+      "relation_names": [],
+      "source_ids": ["source_byt_obesity_2022", "source_design"],
+      "exec": {
+        "when": [{"attr": "?u.nutrition_goal", "op": "eq", "value": "gain_weight"}],
+        "when_any": [
+          {
+            "detail": "bmi_unknown",
+            "target": "?f",
+            "when": [
+              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "missing"},
+              {"each": "food", "var": "?f"}
+            ]
+          },
+          {
+            "detail": "bmi_already_overweight",
+            "target": "?f",
+            "when": [
+              {"expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2", "op": "ge", "value": 23},
+              {"each": "food", "var": "?f"}
+            ]
+          },
+          {
+            "detail": "sex_unspecified",
+            "target": "?f",
+            "when": [
+              {"attr": "?u.context.sex", "op": "not_in", "value": ["female", "male"]},
+              {"each": "food", "var": "?f"}
+            ]
+          }
+        ],
+        "then": {
+          "action": "set_status_unless_rejected",
+          "value": "requires_review",
+          "reason": "weight_gain_not_supported"
+        }
+      }
+    },
+    {
+      "id": "R22",
+      "name": "Khoảng chất xơ, canxi cần đạt theo tuổi và giới",
+      "phase": "aggregation",
+      "priority": 57,
+      "kind": "calculation",
+      "if_all": ["u.nutrition_goal = prefer_fiber hoặc prefer_calcium", "Biết tuổi của u; giới chưa xác định thì lấy khoảng thỏa cả hai giới"],
+      "then": {
+        "action": "calculate_nutrient_range",
+        "target": "user u",
+        "output": "fiber_range (g/ngày) hoặc calcium_range (mg/ngày)",
+        "formula": "từ nhu cầu khuyến nghị đến giới hạn tiêu thụ tối đa, tra theo giới và nhóm tuổi; chất xơ không có giới hạn tối đa trong nguồn",
+        "use": "R07 dùng để xếp hạng Menu; không loại ứng viên."
+      },
+      "concept_ids": ["user_profile", "nutrient"],
+      "relation_names": [],
+      "source_ids": ["source_vn_rda_2016", "source_design"],
+      "exec": {
+        "then": {
+          "action": "range_by_age_sex",
+          "goals": {
+            "prefer_fiber": {"output": "fiber_range", "unit": "g/ngày", "low": "fiber"},
+            "prefer_calcium": {"output": "calcium_range", "unit": "mg/ngày", "low": "calcium", "high": "calcium_max"}
+          },
+          "table": {
+            "columns": ["sex", "age_min", "age_max", "fiber", "calcium", "calcium_max"],
+            "rows": [
+              ["male", 15, 19, 38, 1000, 3000],
+              ["male", 20, 29, 38, 800, 2500],
+              ["male", 30, 49, 38, 800, 2500],
+              ["male", 50, 69, 30, 800, 2000],
+              ["male", 70, null, 30, 1000, 2000],
+              ["female", 15, 19, 26, 1000, 3000],
+              ["female", 20, 29, 25, 800, 2500],
+              ["female", 30, 49, 25, 800, 2500],
+              ["female", 50, 69, 21, 900, 2000],
+              ["female", 70, null, 21, 1000, 2000]
+            ]
+          }
+        }
+      }
     }
   ],
   "evaluation_plan": ["validate_structure", "hard_constraints + propagation until fixed point", "aggregation", "eligibility", "ranking"],
   "status_order": ["rejected", "requires_review", "eligible_in_model"],
+  "planning": {
+    "description": "Tri thức về cách ghép món thành bữa và thực đơn, dùng khi máy tự lập thực đơn.",
+    "constraints": ["Một bữa theo một trong các khuôn ở meal_patterns: hoặc một món đủ bữa, hoặc cơm (hay khoai, bắp) với một món mặn; phần còn lại là món kèm.", "Không còn món nào để theo khuôn thì ăn món kèm với món thuộc fallback_roles và ghi chú cho người dùng.", "Trong một bữa, mỗi vai trò có tối đa một món.", "Không lặp món trong ngày, trừ món ở repeatable_dishes; khẩu phần theo vai trò, riêng món có tên trong portions thì theo mức của món đó."],
+    "meal_patterns": [
+      {"name": "Một món đủ bữa", "required_roles": ["main"], "optional_roles": ["side", "soup", "dessert", "drink"], "max_dishes": 3},
+      {"name": "Bữa cơm", "required_roles": ["savory", "staple"], "optional_roles": ["side", "soup", "dessert", "drink"], "max_dishes": 4}
+    ],
+    "repeatable_dishes": ["dish_rice_plain"],
+    "fallback_roles": ["staple"],
+    "portions": {"main": [1, 1.5, 2, 2.5], "staple": [1, 1.5, 2], "savory": [1, 1.5, 2], "other": [1], "dish_rice_plain": [1, 1.5, 2, 2.5, 3]},
+    "min_different_dishes": 5,
+    "source_ids": ["source_design"]
+  },
   "derived_terms": {
-    "children": "View từ REL04, REL09, REL10; không thêm relation lưu trữ thứ 13.",
+    "children": "View từ REL04, REL09, REL10; không lưu thành relation riêng.",
     "candidate_status": "Kết quả suy luận theo user, không phải Concept mới.",
     "nutrient_total": "Giá trị dẫn xuất R06, không thay số liệu gốc."
   },
