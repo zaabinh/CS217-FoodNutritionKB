@@ -12,6 +12,7 @@ Ví dụ:
 Mã thoát: 0 thành công; 3 thiếu SOT02 (`missing_sot02`).
 """
 import argparse
+import csv
 import hashlib
 import json
 import sys
@@ -20,9 +21,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import sot02  # noqa: E402
 from crawl_sot01 import ROOT, cache_path, load_index  # noqa: E402
-from recipe_parser import parse_recipe  # noqa: E402
+from recipe_parser import parse_line, parse_recipe  # noqa: E402
 
 BUILD = ROOT / "build"
+VDD_DISHES = ROOT / "curation" / "vdd_dishes.csv"
+VDD_DISH_URL = "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an#"
 
 
 def build_recipes():
@@ -40,6 +43,29 @@ def build_recipes():
         r["fetched_at"] = rec["fetched_at"]
         r["sha256"] = hashlib.sha256(html.encode("utf-8")).hexdigest()
         out.append(r)
+    return out
+
+
+def vdd_recipes(path=VDD_DISHES):
+    """Món của Viện Dinh dưỡng (thành phần + gram/khẩu phần chép từ ảnh minh họa) thành công thức 1 suất.
+
+    Đọc mọi dòng chưa bị reject (dòng chờ duyệt vẫn được tính để so năng lượng với ảnh); chỉ dòng accept vào KB
+    (estimate_to_kb). Cột ingredients: "Xoài: 100 | Sữa đặc: 10" (gram phần sống/mua như ảnh ghi).
+    """
+    if not path.exists():
+        return []
+    out = []
+    for row in csv.DictReader(path.open(encoding="utf-8-sig")):
+        if row["decision"].strip() == "reject":
+            continue
+        lines = []
+        for pos, part in enumerate(x for x in row["ingredients"].split("|") if x.strip()):
+            name, grams = part.rsplit(":", 1)
+            lines.append({"pos": pos, "kind": "line", "tab": "gram", **parse_line(f"{name.strip()} {grams.strip()}g")})
+        out.append({"url": VDD_DISH_URL + row["code"], "canonical": VDD_DISH_URL + row["code"], "name": row["name_vi"],
+                    "servings": 1, "ingredients": lines, "problems": [], "source": "vdd_dish",
+                    "primary_role": row["primary_role"], "image_kcal": float(row["image_kcal"] or 0) or None,
+                    "vdd_decision": row["decision"].strip()})
     return out
 
 
@@ -63,7 +89,7 @@ def main(argv=None):
           f"Atwater cảnh báo: {len(index['meta']['atwater_outliers'])}")
     if args.sot02_only:
         return 0
-    recipes = build_recipes()
+    recipes = build_recipes() + vdd_recipes()
     with (BUILD / "recipes.jsonl").open("w", encoding="utf-8") as f:
         for r in recipes:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

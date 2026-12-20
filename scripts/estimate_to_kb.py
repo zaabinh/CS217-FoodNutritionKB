@@ -104,7 +104,7 @@ def skipped_item(row, aliases):
             "diet_compatible": a.get("diet_compatible", []), "diet_status": a.get("diet_status", "unknown")}
 
 
-def to_dish(x, servings, aliases, codes_ndb):
+def to_dish(x, servings, aliases, codes_ndb, role=None):
     """Món ước lượng -> định dạng build/dishes.json; cộng dồn gram theo mã KB."""
     ingredients, conv_sources, methods = defaultdict(float), set(), set()
     for r in x["ingredients"]:
@@ -123,7 +123,7 @@ def to_dish(x, servings, aliases, codes_ndb):
             "servings": servings, "ingredients": {c: round(g, 3) for c, g in ingredients.items()},
             "skipped_seasonings": [skipped_item(r, aliases) for r in x["ingredients"] if "grams" not in r],
             "excluded_components": [], "grade": "A" if methods <= MASS_METHODS else "B",
-            "conversion_sources": sorted(conv_sources), "primary_role": rule_role(x["name"]), "secondary_roles": [],
+            "conversion_sources": sorted(conv_sources), "primary_role": role or rule_role(x["name"]), "secondary_roles": [],
             "role_source": "name_rule"}
 
 
@@ -150,11 +150,13 @@ def main(argv=None):
     for x in estimated:
         if not x["main_complete"]:
             continue
+        if recipes[x["url"]].get("source") == "vdd_dish" and recipes[x["url"]].get("vdd_decision") != "accept":
+            continue   # món Viện DD chỉ vào KB khi người duyệt accept trong curation/vdd_dishes.csv
         servings = recipes[x["url"]].get("servings")
         if not servings:
             no_servings.append(x["url"])
             continue
-        d = to_dish(x, servings, aliases, codes_ndb)
+        d = to_dish(x, servings, aliases, codes_ndb, recipes[x["url"]].get("primary_role"))
         sig = signature(d["name"], d["ingredients"], servings)
         if d["canonical"] in seen or sig in seen:
             continue

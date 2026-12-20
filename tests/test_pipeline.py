@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import review_queue  # noqa: E402
 from crawl_sot01 import add_urls  # noqa: E402
-from crawl_vdd import fetch_all  # noqa: E402
+from crawl_vdd import download_images, fetch_all  # noqa: E402
 from export_references import dish_rows  # noqa: E402
 from review_queue import DECISION, merge_decisions, unit_blockers, unresolved_names  # noqa: E402
 from run_pipeline import ORDER, STEPS, expand  # noqa: E402
@@ -111,6 +111,40 @@ class ReferenceTests(unittest.TestCase):
         cols, rows = dish_rows(dishes, [{"_id": "c", "name": "Nhóm"}])
         self.assertEqual(cols, ["xo (g)", "xo (mg)"])
         self.assertEqual((rows[0]["category_name"], rows[0]["xo (g)"], rows[0]["xo (mg)"]), ("Nhóm", 1, 2))
+
+
+
+class VddImageTests(unittest.TestCase):
+    def test_download_skips_existing_and_foreign_paths(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            (out / "A.webp").write_bytes(b"old")
+            dishes = [{"code": "A", "image": "/storage/app/uploads/public/a.webp"},
+                      {"code": "B", "image": "/storage/app/uploads/public/b.webp"},
+                      {"code": "C", "image": "https://evil.example/c.webp"}]
+            calls = []
+            self.assertEqual(download_images(dishes, out, get=lambda u: calls.append(u) or b"new"), 1)
+            self.assertEqual(calls, ["https://viendinhduong.vn/storage/app/uploads/public/b.webp"])
+            self.assertEqual((out / "A.webp").read_bytes(), b"old")
+
+
+
+class VddRecipeTests(unittest.TestCase):
+    def test_vdd_rows_become_one_serving_recipes(self):
+        from prepare_data import vdd_recipes
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "vdd_dishes.csv"
+            path.write_text("decision,code,name_vi,primary_role,serving,image_kcal,ingredients,evidence,confidence\n"
+                            ",VPF-1,Sinh tố xoài,beverage,1 cốc,105,Xoài: 100 | Sữa đặc: 10,,0.9\n"
+                            "reject,VPF-2,Bia,beverage,1 lon,150,Bia: 330,,0.9\n", encoding="utf-8")
+            recipes = vdd_recipes(path)
+        self.assertEqual(len(recipes), 1)
+        r = recipes[0]
+        self.assertEqual((r["servings"], r["primary_role"], r["image_kcal"], r["vdd_decision"]), (1, "beverage", 105.0, ""))
+        self.assertEqual([(i["name"], i["amounts"]) for i in r["ingredients"]],
+                         [("Xoài", [{"value": 100.0, "value_max": None, "unit": "g"}]),
+                          ("Sữa đặc", [{"value": 10.0, "value_max": None, "unit": "g"}])])
 
 
 if __name__ == "__main__":
