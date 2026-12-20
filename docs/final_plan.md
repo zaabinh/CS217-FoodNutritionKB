@@ -116,6 +116,8 @@ PR 6 kiểm tra được cả hai chiều: các luật đang có, và một lu�
 
 PR 7 thêm AI viết lời giải thích. AI chỉ viết lại dữ kiện của engine và bị đối chiếu từng câu; sai hoặc mất mạng thì dùng lời mẫu. Chi tiết: [llm_explanations.md](llm_explanations.md).
 
+PR 9 thêm suy diễn lùi: đi ngược từ đích "món này phù hợp" để biết còn thiếu điều gì, rồi chỉ hỏi những câu còn ảnh hưởng tới kết luận. Chi tiết: [backward_chaining.md](backward_chaining.md).
+
 ## 7. Lộ trình
 
 | PR | Nhánh | Nội dung | Xong khi | Hạn |
@@ -129,8 +131,8 @@ PR 7 thêm AI viết lời giải thích. AI chỉ viết lại dữ kiện củ
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | xong 20/12 |
 | 6b | `feature/dataset-final` | Nhập bộ món KB V1 của nhánh `knowledge-base` (PR #9): 408 món, hai nguồn; luật R22 | 0 lỗi khi nhập; năng lượng khớp bảng của Viện Dinh dưỡng | xong 20/12 |
 | 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Lời văn khớp kết quả engine; AI thật trả lời 20/20 hồ sơ mẫu | xong 20/12 |
-| 8 | `feature/evaluation` | 30 ca cố định, so sánh ba phương pháp, phiếu chấm tay, README mới | Bảng và biểu đồ kết quả | 23/12 |
-| 9 | `feature/backward-chaining` | Suy diễn lùi, hỏi lại thông tin thiếu (nên có) | `user_vy` được hỏi về dị ứng thay vì chỉ báo thiếu | 23/12 |
+| 8 | `feature/evaluation` | 30 ca cố định, so sánh ba phương pháp, phiếu chấm độc lập, README mới | Bảng và biểu đồ kết quả | xong 20/12 |
+| 9 | `feature/backward-chaining` | Suy diễn lùi, hỏi lại thông tin thiếu (nên có) | Hồ sơ chưa khai dị ứng được hỏi lại đúng điều còn thiếu | xong 21/12 |
 | 10 | `docs/final-report` | Báo cáo, slide, kịch bản demo | Chạy được trên máy sạch; gộp `develop` vào `main`, tag `v1.0` | 24/12 |
 
 **Khóa tính năng tối 23/12.** Ngày 24/12 chỉ sửa lỗi, hoàn tất tài liệu và diễn tập.
@@ -174,7 +176,7 @@ Dữ liệu gồm 30 ca cố định dùng cho cả ba phương pháp và 300 h�
 | Giải thích đúng | Mọi luật và dữ kiện được nêu đều có thật và khớp kết luận | 100% |
 | Thời gian | Từ lúc gửi hồ sơ tới lúc có thực đơn, không tính LLM | Dưới 3 giây |
 
-Phiếu chấm tay do người không viết mã điền và không được xem kết quả của hệ thống, để phép thử độc lập. Kết quả được báo cáo đúng như đo được, kể cả khi không đạt mục tiêu.
+Phiếu chấm do AI điền, nhóm rà soát lại; trong phiếu không có kết luận của hệ thống, để phép thử độc lập. Kết quả được báo cáo đúng như đo được, kể cả khi không đạt mục tiêu.
 
 ## 10. Quy ước Git
 

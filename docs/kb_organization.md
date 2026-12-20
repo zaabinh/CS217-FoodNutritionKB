@@ -28,6 +28,7 @@ CS217-FoodNutritionKB/
 │   ├── validate_kb.py          kiểm tra tính hợp lệ của CSTT (CLI)
 │   ├── check_rules.py          kiểm tra tính nhất quán của tập luật (CLI), dùng rulebase/
 │   ├── engine.py               suy diễn tiến theo evaluation_plan, xếp hạng
+│   ├── backward.py             suy diễn lùi: còn thiếu điều gì để kết luận
 │   ├── explain.py              cơ chế giải thích bằng tiếng Việt
 │   ├── demo_queries.py         CLI truy vấn và kịch bản demo
 │   └── package_kb.py           đóng gói ZIP kèm kết quả chạy thử
@@ -38,7 +39,7 @@ CS217-FoodNutritionKB/
 │   ├── test_validate.py        từng loại lỗi của validator
 │   ├── test_engine.py          luật chính và trường hợp biên (dị ứng luôn bị loại...)
 │   └── update_case_results.py  ghi kết quả thật vào actual_result
-├── evaluation/                 so ba cách lập thực đơn, bộ chấm độc lập, phiếu chấm tay
+├── evaluation/                 so ba cách lập thực đơn, bộ chấm độc lập, phiếu chấm độc lập
 └── docs/                       tài liệu; danh mục ở README.md
 ```
 
@@ -105,6 +106,8 @@ Hàm lượng dinh dưỡng là thực thể `nutrient_content` (giá trị trê
 `goal_metric` nhận thêm `tolerance` (mức chênh được coi là ngang nhau, theo từng concept) và `exact_when` (điều kiện để mức chênh về 0). Với `by_concept`, một mục tiêu có thể so theo cách riêng ở từng cấp: `closest_to` (sát một giá trị đã suy ra), `within` (trong khoảng đã suy ra), `share_within` (tỷ lệ năng lượng của chất nằm trong khoảng); xem mục "Xếp hạng" trong [rules.md](rules.md). `macro_balance` có `meaning`: `recommended` (khoảng khuyến nghị, R17) hoặc `acceptable` (mức chấp nhận được, R18).
 
 Mục `planning` giữ tri thức ghép món thành bữa: vai trò bắt buộc và tùy chọn, số món tối đa, các mức khẩu phần. `validate_kb.py` kiểm tra vai trò có thật, khẩu phần và số món phải dương. Xem [meal_planning.md](meal_planning.md).
+
+Mục `questions` liệt kê những điều được phép hỏi lại người dùng và thứ tự hỏi. `validate_kb.py` kiểm tra thuộc tính, phép so và quan hệ có thật. Xem [backward_chaining.md](backward_chaining.md).
 
 `rule_dsl.check_exec` kiểm tra cấu trúc này (quan hệ, concept, hằng là ID có thật, biến đích đã được gán, hành động đúng pha...) như một phần của `validate_kb`.
 
@@ -207,7 +210,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 285 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 313 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217-FoodNutritionKB.zip kèm kết quả chạy thử
 ```

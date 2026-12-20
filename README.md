@@ -24,6 +24,7 @@
 | Kiểm tra một món có phù hợp không | Suy diễn tiến tới điểm cố định | `src/engine.py` |
 | Xếp hạng các món phù hợp | So sánh từ điển theo độ ưu tiên của luật | `src/engine.py` |
 | Lập thực đơn ba bữa | Tìm kiếm chùm, kiểm chứng lại bằng luật | `src/services/search.py`, `menu_planning.py` |
+| Hỏi lại thông tin còn thiếu | Suy diễn lùi từ kết luận cần đạt | `src/backward.py` |
 | Giải thích kết luận | Truy vết suy diễn | `src/explain.py`, `src/services/brief.py` |
 | Kiểm tra tập luật | Bao đóng trên luật mệnh đề | `src/rulebase/` |
 
@@ -39,6 +40,8 @@ flowchart TB
   SE -- "thực đơn đề xuất" --> WM
   EN --> EX["Giải thích<br/>explain.py, services/brief.py"]
   EX --> UI
+  EN -- "thiếu dữ kiện" --> BW["Suy diễn lùi<br/>backward.py"]
+  BW -- "câu cần hỏi" --> UI
   EX -.-> LM["Diễn giải bằng AI<br/>llm/"]
   LM -.-> UI
   RB["Kiểm tra tập luật<br/>rulebase/"] --> KB
@@ -59,6 +62,7 @@ Bốn nguyên tắc thiết kế:
 | Nạp và kiểm tra tri thức | `kb_loader.py`, `validate_kb.py` | Đánh chỉ mục, truy vấn ba giá trị, kiểm tra kiểu, miền, bội số, nguồn |
 | Ngôn ngữ luật | `rule_dsl.py` | Đặc tả trường `exec`, tính biểu thức an toàn |
 | Suy diễn | `engine.py`, `working_memory.py` | Suy diễn tiến theo pha, xếp hạng, lưu vết |
+| Suy diễn lùi | `backward.py`, `services/questions.py` | Tìm điều còn thiếu để kết luận, chọn câu cần hỏi |
 | Giải thích | `explain.py`, `services/brief.py` | Đổi vết suy diễn thành lời, kèm mã luật |
 | Lập thực đơn | `services/search.py`, `services/menu_planning.py` | Ghép món, ghép ngày, chẩn đoán khi không đạt |
 | Kiểm tra tập luật | `rulebase/` | Mâu thuẫn, vòng lặp, luật thừa |
@@ -143,6 +147,8 @@ Canh tôm chua cay: Không phù hợp
       dữ kiện: contains_allergen(food_gia_vi_lau_thai, allergen_milk)
       lan truyền: Gia vị lẩu Thái -> Canh tôm chua cay
 ```
+
+**Suy diễn lùi khi thiếu thông tin.** Hồ sơ chưa đủ thì bộ suy diễn lùi đi ngược từ đích "món này phù hợp": với mỗi luật có thể cản món, tìm một điều kiện sai để bác bỏ. Điều kiện nào phụ thuộc câu người dùng chưa trả lời thì câu đó cần được hỏi. Món đã chắc chắn bị loại thì không hỏi thêm, nên hệ thống chỉ hỏi những câu còn ảnh hưởng tới kết quả, mỗi lần một câu. Ví dụ, người muốn giảm cân được hỏi chiều cao trước; nếu BMI dưới 23 thì dừng, không hỏi dị ứng nữa. Trên các hồ sơ bị xóa bớt thông tin ngẫu nhiên, kết luận của suy diễn lùi trùng hoàn toàn với suy diễn tiến. Chi tiết: [docs/backward_chaining.md](docs/backward_chaining.md).
 
 ## 6. Lập thực đơn
 
@@ -255,7 +261,7 @@ streamlit run streamlit_app.py
 python src/validate_kb.py                                   # kiểm tra cấu trúc cơ sở tri thức
 python src/check_rules.py                                   # mâu thuẫn, vòng lặp, luật thừa
 python src/check_rules.py --rule examples/rules/loop.json   # thử một luật mới
-python -m unittest discover -s tests                        # 285 kiểm thử
+python -m unittest discover -s tests                        # 313 kiểm thử
 python evaluation/report.py                                 # chấm lại và cập nhật bảng ở mục 9
 python src/package_kb.py                                    # đóng gói kèm kết quả kiểm thử
 ```
