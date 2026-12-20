@@ -23,16 +23,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from kb_loader import KB_DIR, KBLoadError, load_raw  # noqa: E402
-from rule_dsl import RULE_KINDS, check_exec  # noqa: E402
+from rule_dsl import OPS, RULE_KINDS, check_exec  # noqa: E402
 
 ERROR, WARNING = "error", "warning"
 REQUIRED_SECTIONS = {
     "concepts": ["concepts"],
     "relations": ["relations"],
     "facts": ["entities", "edges", "negative_edges", "sources"],
-    "rules": ["rules", "evaluation_plan", "status_order"],
+    "rules": ["rules", "evaluation_plan", "status_order", "planning", "questions"],
 }
 ATWATER_TOLERANCE = (0.7, 1.4)  # chỉ cảnh báo, không chặn
+ATWATER_MIN_GAP = 25            # kcal trên 100 g; rau rất ít năng lượng thì lệch vài kcal đã ra tỷ lệ lớn
 
 
 @dataclass
@@ -125,6 +126,60 @@ def _check_source_ids(col, where, meta, sources):
     for sid in (meta or {}).get("source_ids", []):
         if sid not in sources:
             col.error("unknown_source", where, f"nguồn {sid!r} không có trong facts.sources")
+
+
+def _check_planning(raw, concepts, sources, col):
+    """Tri thức ghép món: vai trò phải có trong Dish.role, khẩu phần và số món phải dương."""
+    planning, where = raw["rules"]["planning"], "rules:planning"
+    roles = next((a.get("enum", []) for a in concepts.get("dish", {}).get("attributes", []) if a["name"] == "role"), [])
+    patterns, used = planning.get("meal_patterns") or [], set()
+    if not patterns:
+        col.error("planning_invalid", where, "meal_patterns phải có ít nhất một khuôn bữa")
+    for pattern in patterns:
+        name, required = pattern.get("name"), pattern.get("required_roles") or []
+        used.update(required, pattern.get("optional_roles", []))
+        if not required:
+            col.error("planning_invalid", where, f"khuôn {name!r} cần ít nhất một vai trò bắt buộc")
+        _check_count(col, where, f"max_dishes của khuôn {name!r}", pattern.get("max_dishes"), max(len(required), 1))
+    dishes = {d["id"] for d in raw["facts"]["entities"].get("dish", [])}
+    for dish in sorted(set(planning.get("repeatable_dishes", [])) - dishes):
+        col.error("planning_invalid", where, f"repeatable_dishes: không có món {dish!r}")
+    for role in sorted(map(str, used | set(planning.get("fallback_roles", [])))):
+        if role not in roles:
+            col.error("planning_invalid", where, f"vai trò {role!r} không thuộc {roles}")
+    portions = planning.get("portions", {})
+    for name in sorted({"other", *portions}):
+        sizes = portions.get(name)
+        if name != "other" and name not in roles and name not in dishes:
+            col.error("planning_invalid", where, f"portions.{name} không phải vai trò hay món nào")
+        if not sizes or any(isinstance(p, bool) or not isinstance(p, (int, float)) or p <= 0 for p in sizes):
+            col.error("planning_invalid", where, f"portions.{name} phải là danh sách số dương")
+    _check_count(col, where, "min_different_dishes", planning.get("min_different_dishes"), 1)
+    _check_source_ids(col, where, planning, sources)
+
+
+def _check_questions(raw, concepts, relations, sources, col):
+    """Câu hỏi lại: thuộc tính phải có trong hồ sơ, phép so phải dùng được, mỗi trường hỏi một lần."""
+    questions, where, seen = raw["rules"]["questions"], "rules:questions", set()
+    profile = {a["name"]: a for a in concepts.get("user_profile", {}).get("attributes", [])}
+    known = set(profile) | {f"context.{name}" for name in profile.get("context", {}).get("properties", {})}
+    for q in questions.get("items", []):
+        field, test = q.get("field"), q.get("unanswered") or {}
+        if not field or field in seen or not q.get("text"):
+            col.error("question_invalid", where, f"câu hỏi {field!r} thiếu nội dung hoặc bị trùng")
+        seen.add(field)
+        if q.get("attr") not in known:
+            col.error("question_invalid", where, f"{field}: hồ sơ không có thuộc tính {q.get('attr')!r}")
+        if test.get("op") not in OPS:
+            col.error("question_invalid", where, f"{field}: phép so {test.get('op')!r} không dùng được")
+        if "relation" in q and relations.get(q["relation"], {}).get("domain") != "user_profile":
+            col.error("question_invalid", where, f"{field}: {q['relation']!r} không phải quan hệ của người dùng")
+    _check_source_ids(col, where, questions, sources)
+
+
+def _check_count(col, where, name, value, minimum):
+    if isinstance(value, bool) or not isinstance(value, int) or value < minimum:
+        col.error("planning_invalid", where, f"{name} phải là số nguyên từ {minimum}")
 
 
 def validate(raw: dict) -> list[Issue]:
@@ -304,8 +359,14 @@ def validate(raw: dict) -> list[Issue]:
         parts = [v.get(k) for k in ("nutrient_energy", "nutrient_protein", "nutrient_lipid", "nutrient_carbohydrate")]
         if None in parts or not parts[0]:
             continue
-        ratio = (4 * parts[1] + 9 * parts[2] + 4 * parts[3]) / parts[0]
-        if not ATWATER_TOLERANCE[0] <= ratio <= ATWATER_TOLERANCE[1]:
+        computed = 4 * parts[1] + 9 * parts[2] + 4 * parts[3]
+        ratio = computed / parts[0]
+        if ratio > ATWATER_TOLERANCE[1]:                 # bảng Việt Nam không tính năng lượng của chất xơ
+            if v.get("nutrient_fiber") is None and entities[food].get("origin") == "plant":
+                continue                                 # chưa biết chất xơ thì chưa kết luận được là dư
+            computed = max(parts[0], computed - 4 * (v.get("nutrient_fiber") or 0))
+            ratio = computed / parts[0]
+        if not ATWATER_TOLERANCE[0] <= ratio <= ATWATER_TOLERANCE[1] and abs(computed - parts[0]) > ATWATER_MIN_GAP:
             col.warn("atwater_mismatch", f"food:{food}",
                      f"4P+9L+4C / năng lượng = {ratio:.2f}, ngoài {ATWATER_TOLERANCE}; cần kiểm chứng số liệu")
 
@@ -335,6 +396,8 @@ def validate(raw: dict) -> list[Issue]:
                 col.error("unknown_source", where, f"nguồn {sid!r} không có trong facts.sources")
         for problem in check_exec(rule, raw, phases):
             col.error("rule_invalid", where, problem)
+    _check_planning(raw, concepts, sources, col)
+    _check_questions(raw, concepts, relations, sources, col)
     for c in concepts.values():
         for rid in c.get("related_rule_ids", []):
             if rid not in rule_ids:

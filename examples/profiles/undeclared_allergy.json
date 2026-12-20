@@ -1,0 +1,9 @@
+{
+  "name": "Khoa",
+  "age": 25,
+  "sex": "male",
+  "activity": "low",
+  "diet": "ordinary",
+  "allergies": null,
+  "avoid": []
+}

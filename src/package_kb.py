@@ -1,4 +1,4 @@
-"""Đóng gói CSTT để nộp: dist/CS217_TH2_Nhom1_KnowledgeBase.zip.
+"""Đóng gói toàn bộ đồ án: dist/CS217-FoodNutritionKB.zip.
 
 Trước khi nén, chạy lại kiểm tra CSTT, toàn bộ test và demo; kết quả được lưu
 trong thư mục bang_chung/ của tệp ZIP làm bằng chứng chạy thử. Dừng nếu có lỗi.
@@ -15,10 +15,12 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ZIP_NAME = "CS217_TH2_Nhom1_KnowledgeBase.zip"
-INCLUDE = ["README.md", "kb/*.json", "docs/*.md", "src/*.py", "tests/*.py", "tests/*.md"]
+ZIP_NAME = "CS217-FoodNutritionKB.zip"
+INCLUDE = ["README.md", "kb/*.json", "docs/*.md", "src/*.py", "src/services/*.py", "src/rulebase/*.py", "src/llm/*.py", "src/ui/*", "examples/**/*.json",
+           "tests/*.py", "tests/*.md", "tools/*.py", "data/*", "docs/images/*", "evaluation/**/*.py", "evaluation/**/*.json", "streamlit_app.py", "requirements-*.txt", ".env.example", ".streamlit/config.toml", "static/**/*"]
 STEPS = [
     ("validate_kb.txt", [sys.executable, "src/validate_kb.py"]),
+    ("check_rules.txt", [sys.executable, "src/check_rules.py"]),
     ("tests.txt", [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"]),
     ("demo.txt", [sys.executable, "src/demo_queries.py", "demo"]),
 ]
