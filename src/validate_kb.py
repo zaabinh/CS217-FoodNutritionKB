@@ -141,14 +141,17 @@ def _check_planning(raw, concepts, sources, col):
         if not required:
             col.error("planning_invalid", where, f"khuôn {name!r} cần ít nhất một vai trò bắt buộc")
         _check_count(col, where, f"max_dishes của khuôn {name!r}", pattern.get("max_dishes"), max(len(required), 1))
-    for role in sorted(map(str, used | set(planning.get("repeatable_roles", [])))):
+    dishes = {d["id"] for d in raw["facts"]["entities"].get("dish", [])}
+    for dish in sorted(set(planning.get("repeatable_dishes", [])) - dishes):
+        col.error("planning_invalid", where, f"repeatable_dishes: không có món {dish!r}")
+    for role in sorted(map(str, used | set(planning.get("fallback_roles", [])))):
         if role not in roles:
             col.error("planning_invalid", where, f"vai trò {role!r} không thuộc {roles}")
     portions = planning.get("portions", {})
     for name in sorted({"other", *portions}):
         sizes = portions.get(name)
-        if name != "other" and name not in roles:
-            col.error("planning_invalid", where, f"portions.{name} không phải vai trò của món")
+        if name != "other" and name not in roles and name not in dishes:
+            col.error("planning_invalid", where, f"portions.{name} không phải vai trò hay món nào")
         if not sizes or any(isinstance(p, bool) or not isinstance(p, (int, float)) or p <= 0 for p in sizes):
             col.error("planning_invalid", where, f"portions.{name} phải là danh sách số dương")
     _check_count(col, where, "min_different_dishes", planning.get("min_different_dishes"), 1)
@@ -339,6 +342,11 @@ def validate(raw: dict) -> list[Issue]:
             continue
         computed = 4 * parts[1] + 9 * parts[2] + 4 * parts[3]
         ratio = computed / parts[0]
+        if ratio > ATWATER_TOLERANCE[1]:                 # bảng Việt Nam không tính năng lượng của chất xơ
+            if v.get("nutrient_fiber") is None and entities[food].get("origin") == "plant":
+                continue                                 # chưa biết chất xơ thì chưa kết luận được là dư
+            computed = max(parts[0], computed - 4 * (v.get("nutrient_fiber") or 0))
+            ratio = computed / parts[0]
         if not ATWATER_TOLERANCE[0] <= ratio <= ATWATER_TOLERANCE[1] and abs(computed - parts[0]) > ATWATER_MIN_GAP:
             col.warn("atwater_mismatch", f"food:{food}",
                      f"4P+9L+4C / năng lượng = {ratio:.2f}, ngoài {ATWATER_TOLERANCE}; cần kiểm chứng số liệu")

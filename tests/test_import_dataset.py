@@ -5,6 +5,7 @@ Kỳ vọng tính thẳng từ data/*.json, không dùng lại kết quả của
 import copy
 import json
 import re
+import statistics
 import sys
 import unittest
 
@@ -24,10 +25,14 @@ ORIGINAL = {d["id"]: d for d in DATA["dishes"]}
 
 # Dị nguyên chắc chắn có trong một dòng nguyên liệu của trang gốc, viết riêng ở đây để đối chiếu với foods.json.
 # Hạt nêm có sáu chất theo khuyến cáo trên nhãn Aji-ngon.
-SURE = {"egg": r"mayonnaise|\btrứng\b|hạt nêm", "soy": r"nước tương|đậu hũ|mayonnaise|hạt nêm",
+SURE = {"egg": r"mayonn?aise|\btrứng (?!cá)|hạt nêm", "soy": r"nước tương|đậu hũ|mayonnaise|hạt nêm",
         "wheat": r"nước tương|bột xù|bột mì|bột chiên|bột tẩm|hạt nêm", "fish": r"nước mắm|\bcá (?!chua|rốt|tím)|\blươn\b|hạt nêm",
-        "shellfish": r"\btôm\b|\bcua\b|mắm ruốc|bánh phồng tôm|hạt nêm", "milk": r"phô mai|bơ lạt|sữa đặc|hạt nêm",
-        "peanut": r"đậu phộng", "sesame": r"\bmè\b"}
+        "shellfish": r"\btôm\b|\bcua\b|mắm ruốc|mắm tôm|bánh phồng tôm|hạt nêm", "milk": r"phô mai|bơ lạt|sữa (đặc|bột|chua)|hạt nêm",
+        "peanut": r"đậu phộng|\blạc\b", "sesame": r"\bmè\b|\bvừng\b"}
+
+
+# Gợi ý món ăn cùng ghi lẫn trong dòng gia vị của trang gốc, không phải nguyên liệu.
+SERVED_WITH = r"tráng miệng|^canh |^bữa trưa|^mướp xào đậu phộng|^cà pháo mắm tôm|^dùng kèm|^bánh mì$"
 
 
 def convert(**changes):
@@ -45,6 +50,11 @@ def find(dishes, dish_id):
 def allergens_of(dish):
     return {a["object_id"].removeprefix("allergen_") for e in KB.objects("uses_ingredient", dish)
             for a in KB.objects("contains_allergen", e["object_id"])}
+
+
+def cell(food, nutrient):
+    return next(KB.entities[e["object_id"]] for e in KB.objects("has_nutrient_content", food)
+                if KB.objects("measures_nutrient", e["object_id"])[0]["object_id"] == f"nutrient_{nutrient}")
 
 
 class Generated(unittest.TestCase):
@@ -65,6 +75,7 @@ class Generated(unittest.TestCase):
         for dish_id in {d["id"] for d in FACTS["entities"]["dish"]} - set(DATA["changes"]):
             grams = {e["object_id"]: e["attributes"]["amount_g"] for e in KB.objects("uses_ingredient", dish_id)}
             for code, g in ORIGINAL[dish_id]["ingredients"].items():
+                code = DATA["same_food"].get(code, code)
                 self.assertAlmostEqual(grams[tool.food_id(code)], g, places=3, msg=f"{dish_id} {code}")
 
     def test_assumed_amounts_are_marked_as_design(self):
@@ -77,8 +88,34 @@ class Generated(unittest.TestCase):
                     self.assertIn(KB.name(e["object_id"]), dish["note"])
 
     def test_every_dish_links_to_its_recipe(self):
+        pages = {"source_monngonmoingay": "https://monngonmoingay.com/", "source_nin_dishes": "https://viendinhduong.vn/"}
+        used = set()
         for dish in FACTS["entities"]["dish"]:
-            self.assertTrue(dish["recipe_url"].startswith("https://monngonmoingay.com/"), dish["id"])
+            source = dish["_meta"]["source_ids"][0]
+            used.add(source)
+            self.assertTrue(dish["recipe_url"].startswith(pages[source]), dish["id"])
+        self.assertEqual(used, set(pages))
+
+    def test_names_are_unique_and_written_the_same_way(self):
+        names = [d["name"] for d in KB.items("dish")]
+        self.assertEqual(len({n.lower() for n in names}), len(names))
+        for name in names:
+            self.assertTrue(name[0].isupper() and not name.isupper(), name)
+            self.assertIsNone(re.search(r"\b(lợn|mỳ|lạc|vừng|ngô|đậu phụ|dưa chuột)\b", name, re.I), name)
+        self.assertIn("Tôm thịt xào mắm ruốc", names)                          # ruốc ở đây là mắm, không đổi thành chà bông
+
+    def test_energy_agrees_with_the_printed_table(self):
+        """Món của Viện Dinh dưỡng có in sẵn năng lượng một suất: số hệ thống tính không được lệch quá mức cho phép."""
+        ratios = []
+        for dish in tool.build_dishes(DATA, tool.Report()):
+            if dish["printed_kcal"]:
+                served = KB.attr(dish["id"], "servings")
+                energy = sum(e["attributes"]["amount_g"] / served * cell(e["object_id"], "energy")["value"] / 100
+                             for e in KB.objects("uses_ingredient", dish["id"]))
+                ratios.append(energy / dish["printed_kcal"])
+                self.assertTrue(tool.PRINTED_RATIO[0] <= ratios[-1] <= tool.PRINTED_RATIO[1], dish["name"])
+        self.assertGreater(len(ratios), 150)
+        self.assertAlmostEqual(statistics.median(ratios), 1, delta=0.03)
 
 
 class AllergenSafety(unittest.TestCase):
@@ -88,9 +125,10 @@ class AllergenSafety(unittest.TestCase):
         for dish in FACTS["entities"]["dish"]:
             lines = [x["name"] for x in ORIGINAL[dish["id"]]["skipped_seasonings"]]
             replaced = DATA["changes"].get(dish["id"], {}).get("replace", {})
-            lines += [DATA["foods"][c]["name"] for c in ORIGINAL[dish["id"]]["ingredients"] if c not in replaced]
+            codes = [DATA["same_food"].get(c, c) for c in ORIGINAL[dish["id"]]["ingredients"]]
+            lines += [DATA["foods"][c]["name"] for c in codes if c not in replaced]
             for line in lines:
-                if re.search(r"tráng miệng|^canh ", line, re.I):                   # gợi ý món ăn cùng, không phải nguyên liệu
+                if re.search(SERVED_WITH, line, re.I):
                     continue
                 for allergen, pattern in SURE.items():
                     if re.search(pattern, line, re.I):
@@ -102,7 +140,7 @@ class AllergenSafety(unittest.TestCase):
         """Dị nguyên bạn làm dữ liệu gán cho từng dòng phải nằm trong dị nguyên của món."""
         for dish in FACTS["entities"]["dish"]:
             for line in ORIGINAL[dish["id"]]["skipped_seasonings"]:
-                if line["allergen_status"] == "complete":
+                if line["allergen_status"] == "complete" and not re.search(SERVED_WITH, line["name"], re.I):
                     given = {a.removeprefix("allergen_") for a in line["allergen_ids"]}
                     self.assertLessEqual(given, allergens_of(dish["id"]), f"{dish['name']}: {line['name']}")
 
@@ -134,36 +172,32 @@ class AllergenSafety(unittest.TestCase):
             self.assertTrue(all(e["_meta"]["source_ids"][0].startswith("source_label_") for e in found), name)
 
     def test_packaged_mixes_without_a_label_are_not_declared_safe(self):
-        for name in ("Dầu hào", "Sa tế", "Bột canh", "Tương đen"):
+        for name in ("Dầu hào", "Sa tế", "Bột canh", "Tương đen", "Gia vị nêm sẵn", "Xúc xích", "Pa tê"):
             food = next(f for f in KB.items("food") if f["name"] == name)
             self.assertEqual(food["allergen_status"], "unknown", name)
 
 
 class Nutrition(unittest.TestCase):
-    def cell(self, food, nutrient):
-        return next(KB.entities[e["object_id"]] for e in KB.objects("has_nutrient_content", food)
-                    if KB.objects("measures_nutrient", e["object_id"])[0]["object_id"] == f"nutrient_{nutrient}")
-
     def test_values_come_from_the_source_tables(self):
         for code, nutrient, tag in (("4007", "energy", "ENERC"), ("7013", "protein", "PROTCNT"), ("1004", "carbohydrate", "CHOCDF")):
-            self.assertEqual(self.cell(tool.food_id(code), nutrient)["value"], DATA["values"][code]["values"][tag])
-        carrot = self.cell("food_vn_4007", "fiber")
+            self.assertEqual(cell(tool.food_id(code), nutrient)["value"], DATA["values"][code]["values"][tag])
+        carrot = cell("food_vn_4007", "fiber")
         self.assertEqual((carrot["value"], carrot["source_id"], carrot["source_record_id"]), (2.8, "source_usda_sr28", "11124:291"))
 
     def test_crude_fiber_is_not_used_as_total_fiber(self):
         for code, food in DATA["foods"].items():
             fid = tool.food_id(code)
             if fid in KB.entities and food["origin"] == "plant" and food.get("sr28") and code in DATA["values"]:
-                self.assertEqual(self.cell(fid, "fiber")["value"], DATA["sr28"][food["sr28"]]["fiber"], food["name"])
+                self.assertEqual(cell(fid, "fiber")["value"], DATA["sr28"][food["sr28"]]["fiber"], food["name"])
 
     def test_missing_value_stays_unknown(self):
-        cell = self.cell("food_vn_4079", "fiber")                              # rau má không có trong USDA
-        self.assertEqual((cell["value"], cell["status"], cell["source_record_id"]), (None, "unknown", None))
+        missing = cell("food_vn_4079", "fiber")                              # rau má không có trong USDA
+        self.assertEqual((missing["value"], missing["status"], missing["source_record_id"]), (None, "unknown", None))
 
     def test_blank_fat_of_vegetables_is_consistent_with_energy(self):
         values = DATA["values"]["1020"]["values"]                              # bún: bảng 2007 để trống chất béo
         self.assertIsNone(values["FAT"])
-        self.assertLess(self.cell("food_vn_1020", "lipid")["value"], 0.5)
+        self.assertLess(cell("food_vn_1020", "lipid")["value"], 0.5)
 
 
 class Detects(unittest.TestCase):
@@ -183,9 +217,18 @@ class Detects(unittest.TestCase):
 
     def test_ignoring_a_line_that_may_hold_an_allergen(self):
         def add(dishes):
-            find(dishes, "dish_ga_ram_gung")["skipped_seasonings"].append({"name": "Sữa tươi không đường"})      # khớp dòng bỏ qua "đường"
+            find(dishes, "dish_ga_ram_gung")["skipped_seasonings"].append({"name": "Hạnh nhân rim đường"})       # khớp dòng bỏ qua "đường"
         _, report = convert(dishes=add)
-        self.assertReports("đang bị bỏ qua nhưng có thể chứa milk", report)
+        self.assertReports("đang bị bỏ qua nhưng có thể chứa tree_nut", report)
+
+    def test_energy_far_from_the_printed_table(self):
+        """Lỗi thật của dữ liệu: cháo trắng bị đổi ra gạo theo hệ số của cơm."""
+        _, report = convert(changes=lambda changes: changes["dish_gia_tri_dinh_duong_mon_an_sff_211023"].pop("set_g"))
+        self.assertReports("Cháo ếch: tính ra 1325 kcal nhưng bảng của Viện Dinh dưỡng in 572 kcal", report)
+
+    def test_two_dishes_with_one_name(self):
+        _, report = convert(changes=lambda changes: changes["dish_com_tom_trung_muoi"].update(name="Phở gà"))
+        self.assertReports("phở gà: có 2 món cùng tên", report)
 
     def test_dish_name_mentions_an_ingredient_that_is_missing(self):
         _, report = convert(changes=lambda changes: changes["dish_khoai_tay_nuong_pho_mai_2"].pop("add"))
@@ -212,11 +255,11 @@ class Detects(unittest.TestCase):
 
     def test_new_dish_from_known_ingredients_needs_no_other_change(self):
         def add(dishes):
-            dishes.append({**copy.deepcopy(ORIGINAL["dish_ga_ram_gung"]), "id": "dish_moi", "name": "Rau muống luộc",
+            dishes.append({**copy.deepcopy(ORIGINAL["dish_ga_ram_gung"]), "id": "dish_moi", "name": "Đĩa rau muống",
                            "ingredients": {"4083": 400}, "skipped_seasonings": [{"name": "Muối"}], "primary_role": "vegetable_dish"})
         facts, report = convert(dishes=add)
         self.assertEqual(report.errors, [])
-        self.assertIn("Rau muống luộc", {d["name"] for d in facts["entities"]["dish"]})
+        self.assertIn("Đĩa rau muống", {d["name"] for d in facts["entities"]["dish"]})
 
 
 if __name__ == "__main__":
