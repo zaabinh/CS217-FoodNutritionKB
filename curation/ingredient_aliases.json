@@ -3,8 +3,8 @@
   "description": "Vai trò và alias SOT02 của tên thành phần SOT01. Model con đề xuất theo curation/CLASSIFY_INGREDIENTS.md; scripts/merge_aliases.py kiểm tra, hạ mức khi chưa chắc và chuyển mã 2013 sang BTP 2007 bằng tên trùng chính xác.",
   "proposed_by": "sub-agent claude-opus-5-5",
   "guide_sha256": "b4b63c8458f182713a94f6a2cc03fced24383ec22ec08dd81f67d81093f5512f",
-  "merged_at": "2026-12-19",
-  "entries": 5638,
+  "merged_at": "2026-12-20",
+  "entries": 5642,
   "source_edition": "vietnam_fct_2007",
   "source_sha256": "94cd219348aeb557604e926fb157d5434211203830c2ec51e17f50d22251d512",
   "migration": "Tên trùng chính xác; chưa phân loại thêm tên còn thiếu; không tái dùng hàm lượng 2013"
@@ -12558,7 +12558,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng heo": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -12568,13 +12568,15 @@
    "allergen_ids": [],
    "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "nước dùng xương heo, bảng 2007 không có",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_2.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "rượu brandy": {
@@ -29340,7 +29342,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng gà": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -29350,13 +29352,15 @@
    "allergen_ids": [],
    "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Nước dùng gà không có trong bảng",
-   "confidence": 0.9,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_0.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt nạc dăm xay": {
@@ -40438,7 +40442,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -40446,15 +40450,17 @@
    "multi": false,
    "brand_product": false,
    "allergen_ids": [],
-   "allergen_status": "unknown",
+   "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
-   "diet_status": "unknown",
-   "evidence": "nước dùng hầm không có trong bảng",
-   "confidence": 0.85,
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_6.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "dừa xiêm": {
@@ -50227,14 +50233,9 @@
   },
   "thịt bò": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "7003",
-    "7004",
-    "7005",
-    "7006"
-   ],
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -50244,10 +50245,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "thịt bò không rõ loại/phần",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 20/12/2026: thịt bò không ghi loại lấy THỊT BÒ LOẠI I 7003 (Viện DD ghi 'Thịt bò loại I')",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_1.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "thịt chà bông": {
@@ -51390,7 +51391,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng rau củ": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -51405,10 +51406,10 @@
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "nước dùng rau củ không có trong bảng",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_10.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "phèn chua": {
@@ -85969,12 +85970,9 @@
   },
   "mỡ": {
    "role": "required",
-   "match": "ambiguous",
-   "code": null,
-   "candidates": [
-    "6004",
-    "7016"
-   ],
+   "match": "exact",
+   "code": "6004",
+   "candidates": [],
    "edible_as_listed": true,
    "multi": false,
    "brand_product": false,
@@ -85984,10 +85982,10 @@
     "diet_ordinary"
    ],
    "diet_status": "complete",
-   "evidence": "Mỡ không rõ mỡ nước 6004 hay mỡ lợn sống (gần 7016)",
-   "confidence": 0.5,
+   "evidence": "Người duyệt 20/12/2026: mỡ = mỡ lợn, nước 6004 (Lard, liquid)",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_15.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "mỡ ba chỉ 2g - 1m": {
@@ -88305,7 +88303,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng hầm từ xương": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -88315,17 +88313,19 @@
    "allergen_ids": [],
    "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "nước dùng hầm xương không có trong bảng",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_16.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng nấu từ xương gà": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -88335,17 +88335,19 @@
    "allergen_ids": [],
    "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "nước dùng xương gà không có trong bảng",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_16.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng nấu từ xương heo": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -88355,13 +88357,15 @@
    "allergen_ids": [],
    "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "nước dùng xương heo không có trong bảng",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_16.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng: củ cải trắng": {
@@ -122283,7 +122287,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng bò": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -122293,13 +122297,15 @@
    "allergen_ids": [],
    "allergen_status": "complete",
    "diet_compatible": [
-    "diet_ordinary"
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Nước dùng bò không có trong BTP 2007",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_7.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nước dừa nước hoặc xiêm": {
@@ -124431,7 +124437,7 @@
    "source_edition": "vietnam_fct_2007"
   },
   "nước dùng chay": {
-   "role": "required",
+   "role": "discard",
    "match": "not_in_sot02",
    "code": null,
    "candidates": [],
@@ -124439,17 +124445,17 @@
    "multi": false,
    "brand_product": false,
    "allergen_ids": [],
-   "allergen_status": "unknown",
+   "allergen_status": "complete",
    "diet_compatible": [
     "diet_ordinary",
     "diet_vegetarian",
     "diet_vegan"
    ],
    "diet_status": "complete",
-   "evidence": "Nước dùng chay không có trong SOT02",
-   "confidence": 0.85,
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0,
    "review_notes": [],
-   "proposal_file": "vn2007/ingredients_8.json",
+   "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   },
   "nước mơ đóng hộp": {
@@ -127409,6 +127415,97 @@
    "evidence": "Người duyệt 19/12/2026 duyệt nguyên liệu trong bảng kiểm tra: cá chẽm (Lates calcarifer) không có trong SOT02; USDA SR28 15091 sea bass",
    "confidence": 1.0,
    "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "dầu tv": {
+   "role": "required",
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: dầu TV = dầu thực vật, lấy Dầu hỗn hợp 6002 (Vegetable oil, mixed varieties, 897 kcal)",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "đậu phụ rán": {
+   "role": "required",
+   "match": "exact",
+   "code": "3027",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_soy"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: đậu phụ rán lấy đậu phụ nướng 3027 (tương tự, cùng cách với đậu hũ chiên)",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "mì chính": {
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mì chính = bột ngọt, gia vị nêm",
+   "confidence": 1.0,
+   "review_notes": [],
+   "proposal_file": "alias_overrides_2007.json",
+   "source_edition": "vietnam_fct_2007"
+  },
+  "cơm tẻ": {
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: cơm tẻ (chín) tính theo gạo tẻ máy 1004; hệ số 0.5236 g gạo/g cơm = 180.1/344 kcal, 180.1 kcal/100 g cơm tẻ đọc từ bảng Viện DD (HAN-121063: 240 g = 432.3 kcal; HAN-121069: 175 g = 315.2 kcal)",
+   "confidence": 1.0,
+   "review_notes": [],
+   "mass_factor": 0.5236,
    "proposal_file": "alias_overrides_2007.json",
    "source_edition": "vietnam_fct_2007"
   }

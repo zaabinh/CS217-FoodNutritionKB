@@ -42,7 +42,7 @@ VDD_TRADITIONAL = "Thức ăn truyền thống"   # nhóm 15 của CSDL Viện, 
 REASON = {"missing_amount": "no_amount", "shared_ingredients": "no_amount", "uncertain_amount": "range_amount",
           "unknown_unit": "missing_conversion"}
 UNRESOLVED_REASON = {"ambiguous": "ambiguous_match", "state_mismatch": "state_mismatch"}
-METHOD_SOURCE = {"sr28_portion": "source_usda_sr28", "ml_1_to_1": "source_design"}
+METHOD_SOURCE = {"sr28_portion": "source_usda_sr28", "ml_1_to_1": "source_design", "mass_factor": "source_vdd"}
 MASS_METHODS = {"mass", "mass_edible_ratio"}
 
 

@@ -741,6 +741,305 @@
    "diet_status": "complete",
    "evidence": "Người duyệt 19/12/2026 duyệt bảng đề xuất mã: bún tàu -> 2015 MIẾN DONG",
    "confidence": 1.0
+  },
+  {
+   "key": "dầu tv",
+   "role": "required",
+   "match": "exact",
+   "code": "6002",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: dầu TV = dầu thực vật, lấy Dầu hỗn hợp 6002 (Vegetable oil, mixed varieties, 897 kcal)",
+   "confidence": 1.0
+  },
+  {
+   "key": "mỡ",
+   "role": "required",
+   "match": "exact",
+   "code": "6004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mỡ = mỡ lợn, nước 6004 (Lard, liquid)",
+   "confidence": 1.0
+  },
+  {
+   "key": "đậu phụ rán",
+   "role": "required",
+   "match": "exact",
+   "code": "3027",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [
+    "allergen_soy"
+   ],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: đậu phụ rán lấy đậu phụ nướng 3027 (tương tự, cùng cách với đậu hũ chiên)",
+   "confidence": 1.0
+  },
+  {
+   "key": "mì chính",
+   "role": "seasoning",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": false,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: mì chính = bột ngọt, gia vị nêm",
+   "confidence": 1.0
+  },
+  {
+   "key": "thịt bò",
+   "role": "required",
+   "match": "exact",
+   "code": "7003",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: thịt bò không ghi loại lấy THỊT BÒ LOẠI I 7003 (Viện DD ghi 'Thịt bò loại I')",
+   "confidence": 1.0
+  },
+  {
+   "key": "cơm tẻ",
+   "role": "required",
+   "match": "exact",
+   "code": "1004",
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: cơm tẻ (chín) tính theo gạo tẻ máy 1004; hệ số 0.5236 g gạo/g cơm = 180.1/344 kcal, 180.1 kcal/100 g cơm tẻ đọc từ bảng Viện DD (HAN-121063: 240 g = 432.3 kcal; HAN-121069: 175 g = 315.2 kcal)",
+   "confidence": 1.0,
+   "mass_factor": 0.5236
+  },
+  {
+   "key": "nước dùng",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng gà",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng heo",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng bò",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng chay",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng rau củ",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng hầm từ xương",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng nấu từ xương gà",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
+  },
+  {
+   "key": "nước dùng nấu từ xương heo",
+   "role": "discard",
+   "match": "not_in_sot02",
+   "code": null,
+   "candidates": [],
+   "edible_as_listed": true,
+   "multi": false,
+   "brand_product": false,
+   "allergen_ids": [],
+   "allergen_status": "complete",
+   "diet_compatible": [
+    "diet_ordinary",
+    "diet_vegetarian",
+    "diet_vegan"
+   ],
+   "diet_status": "complete",
+   "evidence": "Người duyệt 20/12/2026: nước dùng coi như nước, không tính năng lượng",
+   "confidence": 1.0
   }
  ]
 }

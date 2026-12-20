@@ -206,6 +206,12 @@ def main():
         if entry is None:
             rejects.append({"key": p.get("key"), "file": "alias_overrides_2007.json", "errors": notes})
             continue
+        if "mass_factor" in p:   # gram ghi ở trạng thái khác của mã (cơm chín -> gạo sống); nguồn ghi trong evidence
+            factor = p["mass_factor"]
+            if not isinstance(factor, (int, float)) or not 0 < factor <= 10:
+                rejects.append({"key": p.get("key"), "file": "alias_overrides_2007.json", "errors": ["mass_factor"]})
+                continue
+            entry["mass_factor"] = factor
         entry.update(proposal_file="alias_overrides_2007.json", source_edition="vietnam_fct_2007")
         aliases[key(p["key"])] = entry
     guide = (CURATION / "CLASSIFY_INGREDIENTS.md").read_bytes()
