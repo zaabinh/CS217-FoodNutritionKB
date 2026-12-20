@@ -80,6 +80,9 @@ i.sun{background:var(--sun)} i.tomato{background:var(--tomato)} i.taro{backgroun
 .reasons{display:grid;gap:.5rem} .reasons li{padding-left:1.5rem;position:relative} .reasons li:before{content:"";position:absolute;left:0;top:.45em;width:.7rem;height:.7rem;border-radius:50%;background:var(--leaf)} .reasons .warn:before{background:var(--tomato)}
 .macros{display:grid;gap:.75rem} .facts .others.others{margin-top:1rem} .facts+.facts{margin-top:1.8rem} .macros li{display:grid;grid-template-columns:5.4rem 3.6rem 1fr 2.8rem 10.2rem;align-items:center;gap:.8rem} .macros em{white-space:nowrap;font-style:normal;color:var(--soft);font-size:.92rem}
 .range{position:relative;height:.9rem;border-radius:99px;background:#fff} .range u{position:absolute;top:0;bottom:0;background:#BFE3A6;border-radius:99px} .range s{position:absolute;top:-.3rem;bottom:-.3rem;width:.45rem;margin-left:-.22rem;border-radius:99px;background:var(--leaf)} .macros .out s{background:#D9431E}
+.st-key-ask_back{background:#fff;border-radius:28px;padding:1.8rem 2rem 1.6rem;gap:1.1rem;max-width:860px} .st-key-ask_back [data-testid="stButtonGroup"] button:not([kind$="Active"]){background:var(--ground)}
+.question h2{font:800 1.9rem/1.2 "Bricolage Grotesque",sans-serif;margin-bottom:.5rem} .question small{display:block;margin-top:.3rem;color:var(--soft);font-size:.95rem}
+.question p+p,.question small+p{margin-top:.9rem} .question ul{display:grid;gap:.35rem;margin-top:.5rem} .question code{margin-right:.5rem}
 .alert{background:#fff;border-left:.6rem solid var(--tomato);border-radius:0 24px 24px 0;padding:1.2rem 1.5rem} .alert>p{font-weight:700;font-size:1.1rem} .alert ul{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:.8rem!important} .alert span{display:block;color:var(--soft);font-size:.95rem}
 .warnline{background:#FFE7B0;border-radius:16px;padding:.7rem 1.1rem!important}
 .foot,.empty{color:var(--soft);font-size:.9rem;margin-top:1.5rem!important}
@@ -89,7 +92,7 @@ i.sun{background:var(--sun)} i.tomato{background:var(--tomato)} i.taro{backgroun
 [class*="st-key-tile_bad"] img{filter:grayscale(.9);opacity:.55} [class*="st-key-tile_"] .line{color:var(--soft)}
 [data-testid="stDialog"]>div{max-width:min(980px,calc(100% - 32px));border-radius:36px} [data-testid="stDialog"] h2{font:800 1.7rem/1.15 "Bricolage Grotesque",sans-serif}
 .hero-plate{background:var(--sun);border-radius:28px;padding:1.2rem} .hero-plate.no{background:var(--tomato)}
-.verdict{padding:.8rem 1.1rem 1rem;border-radius:16px} .verdict small.note{color:inherit;opacity:.8} .verdict .reasons.reasons{margin-top:.7rem} .verdict.ok{background:#DDF3CD} .verdict.no{background:#FFDDD3}
+.verdict{padding:.8rem 1.1rem 1rem;border-radius:16px} .verdict small.note{color:inherit;opacity:.8} .verdict .reasons.reasons{margin-top:.7rem} .verdict.ok{background:#DDF3CD} .verdict.no{background:#FFDDD3} .verdict.wait{background:#FFE7B0}
 .bars.thin{gap:.55rem} .bars.thin li{grid-template-columns:minmax(7rem,11rem) 1fr 4rem} .bars.thin i{height:.8rem;background:var(--leaf)} .bars.thin .bad i{background:#D9431E} .bars.thin .bad{color:#A32A12;font-weight:700}
 .nutri{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem} .nutri dt{color:var(--soft);font-size:.9rem} .nutri dd{font:700 1.25rem "Bricolage Grotesque",sans-serif}
 
