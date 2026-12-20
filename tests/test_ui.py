@@ -12,7 +12,7 @@ from case_runner import ROOT
 from services.advisor import Advisor
 from ui import blocks, state
 from ui.fmt import num, plain, plain_letters, portion, short
-from ui.plate import BY_GROUP, FORMS, look_of, plate_svg
+from ui.plate import BY_GROUP, FORMS, glass_svg, look_of, plate_svg
 
 ADVISOR = Advisor()
 SAMPLES = sorted((ROOT / "examples" / "profiles").glob("*.json"))
@@ -69,7 +69,8 @@ class Plates(unittest.TestCase):
             items = self.ingredients(dish["id"])
             svg = plate_svg(items, dish["id"])
             self.assertEqual(svg, plate_svg(items, dish["id"]))
-            self.assertGreater(len(list(ET.fromstring(svg).iter())), 20, dish["id"])
+            plain = len(items) == 1 and look_of(items[0][0], items[0][1]).form in ("pool", "milk")       # chỉ là một hũ sữa
+            self.assertGreater(len(list(ET.fromstring(svg).iter())), 8 if plain else 20, dish["id"])
 
     def test_vegetables_are_not_drawn_as_meat_or_rice(self):
         """Tên rau chứa chữ của món khác: rau diếp cá, cải bó xôi, bắp chuối."""
@@ -102,7 +103,7 @@ class Wording(unittest.TestCase):
     def test_numbers_and_names(self):
         self.assertEqual((num(2876.8), num(184.07, 1), num(None)), ("2.877", "184,1", "chưa có số liệu"))
         self.assertEqual((portion(1.5), portion(2)), ("1,5 phần", "2 phần"))
-        self.assertEqual(portion(1.5, "staple"), "1,5 chén")
+        self.assertEqual((portion(1.5, "Cơm trắng"), portion(1, "Khoai lang luộc")), ("1,5 chén", "1 phần"))
         self.assertEqual(sorted(["Ớt", "Đậu", "Cá", "Dưa"], key=plain_letters), ["Cá", "Dưa", "Đậu", "Ớt"])
         self.assertEqual(short("Sữa nguyên kem 3,25%, bổ sung vitamin D"), "Sữa nguyên kem 3,25%")
         self.assertEqual(plain("ít hơn 3.2 g Protein"), "ít hơn 3,2 g đạm")
@@ -123,6 +124,13 @@ class Wording(unittest.TestCase):
         self.assertIn('href="https://monngonmoingay.com/', html)
         self.assertIn("hệ thống tự ước lượng", html)
         self.assertEqual(blocks.recipe(ADVISOR.kb, "dish_rice_chicken"), "")
+        table = next(d["id"] for d in ADVISOR.kb.items("dish") if d["name"] == "Phở gà")
+        self.assertIn("Xem bảng thành phần ở Viện Dinh dưỡng", blocks.recipe(ADVISOR.kb, table))
+
+    def test_drinks_are_drawn_in_a_glass(self):
+        ET.fromstring(glass_svg([("Trái bơ", "group_fruits", 80), ("Nước cốt dừa", "group_fats_oils", 10)]))
+        self.assertNotEqual(glass_svg([("Xoài chín", "group_fruits", 100)]), glass_svg([("Dưa hấu", "group_fruits", 100)]))
+        ET.fromstring(glass_svg([("Nước mía", "group_condiments", 300)]))
 
     def test_dish_picture_has_a_name_for_screen_readers(self):
         html = blocks.dish_plate(ADVISOR.kb, "dish_rice_chicken")
@@ -199,7 +207,8 @@ class Flow(unittest.TestCase):
         self.assertNotIn("Bữa sáng</h3>", html)
 
     def test_suggestion_button_updates_the_profile(self):
-        app = self.results(age=22, sex="female", diet="diet_vegan", goal="prefer_fiber", avoid_mode="some", avoid=["food_peanut_roasted"])
+        app = self.results(sex="male", activity="high", weight_kg=90.0, height_cm=195.0, diet="diet_vegan", goal="prefer_fiber",
+                           allergy=["allergen_soy", "allergen_peanut"], avoid_mode="some", avoid=["food_vn_1001"])
         app = self.ok(self.press(app, "Bỏ khỏi danh sách tránh"))
         self.assertEqual((app.session_state["answers"]["avoid"], app.session_state["answers"]["avoid_mode"]), ([], "none"))
         self.assertIn("nằm trong mức đủ", self.html(app))

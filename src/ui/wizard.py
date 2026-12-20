@@ -12,7 +12,7 @@ from ui import blocks, data, state
 from ui.fmt import NUTRIENT, num, plain_letters
 
 SAMPLES = Path(__file__).resolve().parents[2] / "examples" / "profiles"
-SAMPLE_NOTE = {"gym": "vận động nhiều, tăng cơ", "milk_allergy": "dị ứng sữa", "vegan_active": "thuần chay, ít món",
+SAMPLE_NOTE = {"gym": "vận động nhiều, tăng cơ", "milk_allergy": "dị ứng sữa", "vegan_active": "thuần chay",
                "weight_loss": "giảm cân", "undeclared_allergy": "chưa khai dị ứng"}
 ACTIVITY = {"low": ("Nhẹ", "Ngồi gần như cả ngày", "văn phòng, giáo viên, bán hàng"),
             "moderate": ("Vừa", "Đi lại nhiều hoặc tập đều trong tuần", "sinh viên, phục vụ, thợ xây"),
@@ -21,8 +21,8 @@ DIET = {"diet_ordinary": ("Bình thường", "không kiêng nhóm nào"),
         "diet_vegetarian": ("Ăn chay", "có trứng và sữa"), "diet_vegan": ("Thuần chay", "chỉ món từ thực vật")}
 GOAL = {"none": ("Ăn cân bằng", "không cần tăng hay giảm gì"), "lose_weight": ("Giảm cân", "ăn ít hơn nhu cầu 500 kcal"),
         "gain_weight": ("Tăng cân", "ăn nhiều hơn nhu cầu 400 kcal"), "build_muscle": ("Tăng cơ", "đạm vừa đủ theo cân nặng"),
-        "prefer_low_fat": ("Ăn ít béo", "béo chiếm 15–20% năng lượng"), "prefer_fiber": ("Tăng chất xơ", "nhiều rau, đậu, trái cây"),
-        "prefer_calcium": ("Tăng canxi", "cho xương và răng")}
+        "prefer_low_fat": ("Ăn ít béo", "béo chiếm 15–20% năng lượng"), "prefer_fiber": ("Đủ chất xơ", "nhiều rau, đậu, trái cây"),
+        "prefer_calcium": ("Đủ canxi", "cho xương và răng")}
 
 
 def field(name: str) -> str:

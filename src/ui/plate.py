@@ -3,7 +3,7 @@
 Dataset không có ảnh nên mỗi món được minh họa bằng SVG: phần của từng nguyên liệu trên
 đĩa tỷ lệ với khối lượng, hình dạng và màu chọn theo tên (cà rốt là khoanh cam, tôm là
 hình cong hồng...). Nguyên liệu lạ dùng hình chung của nhóm, nên món mới tự có hình.
-Món canh và cháo vẽ thành tô: nguyên liệu nổi trên mặt nước thay vì chia phần.
+Món canh và cháo vẽ thành tô: nguyên liệu nổi trên mặt nước thay vì chia phần. Đồ uống vẽ thành ly.
 """
 from __future__ import annotations
 
@@ -26,9 +26,26 @@ class Look:
 
 # Từ khóa trong tên (chữ thường) -> hình. Dòng đứng trước được ưu tiên, nên tên dài đặt trước tên ngắn nằm trong nó.
 BY_NAME = [
+    (("bánh flan",), Look("cube", "#F4C95D", "#FFE6A3", "#9A5A1E")),
+    (("bánh ốc quế",), Look("wedge", "#D9A05B", "#F0C995", "#A87135")),
+    (("kem cacao",), Look("coin", "#8A5A3C", "#B5835F", "#633C25")),
+    (("kem đậu xanh",), Look("coin", "#DDE3A0", "#F2F5CC", "#B4BC6C")),
+    (("kem vani",), Look("coin", "#FFF1C9", "#FFFBEC", "#E2CE98")),
+    (("xôi gấc",), Look("grain", "#F0623A", "#FF8E66", "#C8441F")),
+    (("xôi nếp cẩm",), Look("grain", "#6B3F63", "#93628A", "#472541")),
+    (("quẩy",), Look("slice", "#E0A752", "#F7D494", "#B27C2E")),
+    (("trân châu",), Look("bean", "#4B332B", "#80604F", "#2C1C17")),
+    (("chả quế", "chả heo", "giò ", "mọc heo"), Look("coin", "#F3D3B8", "#FBE8D8", "#D8AC88")),
+    (("pa tê",), Look("cube", "#B57A5C", "#D6A184", "#8C5840")),
+    (("xúc xích", "lạp xưởng", "xá xíu", "dồi heo"), Look("coin", "#C9483B", "#EE8A78", "#982E25")),
+    (("nem rán", "chả lá lốt"), Look("slice", "#C98A3E", "#E9B872", "#975F22")),
+    (("huyết",), Look("cube", "#7A2E2A", "#A2534C", "#561C1A")),
+    (("ốc ", "hến", "trai", "sò điệp"), Look("coin", "#E9D9C6", "#FBF3E8", "#BFA88C")),
+    (("mộc nhĩ", "rong biển"), Look("leaf", "#4A3B35", "#75625A", "#2E2420")),
+    (("dưa cải", "dưa bắp cải"), Look("leaf", "#C9C455", "#E6E291", "#98932F")),
     (("diếp cá", "cải bó xôi", "cải ngồng", "rau "), Look("leaf", "#4FA64B", "#8DD07F", "#2E7A33")),
     (("bắp chuối",), Look("leaf", "#C9799A", "#E9B3C8", "#97496B")),
-    (("đậu bắp", "khổ qua", "mướp", "bí ngòi"), Look("coin", "#7DBB57", "#D6EDB8", "#4C8A34")),
+    (("đậu bắp", "khổ qua", "mướp", "bí ngòi", "bầu", "su hào"), Look("coin", "#7DBB57", "#D6EDB8", "#4C8A34")),
     (("đậu cô ve", "đậu đũa", "măng tây"), Look("leaf", "#6DB04F", "#A9DB86", "#437E2E")),
     (("bột mì", "bột chiên", "bột tẩm", "bột bắp", "bột năng"), Look("crumb", "#E7B765", "#F6D79B", "#C08F3C")),
     (("đậu phộng", "lạc rang", "hạt điều", "hạnh nhân", "óc chó"), Look("bean", "#C98A4B", "#E2AE73", "#9A6230")),
@@ -50,9 +67,9 @@ BY_NAME = [
     (("gà", "vịt"), Look("slice", "#E9B06F", "#F8D5A2", "#B97B3B")),
     (("khoai lang",), Look("cube", "#F08A3C", "#FFB273", "#C96A22")),
     (("khoai mỡ", "khoai môn"), Look("cube", "#B79AD1", "#DCC8EC", "#8E6DAE")),
-    (("khoai", "sa kê"), Look("cube", "#F2D479", "#FBE9AE", "#D1AC45")),
+    (("khoai", "sa kê", "củ dong", "củ từ"), Look("cube", "#F2D479", "#FBE9AE", "#D1AC45")),
     (("bánh mì",), Look("cube", "#C98E50", "#E8BC87", "#9A6530")),
-    (("bún", "phở", "mì", "miến", "bánh đa", "giá đỗ"), Look("noodle", "#F8F0DC", "#FFFFFF", "#DCCFA9")),
+    (("bún", "phở", "mì", "miến", "bánh đa", "giá đỗ", "nui"), Look("noodle", "#F8F0DC", "#FFFFFF", "#DCCFA9")),
     (("bánh tráng", "hoành thánh"), Look("slice", "#FBF2DA", "#FFFDF3", "#E0CC9C")),
     (("hạt sen",), Look("bean", "#F6E7C1", "#FFF6DE", "#D9C086")),
     (("yến mạch", "cháo"), Look("grain", "#E9D5AE", "#F7EACB", "#CBB07A")),
@@ -70,9 +87,15 @@ BY_NAME = [
     (("củ cải", "củ sen", "măng", "củ kiệu"), Look("coin", "#FBF6E6", "#EFE3C2", "#D8C898")),
     (("hành tây",), Look("coin", "#F4E4F1", "#FFFFFF", "#CDA6C6")),
     (("khế",), Look("citrus", "#C5D645", "#E9F1A5", "#97A820")),
-    (("thơm (dứa)",), Look("wedge", "#FFD23B", "#FFEB9C", "#E0AC10")),
+    (("thanh long",), Look("coin", "#FFFFFF", "#F3F1F4", "#E0417E")),
+    (("kiwi",), Look("citrus", "#8CB83A", "#D3E79A", "#6A5230")),
+    (("dâu tây",), Look("wedge", "#E8384A", "#FF8F99", "#B81F33")),
+    (("chôm chôm", "vải", "nhãn", "măng cụt"), Look("bean", "#F8EEE6", "#FFFFFF", "#C2453F")),
+    (("mít",), Look("bean", "#F7C32E", "#FFE187", "#CF9A0C")),
+    (("lê",), Look("wedge", "#D5DE7A", "#F7F8DC", "#A4AE45")),
+    (("thơm (dứa)", "dứa ta"), Look("wedge", "#FFD23B", "#FFEB9C", "#E0AC10")),
     (("nho",), Look("bean", "#7B4B8F", "#B085C2", "#532C66")),
-    (("bắp tươi",), Look("bean", "#FFCF3A", "#FFE88F", "#E0A90F")),
+    (("bắp tươi", "bắp nếp", "bắp non"), Look("bean", "#FFCF3A", "#FFE88F", "#E0A90F")),
     (("dưa leo", "dưa chuột", "bí xanh", "bí đao"), Look("coin", "#CBEBA0", "#EAF8D3", "#4E9A3E")),
     (("bắp cải", "cải thảo", "xà lách"), Look("leaf", "#B6DC84", "#DDF1BF", "#7FB04A")),
     (("nấm",), Look("coin", "#D9BFA0", "#F0E0CC", "#A98863")),
@@ -250,6 +273,25 @@ def _floating(r, looks: list[tuple[Look, float]], detail: float) -> str:
         for x, y in _spread(r, max(2, round(full * (.25 if look.form == "grain" else .8) * detail * grams ** .75 / total)), 0, 2 * math.pi, 58):
             pieces.append((y, f'<g transform="translate({x:.1f} {y:.1f}) rotate({r.uniform(0, 360) if free else r.uniform(-25, 25):.0f})">{draw(look, r)}</g>'))
     return "".join(svg for _, svg in sorted(pieces, key=lambda p: p[0]))
+
+
+def glass_svg(ingredients) -> str:
+    """Đồ uống vẽ thành ly, màu lấy theo nguyên liệu nhiều nhất có màu riêng."""
+    def color(name):
+        return next((look.light for words, look in BY_NAME if any(w in name.lower() for w in words)), None)
+
+    ranked = [color(name) for name, _, _ in sorted(ingredients, key=lambda x: -x[2])]
+    juice = next((c for c in ranked if c), "#E3DD8F")
+    return ('<svg viewBox="0 0 200 200" width="200" height="200" xmlns="http://www.w3.org/2000/svg">'
+            f'<circle cx="{CENTER}" cy="{CENTER}" r="97" fill="#FFFFFF"/><circle cx="{CENTER}" cy="{CENTER}" r="{WELL + 3}" fill="#E4F3EC"/>'
+            '<ellipse cx="100" cy="156" rx="42" ry="7" fill="#14321E" opacity=".10"/>'
+            '<path d="M112 98 L130 34 L146 34" fill="none" stroke="#FF8A2B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'
+            '<path d="M64 54 H136 L126 148 Q125 155 118 155 H82 Q75 155 74 148 Z" fill="#FFFFFF" opacity=".85"/>'
+            f'<path d="M67 74 H133 L125.500 146 Q125 151 119 151 H81 Q75 151 74.500 146 Z" fill="{juice}"/>'
+            '<g fill="#FFFFFF" opacity=".5"><rect x="78" y="80" width="18" height="18" rx="4" transform="rotate(-12 87 89)"/>'
+            '<rect x="102" y="86" width="17" height="17" rx="4" transform="rotate(14 110 94)"/></g>'
+            '<path d="M64 54 H136 L126 148 Q125 155 118 155 H82 Q75 155 74 148 Z" fill="none" stroke="#14321E" stroke-opacity=".22" stroke-width="3"/>'
+            '<path d="M76 66 L82 138" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>')
 
 
 def plate_svg(ingredients, seed: str, detail: float = 1.0, liquid: str | None = None) -> str:
