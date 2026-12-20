@@ -23,20 +23,20 @@ Nguồn chung của bảng: `source_th1`, `source_th2`, `source_design`; tra m�
 
 ## Attributes và kiểu dữ liệu
 
-Mỗi Concept có 3–6 thuộc tính nghiệp vụ; tất cả bắt buộc có khóa. `_meta` lưu thông tin nguồn dùng chung, không tính vào số thuộc tính.
+Mỗi Concept có từ 3 đến 8 thuộc tính; trừ các thuộc tính ghi "không bắt buộc", thuộc tính nào cũng phải có khóa. `_meta` lưu thông tin nguồn dùng chung, không tính vào số thuộc tính.
 
 | Concept | Thuộc tính: kiểu và điều kiện |
 | --- | --- |
-| `food` | `id`: string<br>`name`: string<br>`common_name`: string<br>`food_state`: string<br>`origin`: string {plant, dairy, egg, meat, seafood, unknown}<br>`allergen_status`: string {complete, unknown}<br>`diet_status`: string {complete, unknown}<br>`made_from`: string, tên chung của nguyên liệu gốc; tránh nguyên liệu đó là tránh cả sản phẩm này |
+| `food` | `id`: string<br>`name`: string<br>`common_name`: string<br>`food_state`: string<br>`origin`: string {plant, dairy, egg, meat, seafood, unknown}<br>`allergen_status`: string {complete, unknown}<br>`diet_status`: string {complete, unknown}<br>`made_from`: string, không bắt buộc, tên chung của nguyên liệu gốc; tránh nguyên liệu đó là tránh cả sản phẩm này |
 | `food_group` | `id`: string<br>`name`: string<br>`criterion`: string |
-| `nutrient` | `id`: string<br>`name`: string<br>`unit`: string {kcal, g, mg}<br>`usda_nutrient_id`: integer ≥1<br>`purpose`: string, công dụng theo Bộ Y tế 2016 |
+| `nutrient` | `id`: string<br>`name`: string<br>`unit`: string {kcal, g, mg}<br>`usda_nutrient_id`: integer ≥1<br>`purpose`: string, không bắt buộc, công dụng theo Bộ Y tế 2016 |
 | `nutrient_content` | `id`: string<br>`value`: number/null ≥0<br>`basis_g`: number = 100 g<br>`status`: string {known, unknown}<br>`source_id`: string<br>`source_record_id`: string/null |
 | `allergen` | `id`: string<br>`name`: string<br>`description`: string |
 | `dish` | `id`: string<br>`name`: string<br>`servings`: integer ≥1<br>`role`: string {main, staple, savory, side, soup, dessert, drink}<br>`recipe_status`: string {complete, unknown}<br>`recipe_url`: string, không bắt buộc<br>`note`: string, không bắt buộc |
 | `meal` | `id`: string<br>`name`: string<br>`meal_type`: string {breakfast, lunch, dinner} |
 | `menu` | `id`: string<br>`name`: string<br>`scope`: string = one_day |
 | `meal_slot` | `id`: string<br>`name`: string<br>`meal_type`: string {breakfast, lunch, dinner}<br>`energy_share_min`, `energy_share_max`: number >0, tỷ lệ năng lượng của bữa trong ngày |
-| `user_profile` | `id`: string<br>`name`: string<br>`context`: object (age:integer≥18; sex:string{female,male,unspecified}; activity:string{low,moderate,high}; đủ các trường; tùy chọn weight_kg:number>0 kg, height_cm:number>0 cm cho R12, R19–R21; goal_priority:string{balanced,strict} cho R07/R13; other_allergies:string cho R05)<br>`nutrition_goal`: string {prefer_protein, prefer_fiber, prefer_calcium, none, lose_weight}<br>`allergy_status`: string {complete, unknown}<br>`avoid_status`: string {complete, unknown} |
+| `user_profile` | `id`: string<br>`name`: string<br>`context`: object (age:integer≥18; sex:string{female,male,unspecified}; activity:string{low,moderate,high}; đủ các trường; tùy chọn weight_kg:number>0 kg, height_cm:number>0 cm cho R12, R19–R21; goal_priority:string{balanced,strict} cho R07/R13; other_allergies:string cho R05)<br>`nutrition_goal`: string {prefer_protein, prefer_fiber, prefer_calcium, prefer_low_fat, build_muscle, lose_weight, gain_weight, none}<br>`allergy_status`: string {complete, unknown}<br>`avoid_status`: string {complete, unknown} |
 | `diet_pattern` | `id`: string<br>`name`: string<br>`policy_description`: string<br>`policy_status`: string {complete, unknown} |
 
 ## Facts và nguồn

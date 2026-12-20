@@ -26,7 +26,7 @@ $$K = (C,\ A,\ Rel,\ F,\ R)$$
 | `F` | `F = (E, F⁺, F⁻, S)`: thực thể `e = (id, c, val)` với `val` thỏa `A(c)`; cạnh khẳng định `F⁺ ⊆ Rel × E × E × attrs`; cạnh phủ định tường minh `F⁻`; nguồn `S` | `facts.json#entities, edges, negative_edges, sources` |
 | `R` | `ρ = (id, phase, priority, kind, LHS, RHS, sources)`, `kind ∈ {hard, soft, calculation}`, `phase ∈ P = ⟨hard_constraints, propagation, aggregation, eligibility, ranking⟩` | `rules.json#rules` (đặc tả + `exec`) |
 
-Các **hàm tính toán** (tổng dinh dưỡng, nhu cầu năng lượng, BMI, điểm sở thích, độ phủ nhóm) không là thành phần riêng; chúng là vế phải của luật loại `calculation` (R06, R10, R11, R15) hoặc nằm trong điều kiện/điểm xếp hạng (R08, R12, R13, R14, R17), được khai báo dạng dữ liệu trong `exec`.
+Các **hàm tính toán** (tổng dinh dưỡng, nhu cầu năng lượng, BMI, điểm sở thích, độ phủ nhóm) không là thành phần riêng; chúng là vế phải của luật loại `calculation` (R06, R10, R11, R15, R19, R20, R22) hoặc nằm trong điều kiện/điểm xếp hạng (R07, R08, R12–R14, R16–R18, R21), được khai báo dạng dữ liệu trong `exec`.
 
 **Ký hiệu.** `r(x, y)` là quan hệ khẳng định; `Not(r(x, y))` là phủ định; `x.a` là thuộc tính; `status(u, x) ∈ {rejected, requires_review, eligible_in_model}` là kết luận cho người dùng `u` và ứng viên `x`; `N(x, n)` là hàm lượng chất `n` của `x` theo cơ sở so sánh của concept.
 
