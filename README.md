@@ -30,7 +30,7 @@ flowchart LR
   P2 --> P3[P3 Recipe Nutrition Calculation<br/>build/estimate/]
   F --> P3
   P3 --> P4[P4 Unified Dish KB<br/>món + bữa + thực đơn + hồ sơ<br/>build/v1/kb/]
-  N -. đối chiếu .-> P4
+  N --> P2
 ```
 
 ## Cài đặt
@@ -70,6 +70,8 @@ python scripts/run_pipeline.py --from compute  # chạy từ compute tới kb
 python scripts/run_pipeline.py curate          # chỉ một stage
 python scripts/run_pipeline.py fetch           # crawl lại nguồn: cần mạng, chậm (nhiều giờ cho 2.490 món)
 python scripts/run_pipeline.py add <url> [<url>...]   # thêm món mới, xem mục dưới
+python scripts/prepare_data.py --reuse-sot01   # giữ SOT01 đã parse, đọc lại món Viện DD đã duyệt
+python scripts/crawl_vdd.py --images           # chỉ tải ảnh món Viện DD vào data/raw/viendinhduong/images (gitignore)
 ```
 
 | Stage | Script (theo thứ tự) | Đầu ra |
@@ -110,14 +112,16 @@ chế độ ăn nào do chính engine suy ra (R02, R03, R05), món `requires_rev
 
 | Loại quyết định | Tệp trong `curation/` | Đọc bởi |
 |---|---|---|
-| Alias một tên → mã BTP 2007 (vai trò, dị nguyên, diet, `edible_as_listed`) | `alias_overrides_2007.json` → `reviewer_aliases` | `merge_aliases.py` |
+| Alias một tên → mã BTP 2007 (vai trò, dị nguyên, diet, `edible_as_listed`, `mass_factor`, ví dụ cơm/xôi chín → gạo sống 0,5236); 183 mục | `alias_overrides_2007.json` → `reviewer_aliases` | `merge_aliases.py`, `estimate_dishes.py` |
 | Nhận/loại ứng viên duy nhất của tên `ambiguous` | `ambiguous_single_decisions.csv` (`key, decision, code, name_vi, evidence`) | `merge_aliases.py` |
 | Luật theo mã: hạ `exact` (`demote_exact_codes`), nhận ứng viên duy nhất theo regex (`accept_single_candidate`) | `alias_overrides_2007.json` | `merge_aliases.py` |
 | Đề xuất phân loại của sub-agent | `proposals/vn2007/ingredients_<k>.json` | `merge_aliases.py` |
-| Tên → mã mới của CSDL Viện Dinh dưỡng (không có trong bảng 2007) | `vdd_aliases.csv` (`key, decision, vdd_code, vdd_name_vi, evidence`) | `estimate_dishes.py` |
+| Tên → mã Viện Dinh dưỡng hoặc mã 2007; 818 dòng, đọc utf-8-sig | `vdd_aliases.csv` (`key, decision, vdd_code, vdd_name_vi, evidence`) | `estimate_dishes.py` |
+| Origin, dị nguyên của thực phẩm (dùng cho luật chay); 204 thực phẩm | `food_attributes.csv` | `kb_facts.py`, `build_dishes.py` |
 | Tên → bản ghi USDA SR28 (khi không có ở hai nguồn Việt Nam) | `usda_sr28_estimate.csv` (`ndb_no, ingredient_keys` nối bằng `\|`) | `estimate_dishes.py`, `export_references.py`, `estimate_to_kb.py` |
 | Hệ số đơn vị → gram (khóa `<mã>\|<đơn vị>` hoặc `<mã>\|<đơn vị>\|<regex>`) | `proposals/conversions*.json` → sinh `conversions.json` | `merge_conversions.py` |
 | Hồ sơ người dùng đã duyệt | `users_approved.json` | `build_kb.py` |
+| Nguồn công thức thứ hai: món Viện Dinh dưỡng, thành phần và gram/khẩu phần chép từ ảnh | `vdd_dishes.csv` (quyết định, mã món, role, năng lượng ảnh, nguyên liệu, bằng chứng); 405 accept, 7 reject | `prepare_data.py`, `estimate_to_kb.py` |
 
 `ingredient_aliases.json` và `conversions.json` do script sinh ra, không sửa tay. Tham chiếu để tra mã khi duyệt:
 `build/reference/foods.csv` (942 thực phẩm của cả ba nguồn, 16 chỉ số, cột `source`) và `build/reference/vdd_dishes.csv`
@@ -159,13 +163,26 @@ có `status: PASS`. CSV của KB do `build_kb.py` sinh ở `build/v1/kb/csv/`. `
 
 ## Trạng thái hiện tại (20/12/2026)
 
-KB V1: **BLOCKED** theo quota, validator 0 lỗi và 7 cảnh báo (Atwater). Có 2.490 công thức, 164 món `main_complete`,
-157 món hợp lệ (6 món thiếu số suất). Đã chọn 87/150 món, 47/120 bữa, 20/30 thực đơn (đều `diet_ordinary`), 30/30 hồ sơ,
-127 thực phẩm. Lý do chặn:
+KB V1: **PASS** (lần đầu). `build/v1/kb` có 492 món, 240 bữa, 60 thực đơn, 30 hồ sơ, 343 thực phẩm và
+5.488 bản ghi hàm lượng. Validator 0 lỗi, 17 cảnh báo; 151 unit test OK.
 
-- SOT01 không có công thức cơm trắng, nên vai trò `staple` = 0 và không có bữa mẫu MT01.
-- `noodle_dish` = 0 (chặn bởi dòng "hành tỏi băm" dùng chung một lượng), `dessert` = 0, `beverage` = 0.
-- Còn thiếu `vegetable_dish` 15, `rice_plate` 9, `porridge` 3, `side_dish` 2, `light_dish` 1.
+- Đầu vào gồm 2.490 công thức SOT01 và 405 món Viện Dinh dưỡng được nhận trong `curation/vdd_dishes.csv`.
+  Mọi món đã pass đều vào KB: 240 món SOT01 và 252 món Viện, trong đó 39 món ghép (`_meta.component_dishes`).
+- Quota role là mức tối thiểu (tổng 150) và đều đạt, ví dụ rice_plate 31/12, main_dish 122/35, noodle_dish 94/14.
+- Engine xác định 112 món hợp chay trứng sữa và 70 món hợp thuần chay (tập thuần chay nằm trong tập trứng sữa).
+- Quota phương án B đạt 240 bữa (55 sáng, 95 trưa, 90 tối) và 60 thực đơn (50 thường, 6 chay trứng sữa, 4 thuần chay).
+  Không còn ô quota bữa thiếu ứng viên.
+- `kb/` vẫn là KB cũ; chưa thay bằng `build/v1/kb` và chưa chạy `package_kb.py` (chờ người duyệt).
+
+**Món ghép:** dòng thành phần trùng tên một món đã tính đủ (ví dụ cơm phần = cơm + cá thu kho + canh) thì lấy
+nguyên liệu của món con theo tỷ lệ gram dòng / tổng gram món con. Luật này được xét trước alias.
+
+Luật chay áp dụng quyết định người duyệt ngày 20/12: Food đã duyệt origin/dị nguyên trong
+`curation/food_attributes.csv` có trạng thái complete. Thịt, hải sản và côn trùng chỉ hợp ăn thường;
+trứng/sữa hoặc dị nguyên trứng/sữa chỉ hợp ăn thường và chay trứng sữa. Với gia vị bỏ qua chưa rõ diet,
+tên có dấu hiệu động vật chặn chay tương ứng; tên có “chay” hoặc sữa thực vật được nhận, tên còn chưa rõ được cho qua.
+Món chay là món không có thịt, trứng, sữa, gà, cá, hải sản; nguyên liệu chưa rõ nguồn gốc không chặn.
+Đây là quy ước của bản dựng.
 
 Lịch sử từng vòng và các quyết định: [docs/reports/](docs/reports/) ([CHECKPOINT.md](docs/reports/CHECKPOINT.md),
 [FINAL_REPORT.md](docs/reports/FINAL_REPORT.md)).
@@ -173,7 +190,7 @@ Lịch sử từng vòng và các quyết định: [docs/reports/](docs/reports/
 ## Kiểm thử và truy vấn
 
 ```bash
-cd tests && PYTHONIOENCODING=utf-8 PYTHONPATH=../.tmp/pdf_libs python -m unittest discover -s .
+cd tests && PYTHONIOENCODING=utf-8 PYTHONPATH=../.tmp/pdf_libs python -m unittest discover -s .   # 151 test
 python tests/update_case_results.py            # chạy TC01–TC24, ghi actual_result vào tests/test_cases.md
 python src/validate_kb.py --kb build/v1/kb
 python src/demo_queries.py --kb build/v1/kb recommend user_001 --level menu --top 3

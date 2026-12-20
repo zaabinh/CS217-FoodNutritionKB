@@ -27,7 +27,7 @@ from kb_facts import assemble, write_csv, write_kb  # noqa: E402
 from kb_loader import load_raw  # noqa: E402
 from validate_kb import errors_only, summary, validate  # noqa: E402
 
-TARGETS = {"dish": 150, "meal": 120, "menu": 30, "user_profile": 30}
+TARGETS = {"dish": 150, "meal": 240, "menu": 60, "user_profile": 30}
 
 
 def read(path, default=None):

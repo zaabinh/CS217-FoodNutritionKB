@@ -354,6 +354,15 @@
             "brand_product"
           ],
           "meaning": "Gia vị nêm không được tính vào REL04/R06 nhưng vẫn được xét dị ứng/chế độ ăn (R01, R03, R05)."
+        },
+        "component_dishes": {
+          "type": "list",
+          "item_required_fields": [
+            "url",
+            "name",
+            "grams"
+          ],
+          "meaning": "Món ghép (người duyệt 20/12/2026): dòng thành phần là một món khác đã tính đủ (vd cơm phần = cơm + cá thu kho + canh). Nguyên liệu của món con được cộng vào REL04 theo tỷ lệ gram dòng / tổng gram món con, nên R01–R06 xét như nguyên liệu thường."
         }
       }
     },

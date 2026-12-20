@@ -182,7 +182,7 @@
       "title": "Cơ sở dữ liệu thành phần thực phẩm và giá trị dinh dưỡng món ăn trực tuyến, Viện Dinh dưỡng (viendinhduong.vn)",
       "kind": "professional_dataset",
       "url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham",
-      "locator": "API công khai /api/fe/foodNatunal/getPageFoodData (853 thực phẩm) và /api/fe/tool/getPageFoodData (1092 món, dinh dưỡng theo khẩu phần); chỉ dùng 327 mã không có trong BTP 2007, chỉ tên người duyệt nhận (curation/vdd_aliases.csv). Trên 100 g phần ăn được.",
+      "locator": "API công khai /api/fe/foodNatunal/getPageFoodData (853 thực phẩm) và /api/fe/tool/getPageFoodData (1092 món). Nguồn thực phẩm: 327 mã mới so với BTP 2007, chỉ tên được nhận trong curation/vdd_aliases.csv, hàm lượng trên 100 g phần ăn được. Nguồn món thứ hai: curation/vdd_dishes.csv chép thành phần và gram/khẩu phần từ ảnh, công thức 1 suất; chỉ dòng accept vào KB. Năng lượng ảnh dùng đối chiếu, dinh dưỡng món tính lại từ nguyên liệu.",
       "retrieved_on": "2026-12-19"
     },
     {

@@ -80,6 +80,21 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual(only_vdd["totals"]["FAT"], 35.5)
         self.assertEqual((only_vdd["ingredients"][0]["role"], only_vdd["main_complete"]), ("required", True))
 
+    def test_component_dish_line_uses_the_dish_ingredients(self):
+        local = {"8026": {"values": {"ENERC": 166}}, "6002": {"values": {"ENERC": 897}}}
+        alias = {"cá thu": {"role": "required", "match": "exact", "code": "8026", "edible_as_listed": True},
+                 "dầu": {"role": "required", "match": "exact", "code": "6002", "edible_as_listed": True}}
+        line = lambda name, g: {"name": name, "pos": 0, "raw": f"{name} {g}g", "amounts": [{"value": g, "unit": "g"}]}
+        child = estimate({"url": "c", "name": "Cá thu kho", "ingredients": [line("Cá thu", 90), line("Dầu", 10)]},
+                         alias, local, {}, {}, {}, {})
+        plate = {"url": "p", "name": "Cơm phần", "ingredients": [line("Cá thu kho", 50)]}
+        self.assertFalse(estimate(plate, alias, local, {}, {}, {}, {})["main_complete"])
+        got = estimate(plate, alias, local, {}, {}, {}, {}, dish_index={"cá thu kho": child})
+        row = got["ingredients"][0]
+        self.assertTrue(got["main_complete"])
+        self.assertEqual((row["method"], row["components"]), ("component_dish", {"8026": 45.0, "6002": 5.0}))
+        self.assertAlmostEqual(got["totals"]["ENERC"], 45 * 1.66 + 5 * 8.97)
+
     def test_recipe_with_unmatched_food_keeps_only_counted_mass(self):
         recipe = {"url": "example", "ingredients": [
             {"name": name, "pos": n, "raw": name, "amounts": [{"value": 20, "unit": "g"}]}

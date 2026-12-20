@@ -2,7 +2,19 @@
 
 **Thử nghiệm SOT02 + USDA SR28.** Khi bỏ chặn theo dòng, 2.369/2.490 món có ước tính theo gram; **148 món đủ nguyên liệu chính** (`main_complete`). Sau khi nhân tỷ lệ ăn được cho gram ghi khi mua, áp các alias người duyệt và hệ số ớt sừng 45 g/trái (19/12), P3 chính thức có **15 món đạt** (49 mã SOT02), còn xa quota 150. [Báo cáo thử nghiệm](P3_USDA_ESTIMATE.md)
 
-**Trạng thái bản dựng: `BLOCKED`** (dish, meal, menu). Engine, luật, validator, pipeline và 30 hồ sơ đã xong và đạt kiểm thử. Quota món không đạt được từ hai nguồn được phép, nên `kb/` cũ **không** bị thay và `package_kb.py` **không** chạy (mục 9.3). Bản dựng riêng: `build/kb/`, báo cáo máy: `build/build_report.json`. Chi tiết từng phase: [CHECKPOINT.md](CHECKPOINT.md).
+**Cập nhật 20/12/2026: KB V1 `PASS`.** `build/v1/kb` (cách tính ước lượng, thêm món Viện Dinh dưỡng chép từ ảnh) đạt mọi quota: 492 món (240 SOT01, 252 Viện; 39 món ghép), 240 bữa, 60 thực đơn (50/6/4), 30 hồ sơ, 343 thực phẩm, 5.488 bản ghi hàm lượng (1.218 null). Validator 0 lỗi, 17 cảnh báo; 151 unit test OK. Báo cáo máy: `build/v1/build_report.json`. `kb/` chưa được thay và `package_kb.py` chưa chạy, chờ người duyệt. Phần dưới giữ lịch sử bản dựng chặt `build/kb`.
+
+| Hạng mục | KB V1 (`build/v1/kb`) | Đích | Chênh |
+|---|---:|---:|---:|
+| Food | 343 | mã được món hợp lệ dùng | — |
+| Nutrient / NutrientContent | 16 / 5488 | 16 / 16 × Food | 0 |
+| Dish | 492 | 150, đủ mức tối thiểu 12 vai trò | 0 |
+| Meal | 240 | 240 (phương án B) | 0 |
+| Menu | 60 | 60 (50/6/4) | 0 |
+| UserProfile | 30 | 30 | 0 |
+| Kiểm thử | 151 unit test OK | — | — |
+
+**Trạng thái bản dựng chặt `build/kb` (lịch sử): `BLOCKED`** (dish, meal, menu). Engine, luật, validator, pipeline và 30 hồ sơ đã xong và đạt kiểm thử. Quota món không đạt được từ hai nguồn được phép, nên `kb/` cũ **không** bị thay và `package_kb.py` **không** chạy (mục 9.3). Bản dựng riêng: `build/kb/`, báo cáo máy: `build/build_report.json`. Chi tiết từng phase: [CHECKPOINT.md](CHECKPOINT.md).
 
 ## Cập nhật 19/12/2026: SOT02 đổi sang BTP Việt Nam 2007
 

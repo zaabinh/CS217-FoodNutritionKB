@@ -111,8 +111,16 @@ def skipped_item(row, aliases):
 def to_dish(x, servings, aliases, codes_ndb, role=None):
     """Món ước lượng -> định dạng build/dishes.json; cộng dồn gram theo mã KB."""
     ingredients, conv_sources, methods = defaultdict(float), set(), set()
+    component_dishes = []
     for r in x["ingredients"]:
         if "grams" not in r:
+            continue
+        if r.get("components"):   # món ghép: cộng nguyên liệu của món con theo tỷ lệ gram
+            for code, grams in r["components"].items():
+                ingredients[code] += grams
+                codes_ndb.setdefault(code, Counter())
+            component_dishes.append({"url": r["component_dish"], "name": r["name"], "grams": round(r["grams"], 3)})
+            methods.add("component_dish")
             continue
         code = r["sot02"] or f"usda_{r['ndb_no']}"
         ingredients[code] += r["grams"]
@@ -128,7 +136,7 @@ def to_dish(x, servings, aliases, codes_ndb, role=None):
             "skipped_seasonings": [skipped_item(r, aliases) for r in x["ingredients"] if "grams" not in r],
             "excluded_components": [], "grade": "A" if methods <= MASS_METHODS else "B",
             "conversion_sources": sorted(conv_sources), "primary_role": role or rule_role(x["name"]), "secondary_roles": [],
-            "role_source": "name_rule"}
+            "role_source": "name_rule", "component_dishes": component_dishes}
 
 
 def main(argv=None):

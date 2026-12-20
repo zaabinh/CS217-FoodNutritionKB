@@ -1,0 +1,13 @@
+﻿id,name,code,description,_meta
+role_staple,Tinh bột,staple,Ví dụ: Cơm trắng,"{""source_ids"": [""source_design""]}"
+role_main_dish,Món chính,main_dish,Ví dụ: Cá kho,"{""source_ids"": [""source_design""]}"
+role_vegetable_dish,Món rau,vegetable_dish,Ví dụ: Rau luộc,"{""source_ids"": [""source_design""]}"
+role_soup,Món canh,soup,Ví dụ: Canh bí,"{""source_ids"": [""source_design""]}"
+role_rice_plate,Cơm hoàn chỉnh,rice_plate,Ví dụ: Cơm gà,"{""source_ids"": [""source_design""]}"
+role_noodle_dish,"Bún, phở, mì",noodle_dish,Ví dụ: Phở bò,"{""source_ids"": [""source_design""]}"
+role_light_dish,Món nhẹ,light_dish,"Ví dụ: Bánh mì, xôi","{""source_ids"": [""source_design""]}"
+role_porridge,Cháo,porridge,Ví dụ: Cháo gà,"{""source_ids"": [""source_design""]}"
+role_salad,Salad món chính,salad,Ví dụ: Salad gà,"{""source_ids"": [""source_design""]}"
+role_side_dish,Món kèm,side_dish,Ví dụ: Trứng luộc,"{""source_ids"": [""source_design""]}"
+role_dessert,Tráng miệng,dessert,Ví dụ: Trái cây,"{""source_ids"": [""source_design""]}"
+role_beverage,Đồ uống,beverage,Ví dụ: Sữa đậu nành,"{""source_ids"": [""source_design""]}"

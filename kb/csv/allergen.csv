@@ -1,0 +1,6 @@
+﻿id,name,description,_meta
+allergen_milk,Sữa,Sữa và sản phẩm có protein sữa.,"{""source_ids"": [""source_th2"", ""source_fda""]}"
+allergen_egg,Trứng,Trứng và thành phần từ trứng.,"{""source_ids"": [""source_th2"", ""source_fda""]}"
+allergen_soy,Đậu nành,Đậu nành và đậu hũ từ đậu nành.,"{""source_ids"": [""source_th2"", ""source_fda""]}"
+allergen_peanut,Đậu phộng,"Đậu phộng, không gộp chung với các loại hạt khác.","{""source_ids"": [""source_th2"", ""source_fda""]}"
+allergen_shellfish,Hải sản giáp xác,"Phạm vi mẫu gồm tôm, tương ứng crustacean shellfish của FDA; không bao quát mọi nhuyễn thể.","{""source_ids"": [""source_th2"", ""source_fda""]}"

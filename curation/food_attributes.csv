@@ -126,3 +126,80 @@ accept,food_4057,4057,NGẢI CỨU,"Mugwort, common sagebrush",source_sot02,Vege
 accept,food_8033,8033,CUA BỂ,"Crab, sea water Mã số:",source_sot02,"Meat,fish & eggs",group_protein,seafood,allergen_shellfish,diet_ordinary,"Cua bể, giáp xác.",0.98
 accept,food_usda_11677,usda_11677,Hành tím,"Shallots, raw",source_usda_sr28,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Hành tím (shallot) tươi.,0.98
 accept,food_7028,7028,THỊT VỊT,"Duck meat, average",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,Thịt vịt.,0.98
+accept,food_7003,7003,THỊT BÒ LOẠI I,"Beef, grade I Mã số:",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,Thịt bò loại I.,0.98
+accept,food_4033,4033,ĐU ĐỦ XANH,"Papaya, unripe, raw",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Đu đủ xanh, dùng làm rau.",0.98
+accept,food_13009,13009,RIỀNG,"Alpinia root, fresh",source_sot02,Condiments,group_condiments,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Riềng tươi, gia vị củ.",0.98
+accept,food_4101,4101,THÌA LÀ,Dill,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Thìa là, rau thơm.",0.98
+accept,food_4112,4112,DƯA CẢI BẸ,"Mustard green, pickled",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Dưa cải bẹ (cải bẹ muối chua).,0.95
+accept,food_1018,1018,BỘT MÌ,Wheat flour,source_sot02,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bột mì làm từ lúa mì.,0.98
+accept,food_8063,8063,"Cá basa, phi lê","Basafish, Catfish, fillet",source_vdd,"Meat,fish & eggs",group_protein,seafood,,diet_ordinary,"Cá basa phi lê, cá da trơn nước ngọt.",0.97
+accept,food_usda_18079,usda_18079,Bột chiên xù,"Bread crumbs, dry, grated, plain",source_usda_sr28,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Bột chiên xù (bread crumbs, plain) làm từ bánh mì khô xay; thường gồm bột mì, men, muối, đường, dầu nhưng có thể có sữa tùy hãng.",0.85
+accept,food_4065,4065,QUẢ ME CHUA,"Tamarind fruit, pulp raw",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Quả me chua, quả dùng làm rau/gia vị.",0.98
+accept,food_4016,4016,CẢI XANH,"Mustard greens, India, leaves and stems",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Cải xanh (cải bẹ xanh).,0.98
+accept,food_8009,8009,CÁ ĐỐI,"Mullet, gray mullet Mã số:",source_sot02,"Meat,fish & eggs",group_protein,seafood,,diet_ordinary,Cá đối.,0.97
+accept,food_5056,5056,QUẢ KIWI,Kiwi fruit,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Quả kiwi, trái cây.",0.98
+accept,food_8019,8019,CÁ NGỪ,"Flying fish, tuna Mã số:",source_sot02,"Meat,fish & eggs",group_protein,seafood,,diet_ordinary,"Cá ngừ; tên EN 'Flying fish, tuna' gộp cá chuồn và cá ngừ, lệch loài nhưng đều là cá.",0.93
+accept,food_3020,3020,"VỪNG (ĐEN, TRẮNG)","Sesame oriental seeds, whole, dried black or white",source_sot02,"Legumes,nuts & seeds",group_protein,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Vừng (mè) đen/trắng hạt khô; vừng không nằm trong 5 allergen đang dùng.,0.97
+accept,food_8026,8026,CÁ THU,"Mackerel, codfish, kingfish Mã số:",source_sot02,"Meat,fish & eggs",group_protein,seafood,,diet_ordinary,"Cá thu; tên EN 'Mackerel, codfish, kingfish' gộp nhiều loài nhưng đều là cá.",0.95
+accept,food_12079,12079,Kem tươi,Ice cream,source_vdd,Sweetened snacks & desserts,group_sugars_snacks,dairy,allergen_milk,diet_ordinary;diet_vegetarian,"Kem tươi làm từ sữa/kem sữa; tên VI 'kem tươi' (cream) lệch tên EN 'Ice cream', thành phần (béo 35,5 g) giống kem sữa; kem que/kem ly có thể có trứng nhưng không xác định được.",0.85
+accept,food_usda_20027,usda_20027,Bột bắp,Cornstarch,source_usda_sr28,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bột bắp (tinh bột ngô).,0.98
+accept,food_4014,4014,CẢI SOONG,Watercress,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Cải soong (cải xoong).,0.98
+accept,food_13005,13005,MUỐI,Table salt,source_sot02,Condiments,group_condiments,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Muối ăn, khoáng chất không có thành phần động vật.",0.98
+accept,food_4086,4086,RAU NGÓT,"Sauropus, sp. leaves",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Rau ngót.,0.98
+accept,food_usda_06179,usda_06179,Nước mắm,"Sauce, fish, ready-to-serve",source_usda_sr28,Condiments,group_condiments,seafood,,diet_ordinary,Nước mắm làm từ cá (thường cá cơm) ủ muối; cá không thuộc giáp xác nên không gắn allergen_shellfish.,0.93
+accept,food_4121,4121,MỘC NHĨ,"Jew's ear, Juda's ear, dried, Wood-ear, Tender variety",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Mộc nhĩ (nấm mèo) khô (nấm, được xếp như thực vật cho chế độ chay).",0.96
+accept,food_2020,2020,BỘT SẮN,Cassava flour,source_sot02,Starchy roots & other starchy plant foods,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bột sắn làm từ củ sắn.,0.98
+accept,food_7031,7031,BÌ LỢN,Pork skin,source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,Bì lợn (da heo).,0.98
+accept,food_9004,9004,TRỨNG VỊT,"Duck egg, whole",source_sot02,"Meat,fish & eggs",group_protein,egg,allergen_egg,diet_ordinary;diet_vegetarian,Trứng vịt nguyên quả.,0.98
+accept,food_7080,7080,ẾCH (THỊT ĐÙI),Frog,source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Ếch (thịt đùi), nhóm thịt (07); không phải giáp xác.",0.93
+accept,food_usda_11935,usda_11935,Tương cà,Catsup,source_usda_sr28,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Tương cà (catsup) làm từ cà chua, đường, giấm, muối, gia vị.",0.9
+accept,food_5002,5002,CAM,Orange,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Cam, trái cây.",0.98
+accept,food_14013,14013,"RƯỢU VANG ĐỎ (CỒN 9,5 G)",Red wine,source_sot02,Beverages,group_beverages,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Rượu vang đỏ lên men từ nho; chất trợ lắng (lòng trắng trứng, casein, gelatin) có thể dùng nhưng không biết từ tên.",0.75
+accept,food_7039,7039,GAN BÒ,"Beef, liver",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Gan bò, nội tạng.",0.98
+accept,food_7040,7040,GAN GÀ,Chicken liver,source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Gan gà, nội tạng gia cầm.",0.98
+accept,food_10008,10008,SỮA ĐẶC CÓ ĐƯỜNG VIỆT NAM,"Milk condensed, sweetened",source_sot02,Dairy products,group_dairy,dairy,allergen_milk,diet_ordinary;diet_vegetarian,Sữa đặc có đường làm từ sữa bò.,0.97
+accept,food_4068,4068,RAU CÂU TƯƠI,Seaweed fresh,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Rau câu tươi (rong biển), tảo được xếp như thực vật.",0.95
+accept,food_12012,12012,BỘT CA CAO,Cocoa powder,source_sot02,Sweetened snacks & desserts,group_sugars_snacks,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bột ca cao từ hạt ca cao.,0.95
+accept,food_9002,9002,LÒNG ĐỎ TRỨNG GÀ,"Hen egg, yolk",source_sot02,"Meat,fish & eggs",group_protein,egg,allergen_egg,diet_ordinary;diet_vegetarian,Lòng đỏ trứng gà.,0.98
+accept,food_5011,5011,DƯA HẤU,Watermelon,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Dưa hấu, trái cây.",0.98
+accept,food_2008014,2008014,"Khoai lang, nướng ","Sweet potato, roasted",source_vdd,Starchy roots & other starchy plant foods,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Khoai lang nướng.,0.98
+accept,food_2024,2024,KHOAI TÂY LÁT CHIÊN,"Potato crisp, fried",source_sot02,Starchy roots & other starchy plant foods,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Khoai tây lát chiên (potato crisp) chiên dầu; dầu chiên thường là dầu thực vật nhưng không ghi rõ.,0.88
+accept,food_1023,1023,NGÔ NẾP LUỘC,"Glutinous maize, boiled",source_sot02,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Ngô nếp luộc.,0.98
+accept,food_1027014,1027014,"Ngô tươi, nếp, nướng","Corn fresh, regular, grilled",source_vdd,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Ngô nếp nướng; tên VI 'nếp' lệch tên EN 'regular' nhưng đều là ngô.,0.95
+accept,food_2026,2026,TRÂN CHÂU SẮN,"Tapioca, pearls E.P",source_sot02,Starchy roots & other starchy plant foods,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Trân châu sắn làm từ tinh bột sắn.,0.97
+accept,food_1013,1013,BÁNH PHỞ,Rice noodles,source_sot02,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bánh phở làm từ bột gạo.,0.95
+accept,food_1014,1014,BÁNH QUẨY,Wheat fritters twisted fried,source_sot02,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Bánh quẩy (giò cháo quẩy) làm từ bột mì, muối, bột nở, chiên dầu; một số nơi thêm trứng/sữa nhưng không xác định được.",0.8
+accept,food_2003002,2003002,Củ dong luộc,"Arrow root, boiled",source_vdd,Starchy roots & other starchy plant foods,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Củ dong luộc.,0.98
+accept,food_10004,10004,SỮA CHUA (TỪ SỮA BÒ),Yogurt (whole milk),source_sot02,Dairy products,group_dairy,dairy,allergen_milk,diet_ordinary;diet_vegetarian,Sữa chua lên men từ sữa bò.,0.98
+accept,food_4135,4135,Rau cải chíp,,source_vdd,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Rau cải chíp, rau họ cải (VDD không có tên EN).",0.95
+accept,food_6004,6004,MỠ LỢN NƯỚC,"Lard, liquid",source_sot02,Added fats,group_fats_oils,meat,,diet_ordinary,"Mỡ lợn nước (lard), chất béo động vật từ heo.",0.98
+accept,food_4013,4013,CẢI CÚC,Chrysanthemum. crown-daisy,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Cải cúc (tần ô).,0.98
+accept,food_4096,4096,SU HÀO,Kohlrabi,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Su hào.,0.98
+accept,food_4010,4010,CẢI BẮP,"Cabbage, common",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Cải bắp.,0.98
+accept,food_4076,4076,RAU KHOAI LANG,"Sweet potato, leaves",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Rau khoai lang (lá).,0.98
+accept,food_usda_16390,usda_16390,Đậu phộng rang,"Peanuts, all types, dry-roasted, without salt",source_usda_sr28,"Legumes,nuts & seeds",group_protein,plant,allergen_peanut,diet_ordinary;diet_vegetarian;diet_vegan,"Đậu phộng (lạc) rang khô, không muối.",0.98
+accept,food_4132,4132,Hành khô,,source_vdd,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Hành khô (hành củ phơi khô), nhóm rau VDD, không có tên EN.",0.93
+accept,food_7050,7050,ÓC LỢN,Hog brain,source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Óc lợn, nội tạng.",0.98
+accept,food_7065,7065,CHẢ QUẾ LỢN,"Pork, cinnamon mince grilled",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Chả quế lợn làm từ thịt lợn giã, tẩm quế, nướng; có thể nêm nước mắm nhưng vẫn là sản phẩm thịt.",0.88
+accept,food_5035,5035,NHÃN,Longan,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Nhãn, trái cây.",0.98
+accept,food_9010,9010,TRỨNG VỊT LỘN,"Duck egg, embryonated",source_sot02,"Meat,fish & eggs",group_protein,meat,allergen_egg,diet_ordinary,Trứng vịt lộn có phôi vịt đã phát triển nên xếp meat (không phù hợp ăn chay dù là trứng); vẫn gắn allergen_egg.,0.85
+accept,food_5001,5001,BƯỞI,"Pomelo, Pummelo; Shaddock",source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Bưởi, trái cây.",0.98
+accept,food_5004,5004,CHÔM CHÔM,Rambutan,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Chôm chôm, trái cây.",0.98
+accept,food_5023,5023,LÊ,Pear,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Lê, trái cây.",0.98
+accept,food_5061,5061,Măng cụt,Mangosteen,source_vdd,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Măng cụt, trái cây.",0.98
+accept,food_5044,5044,QUẢ THANH LONG,Dragon's eyes fruit,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Thanh long, trái cây; tên EN 'Dragon's eyes fruit' thường chỉ quả nhãn, lệch tên nhưng đều là trái cây.",0.93
+accept,food_2007,2007,CỦ TỪ,"Igname Yam, Chinese",source_sot02,Starchy roots & other starchy plant foods,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Củ từ (Chinese yam), củ tinh bột.",0.98
+accept,food_5040,5040,Ổi,"Guava, common",source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Ổi, trái cây.",0.98
+accept,food_usda_12117,usda_12117,Nước cốt dừa,"Nuts, coconut milk, raw (liquid expressed from grated meat and water)",source_usda_sr28,"Legumes,nuts & seeds",group_protein,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Nước cốt dừa vắt từ cơm dừa nạo với nước, không phải sữa động vật.",0.97
+accept,food_14014,14014,"RƯỢU VANG TRẮNG (CỒN 9,5 G)",White wine,source_sot02,Beverages,group_beverages,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Rượu vang trắng lên men từ nho; chất trợ lắng (lòng trắng trứng, casein, gelatin) có thể dùng nhưng không biết từ tên.",0.75
+accept,food_usda_15157,usda_15157,Nghêu,"Mollusks, clam, mixed species, raw",source_usda_sr28,"Meat,fish & eggs",group_protein,seafood,,diet_ordinary,"Nghêu là nhuyễn thể hai mảnh vỏ, không thuộc giáp xác nên không gắn allergen_shellfish.",0.95
+accept,food_5051,5051,TÁO TÂY,"Apple, common, domestic",source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Táo tây, trái cây.",0.98
+accept,food_4018,4018,CẦN TÂY,"Celery, Chinese",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Cần tây.,0.98
+accept,food_7066,7066,DĂM BÔNG LỢN,"Ham, pork",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Dăm bông lợn (ham), sản phẩm thịt heo.",0.95
+accept,food_9007,9007,TRỨNG CHIM CÚT,Quail egg,source_sot02,"Meat,fish & eggs",group_protein,egg,allergen_egg,diet_ordinary;diet_vegetarian,Trứng chim cút.,0.98
+accept,food_13007,13007,NGHỆ TƯƠI,"Turmeric, rhizome, fresh",source_sot02,Condiments,group_condiments,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Nghệ tươi.,0.98
+accept,food_4046,4046,LÁ LỐT,Lolot,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Lá lốt, rau thơm.",0.98
+accept,food_3008,3008,ĐẬU TRẮNG HẠT (ĐẬU TÂY),"Kidney bean whole seeds, dried",source_sot02,"Legumes,nuts & seeds",group_protein,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Đậu trắng hạt (đậu tây, kidney bean) khô, không phải đậu nành hay lạc.",0.95
+accept,food_4104,4104,TỎI TÂY (CẢ LÁ),"Chinese Leek, Onion fragrant",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Tỏi tây (boa-rô) cả lá.,0.98
+accept,food_7021,7021,THỊT THỎ NHÀ,"Rabbit meat, raw",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,Thịt thỏ nhà.,0.98
+accept,food_7047,7047,LÒNG LỢN (RUỘT NON),Hog intestine small raw without fat,source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,"Lòng lợn (ruột non), nội tạng.",0.98

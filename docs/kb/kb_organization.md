@@ -40,7 +40,10 @@ CS217-FoodNutritionKB/
 │   └── catalogs.json           danh mục: 5 allergen, 3 diet_pattern, 10 food_group, 12 meal_role, 6 meal_template
 ├── curation/                   QUYẾT ĐỊNH ĐÃ DUYỆT (tracked)
 │   ├── alias_overrides_2007.json, ambiguous_single_decisions.csv, proposals/   alias tên → mã BTP 2007
-│   ├── vdd_aliases.csv         tên → mã mới của CSDL Viện Dinh dưỡng
+│   │                           (reviewer_aliases: 183 mục, có mass_factor, vd cơm/xôi chín → gạo sống 0,5236)
+│   ├── vdd_aliases.csv         818 dòng: tên → mã Viện DD hoặc mã 2007 (đọc utf-8-sig)
+│   ├── vdd_dishes.csv          món Viện DD chép từ ảnh: 405 accept, 7 reject (nguồn công thức thứ hai)
+│   ├── food_attributes.csv     204 thực phẩm đã duyệt origin, dị nguyên (dùng cho luật chay)
 │   ├── usda_sr28_estimate.csv  tên → bản ghi USDA SR28
 │   ├── proposals/conversions*.json   hệ số đơn vị → gram có nguồn
 │   ├── ingredient_aliases.json, conversions.json   do script sinh, không sửa tay
@@ -106,6 +109,10 @@ Thứ tự ưu tiên khi đọc mô hình:
 - `reason`, thuộc một trong `no_amount`, `range_amount`, `missing_conversion`, `not_in_sot02`, `ambiguous_match`, `state_mismatch`, `brand_product`;
 - `allergen_ids` + `allergen_status`;
 - `diet_compatible` + `diet_status`.
+
+Khóa `component_dishes` ghi món ghép: danh sách `{url, name, grams}` các món con mà dòng thành phần trùng tên
+(ví dụ cơm phần = cơm + cá thu kho + canh). Nguyên liệu của món con được cộng vào REL04 theo tỷ lệ gram dòng /
+tổng gram món con, nên R01–R06 xét như nguyên liệu thường. Luật này xét trước alias. Bản dựng có 39 món ghép.
 
 Validator kiểm tra mọi thực thể trong `facts.entities` theo đúng các khai báo này.
 
@@ -358,9 +365,15 @@ Engine gọi validator trước khi suy diễn và từ chối chạy nếu còn
 2. Duyệt tên nguyên liệu chưa ghép và đơn vị thiếu hệ số. Ghi quyết định vào đúng tệp trong `curation/` theo bảng của README:
    - alias BTP 2007;
    - `vdd_aliases.csv`;
+   - `food_attributes.csv` (origin, dị nguyên của thực phẩm mới);
    - `usda_sr28_estimate.csv`;
    - `proposals/conversions_<n>.json` (có `fdc_id` + `portion_id` của SR Legacy hoặc dòng FAO Density).
 3. Chạy `python scripts/run_pipeline.py all`.
+
+**Thêm món Viện Dinh dưỡng.** `python scripts/crawl_vdd.py --images` tải ảnh món vào
+`data/raw/viendinhduong/images` (gitignore). Thành phần và gram/khẩu phần chép từ ảnh vào `curation/vdd_dishes.csv`.
+Ảnh ghi gram phần ăn được nên không nhân tỷ lệ ăn được. Sau đó `python scripts/prepare_data.py --reuse-sot01`
+chỉ đọc lại bảng này, không parse lại 2.490 trang SOT01.
 
 Món được nhận khi nó là `main_complete`. Các thuộc tính của món:
 
@@ -423,7 +436,7 @@ python src/demo_queries.py --kb build/v1/kb recommend user_001 --level menu --to
 #   --level food|dish|meal|menu, --top N, --available <ID Food...> (bối cảnh)
 python src/demo_queries.py --kb build/v1/kb compare user_001 menu_ordinary_01 menu_ordinary_02
 python src/demo_queries.py --kb build/v1/kb rules
-cd tests && PYTHONIOENCODING=utf-8 PYTHONPATH=../.tmp/pdf_libs python -m unittest discover -s .   # 147 test
+cd tests && PYTHONIOENCODING=utf-8 PYTHONPATH=../.tmp/pdf_libs python -m unittest discover -s .   # 151 test
 python tests/update_case_results.py                        # chạy TC01–TC24, ghi actual_result (--check: không ghi)
 python scripts/gen_docs.py                                 # sinh lại docs/kb/{concepts,relations,rules,sources}.md
 python src/package_kb.py                                   # chỉ khi build_report.json PASS (xem dưới)
@@ -437,79 +450,73 @@ Nếu `recommend` có `--meal-type` mà không có `--available`, kho nguyên li
 
 ## 9. Hiện trạng KB V1 và giới hạn (20/12/2026)
 
-**Trạng thái `build/v1/build_report.json`: BLOCKED** ở dish/meal/menu (thiếu quota). Validator cho 0 lỗi và 7 cảnh báo `atwater_mismatch` (do dữ liệu nguồn); 147 unit test OK.
-
-**Số lượng thực thể đã có so với đích:**
+Số liệu đọc từ `build/v1/build_report.json`. Bản dựng **PASS** (lần đầu): validator 0 lỗi, 17 cảnh báo
+(Atwater, dữ liệu nguồn), 151 unit test OK.
 
 | Concept | Đã có | Đích | Concept | Đã có |
 |---|---:|---:|---|---:|
-| dish | 87 | 150 | food | 127 |
-| meal | 47 | 120 | food_group | 10 |
-| menu | 20 | 30 | nutrient | 16 |
-| user_profile | 30 | 30 | nutrient_content | 2032 |
+| dish | 492 | Tối thiểu 150 và quota role | food | 343 |
+| meal | 240 | 240 | food_group | 10 |
+| menu | 60 | 60 | nutrient | 16 |
+| user_profile | 30 | 30 | nutrient_content | 5488 |
 | | | | allergen | 5 |
 | | | | diet_pattern | 3 |
 | | | | meal_role | 12 |
 | | | | meal_template | 6 |
 
-**Số cạnh:**
+Đầu vào có 2.490 công thức SOT01 và 405 món Viện Dinh dưỡng (`curation/vdd_dishes.csv`: 412 dòng, 405 accept,
+7 reject). Mọi món đã pass đều vào KB: 492 món (240 SOT01, 252 Viện), trong đó 39 món ghép. Quota role là mức
+tối thiểu; `build_kb.py` chặn `dish_roles` nếu role nào dưới mức.
 
 | Quan hệ | Số cạnh | Quan hệ | Số cạnh |
 |---|---:|---|---:|
-| has_nutrient_content | 2032 | has_meal_role | 87 |
-| measures_nutrient | 2032 | contains_meal | 60 |
-| uses_ingredient | 330 | instantiates_template | 47 |
-| compatible_with_diet (chỉ trên Food) | 292 | follows_diet | 30 |
-| belongs_to_group | 127 | allows_role | 15 |
-| contains_dish | 95 | allergic_to | 14 |
-| | | requires_role | 7 |
+| has_nutrient_content | 5488 | has_meal_role | 492 |
+| measures_nutrient | 5488 | contains_meal | 180 |
+| uses_ingredient | 2204 | instantiates_template | 240 |
+| compatible_with_diet (trên Food) | 745 | follows_diet | 30 |
+| belongs_to_group | 343 | allows_role | 15 |
+| contains_dish | 952 | allergic_to | 14 |
+| contains_allergen | 26 | requires_role | 7 |
 
-Chưa có cạnh `contains_allergen`, `avoids_food`, `prefers_food`, `prefers_dish`; chưa có cạnh phủ định.
+Chưa có cạnh `avoids_food`, `prefers_food`, `prefers_dish`; số cạnh phủ định bằng 0.
 
-**Dinh dưỡng.** 2032 bản ghi = 127 Food × 16:
+**Dinh dưỡng.** 5.488 bản ghi = 343 Food × 16, gồm 3.795 giá trị dương, 475 giá trị 0 và 1.218 null.
+Nguồn bản ghi: SOT02 3.687, Viện 1.200, USDA SR28 601. Trong 343 Food có 34 Food USDA; 203 Food được duyệt
+complete về dị ứng/diet, 140 Food còn unknown.
 
-| Phân loại | Số bản ghi |
-|---|---:|
-| known > 0 | 1563 |
-| known = 0 | 186 |
-| unknown (null) | 283 |
+| Vai trò | Có / tối thiểu | ordinary / lacto-ovo / vegan | Vai trò | Có / tối thiểu | ordinary / lacto-ovo / vegan |
+|---|---|---|---|---|---|
+| staple | 13/10 | 13/13/13 | noodle_dish | 94/14 | 94/0/0 |
+| main_dish | 122/35 | 122/10/2 | light_dish | 41/10 | 41/11/7 |
+| vegetable_dish | 30/22 | 30/18/17 | porridge | 31/7 | 31/4/4 |
+| soup | 37/20 | 37/1/0 | salad | 25/6 | 25/2/0 |
+| rice_plate | 31/12 | 31/1/1 | side_dish | 14/5 | 14/7/1 |
+| dessert | 36/6 | 36/28/18 | beverage | 18/3 | 18/17/7 |
 
-Theo nguồn: `source_sot02` 1558, `source_usda_sr28` 362, `source_vdd` 112.
+Tổng: 492 món ordinary, 112 lacto-ovo (gồm cả vegan), 70 vegan.
 
-**Vai trò chính đã chọn so với đích:**
+**Bữa theo mẫu (sáng/trưa/tối), phương án B.**
 
-| Vai trò | Đã chọn / đích | Vai trò | Đã chọn / đích |
-|---|---|---|---|
-| staple | 0/10 | noodle_dish | 0/14 |
-| main_dish | 35/35 | light_dish | 9/10 |
-| vegetable_dish | 7/22 | porridge | 4/7 |
-| soup | 20/20 | salad | 6/6 |
-| rice_plate | 3/12 | side_dish | 3/5 |
-| dessert | 0/6 | beverage | 0/3 |
+| Mẫu | Sáng | Trưa | Tối | Tổng |
+|---|---:|---:|---:|---:|
+| MT01 | 0 | 55 | 55 | 110 |
+| MT02 | 7 | 7 | 8 | 22 |
+| MT03 | 12 | 8 | 8 | 28 |
+| MT04 | 28 | 6 | 0 | 34 |
+| MT05 | 8 | 3 | 3 | 14 |
+| MT06 | 0 | 16 | 16 | 32 |
+| **Tổng** | **55** | **95** | **90** | **240** |
 
-**Bữa theo mẫu (sáng/trưa/tối):**
+200 bữa ordinary (45/80/75), 24 lacto-ovo (6/9/9), 16 vegan (4/6/6); không có ô quota hết ứng viên.
+60 thực đơn gồm 50 ordinary, 6 lacto-ovo và 4 vegan. Quy tắc chay và gia vị được mô tả ở
+[mục 7 của tổng quan KB](../KNOWLEDGE_BASE_DESCRIPTION.md#7-rules-21).
 
-| Mẫu | Số bữa | Ghi chú |
-|---|---|---|
-| MT01 | 0 | không có món `staple`, vì SOT01 không có công thức cơm trắng |
-| MT02 | 3/8/9 = 20 | đủ |
-| MT03 | 0 | không có `noodle_dish` |
-| MT04 | 9/3/0 = 12 | |
-| MT05 | 5/1/1 = 7 | đủ |
-| MT06 | 0/4/4 = 8 | đủ |
+Các giới hạn đang còn:
 
-Cả 47 bữa và 20 thực đơn đều thuộc `diet_ordinary`.
-
-**Hạn chế đã biết:**
-
-1. **Dị ứng và chế độ ăn chưa được xác nhận.** Cả 127 Food đều có `allergen_status = unknown` và `diet_status = unknown`. Bảng 2007, CSDL Viện Dinh dưỡng và USDA không phải bằng chứng dị ứng/chế độ ăn, và nhóm không tái dùng danh sách mã 2013. Hệ quả:
-   - R05 trả `requires_review` cho người có dị ứng. Ví dụ `user_002` có 81/87 Dish `requires_review`; 6 Dish còn lại bị loại qua gia vị bỏ qua chứa giáp xác.
-   - Chỉ có 1 món vegan và 1 món lacto-ovo, nên chưa sinh được bữa/thực đơn chay.
-2. **Thiếu cạnh sở thích và cần tránh.** 30 hồ sơ được sinh khi danh mục Food/Dish còn rỗng, nên chưa có cạnh sở thích/cần tránh. `user_028` (ca biên dị ứng + thích món chứa tác nhân) chưa có cạnh `prefers_dish`; việc này đã hoãn và ghi trong `curation/users_approved.json`.
-3. **Thiếu vai trò.** Chưa có món `staple`, `noodle_dish`, `dessert`, `beverage`.
-4. **Thực đơn thiếu năng lượng.** Thực đơn mẫu chỉ cung cấp khoảng 356–1093 kcal/người/ngày, thấp hơn nhu cầu ước tính (ví dụ `user_001` cần 2000). R12 hiển thị tỷ lệ đáp ứng; các thực đơn này minh họa cấu trúc, không phải thực đơn khuyến nghị.
-5. **Năng lượng là ước tính.** R06 tính từ lượng nguyên liệu đầu vào, chưa hiệu chỉnh hệ số hao hụt/tăng khối lượng (RF/YF). Gia vị bỏ qua không được tính, và được ghi là "ước tính chưa bao gồm".
-6. **Phạm vi của eligible.** `eligible_in_model` chỉ nghĩa là đạt các ràng buộc đã mô hình hóa (5 tác nhân dị ứng, 3 chế độ ăn, danh sách tránh, mẫu bữa); chưa xét nhãn sản phẩm, nhiễm chéo hay bệnh lý.
-7. **Phạm vi của R11, R19, R12–R14.**
-   - R11 và R19 dùng tham chiếu DGA/Health Canada cho người trưởng thành, không mang thai/cho con bú, chưa hiệu chỉnh cho dân số Việt Nam.
-   - R12–R14 không phải phác đồ giảm/tăng cân: chưa có mục tiêu kcal đã duyệt thì R12R chuyển sang "cần xem xét", và R13 chặn hồ sơ giảm cân chưa xác nhận thừa cân (BMI ≥ 25).
+1. Chưa có bún/phở/mì chay, canh chay; món chính chay ít (10 lacto-ovo, 2 vegan) nên bữa chay lặp món chính.
+2. Nguyên liệu chưa rõ nguồn gốc không chặn chay; gia vị bỏ qua chỉ chặn khi tên có thành phần động vật.
+   Món hợp chay phụ thuộc quy ước này và quyết định duyệt origin/dị nguyên.
+3. Hồ sơ còn thiếu cạnh sở thích và cần tránh, bao gồm cạnh thích món chứa dị nguyên của `user_028`.
+4. 1.218/5.488 giá trị dinh dưỡng chưa biết. Hệ số cơm tẻ dùng chung cho xôi và cơm gạo lứt; nước dùng tính như
+   nước nên món có canh hơi thấp năng lượng; còn thiếu RF/YF.
+6. `kb/` vẫn là KB cũ; KB V1 ở `build/v1/kb`, chưa thay vào `kb/` và chưa chạy `package_kb.py` (chờ người duyệt).

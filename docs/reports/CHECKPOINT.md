@@ -1,5 +1,13 @@
 # CHECKPOINT — Rebuild FoodNutritionKB theo `data/pipeline.md`
 
+- Vòng 20/12, Bước 5 — đã chạy `notebooks/audit_vdd_dishes.ipynb` và cập nhật README, tổng quan KB,
+  mục 9 tổ chức KB và bảng nguồn sinh từ schema. Snapshot hiện có 252 món (165 SOT01 + 87 Viện),
+  240 bữa, 60 thực đơn, 207 Food, 30 hồ sơ; 70 món hợp lacto-ovo, trong đó 47 vegan.
+  Bản dựng BLOCKED chỉ ở rice_plate 11/12; validator đã lưu 0 lỗi/13 cảnh báo; không có ô quota bữa hết ứng viên.
+  Số liệu hiện tại thay mốc bàn giao 243/67/46. Ghi nhận `meals.target` còn 120 trong thống kê,
+  còn quota chi tiết và quota bản dựng là 240. Lần này chỉ chạy notebook, không chạy lại pipeline/test/validator.
+
+
 Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 công thức. Có 2.315 món tính được ít nhất một dòng và 13 món tính được đủ nguyên liệu bắt buộc. Kết quả ở `build/estimate/`. [Phương pháp, mức độ phủ và cách chạy lại](P3_USDA_ESTIMATE.md)
 
 ## Đổi SOT02 sang BTP Việt Nam 2007 — 19/12/2026
@@ -180,6 +188,21 @@ Bản thử nghiệm tính theo gram với USDA SR28 đã chạy trên 2.490 cô
   `--from`, `add <url>`); nguồn thô P0 gom về `data/raw/` (monngonmoingay/, viendinhduong/, usda_sr_legacy/, fao_density/,
   sr28asc.zip); script mới `review_queue.py` (hàng đợi `build/review/`), `export_references.py` (`build/reference/`),
   `crawl_vdd.py`; README là hướng dẫn chạy duy nhất, tài liệu chuyển vào `docs/kb/` và `docs/reports/`; dọn file nháp cũ.
+- **Vòng 11 (20/12, người duyệt)**: KB V1 **PASS** lần đầu.
+  - Nguồn công thức thứ hai: món Viện DD, thành phần và gram/khẩu phần chép từ ảnh (`crawl_vdd.py --images`) vào
+    `curation/vdd_dishes.csv` (405 accept, 7 reject). Ảnh ghi gram phần ăn được nên không nhân tỷ lệ ăn được; năng lượng
+    tính lại so với ảnh có trung vị ~1,00. `prepare_data.py --reuse-sot01` chỉ đọc lại bảng này.
+  - Alias: `vdd_aliases.csv` 818 dòng (mã Viện hoặc mã 2007), `reviewer_aliases` 183 mục, gồm `mass_factor` cơm/xôi chín ->
+    gạo sống 0,5236 (180,1/344 kcal, bảng Viện), nước dùng/nước canh = nước, gia vị. Thành phần đã nấu ghép về thực phẩm
+    chính (cá nục kho -> cá nục). Không duyệt hủ tiếu, bánh canh, ghép gần đúng (tin cậy < 0,8), tên không có mã.
+  - Thuộc tính thực phẩm: `food_attributes.csv` 204 thực phẩm (origin, dị nguyên). Luật chay: không thịt, trứng, sữa, gà,
+    cá, hải sản; nguyên liệu chưa rõ nguồn gốc không chặn; gia vị bỏ qua chỉ chặn khi tên có thành phần động vật.
+  - Quota phương án B: 240 bữa (55/95/90), 60 thực đơn (50/6/4); quota role là mức tối thiểu, mọi món đã pass vào KB.
+  - Món ghép: dòng trùng tên một món đã tính đủ thì lấy nguyên liệu món con theo tỷ lệ gram, ưu tiên trước alias;
+    ghi ở `dish._meta.component_dishes`. 39 món ghép.
+  - Kết quả: 492 món (240 SOT01, 252 Viện), 343 thực phẩm, 5.488 bản ghi hàm lượng (1.218 null), 240 bữa, 60 thực đơn,
+    30 hồ sơ. Món hợp chay trứng sữa 112, thuần chay 70. Validator 0 lỗi / 17 cảnh báo, 151 unit test OK.
+    `kb/` chưa thay, `package_kb.py` chưa chạy (chờ người duyệt).
 
 ## Commit và bước tiếp theo
 

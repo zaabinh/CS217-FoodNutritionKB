@@ -65,6 +65,8 @@ def load_vdd(path, known_codes):
             continue
         values = {VDD_KEYS[n["key"]]: float(n["value"]) for n in x["nutrition"]
                   if n["key"] in VDD_KEYS and n.get("value") is not None}
+        # Carbohydrate tính theo hiệu số có thể âm vài phần trăm gam do làm tròn (vd thịt ngan luộc -0,03 g): coi là 0.
+        values = {t: (0.0 if -0.5 < v < 0 else v) for t, v in values.items()}
         energy = x.get("energy")
         macros = sum(values.get(t, 0) for t in ("PROTCNT", "FAT", "CHOCDF"))
         # API ghi 0/1 kcal khi ô năng lượng trống (vd kem tươi 35,5 g béo): coi là thiếu, không tự tính lại.
@@ -78,7 +80,7 @@ def read_vdd_aliases(path, foods):
     """Tên người duyệt nhận (decision=accept) -> mã mới của Viện."""
     if not path.exists():
         return {}
-    rows = [r for r in csv.DictReader(path.open(encoding="utf-8")) if r["decision"] == "accept"]
+    rows = [r for r in csv.DictReader(path.open(encoding="utf-8-sig")) if r["decision"] == "accept"]
     unknown = [r["vdd_code"] for r in rows if r["vdd_code"] not in foods]
     if unknown:
         raise ValueError(f"vdd_aliases.csv có mã không thuộc mã mới của Viện: {unknown}")
@@ -177,7 +179,7 @@ def nutrient_profile(local, usda):
     return values, zeroed, supplemented
 
 
-def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd_aliases=None):
+def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd_aliases=None, dish_index=None):
     lines, totals, missing = [], dict.fromkeys(TAGS, 0.0), set()
     for c in components(recipe):
         name = c["key"]
@@ -220,6 +222,25 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd
                 row["missing_amount_category"] = missing_amount_category(c)
             elif method == "unknown_unit":   # cho review_queue.py gom cặp (mã, đơn vị) thiếu hệ số
                 row["units"] = [a.get("unit") for a in c["amounts"]]
+        elif g is not None and key(c["name"]) in (dish_index or {}) \
+                and dish_index[key(c["name"])]["url"] != recipe["url"]:
+            # Món ghép (người duyệt 20/12): dòng là một món đã tính đủ (vd "Cá thu kho 67g" trong cơm phần); ưu tiên trước alias
+            # -> nguyên liệu của món con nhân theo gram dòng / tổng gram món con.
+            comp = dish_index[key(c["name"])]
+            scale = g / comp["counted_grams"]
+            parts = defaultdict(float)
+            for x in comp["ingredients"]:
+                if "grams" in x:
+                    parts[x.get("component_code") or x["sot02"] or f"usda_{x['ndb_no']}"] += x["grams"] * scale
+            if role == "unknown":
+                role = row["role"] = "required"
+            row.update(grams=g, method="component_dish", component_dish=comp["url"], components=dict(parts),
+                       zero_filled=[], usda_nutrients=[], conversion_sources=[])
+            for tag, value in comp["per_100g_counted"].items():
+                if value is None:
+                    missing.add(tag)
+                else:
+                    totals[tag] += value * g / 100
         elif not code and not ndb:
             row["skip"] = "unresolved_food"
         else:
@@ -274,6 +295,13 @@ def main():
     out = BUILD / "estimate"
     out.mkdir(parents=True, exist_ok=True)
     dishes = [estimate(r, alias_doc["aliases"], local, local_names, sr_names, sr, conversions, vdd_aliases) for r in recipes]
+    # Lượt 2: dòng chưa ghép mã nhưng trùng tên một món đã tính đủ -> dùng thành phần của món đó (món ghép).
+    dish_index = {}
+    for d in dishes:
+        if d["main_complete"] and d["counted_grams"] and not any("components" in x for x in d["ingredients"]):
+            dish_index.setdefault(key(d["name"] or ""), d)
+    dishes = [estimate(r, alias_doc["aliases"], local, local_names, sr_names, sr, conversions, vdd_aliases, dish_index)
+              for r in recipes]
     with (out / "dishes.jsonl").open("w", encoding="utf-8") as f:
         for d in dishes:
             f.write(json.dumps(d, ensure_ascii=False) + "\n")

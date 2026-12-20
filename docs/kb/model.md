@@ -356,7 +356,7 @@ menu_ordinary_15 — Thực đơn diet_ordinary 15 [menu] với user_002: BỊ L
   Luật đã kích hoạt cho menu_ordinary_15: R01, R02, R05
 ```
 
-**7.2. Thiếu dữ liệu dị ứng (R05).** Cả 127 Food trong KB V1 đều có `allergen_status = unknown` (xem mục 8). Vì vậy với `user_002`, `dish_canh_khoai_mi_nau_tom` là `requires_review` vì:
+**7.2. Thiếu dữ liệu dị ứng (R05).** Ví dụ này lấy từ bản dựng trước, khi cả 127 Food đều có `allergen_status = unknown`; bản dựng 20/12 đã có 203/343 Food complete (xem mục 8). Vì vậy với `user_002`, `dish_canh_khoai_mi_nau_tom` là `requires_review` vì:
 
 - `food_2004`, `food_4037`, `food_7069`, `food_usda_15149` có `allergen_status = unknown` (lý do `food_allergen_unknown`);
 - gia vị bỏ qua "Hạt nêm Aji-ngon® Heo" có `allergen_status = unknown` (lý do `seasoning_allergen_unknown`).
@@ -380,7 +380,7 @@ Kết quả của `demo_queries.py nutrients`:
 
 **7.4. Mục tiêu dinh dưỡng cần chỉ số bị thiếu (R05).** `user_030` (`prefer_calcium`) với cùng món: `CẦN XEM XÉT`, tiền đề `user_030.nutrition_goal=prefer_calcium cần nutrient_calcium (R08)` và `nc_7069_ca: status=unknown, value=null`, lan truyền R02 `food_7069 -> dish_canh_khoai_mi_nau_tom`.
 
-`user_001` (`nutrition_goal = none`, không dị ứng, `allergy_status = complete`) không bị chặn vì CA thiếu: cả 87 Dish đều `eligible_in_model` với người này.
+`user_001` (`nutrition_goal = none`, không dị ứng, `allergy_status = complete`) không bị chặn vì CA thiếu: cả 87 Dish của bản dựng trước đều `eligible_in_model` với người này.
 
 **7.5. Năng lượng và mục tiêu cân nặng (R11–R13, R19).**
 
@@ -401,6 +401,8 @@ Kết quả của `demo_queries.py nutrients`:
 | `R` | `schema/rules.json` (`if_all`/`if_any`/`then` + `exec`, `evaluation_plan`, `modes`) | `rule_dsl.check_exec`; `engine.py` thực thi theo `evaluation_plan` |
 | Giải thích | kết quả suy luận | `explain.py`: mã luật, Facts tiền đề, đường lan truyền |
 
-KB V1 hiện mới chỉ có cạnh `compatible_with_diet` và `allergic_to`. Chưa có cạnh `contains_allergen`, `avoids_food`, `prefers_food`, `prefers_dish`, và cũng chưa có cạnh phủ định nào. Vì thế mọi Food còn `allergen_status = unknown`, `diet_status = unknown`. Hiện trạng đầy đủ và các hạn chế đã biết xem [kb_organization.md](kb_organization.md) mục 9 và [../KNOWLEDGE_BASE_DESCRIPTION.md](../KNOWLEDGE_BASE_DESCRIPTION.md).
+KB V1 (20/12/2026, PASS) có 343 Food, 492 Dish, 240 Meal, 60 Menu, 30 hồ sơ. Đã có 745 cạnh `compatible_with_diet` và 26 cạnh `contains_allergen` từ origin/dị nguyên được duyệt trong `curation/food_attributes.csv`: 203 Food complete, 140 Food còn unknown. Luật chay: món chay là món không có thịt, trứng, sữa, gà, cá, hải sản (lacto-ovo cho phép trứng, sữa); nguyên liệu chưa rõ nguồn gốc không chặn; gia vị bỏ qua chỉ chặn khi tên có thành phần động vật. Chưa có cạnh `avoids_food`, `prefers_food`, `prefers_dish`, và chưa có cạnh phủ định nào.
+
+**Món ghép.** Một Dish có thể gồm Dish khác, ví dụ cơm phần = cơm trắng + cá thu kho + canh cải. Mô hình không thêm quan hệ mới: nguyên liệu của món con được cộng thẳng vào REL04 của món ghép theo tỷ lệ gram dòng / tổng gram món con, nên R01–R06 xét như nguyên liệu thường. Danh sách món con chỉ để truy vết, ghi ở `dish._meta.component_dishes` (`{url, name, grams}`, khai báo trong `meta_schema` của `schema/concepts.json`). Bản dựng có 39 món ghép. Hiện trạng đầy đủ và các hạn chế đã biết xem [kb_organization.md](kb_organization.md) mục 9 và [../KNOWLEDGE_BASE_DESCRIPTION.md](../KNOWLEDGE_BASE_DESCRIPTION.md).
 
 Chi tiết định dạng, cách chạy và cách mở rộng xem [kb_organization.md](kb_organization.md).

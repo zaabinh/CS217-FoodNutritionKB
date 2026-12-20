@@ -1,4 +1,4 @@
-key,decision,vdd_code,vdd_name_vi,evidence
+﻿key,decision,vdd_code,vdd_name_vi,evidence
 đậu hũ non,accept,3038,Đậu phụ non Tứ Xuyên,"Đậu hũ non = đậu phụ non; trùng tên mục VDD, dù số liệu gần với đậu phụ thường."
 kem tươi,accept,12079,Kem tươi,"Kem tươi/kem sữa đánh bông; số liệu VDD (béo 35,5%, carb 3,1%) là kem sữa béo, không phải kem que dù name_en ghi ""Ice cream""."
 cá basa phi lê,accept,8063,"Cá basa, phi lê","Phi lê cá basa sống, cùng loài và cùng phần với mục VDD."
@@ -98,3 +98,725 @@ khoai lang nướng,accept,2008014,"Khoai lang, nướng",Người duyệt 20/12
 cải chíp,accept,4135,Rau cải chíp,Người duyệt 20/12/2026: cải chíp -> mã Viện DD 4135
 ngô nếp nướng,accept,1027014,"Ngô tươi, nếp, nướng",Đề xuất 20/12/2026: 96.8 g = 265.6 kcal khớp 274 kcal/100 g
 củ dong luộc,accept,2003002,Củ dong luộc,Đề xuất 20/12/2026: 219 g = 287.8 kcal khớp 131 kcal/100 g
+bì lợn rán,accept,7031,BÌ LỢN,Người duyệt nhập mã trong notebook ngày 2026-12-20
+bí xanh nấu canh,accept,4002,BÍ ĐAO (BÍ XANH),Người duyệt nhập mã trong notebook ngày 2026-12-20
+bí đao luộc,accept,4002002,"Bí đao (bí xanh), luộc",Người duyệt nhập mã trong notebook ngày 2026-12-20
+canh cải xanh,accept,4016002,"Cải xanh, luộc",Người duyệt nhập mã trong notebook ngày 2026-12-20
+canh rau cải,accept,4135002,Rau cải chíp luộc,Người duyệt nhập mã trong notebook ngày 2026-12-20
+chuối xanh nấu,accept,4019002,"Chuối xanh, luộc",Người duyệt nhập mã trong notebook ngày 2026-12-20
+chả cá sốt,accept,8064,Chả cá basa,Người duyệt nhập mã trong notebook ngày 2026-12-20
+chả lá lốt,accept,7091,"Chả lá lốt, rán",Người duyệt nhập mã trong notebook ngày 2026-12-20
+chả lợn sốt,accept,7064,CHẢ LỢN,Người duyệt nhập mã trong notebook ngày 2026-12-20
+cà rốt xào,accept,4007,"CÀ RỐT (CỦ ĐỎ, VÀNG)",Người duyệt nhập mã trong notebook ngày 2026-12-20
+cá bống rán,accept,8001,CÁ BỐNG,Người duyệt nhập mã trong notebook ngày 2026-12-20
+cá nục kho,accept,8020,CÁ NỤC,Người duyệt nhập mã trong notebook ngày 2026-12-20
+lá chanh,accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Lá chanh.
+trân châu,accept,2026002,Trân châu sắn luộc,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trân châu nấu chín trong món, dùng trân châu sắn luộc."
+caramen,accept,15040,Caramen,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Caramen.
+gan lợn luộc,accept,7041002,"Gan lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Gan lợn, luộc."
+trân châu trắng,accept,2026002,Trân châu sắn luộc,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Trân châu sắn luộc.
+đỗ xanh,accept,3010,ĐẬU XANH (ĐẬU TẮT),Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là ĐẬU XANH (ĐẬU TẮT).
+trứng cút luộc,accept,9007,TRỨNG CHIM CÚT,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Không có mã trứng cút luộc, dùng trứng chim cút."
+thịt ngan luộc,accept,7090002,"Thịt ngan, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt ngan, luộc."
+cải ngọt luộc,accept,4108002,"Cải ngọt, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Cải ngọt, luộc."
+sườn lợn hầm,accept,7053,SƯỜN LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là SƯỜN LỢN.
+tôm biển luộc,accept,8051002,"Tôm biển, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Tôm biển, luộc."
+cá rô phi rán,accept,8024008,"Cá rô phi, chiên giòn","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Cá rô phi, chiên giòn."
+cải xanh luộc,accept,4016002,"Cải xanh, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Cải xanh, luộc."
+thịt chân giò luộc,accept,7032002,"Thịt chân giò lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt chân giò lợn, luộc."
+thịt lợn xá xíu,accept,7142,Thịt xá xíu,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt xá xíu.
+tàu hũ ky,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Tàu hũ ky là đậu phụ chúc.
+bánh đa,accept,1041,"Bánh đa (đỏ, trắng)","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Bánh đa (đỏ, trắng)."
+khoai tây xào,accept,2014,KHOAI TÂY,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là khoai tây; không có mã khoai tây xào.
+quất chín,accept,5046,QUẤT CHÍN (CẢ VỎ),Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là QUẤT CHÍN (CẢ VỎ).
+rau muống luộc,accept,4083002,"Rau muống, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Rau muống, luộc."
+tàu hũ ky lá,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Tàu hũ ky là đậu phụ chúc.
+tôm đồng rang,accept,8052,TÔM ĐỒNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TÔM ĐỒNG.
+măng tươi,accept,4053,MĂNG TRE,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là MĂNG TRE.
+nước mía,accept,14040,Nước mía,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Nước mía.
+sả bằm,accept,13024,Sả,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sả.
+bột đao,accept,2018,BỘT KHOAI RIỀNG (BỘT ĐAO),Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là BỘT KHOAI RIỀNG (BỘT ĐAO).
+cùi dừa,accept,3001,CÙI DỪA GIÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÙI DỪA GIÀ.
+cải xanh trong canh,accept,4016002,"Cải xanh, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Cải xanh, luộc."
+dưa cải,accept,4112,DƯA CẢI BẸ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Dưa cải là dưa cải bẹ.
+dồi lợn luộc,accept,7067,DỒI LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là DỒI LỢN.
+mỡ lợn,accept,6004,MỠ LỢN NƯỚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là MỠ LỢN NƯỚC.
+sữa chua không đường,accept,10036,"Sữa chua, đặc, không đường","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Sữa chua, đặc, không đường."
+sữa chua đặc có đường,accept,10035,"Sữa chua, đặc, có đường","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Sữa chua, đặc, có đường."
+thịt gà ta đùi luộc,accept,7105002,"Thịt gà, ta, đùi, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt gà, ta, đùi, luộc."
+thịt lợn ba chỉ kho,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn ba chỉ kho tàu,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn ba chỉ rán,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+tiết ngan luộc,accept,7123002,"Tiết ngan, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Tiết ngan, luộc."
+trứng gà luộc,accept,9001,TRỨNG GÀ,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Không có mã trứng gà luộc, dùng trứng gà."
+ốc vặn luộc,accept,8044002,"Ốc vặn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Ốc vặn, luộc."
+mẻ,accept,13049,Mẻ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Mẻ.
+nước màu,accept,13031,Nước hàng,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Nước màu là nước hàng.
+rong biển,accept,4139,Rong biển,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Rong biển.
+sả xay,accept,13024,Sả,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sả.
+chè đỗ xanh,accept,15050,Chè đỗ xanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Chè đỗ xanh.
+chè đỗ đen,accept,15048,Chè đỗ đen,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Chè đỗ đen.
+cà chua nấu,accept,4005,CÀ CHUA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÀ CHUA.
+cá thu kho,accept,8026,CÁ THU,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CÁ THU.
+cá thu rán,accept,8026,CÁ THU,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CÁ THU.
+cùi dừa nạo,accept,3001,CÙI DỪA GIÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÙI DỪA GIÀ.
+cải bắp luộc,accept,4010002,"Cải bắp, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Cải bắp, luộc."
+dạ dày lợn luộc,accept,7034002,"Dạ dày lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Dạ dày lợn, luộc."
+dầu hỗn hợp,accept,6023,Dầu hỗn hợp,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Dầu hỗn hợp.
+giá đậu xanh chần,accept,4036002,"Giá đậu xanh, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Giá đậu xanh, luộc."
+giá đậu xanh xào,accept,4036,GIÁ ĐẬU XANH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là GIÁ ĐẬU XANH.
+long nhãn,accept,5036,NHÃN KHÔ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là NHÃN KHÔ.
+lòng non luộc,accept,7047002,"Lòng lợn (ruột non), luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Lòng lợn (ruột non), luộc."
+lườn gà luộc,accept,7106002,"Thịt gà, ta, lườn, đùi, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt gà, ta, lườn, đùi, luộc."
+lưỡi lợn luộc,accept,7045002,"Lưỡi lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Lưỡi lợn, luộc."
+lạp xưởng rán,accept,7071,LẠP XƯỜNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là LẠP XƯỜNG.
+măng tre xào,accept,4053,MĂNG TRE,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là MĂNG TRE.
+măng tươi chần,accept,4053,MĂNG TRE,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là MĂNG TRE.
+mỳ ăn liền,accept,1043,"Mỳ  ăn liền, lúa mì","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Mỳ  ăn liền, lúa mì."
+nem rán,accept,15063,Nem rán,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Nem rán.
+rau muống xào,accept,4083,RAU MUỐNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là RAU MUỐNG.
+su su xào,accept,4098,"SU SU, QUẢ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SU SU, QUẢ."
+sườn lợn bỏ xương,accept,7053,SƯỜN LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SƯỜN LỢN.
+sườn lợn xào chua ngọt,accept,7053,SƯỜN LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SƯỜN LỢN.
+thịt ba chỉ luộc,accept,7018002,"Thịt lợn nửa nạc, nửa mỡ, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt lợn nửa nạc, nửa mỡ, luộc."
+thịt ba chỉ rán,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt bò luộc,accept,7003,THỊT BÒ LOẠI I,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ LOẠI I.
+thịt bò nạm hầm,accept,7004,THỊT BÒ LOẠI II,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ LOẠI II.
+thịt bò xào,accept,7003,THỊT BÒ LOẠI I,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ LOẠI I.
+thịt chân giò,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CHÂN GIÒ LỢN.
+thịt chân giò lợn luộc,accept,7032002,"Thịt chân giò lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt chân giò lợn, luộc."
+thịt gà bỏ xương,accept,7013,THỊT GÀ TA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT GÀ TA.
+thịt gà rang,accept,7013,THỊT GÀ TA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT GÀ TA.
+thịt lợn ba chỉ luộc,accept,7018002,"Thịt lợn nửa nạc, nửa mỡ, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt lợn nửa nạc, nửa mỡ, luộc."
+thịt lợn ba chỉ nướng,accept,7086,"Thịt lợn nửa nạc, nửa mỡ, nướng","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Thịt lợn nửa nạc, nửa mỡ, nướng."
+thịt vịt bỏ xương,accept,7028,THỊT VỊT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT VỊT.
+tiết lợn,accept,7059,TIẾT LỢN LUỘC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TIẾT LỢN LUỘC.
+trai xào,accept,8054,TRAI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRAI.
+trân châu trắng bé,accept,2026002,Trân châu sắn luộc,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Trân châu sắn luộc.
+trân châu trắng to,accept,2026002,Trân châu sắn luộc,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Trân châu sắn luộc.
+trứng gà rán,accept,9001,TRỨNG GÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG GÀ.
+trứng vịt rán,accept,9004,TRỨNG VỊT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG VỊT.
+tàu hũ ki,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ĐẬU PHỤ CHÚC.
+tôm biển rang,accept,8051,TÔM BIỂN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TÔM BIỂN.
+xà lách búp,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RAU SÀ LÁCH.
+xúc xích rán,accept,7077,XÚC XÍCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là XÚC XÍCH.
+ốc bươu xào,accept,8041,ỐC BƯƠU,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ỐC BƯƠU.
+khoai sọ luộc,accept,2013002,"Khoai sọ, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Khoai sọ, luộc."
+khoai tây luộc,accept,2014002,"Khoai tây, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Khoai tây, luộc."
+trứng vịt luộc,accept,9004,TRỨNG VỊT,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Không có mã trứng vịt luộc, dùng trứng vịt."
+tôm luộc,accept,8051002,"Tôm biển, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Tôm biển, luộc."
+"ớt chuông đỏ, vàng",accept,4061,ỚT ĐỎ TO,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ỚT ĐỎ TO.
+ba rọi,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+bánh đa trắng,accept,1041,"Bánh đa (đỏ, trắng)","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Bánh đa (đỏ, trắng)."
+bánh đa đã chần,accept,1041002,"Bánh đa (đỏ, trắng), luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Bánh đa (đỏ, trắng), luộc."
+bơ nhạt,accept,6001,BƠ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là BƠ.
+bơ vỏ xanh,accept,5042,QUẢ BƠ VỎ XANH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là QUẢ BƠ VỎ XANH.
+bề bề chiên,accept,8093,Tôm tít (bề bề),Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Tôm tít (bề bề).
+bề bề luộc,accept,8093,Tôm tít (bề bề),Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Tôm tít (bề bề).
+bồ câu,accept,7007,THỊT BỒ CÂU RA RÀNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BỒ CÂU RA RÀNG.
+bột gạo lọc,accept,1017,BỘT GẠO TẺ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là BỘT GẠO TẺ.
+bột ngô,accept,1019,BỘT NGÔ VÀNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là BỘT NGÔ VÀNG.
+chim câu,accept,7007,THỊT BỒ CÂU RA RÀNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BỒ CÂU RA RÀNG.
+chè bưởi,accept,15045,Chè bưởi,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Chè bưởi.
+chè hạt sen,accept,15051,Chè hạt sen,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Chè hạt sen.
+chả lá lốt rán,accept,7091,"Chả lá lốt, rán","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Chả lá lốt, rán."
+chả thịt lợn chiên,accept,7064,CHẢ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CHẢ LỢN.
+chả viên cá basa,accept,8064,Chả cá basa,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Chả cá basa.
+cá rô phi chiên,accept,8024008,"Cá rô phi, chiên giòn","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Cá rô phi, chiên giòn."
+cá thu chiên,accept,8026,CÁ THU,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CÁ THU.
+cá thác lát,accept,8013,CÁ LÁC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÁ LÁC.
+cá trắm cỏ kho,accept,8029,CÁ TRẮM CỎ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CÁ TRẮM CỎ.
+cùi dừa già kho,accept,3001,CÙI DỪA GIÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÙI DỪA GIÀ.
+cùi dừa kho,accept,3001,CÙI DỪA GIÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÙI DỪA GIÀ.
+cùi dừa tươi,accept,3001,CÙI DỪA GIÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CÙI DỪA GIÀ.
+cải bắp xào,accept,4010,CẢI BẮP,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CẢI BẮP.
+cải ngọt xào,accept,4108002,"Cải ngọt, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Cải ngọt, luộc."
+cần ta xào,accept,4017,CẦN TA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CẦN TA.
+cần tây xào,accept,4018,CẦN TÂY,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CẦN TÂY.
+dưa cải muối,accept,4112,DƯA CẢI BẸ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là DƯA CẢI BẸ.
+dầu thực vật,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)."
+dọc mùng sống,accept,4026,DỌC MÙNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là DỌC MÙNG.
+dồi lợn chín,accept,7067,DỒI LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là DỒI LỢN.
+dồi lợn rán,accept,7067,DỒI LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là DỒI LỢN.
+gan lợn rán,accept,7041,GAN LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là GAN LỢN.
+giá đậu xanh luộc,accept,4036002,"Giá đậu xanh, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Giá đậu xanh, luộc."
+huyết heo,accept,7060,TIẾT LỢN SỐNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TIẾT LỢN SỐNG.
+hành tây xào,accept,4039,HÀNH TÂY,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là HÀNH TÂY.
+húng lủi cắt nhỏ,accept,4075,RAU HÚNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RAU HÚNG.
+kem đậu xanh,accept,12078,Kem đậu xanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Kem đậu xanh.
+lá tàu hủ kỷ yểu,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ĐẬU PHỤ CHÚC.
+lòng già,accept,7046,LÒNG LỢN (RUỘT GIÀ),Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là LÒNG LỢN (RUỘT GIÀ).
+lòng lợn,accept,7047,LÒNG LỢN (RUỘT NON),Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là LÒNG LỢN (RUỘT NON).
+lươn chiên giòn,accept,8038,LƯƠN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là LƯƠN.
+lươn rán,accept,8038,LƯƠN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là LƯƠN.
+lươn xào,accept,8038,LƯƠN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là LƯƠN.
+lạc,accept,3017,LẠC HẠT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là LẠC HẠT.
+lạc rang dầu,accept,3017011,Lạc rang dầu,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Lạc rang dầu.
+móng giò lợn,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CHÂN GIÒ LỢN.
+móng giò lợn luộc,accept,7032002,"Thịt chân giò lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Thịt chân giò lợn, luộc."
+móng giả cầy,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CHÂN GIÒ LỢN.
+măng tươi bào,accept,4053,MĂNG TRE,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là MĂNG TRE.
+mọc thịt lợn luộc,accept,7118002,"Mọc, từ thịt lợn, nấu canh","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Mọc, từ thịt lợn, nấu canh."
+mộc nhĩ xào,accept,4121,MỘC NHĨ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là MỘC NHĨ.
+mực tươi hấp,accept,8040003,"Mực tươi, hấp","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Mực tươi, hấp."
+mỳ quảng,accept,1045,Sợi mỳ Quảng,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sợi mỳ Quảng.
+mỳ tôm,accept,1043,"Mỳ  ăn liền, lúa mì","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Mỳ  ăn liền, lúa mì."
+mỳ vằn thắn,accept,15060,Mỳ vằn thắn,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Mỳ vằn thắn.
+ngô nếp tươi,accept,1007,NGÔ BẮP TƯƠI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là NGÔ BẮP TƯƠI.
+nước sốt cà chua,accept,13032,Nước sốt cà chua,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Nước sốt cà chua.
+nước đá,accept,14057,Nước đá,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Nước đá.
+nạm bò,accept,7004,THỊT BÒ LOẠI II,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT BÒ LOẠI II.
+nạm bò luộc,accept,7004,THỊT BÒ LOẠI II,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT BÒ LOẠI II.
+nạm bò sống,accept,7004,THỊT BÒ LOẠI II,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT BÒ LOẠI II.
+pho mai,accept,10009,PHO MÁT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là PHO MÁT.
+phồng tôm chiên,accept,8055,BÁNH PHỒNG TÔM RÁN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là BÁNH PHỒNG TÔM RÁN.
+quýt,accept,5047,QUÍT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là QUÍT.
+rau bắp cải,accept,4010,CẢI BẮP,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CẢI BẮP.
+rau mùi ở đĩa,accept,4081,RAU MÙI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là RAU MÙI.
+rau ngải cứu,accept,4057,NGẢI CỨU,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là NGẢI CỨU.
+rươi chiên,accept,8047,RƯƠI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RƯƠI.
+sò huyết,accept,8070002,"Sò huyết, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Sò huyết, luộc."
+súp lơ trắng xào,accept,4099,SÚP LƠ TRẮNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SÚP LƠ TRẮNG.
+sườn lợn rán,accept,7053,SƯỜN LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SƯỜN LỢN.
+"sả cây đập dập, cắt khúc",accept,13024,Sả,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sả.
+sả non bào mỏng,accept,13024,Sả,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sả.
+sả đập dập cắt khúc,accept,13024,Sả,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sả.
+sữa chua có đường ba vì,accept,10035,"Sữa chua, đặc, có đường","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Sữa chua, đặc, có đường."
+sữa tươi thanh trùng không đường th true milk,accept,10001,SỮA BÒ TƯƠI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SỮA BÒ TƯƠI.
+sữa tươi tiệt trùng có đường vinamilk,accept,10015,"Sữa, bò, tiệt trùng, có đường, toàn phần, trắng","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Sữa, bò, tiệt trùng, có đường, toàn phần, trắng."
+sữa tươi tiệt trùng không đường th true milk,accept,10001,SỮA BÒ TƯƠI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là SỮA BÒ TƯƠI.
+tai lợn luộc,accept,7054002,"Tai lợn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Tai lợn, luộc."
+thịt ba chỉ kho,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt ba chỉ không da,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt ba chỉ rang,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt ba chỉ xay,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt bò bắp sống,accept,7094,"Thịt bò, bắp, sống","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt bò, bắp, sống."
+thịt bò gân hầm,accept,7043006,"Thịt bò, gân, kho/om","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt bò, gân, kho/om."
+thịt bò loại i chần,accept,7003,THỊT BÒ LOẠI I,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT BÒ LOẠI I.
+thịt bò nạc chần,accept,7005018,"Thịt bò, lưng, nạc, chần","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt bò, lưng, nạc, chần."
+thịt bò nạc xào,accept,7005,"THỊT BÒ, LƯNG, NẠC","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt bò nạm,accept,7004,THỊT BÒ LOẠI II,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT BÒ LOẠI II.
+thịt bò thăn tươi,accept,7005,"THỊT BÒ, LƯNG, NẠC","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt bò thăn xào,accept,7005,"THỊT BÒ, LƯNG, NẠC","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt bò thăn áp chảo,accept,7005,"THỊT BÒ, LƯNG, NẠC","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt chân giò bỏ xương,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CHÂN GIÒ LỢN.
+thịt chân giò lợn,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CHÂN GIÒ LỢN.
+thịt cua bể rán,accept,8033,CUA BỂ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CUA BỂ.
+thịt ghẹ luộc,accept,8035,GHẸ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là GHẸ.
+thịt gà lườn luộc,accept,7106002,"Thịt gà, ta, lườn, đùi, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt gà, ta, lườn, đùi, luộc."
+thịt gà xào,accept,7013,THỊT GÀ TA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT GÀ TA.
+thịt gà xào sả,accept,7013,THỊT GÀ TA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT GÀ TA.
+thịt heo,accept,7083,"Thịt lợn, nạc vai, tươi","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt lợn, nạc vai, tươi."
+thịt lườn ngan luộc,accept,7090002,"Thịt ngan, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt ngan, luộc."
+thịt lợn ba chỉ,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn ba chỉ chiên,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn ba chỉ rang,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn ba chỉ rang cháy cạnh,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn chân giò,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là CHÂN GIÒ LỢN.
+thịt lợn mông kho,accept,7112,"Thịt lợn, mông, sống","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt lợn, mông, sống."
+thịt lợn mỡ rán,accept,7016,THỊT LỢN MỠ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN MỠ.
+thịt lợn nạc kho,accept,7017,THỊT LỢN NẠC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NẠC.
+thịt lợn nạc xay hầm,accept,7017,THỊT LỢN NẠC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NẠC.
+thịt lợn thăn luộc,accept,7085002,"Thịt lợn nạc thăn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt lợn nạc thăn, luộc."
+thịt lợn vai xay,accept,7083,"Thịt lợn, nạc vai, tươi","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt lợn, nạc vai, tươi."
+thịt móng giò nấu giả cầy,accept,7032,CHÂN GIÒ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là CHÂN GIÒ LỢN.
+thịt ngan,accept,7090,"Thịt ngan, tươi","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Thịt ngan, tươi."
+thịt nạm bò chần,accept,7004,THỊT BÒ LOẠI II,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là THỊT BÒ LOẠI II.
+thịt thăn bò chần,accept,7005018,"Thịt bò, lưng, nạc, chần","Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Thịt bò, lưng, nạc, chần."
+thịt thăn bò sống,accept,7005,"THỊT BÒ, LƯNG, NẠC","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt thăn luộc,accept,7085002,"Thịt lợn nạc thăn, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Thịt lợn nạc thăn, luộc."
+thịt trai,accept,8054,TRAI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là TRAI.
+thịt ốc nhồi,accept,8043,ỐC NHỒI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là ỐC NHỒI.
+tiết luộc,accept,7059,TIẾT LỢN LUỘC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TIẾT LỢN LUỘC.
+trứng chim cút kho,accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG CHIM CÚT.
+trứng gà công nghiệp,accept,9012,Trứng gà công nghiệp,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Trứng gà công nghiệp.
+trứng gà kho,accept,9001,TRỨNG GÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG GÀ.
+trứng gà luộc chín,accept,9001,TRỨNG GÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG GÀ.
+trứng gà ốp lết,accept,9001,TRỨNG GÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG GÀ.
+trứng vịt lộn luộc,accept,9010,TRỨNG VỊT LỘN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là TRỨNG VỊT LỘN.
+trứng ốp,accept,9001,TRỨNG GÀ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TRỨNG GÀ.
+tàu hũ ki lá,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ĐẬU PHỤ CHÚC.
+tàu hũ ki tươi,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ĐẬU PHỤ CHÚC.
+tàu hũ ky cọng tươi,accept,3026,ĐẬU PHỤ CHÚC,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ĐẬU PHỤ CHÚC.
+tôm biển chiên,accept,8051,TÔM BIỂN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là TÔM BIỂN.
+tôm biển hấp,accept,8051002,"Tôm biển, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Tôm biển, luộc."
+vải thiều,accept,5052,VẢI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là VẢI.
+xoài cát,accept,5055,XOÀI CHÍN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là XOÀI CHÍN.
+xà lách caron,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RAU SÀ LÁCH.
+xà lách dún,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RAU SÀ LÁCH.
+xà lách giòn,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RAU SÀ LÁCH.
+xà lách đà lạt,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là RAU SÀ LÁCH.
+xốt cà hộp,accept,13032,Nước sốt cà chua,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Nước sốt cà chua.
+đá,accept,14057,Nước đá,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Nước đá.
+đường bột,accept,12014,ĐƯỜNG KÍNH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là ĐƯỜNG KÍNH.
+đường phèn,accept,12014,ĐƯỜNG KÍNH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ĐƯỜNG KÍNH.
+đậu xanh bào,accept,3010,ĐẬU XANH (ĐẬU TẮT),Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là ĐẬU XANH (ĐẬU TẮT).
+đỗ đen,accept,3004,ĐẬU ĐEN (HẠT),Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là ĐẬU ĐEN (HẠT).
+ếch xào,accept,7080,ẾCH (THỊT ĐÙI),Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ẾCH (THỊT ĐÙI).
+ốc bươu luộc,accept,8041002,"Ốc bươu, luộc","Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Ốc bươu, luộc."
+ốc bươu nấu,accept,8041,ỐC BƯƠU,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là ỐC BƯƠU.
+ba rọi nguyên miếng,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+ba rọi rút sườn,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+bánh chưng,accept,15006,Bánh chưng,Sub-agent đề xuất 20/12/2026 (tin cậy 0.95): Thành phần chính là Bánh chưng.
+bánh flan,accept,15040,Caramen,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là Caramen.
+"bánh ướt tròn, loại lớn",accept,15009,Bánh cuốn,Sub-agent đề xuất 20/12/2026 (tin cậy 0.90): Thành phần chính là Bánh cuốn.
+bì,accept,7031,BÌ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là BÌ LỢN.
+bì cắt sợi,accept,7031,BÌ LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là BÌ LỢN.
+bò thăn,accept,7005,"THỊT BÒ, LƯNG, NẠC","Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+bôt gạo lọc,accept,1017,BỘT GẠO TẺ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thành phần chính là BỘT GẠO TẺ.
+chà bông giòn,accept,7074,RUỐC THỊT LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Chà bông = ruốc thịt lợn.
+chà bông lạt,accept,7074,RUỐC THỊT LỢN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Chà bông = ruốc thịt lợn.
+chân nấm đông cô khô,accept,4122,NẤM HƯƠNG KHÔ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Chân nấm đông cô khô = nấm hương khô.
+chả bò,accept,7068,GIÒ BÒ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Chả bò = giò bò.
+cà chua tán,accept,4005,CÀ CHUA,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Cà chua tán là cà chua.
+cà pháo ngâm chua,accept,4110,CÀ MUỐI SỔI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Cà pháo ngâm chua = cà muối sổi.
+cá lóc bông,accept,8022,CÁ QUẢ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Cá lóc = cá quả.
+cá ngừ hộp,accept,11022,Cá ngừ hộp,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Cá ngừ hộp trùng mục VDD.
+cây sả,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+cải thìa luộc chín,accept,4015002,"Cải thìa (cải trắng), luộc",Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Cải thìa luộc trùng mục VDD.
+cốm dẹp màu xanh,accept,1021,CỐM,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Cốm dẹp xanh = cốm.
+cốm dẹp xanh,accept,1021,CỐM,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Cốm dẹp xanh = cốm.
+củ cà rốt,accept,4007,"CÀ RỐT (CỦ ĐỎ, VÀNG)",Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Củ cà rốt = cà rốt.
+củ riêng,accept,13009,RIỀNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Củ riềng = riềng.
+dưa lưới nhỏ,accept,5060,Dưa lưới,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Dưa lưới trùng mục VDD.
+dưa lưới vàng,accept,5060,Dưa lưới,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Dưa lưới trùng mục VDD.
+gân bò giòn,accept,7043,GÂN CHÂN BÒ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gân bò.
+gân bò lạng,accept,7043,GÂN CHÂN BÒ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Gân bò.
+gạo nếp bắc,accept,1001,GẠO NẾP CÁI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Nếp bắc/nếp ngỗng = gạo nếp cái.
+gạo nếp ngỗng,accept,1001,GẠO NẾP CÁI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Nếp bắc/nếp ngỗng = gạo nếp cái.
+hành khô băm,accept,4132,Hành khô,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Hành khô trùng mục VDD.
+hành khô tím,accept,4132,Hành khô,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Hành khô trùng mục VDD.
+hành poa-rô,accept,4104,TỎI TÂY (CẢ LÁ),Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Hành poa-rô = tỏi tây.
+hành tây nướng,accept,4039,HÀNH TÂY,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Hành tây nướng → hành tây.
+húng lũi băm nhỏ,accept,4075,RAU HÚNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Húng lủi = rau húng.
+khoai lang cắt sợi nhỏ,accept,2008,KHOAI LANG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Khoai lang.
+khoai tây bi luộc,accept,2014002,"Khoai tây, luộc",Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Khoai tây luộc trùng mục VDD.
+khô bò xé sợi,accept,7075,THỊT BÒ KHÔ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Khô bò = thịt bò khô.
+lá chanh băm nhỏ,accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Lá chanh trùng mục VDD.
+lá chanh bắc nhỏ,accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Lá chanh trùng mục VDD.
+lá chanh bắc/lá chúc,accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Lá chanh trùng mục VDD.
+lá chanh thái băm nhỏ,accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Lá chanh trùng mục VDD.
+lá chanh thái cắt sợi,accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Lá chanh trùng mục VDD.
+"lá chanh thái, băm nhuyễn",accept,13059,Lá chanh,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Lá chanh trùng mục VDD.
+lá húng cây,accept,4075,RAU HÚNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Húng lủi = rau húng.
+lá húng lủi to,accept,4075,RAU HÚNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Húng lủi = rau húng.
+lá xà lách,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+lõi sả,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+miến dong thái,accept,2015,MIẾN DONG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Miến dong.
+mè rang giã bể,accept,3020011,Vừng rang,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Mè rang = vừng rang.
+mè rang giã dập,accept,3020011,Vừng rang,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Mè rang = vừng rang.
+mì gói hàn quốc,accept,1043,"Mỳ  ăn liền, lúa mì",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Mì gói = mì ăn liền.
+mì gói koreno,accept,1043,"Mỳ  ăn liền, lúa mì",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Mì gói = mì ăn liền.
+mì koreno,accept,1043,"Mỳ  ăn liền, lúa mì",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Mì gói = mì ăn liền.
+mẻ nuôi,accept,13049,Mẻ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Mẻ.
+mẻ nuôi xay,accept,13049,Mẻ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Mẻ.
+nhánh cần tây,accept,4018,CẦN TÂY,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Cần tây.
+nước dừa nước hoặc xiêm,accept,14006,NƯỚC DỪA NON TƯƠI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Nước dừa.
+nếp ngỗng,accept,1001,GẠO NẾP CÁI,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Nếp bắc/nếp ngỗng = gạo nếp cái.
+ot hiểm,accept,13039,Ớt tươi,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Ớt hiểm = ớt tươi.
+phi lê cá lóc bông,accept,8022,CÁ QUẢ,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Cá lóc = cá quả.
+sả băm phi,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả bằm nhuyễn,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây bào mỏng,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây bỏ lá,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây giã nhỏ,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây nguyên lá,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây non,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây thường,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây đập giập,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+"sả cây đập giập, cắt khúc",accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cây để nguyên lá,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cắt lát mỏng,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả cọng đập dập,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả giã nhuyễn,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả nguyên cây,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả non bào mỏng xéo,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả xay nhuyễn,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+sả đập dập xé sợi,accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+"sả đập dập, cắt khúc",accept,13024,Sả,"Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sả tươi, theo người duyệt sả → Sả VDD."
+thăn bò,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt ba chỉ bỏ da,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+"thịt ba chỉ da mỏng, ít mỡ",accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt ba chỉ heo cắt lát sẵn,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt ba chỉ ngon,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt ba chỉ rút xương,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt ba chỉ ̣mua đầu ba chỉ ít thịt,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt ba rọi xay,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt bò file mềm,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt bò phi lê cắt lát mỏng,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt bò phi lê mềm,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt bò phi-lê,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt bò philê cắt lát,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt bò philê mềm,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt bò thái lát,accept,7003,THỊT BÒ LOẠI I,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt bò (theo người duyệt).
+thịt bò thăn ngoại,accept,7005,"THỊT BÒ, LƯNG, NẠC",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thăn/phi lê bò.
+thịt heo ba chỉ,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Thịt ba chỉ → nửa nạc nửa mỡ.
+thịt ốc bươu luộc,accept,8041002,"Ốc bươu, luộc",Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Ốc bươu luộc.
+trứng cút bóc vỏ,accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+trứng cút luộc chín,accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+"trứng cút luộc chín, bóc vỏ",accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+"trứng cút luộc chín, bóc vỏ, cắt đôi",accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+"trứng cút luộc, bóc vỏ",accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+trứng gà luộc băm,accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+trứng luộc băm,accept,9007,TRỨNG CHIM CÚT,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Trứng cút.
+tàu hũ non,accept,3038,Đậu phụ non Tứ Xuyên,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Đậu hũ non (theo người duyệt).
+tàu hủ non,accept,3038,Đậu phụ non Tứ Xuyên,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Đậu hũ non (theo người duyệt).
+tôm sú hấp đông lạnh size lớn,accept,8051002,"Tôm biển, luộc",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Tôm sú hấp.
+xoài chín giòn,accept,5055,XOÀI CHÍN,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xoài chín.
+xà lách búp mỹ,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách dòn,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách gai,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách hỗn hợp,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách lolo tím,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách lá giòn,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách roman,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xà lách thủy tinh,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xá lách cuộn,accept,4090,RAU SÀ LÁCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xà lách.
+xúc xích hot dog,accept,7077,XÚC XÍCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xúc xích.
+xúc xích tiệt trùng,accept,7077,XÚC XÍCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xúc xích.
+xúc xích ăn liền,accept,7077,XÚC XÍCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xúc xích.
+xúc xích đức,accept,7077,XÚC XÍCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xúc xích.
+xúc xích đức nhỏ,accept,7077,XÚC XÍCH,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Xúc xích.
+xốt mayonnaise aji mayo vị nguyên bản,accept,13023,SỐT MAYONNAISE,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Mayonnaise.
+yaua không đường,accept,10004,SỮA CHUA (TỪ SỮA BÒ),Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Sữa chua không đường.
+"đâu cove luộc, cắt hạt lựu",accept,4029002,"Đậu cô ve, luộc",Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Đậu cô ve luộc.
+đâu hũ non,accept,3038,Đậu phụ non Tứ Xuyên,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Đậu hũ non (theo người duyệt).
+"đậu hũ trắng, chiên vàng",accept,3027,ĐẬU PHỤ NƯỚNG,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Đậu hũ chiên (theo người duyệt).
+đậu đũa chần,accept,4030002,"Đậu đũa, luộc",Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Đậu đũa chần.
+ớt chuông đỏ cắt miếng vừa ăn,accept,4061,ỚT ĐỎ TO,Sub-agent đề xuất 20/12/2026 (tin cậy 0.9): Ớt chuông đỏ.
+ớt hiềm,accept,13039,Ớt tươi,Sub-agent đề xuất 20/12/2026 (tin cậy 0.85): Ớt hiểm = ớt tươi.
+cải ngọt,accept,4108002,"Cải ngọt, luộc",Người duyệt 20/12/2026 (bảng alias_review_low): Mã 4108 trong bảng 2007 là cà chua muối nên dùng mã cải ngọt luộc của Viện DD.
+nước đường,accept,12014,ĐƯỜNG KÍNH,Người duyệt 20/12/2026 (bảng alias_review_low): Nước đường là siro đường; khối lượng gồm cả nước nên cần người duyệt xem hệ số.
+nước cốt me,accept,4065,QUẢ ME CHUA,Người duyệt 20/12/2026 (bảng alias_review_low): Nước cốt me lấy từ quả me chua; độ loãng không rõ.
+chả cá,accept,8064,Chả cá basa,Người duyệt 20/12/2026 (bảng alias_review_low): Chả cá chung; theo người duyệt (chả cá sốt → 8064) dùng chả cá basa.
+"hành, mùi",accept,4038,HÀNH LÁ (HÀNH HOA),"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu là hành lá."
+lá rong biển,accept,4139,Rong biển,Người duyệt 20/12/2026 (bảng alias_review_low): Lá rong biển dùng mục rong biển của Viện DD.
+giò tai,accept,7070,GIÒ THỦ LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Giò tai gần nhất là giò thủ lợn.
+cá ngừ ngâm dầu,accept,11022,Cá ngừ hộp,"Người duyệt 20/12/2026 (bảng alias_review_low): Cá ngừ ngâm dầu đóng hộp, dùng cá ngừ hộp."
+mỡ gáy,accept,7016,THỊT LỢN MỠ,"Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ gáy là mỡ lợn sống, dùng thịt lợn mỡ."
+đu đủ,accept,5017,ĐU ĐỦ CHÍN,Người duyệt 20/12/2026 (bảng alias_review_low): Không rõ xanh hay chín; tạm lấy đu đủ chín.
+bò phi lê,accept,7005,"THỊT BÒ, LƯNG, NẠC",Người duyệt 20/12/2026 (bảng alias_review_low): Phi lê bò là thịt lưng nạc.
+cháo sườn,accept,15043,Cháo sườn,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Cháo sườn.
+me vắt,accept,4065,QUẢ ME CHUA,Người duyệt 20/12/2026 (bảng alias_review_low): Me vắt là cùi me chín bỏ hạt; chỉ có quả me chua tươi.
+xôi nếp cẩm,accept,1024002,Xôi nếp cẩm,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi nếp cẩm.
+cá thác lác nạo,accept,8013,CÁ LÁC,Người duyệt 20/12/2026 (bảng alias_review_low): Cá thác lác là cá lác.
+dừa,accept,14006,NƯỚC DỪA NON TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Không rõ phần dùng (cùi hay nước); tạm lấy cùi dừa già.
+nấm hương ngâm mềm,accept,4122,NẤM HƯƠNG KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương khô ngâm; khối lượng sau ngâm khác khô.
+phô mai mozzarella,accept,10009,PHO MÁT,Người duyệt 20/12/2026 (bảng alias_review_low): Chỉ có mục phó mát chung.
+thịt băm,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt lợn băm thường nửa nạc nửa mỡ.
+xúc xích xông khói,accept,7077,XÚC XÍCH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là XÚC XÍCH.
+bột bánh xèo,accept,1018,BỘT MÌ,Người duyệt 20/12/2026 (bảng alias_review_low): Bột pha sẵn chủ yếu là bột gạo tẻ.
+cá hồi xông khói,accept,8011,CÁ HỒI,Người duyệt 20/12/2026 (bảng alias_review_low): Cá hồi xông khói khác trạng thái cá hồi tươi.
+lòng đỏ trứng muối,accept,9002,LÒNG ĐỎ TRỨNG GÀ,"Người duyệt 20/12/2026 (bảng alias_review_low): Lòng đỏ trứng vịt muối, khác trạng thái tươi."
+nước bột năng,accept,13046,Bột năng,Người duyệt 20/12/2026 (bảng alias_review_low): Bột năng hòa nước để tạo sánh.
+nấm mèo ngâm nở,accept,4121,MỘC NHĨ,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm mèo là mộc nhĩ; khối lượng sau ngâm khác khô.
+trứng muối,accept,9012,Trứng gà công nghiệp,"Người duyệt 20/12/2026 (bảng alias_review_low): Trứng vịt muối, khác trạng thái tươi."
+xoài,accept,5055,XOÀI CHÍN,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là XOÀI CHÍN.
+ớt hiểm khô,accept,13008,ỚT KHÔ BỘT,Người duyệt 20/12/2026 (bảng alias_review_low): Gia vị/nước chấm dùng theo khẩu vị.
+bột năng pha loãng,accept,13046,Bột năng,Người duyệt 20/12/2026 (bảng alias_review_low): Bột năng hòa nước để tạo sánh.
+dầu màu điều,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",Người duyệt 20/12/2026 (bảng alias_review_low): Dầu điều là dầu thực vật nhuộm màu.
+mì ý,accept,1022,MỲ SỢI,"Người duyệt 20/12/2026 (bảng alias_review_low): Mì Ý khô, gần nhất là mỳ sợi khô."
+mọc,accept,7118002,"Mọc, từ thịt lợn, nấu canh",Người duyệt 20/12/2026 (bảng alias_review_low): Mọc sống; chỉ có mã mọc nấu canh.
+xương heo,accept,7120,Xương cục,Người duyệt 20/12/2026 (bảng alias_review_low): Xương dùng nấu nước dùng; mục xương cục tính cả khối lượng xương.
+bông hẹ chần,accept,4042,HẸ LÁ,Người duyệt 20/12/2026 (bảng alias_review_low): Bông hẹ gần nhất là hẹ lá.
+bơ sáp,accept,5042,QUẢ BƠ VỎ XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là QUẢ BƠ VỎ XANH.
+cơm mẻ,accept,13049,Mẻ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Mẻ.
+củ cải muối,accept,4021,CỦ CẢI TRẮNG,Người duyệt 20/12/2026 (bảng alias_review_low): Không có mã củ cải muối; dùng củ cải trắng tươi.
+giò tai lợn,accept,7070,GIÒ THỦ LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Giò tai gần nhất là giò thủ lợn.
+phô mai sợi,accept,10009,PHO MÁT,Người duyệt 20/12/2026 (bảng alias_review_low): Chỉ có mục phó mát chung.
+thịt bò mềm,accept,7003,THỊT BÒ LOẠI I,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ LOẠI I.
+thịt thăn bò,accept,7005,"THỊT BÒ, LƯNG, NẠC","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+tôm càng,accept,8052,TÔM ĐỒNG,"Người duyệt 20/12/2026 (bảng alias_review_low): Tôm càng nước ngọt, gần nhất là tôm đồng."
+ốc nhồi luộc,accept,8043003,"Ốc nhồi, hấp","Người duyệt 20/12/2026 (bảng alias_review_low): Không có mã luộc, dùng ốc nhồi hấp."
+bánh mì burger,accept,1012,BÁNH MỲ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH MỲ.
+bơ chín,accept,5042,QUẢ BƠ VỎ XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là QUẢ BƠ VỎ XANH.
+chả cá thác lác,accept,8013,CÁ LÁC,"Người duyệt 20/12/2026 (bảng alias_review_low): Chả làm từ cá lác; có thêm gia vị, bột."
+cua lột,accept,8033,CUA BỂ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CUA BỂ.
+cà paste,accept,13032,Nước sốt cà chua,"Người duyệt 20/12/2026 (bảng alias_review_low): Cà chua cô đặc, gần nhất là nước sốt cà chua."
+càng cua,accept,8069,Thịt cua,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt cua.
+hành tím nướng,accept,4037,HÀNH CỦ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH CỦ TƯƠI.
+mỡ chài,accept,7016,THỊT LỢN MỠ,"Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ chài là mỡ lợn, gần nhất là thịt lợn mỡ."
+thịt bê,accept,7002,THỊT BÊ NẠC,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÊ NẠC.
+ớt xanh,accept,13039,Ớt tươi,"Người duyệt 20/12/2026 (bảng alias_review_low): Ớt xanh nhỏ, dùng ớt tươi."
+bánh hỏi,accept,1020,BÚN,Người duyệt 20/12/2026 (bảng alias_review_low): Bánh hỏi là sợi bún ép mỏng.
+bánh mì que,accept,1012,BÁNH MỲ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH MỲ.
+chân châu,accept,2026002,Trân châu sắn luộc ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Trân châu sắn luộc.
+chả cá thu rán,accept,8026,CÁ THU,"Người duyệt 20/12/2026 (bảng alias_review_low): Chả làm từ cá thu; có thêm gia vị, bột."
+cua,accept,8033,CUA BỂ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CUA BỂ.
+cồi sò điệp,accept,8080002,"Sò điệp, luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Không có mã sò điệp sống, dùng sò điệp luộc."
+dạ dày,accept,7034,DẠ DÀY LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là DẠ DÀY LỢN.
+hành băm,accept,4037,HÀNH CỦ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH CỦ TƯƠI.
+hạt điều rang,accept,3015,HẠT ĐIỀU,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HẠT ĐIỀU.
+kem cacao,accept,12077,Kem que Merino Cacao - Sô cô la,"Người duyệt 20/12/2026 (bảng alias_review_low): Kem que cacao, mục Viện DD có thương hiệu."
+mì udon,accept,1022,MỲ SỢI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỲ SỢI.
+mướp khía,accept,4054,MƯỚP,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MƯỚP.
+mỳ spaghetti,accept,1022,MỲ SỢI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỲ SỢI.
+nấm mèo băm nhỏ,accept,4121,MỘC NHĨ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỘC NHĨ.
+nấm mèo cắt nhỏ,accept,4121,MỘC NHĨ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỘC NHĨ.
+nếp,accept,1002,GẠO NẾP MÁY (Loại thường),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là GẠO NẾP MÁY (Loại thường).
+phô mai bột,accept,10009,PHO MÁT,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là PHO MÁT.
+"rau mùi, hành lá",accept,4081,RAU MÙI,"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+riêu cua,accept,8034,CUA ĐỒNG,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CUA ĐỒNG.
+rong biển khô,accept,4139,Rong biển,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Rong biển.
+rong biển wakame,accept,4139,Rong biển,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Rong biển.
+rong biển ăn liền,accept,4139,Rong biển,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Rong biển.
+sandwich,accept,1012,BÁNH MỲ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH MỲ.
+sò lông,accept,8081003,"Sò lông, hấp","Người duyệt 20/12/2026 (bảng alias_review_low): Không có mã sò lông sống, dùng sò lông hấp."
+"thìa là, hành lá",accept,4101,THÌA LÀ,"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+thính gạo,accept,1017,BỘT GẠO TẺ,Người duyệt 20/12/2026 (bảng alias_review_low): Thính là gạo rang xay.
+thịt bò băm,accept,7004,THỊT BÒ LOẠI II,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ LOẠI II.
+thịt bò thăn,accept,7005,"THỊT BÒ, LƯNG, NẠC","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt heo quay,accept,7086,"Thịt lợn nửa nạc, nửa mỡ, nướng",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt quay gần nhất là thịt lợn nửa nạc nửa mỡ nướng.
+thịt lợn nạc luộc,accept,7085002,"Thịt lợn nạc thăn, luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt lợn nạc thăn, luộc."
+trân châu lá dứa,accept,2026002,Trân châu sắn luộc ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Trân châu sắn luộc.
+tép,accept,8049,TÉP GẠO,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là TÉP GẠO.
+xôi xéo,accept,15073,Xôi xéo,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi xéo.
+xương gà,accept,7120,Xương cục,Người duyệt 20/12/2026 (bảng alias_review_low): Xương gà dùng nấu nước dùng; mục xương cục không rõ loài.
+đu đủ hườm,accept,4033,ĐU ĐỦ XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐU ĐỦ XANH.
+đầu hành lá băm nhỏ,accept,4038,HÀNH LÁ (HÀNH HOA),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH LÁ (HÀNH HOA).
+đậu phụ sốt cà chua,accept,3027,ĐẬU PHỤ NƯỚNG,"Người duyệt 20/12/2026 (bảng alias_review_low): Đậu phụ rán rồi sốt, theo người duyệt (đậu phụ rán → 3027)."
+ốc hương,accept,8075002,"Ốc hương, luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Không có mã ốc hương sống, dùng ốc hương luộc."
+ốc quế,accept,12008,BÁNH QUẾ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH QUẾ.
+aji-quick® bột chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Sản phẩm thương hiệu nhưng đúng loại bột chiên giòn.
+aji-quick® bột tẩm khô chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Sản phẩm thương hiệu nhưng đúng loại bột chiên giòn.
+bánh mì sandwich lạt,accept,1012,BÁNH MỲ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH MỲ.
+bánh tráng dẻo,accept,1010,BÁNH ĐA NEM,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH ĐA NEM.
+bóng bì,accept,7031,BÌ LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Bóng bì là bì lợn phơi rán phồng.
+bông cải,accept,4099,SÚP LƠ TRẮNG,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là SÚP LƠ TRẮNG.
+bơ trái,accept,5042,QUẢ BƠ VỎ XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là QUẢ BƠ VỎ XANH.
+bắp nếp,accept,1007,NGÔ BẮP TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NGÔ BẮP TƯƠI.
+bột bánh cuốn,accept,1017,BỘT GẠO TẺ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BỘT GẠO TẺ.
+chuối cau,accept,5007,CHUỐI TIÊU,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CHUỐI TIÊU.
+cà chua hộp,accept,4005,CÀ CHUA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÀ CHUA.
+cá rô,accept,8023,CÁ RÔ ĐỒNG,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ RÔ ĐỒNG.
+cá thu nhật,accept,8026,CÁ THU,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ THU.
+cốm dẹp,accept,1021,CỐM,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CỐM.
+củ radish,accept,4020,CỦ CẢI ĐỎ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CỦ CẢI ĐỎ.
+dừa xiêm tươi,accept,14006,NƯỚC DỪA NON TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NƯỚC DỪA NON TƯƠI.
+khổ qua tây,accept,4055,MƯỚP ĐẮNG,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MƯỚP ĐẮNG.
+lá chanh thái,accept,13059,Lá chanh,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Lá chanh.
+mì tươi,accept,1022,MỲ SỢI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỲ SỢI.
+măng vàng,accept,4053,MĂNG TRE,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MĂNG TRE.
+mắm tôm chua,accept,13013,MẮM TÉP CHUA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MẮM TÉP CHUA.
+mỡ phần,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT LỢN MỠ.
+mỳ ý,accept,1022,MỲ SỢI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỲ SỢI.
+nước cốt thơm,accept,11013,NƯỚC DỨA HỘP,"Người duyệt 20/12/2026 (bảng alias_review_low): Nước dứa ép tươi, gần nhất là nước dứa hộp."
+nước me cô đặc,accept,4065,QUẢ ME CHUA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là QUẢ ME CHUA.
+nước thơm,accept,11013,NƯỚC DỨA HỘP,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NƯỚC DỨA HỘP.
+nấm mèo ngâm mềm,accept,4121,MỘC NHĨ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỘC NHĨ.
+nấm đông cô ngâm mềm,accept,4122,NẤM HƯƠNG KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NẤM HƯƠNG KHÔ.
+nếp bắc,accept,1001,GẠO NẾP CÁI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là GẠO NẾP CÁI.
+rong biển nori,accept,4139,Rong biển,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Rong biển.
+sò điệp,accept,8080002,"Sò điệp, luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Không có mã sò điệp sống, dùng sò điệp luộc."
+sườn bò,accept,7004,THỊT BÒ LOẠI II,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ LOẠI II.
+sườn cốt lết,accept,7053,SƯỜN LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là SƯỜN LỢN.
+sấu,accept,4095,SẤU XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là SẤU XANH.
+thính gạo rang,accept,1017,BỘT GẠO TẺ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BỘT GẠO TẺ.
+thịt bò bằm,accept,7004,THỊT BÒ LOẠI II,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ LOẠI II.
+thịt cổ bò,accept,7004,THỊT BÒ LOẠI II,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ LOẠI II.
+thịt heo xông khói,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt xông khói khác trạng thái thịt tươi.
+thịt xông khói,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt xông khói khác trạng thái thịt tươi.
+trứng cá chuồn,accept,9008,TRỨNG CÁ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là TRỨNG CÁ.
+tôm đất tươi,accept,8052,TÔM ĐỒNG,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là TÔM ĐỒNG.
+xá bấu,accept,4022,CỦ CẢI TRẮNG KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Xá bấu là củ cải muối phơi khô.
+xúc xích hun khói,accept,7077,XÚC XÍCH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là XÚC XÍCH.
+đầu cá hồi,accept,8011,CÁ HỒI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ HỒI.
+đầu hành băm,accept,4038,HÀNH LÁ (HÀNH HOA),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH LÁ (HÀNH HOA).
+đầu hành trắng,accept,4038,HÀNH LÁ (HÀNH HOA),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH LÁ (HÀNH HOA).
+đậu hà lan luộc chín,accept,4031,ĐẬU HÀ LAN,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU HÀ LAN.
+đậu hũ mơ,accept,3025,ĐẬU PHỤ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU PHỤ.
+đậu ngự tươi,accept,3036002,Đậu ngự luộc,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Đậu ngự luộc.
+đậu phộng rang giã nhỏ,accept,3017,LẠC HẠT,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là LẠC HẠT.
+đọt su,accept,4110002,"Ngọn su su, luộc",Người duyệt 20/12/2026 (bảng alias_review_low): Mã 4110 trong bảng 2007 là cà muối sổi nên dùng ngọn su su luộc của Viện DD.
+ớt chuông,accept,4061,ỚT ĐỎ TO,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ỚT ĐỎ TO.
+ba chỉ xông khói,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt xông khói khác trạng thái thịt tươi.
+bacon hun khói,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt xông khói khác trạng thái thịt tươi.
+bánh phở khô,accept,1013,BÁNH PHỞ,Người duyệt 20/12/2026 (bảng alias_review_low): Bánh phở khô khác trạng thái bánh phở tươi.
+bánh quế socola,accept,12008,BÁNH QUẾ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BÁNH QUẾ.
+bánh đa vừng,accept,1041,"Bánh đa (đỏ, trắng)","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Bánh đa (đỏ, trắng)."
+bò xay,accept,7004,THỊT BÒ LOẠI II,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ LOẠI II.
+bóng lợn,accept,7031,BÌ LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Bóng là bì lợn phơi rán phồng.
+bông hành,accept,4038,HÀNH LÁ (HÀNH HOA),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH LÁ (HÀNH HOA).
+bún khô,accept,1020,BÚN,Người duyệt 20/12/2026 (bảng alias_review_low): Bún khô khác trạng thái bún tươi.
+bầu dục,accept,7030,BẦU DỤC LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là BẦU DỤC LỢN.
+bắp hạt lon,accept,1007,NGÔ BẮP TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NGÔ BẮP TƯƠI.
+bắp mỹ luộc chín,accept,1007,NGÔ BẮP TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NGÔ BẮP TƯƠI.
+bắp mỹ luộc tách hạt,accept,1007,NGÔ BẮP TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là NGÔ BẮP TƯƠI.
+bột chiên,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Bột chiên giòn.
+bột rau câu giòn,accept,4067,RAU CÂU KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là RAU CÂU KHÔ.
+chuối,accept,5007,CHUỐI TIÊU,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CHUỐI TIÊU.
+cháo dinh dưỡng thịt bò,accept,15075,Cháo dinh dưỡng thịt bò,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Cháo dinh dưỡng thịt bò.
+cháo dinh dưỡng tôm,accept,15076,Cháo dinh dưỡng tôm,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Cháo dinh dưỡng tôm.
+chè ngô,accept,15053,Chè ngô cốm,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Chè ngô cốm.
+chả cá rô phi,accept,8024,CÁ RÔ PHI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ RÔ PHI.
+chả cá thu,accept,8026,CÁ THU,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ THU.
+chả cá thu chần,accept,8026,CÁ THU,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ THU.
+chả cá thác lác rán,accept,8013,CÁ LÁC,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÁ LÁC.
+chả cá viên,accept,8064,Chả cá basa,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Chả cá basa.
+chả ram,accept,15063,Nem rán,Người duyệt 20/12/2026 (bảng alias_review_low): Chả ram gần nhất là nem rán.
+chả rươi,accept,8047,RƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là RƯƠI.
+chả ốc rán,accept,8044,ỐC VẶN,Người duyệt 20/12/2026 (bảng alias_review_low): Không rõ loại ốc; tạm lấy ốc vặn.
+cà hộp,accept,4005,CÀ CHUA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÀ CHUA.
+cà rốt hầm,accept,4007002,"Cà rốt (củ đỏ, vàng), luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Cà rốt (củ đỏ, vàng), luộc."
+cá rô phi đồng rán,accept,8024008,"Cá rô phi, chiên giòn","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Cá rô phi, chiên giòn."
+dạ dày rán,accept,7034,DẠ DÀY LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là DẠ DÀY LỢN.
+dừa rám bào sợi,accept,3001,CÙI DỪA GIÀ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CÙI DỪA GIÀ.
+giò lợn,accept,7069,GIÒ LỤA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là GIÒ LỤA.
+gân bò luộc sẵn,accept,7043,GÂN CHÂN BÒ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là GÂN CHÂN BÒ.
+gốc ngò,accept,4081,RAU MÙI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là RAU MÙI.
+"hành lá, rau mùi, hẹ",accept,4038,HÀNH LÁ (HÀNH HOA),"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+hành mùi,accept,4038,HÀNH LÁ (HÀNH HOA),"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+"hành, mùi tàu",accept,4038,HÀNH LÁ (HÀNH HOA),"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+"hành, thì là, mùi",accept,4038,HÀNH LÁ (HÀNH HOA),"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+"hành, tía tô",accept,4038,HÀNH LÁ (HÀNH HOA),"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp rau gia vị, lấy thành phần đầu."
+lòng đỏ trứng muối luộc,accept,9001,TRỨNG GÀ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là LÒNG ĐỎ TRỨNG VỊT.
+lòng đỏ trứng vịt muối,accept,9005,LÒNG ĐỎ TRỨNG VỊT,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là LÒNG ĐỎ TRỨNG VỊT.
+lạc đồ,accept,3017,LẠC HẠT,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là LẠC HẠT.
+"lạc, vừng rang",accept,3017,LẠC HẠT,"Người duyệt 20/12/2026 (bảng alias_review_low): Hỗn hợp lạc vừng, lấy thành phần đầu."
+muối vừng lạc,accept,15074,Muối vừng,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Muối vừng.
+màu dầu điều,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)."
+màu điều,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)."
+mì spaghetti,accept,1022,MỲ SỢI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỲ SỢI.
+mì udon tươi,accept,1022,MỲ SỢI,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MỲ SỢI.
+măng khô chần,accept,4051,MĂNG KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MĂNG KHÔ.
+măng khô nấu,accept,4051,MĂNG KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MĂNG KHÔ.
+măng vàng luộc,accept,4053,MĂNG TRE,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là MĂNG TRE.
+mọc thịt chiên,accept,7118002,"Mọc, từ thịt lợn, nấu canh","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Mọc, từ thịt lợn, nấu canh."
+mọc thịt luộc,accept,7118002,"Mọc, từ thịt lợn, nấu canh","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Mọc, từ thịt lợn, nấu canh."
+riêu cua đồng,accept,8034,CUA ĐỒNG,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là CUA ĐỒNG.
+salad carol,accept,4090,RAU SÀ LÁCH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là RAU SÀ LÁCH.
+salad iceberg,accept,4090,RAU SÀ LÁCH,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là RAU SÀ LÁCH.
+sữa chua không đường th true yogurt,accept,10036,"Sữa chua, đặc, không đường","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Sữa chua, đặc, không đường."
+sữa tươi có đường,accept,10015,"Sữa, bò, tiệt trùng, có đường, toàn phần, trắng ","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Sữa, bò, tiệt trùng, có đường, toàn phần, trắng."
+sữa tươi thanh trùng có đường mộc châu,accept,10015,"Sữa, bò, tiệt trùng, có đường, toàn phần, trắng ","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Sữa, bò, tiệt trùng, có đường, toàn phần, trắng."
+thịt bò có gân hầm,accept,7043006,"Thịt bò, gân, kho/om","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt bò, gân, kho/om."
+thịt bò nạc hầm,accept,7005,"THỊT BÒ, LƯNG, NẠC","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+thịt gà rán,accept,7013,THỊT GÀ TA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT GÀ TA.
+thịt gà ta luộc,accept,7106002,"Thịt gà, ta, lườn, đùi, luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt gà, ta, lườn, đùi, luộc."
+thịt gà đùi rang,accept,7088,"Thịt gà công nghiệp, đùi, tươi","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt gà công nghiệp, đùi, tươi."
+thịt gà đùi sốt,accept,7088,"Thịt gà công nghiệp, đùi, tươi","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt gà công nghiệp, đùi, tươi."
+thịt gà đùi xào sả ớt,accept,7088,"Thịt gà công nghiệp, đùi, tươi","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt gà công nghiệp, đùi, tươi."
+thịt lợn băm,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn băm xào,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT LỢN NỬA NẠC, NỬA MỠ."
+thịt lợn mông sấn,accept,7112,"Thịt lợn, mông, sống","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt lợn, mông, sống."
+tàu hủ ky chiên,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU PHỤ CHÚC.
+tàu hủ ky cọng,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU PHỤ CHÚC.
+tôm hấp đông lạnh,accept,8051002,"Tôm biển, luộc","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Tôm biển, luộc."
+tỏi chiên,accept,4103,TỎI TA,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là TỎI TA.
+xôi gấc,accept,15070,Xôi gấc,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi gấc.
+xôi lạc,accept,15071,Xôi lạc,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi lạc.
+xôi đậu đen,accept,15078,Xôi đỗ đen,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi đỗ đen.
+xôi đỗ xanh,accept,15069,Xôi đỗ xanh,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi đỗ xanh.
+xôi đỗ đen,accept,15078,Xôi đỗ đen,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Xôi đỗ đen.
+đùi gà rán,accept,7088,"Thịt gà công nghiệp, đùi, tươi","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Thịt gà công nghiệp, đùi, tươi."
+đầu hành băm nhỏ,accept,4038,HÀNH LÁ (HÀNH HOA),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là HÀNH LÁ (HÀNH HOA).
+đậu phộng rang giã nhuyễn,accept,3017,LẠC HẠT,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là LẠC HẠT.
+đậu xanh đồ,accept,3010,ĐẬU XANH (ĐẬU TẮT),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU XANH (ĐẬU TẮT).
+đậu xanh đỗ,accept,3010,ĐẬU XANH (ĐẬU TẮT),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU XANH (ĐẬU TẮT).
+đỗ đen hầm,accept,3004,ĐẬU ĐEN (HẠT),Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là ĐẬU ĐEN (HẠT).
+ơt sừng cắt sợi,accept,13039,Ớt tươi,Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là Ớt tươi.
+bò fillet,accept,7005,"THỊT BÒ, LƯNG, NẠC","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ, LƯNG, NẠC."
+bò sirlion úc,accept,7006,"THỊT BÒ, LƯNG, NẠC VÀ MỠ","Người duyệt 20/12/2026 (bảng alias_review_low): Thành phần chính là THỊT BÒ, LƯNG, NẠC VÀ MỠ."
+bắp non luộc,accept,4058,NGÔ BAO TỬ,Người duyệt 20/12/2026 (bảng alias_review_low): Bắp non = ngô bao tử.
+bột chiên giòn ajiquick,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Bột chiên giòn (nhãn hàng) cùng loại mục VDD.
+bột xù xay nhuyễn vừa,accept,13067,Bột chiên xù,Người duyệt 20/12/2026 (bảng alias_review_low): Bột xù = bột chiên xù.
+chuối chín,accept,5007,CHUỐI TIÊU,Người duyệt 20/12/2026 (bảng alias_review_low): Chuối chín giống chuối tiêu.
+chuối doli,accept,5007,CHUỐI TIÊU,Người duyệt 20/12/2026 (bảng alias_review_low): Chuối chín giống chuối tiêu.
+chuối laba,accept,5007,CHUỐI TIÊU,Người duyệt 20/12/2026 (bảng alias_review_low): Chuối chín giống chuối tiêu.
+chả huế cây,accept,7069,GIÒ LỤA,Người duyệt 20/12/2026 (bảng alias_review_low): Chả Huế gần giò lụa.
+cây hành tím,accept,4037,HÀNH CỦ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Hành tím = hành củ.
+cơm gấc,accept,4034,GẤC,Người duyệt 20/12/2026 (bảng alias_review_low): Cơm gấc là ruột gấc.
+cơm mẻ đặc,accept,13049,Mẻ,Người duyệt 20/12/2026 (bảng alias_review_low): Cơm mẻ = mẻ.
+cọng cải chua,accept,4112,DƯA CẢI BẸ,Người duyệt 20/12/2026 (bảng alias_review_low): Cọng cải chua = dưa cải.
+củ hành tím nướng,accept,4037,HÀNH CỦ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Hành tím nướng → hành củ.
+củ tỏi nướng vàng,accept,4103,TỎI TA,Người duyệt 20/12/2026 (bảng alias_review_low): Tỏi nướng → tỏi ta.
+da heo luộc,accept,7031,BÌ LỢN,Người duyệt 20/12/2026 (bảng alias_review_low): Da heo luộc → bì lợn.
+dưa chuột ngâm,accept,4114,DƯA CHUỘT MUỐI,Người duyệt 20/12/2026 (bảng alias_review_low): Dưa chuột ngâm = dưa chuột muối.
+gia vị nêm sẵn aji-quick bột tẩm khô chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Bột chiên giòn (nhãn hàng) cùng loại mục VDD.
+gia vị nêm sẵn aji-quick® bột tẩm khô chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Bột chiên giòn (nhãn hàng) cùng loại mục VDD.
+gvns ajiquick bột chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Bột chiên giòn (nhãn hàng) cùng loại mục VDD.
+gvns ajiquick bột tẩm khô chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Bột chiên giòn (nhãn hàng) cùng loại mục VDD.
+gói bột chiên giòn,accept,13045,Bột chiên giòn,Người duyệt 20/12/2026 (bảng alias_review_low): Bột chiên giòn (nhãn hàng) cùng loại mục VDD.
+gừng nướng đập dập,accept,13003,GỪNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Gừng nướng → gừng tươi.
+heavy cream,accept,12079,Kem tươi,Người duyệt 20/12/2026 (bảng alias_review_low): Heavy cream = kem tươi (theo người duyệt).
+hành củ nướng,accept,4037,HÀNH CỦ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Hành củ nướng → hành củ.
+hành tím ấn độ,accept,4037,HÀNH CỦ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Hành tím Ấn Độ → hành củ.
+lá tàu hũ ky khô,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Lá tàu hũ ky = đậu phụ chúc.
+lá tàu hủ ky,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Lá tàu hũ ky = đậu phụ chúc.
+lá tàu hủ ky khô,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Lá tàu hũ ky = đậu phụ chúc.
+lát phô mai,accept,10009,PHO MÁT,Người duyệt 20/12/2026 (bảng alias_review_low): Phô mai lát.
+lạp xưởng áp chảo,accept,7071,LẠP XƯỜNG,Người duyệt 20/12/2026 (bảng alias_review_low): Lạp xưởng áp chảo.
+màu điều dầu,accept,6002,"DẦU THẢO MỘC (LẠC, VỪNG, CÁM...)",Người duyệt 20/12/2026 (bảng alias_review_low): Dầu điều = dầu thực vật.
+mỡ băm,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ heo sống → thịt lợn mỡ.
+mỡ gáy heo,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ heo sống → thịt lợn mỡ.
+mỡ heo băm,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ heo sống → thịt lợn mỡ.
+mỡ heo băm nhỏ,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ heo sống → thịt lợn mỡ.
+mỡ heo cắt nhỏ,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ heo sống → thịt lợn mỡ.
+mỡ heo xay,accept,7016,THỊT LỢN MỠ,Người duyệt 20/12/2026 (bảng alias_review_low): Mỡ heo sống → thịt lợn mỡ.
+nước màu dừa,accept,13031,Nước hàng,Người duyệt 20/12/2026 (bảng alias_review_low): Nước màu dừa = nước hàng.
+nấm hương băm,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nấm hương cắt nhỏ,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nấm hương cắt sợi,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nấm hương loại nhỏ,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nấm rơm luộc,accept,4125,NẤM RƠM,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm rơm luộc.
+nấm rơm luộc chín,accept,4125,NẤM RƠM,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm rơm luộc.
+nấm đông cô cắt sợi,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nấm đông cô nhật,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nấm đông cô tai nhỏ,accept,4123,NẤM HƯƠNG TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Nấm hương tươi.
+nếp mới,accept,1002,GẠO NẾP MÁY (Loại thường),Người duyệt 20/12/2026 (bảng alias_review_low): Nếp mới.
+quả sấu,accept,4095,SẤU XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Quả sấu.
+rễ ngò,accept,4081,RAU MÙI,Người duyệt 20/12/2026 (bảng alias_review_low): Rễ ngò = rau mùi.
+salad romaine,accept,4090,RAU SÀ LÁCH,Người duyệt 20/12/2026 (bảng alias_review_low): Xà lách romaine.
+salad roman,accept,4090,RAU SÀ LÁCH,Người duyệt 20/12/2026 (bảng alias_review_low): Xà lách romaine.
+sấu quả to,accept,4095,SẤU XANH,Người duyệt 20/12/2026 (bảng alias_review_low): Quả sấu.
+sữa,accept,10001,SỮA BÒ TƯƠI,Người duyệt 20/12/2026 (bảng alias_review_low): Sữa.
+thit heo xay,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt heo xay.
+thịt gà luộc,accept,7106002,"Thịt gà, ta, lườn, đùi, luộc",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt gà luộc.
+thịt heo phần nách,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt nách → nửa nạc nửa mỡ.
+thịt heo xay nhuyễn,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt heo xay.
+thịt nách băm có mỡ,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt nách → nửa nạc nửa mỡ.
+thịt nách có da,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt nách → nửa nạc nửa mỡ.
+thịt nách hoặc thịt ba chỉ,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt nách → nửa nạc nửa mỡ.
+thịt nách không da,accept,7018,"THỊT LỢN NỬA NẠC, NỬA MỠ",Người duyệt 20/12/2026 (bảng alias_review_low): Thịt nách → nửa nạc nửa mỡ.
+thịt nạc bò mềm,accept,7005,"THỊT BÒ, LƯNG, NẠC",Người duyệt 20/12/2026 (bảng alias_review_low): Nạc bò.
+thịt ốc móng tay,accept,8074002,"Ốc móng tay, luộc",Người duyệt 20/12/2026 (bảng alias_review_low): Ốc móng tay.
+"trứng gà chiên, cắt sợi",accept,9001,TRỨNG GÀ,Người duyệt 20/12/2026 (bảng alias_review_low): Trứng gà chiên.
+trứng luộc,accept,9001,TRỨNG GÀ,Người duyệt 20/12/2026 (bảng alias_review_low): Trứng luộc.
+tàu hũ ki cọng,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hũ ki cọng mềm,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hũ ky cọng,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hũ ky lá khô,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hũ ky non,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ki lá ngâm nở,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ky,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ky cọng tươi,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ky loại mềm,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ky lớn,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ky ngâm mềm,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tàu hủ ky tươi,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+tôm hấp,accept,8051002,"Tôm biển, luộc",Người duyệt 20/12/2026 (bảng alias_review_low): Tôm hấp.
+tôm khô rang,accept,8053,TÔM KHÔ,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm khô rang.
+tôm làm sạch,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm lột vỏ,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm lột vỏ cắt hạt lựu,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+"tôm nguyên con, bóc vỏ",accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm tươi nguyên vỏ,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm vột vỏ,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm đông lạnh bóc vỏ,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm đông lạnh to siêu thị,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+tôm đông lạnh tươi,accept,8051,TÔM BIỂN,Người duyệt 20/12/2026 (bảng alias_review_low): Tôm.
+váng đậu tươi,accept,3026,ĐẬU PHỤ CHÚC,Người duyệt 20/12/2026 (bảng alias_review_low): Tàu hũ ky = đậu phụ chúc.
+xôi lá cẩm hoặc xôi nếp than,accept,1024002,Xôi nếp cẩm,Người duyệt 20/12/2026 (bảng alias_review_low): Xôi nếp cẩm.
+xôi đậu phộng,accept,15071,Xôi lạc,Người duyệt 20/12/2026 (bảng alias_review_low): Xôi lạc.
+xả,accept,13024,Sả,Người duyệt 20/12/2026 (bảng alias_review_low): Xả = sả.
+xốt tương cà,accept,13032,Nước sốt cà chua,Người duyệt 20/12/2026 (bảng alias_review_low): Xốt cà chua.
+ốc móng tay,accept,8074002,"Ốc móng tay, luộc",Người duyệt 20/12/2026 (bảng alias_review_low): Ốc móng tay.
+ớt chuông x,accept,4061,ỚT ĐỎ TO,Người duyệt 20/12/2026 (bảng alias_review_low): Ớt chuông.
+ớt ngọt đà lạt,accept,4061,ỚT ĐỎ TO,Người duyệt 20/12/2026 (bảng alias_review_low): Ớt chuông.
+ớt sừng màu xanh,accept,13039,Ớt tươi,Người duyệt 20/12/2026 (bảng alias_review_low): Ớt tươi.
+ớt xanh băm,accept,13039,Ớt tươi,Người duyệt 20/12/2026 (bảng alias_review_low): Ớt tươi.
+ớt xanh đỏ băm,accept,13039,Ớt tươi,Người duyệt 20/12/2026 (bảng alias_review_low): Ớt tươi.
+"ớt đỏ nhỏ, non",accept,13039,Ớt tươi,Người duyệt 20/12/2026 (bảng alias_review_low): Ớt tươi.
+dưa muối,accept,4118,"NHÚT (MUỐI TỪ MÍT NON, NGỌN ĐẬU XANH NON...)",Người duyệt nhập mã trong notebook ngày 2026-12-20
+sườn sụn quay,accept,7053,SƯỜN LỢN,Người duyệt nhập mã trong notebook ngày 2026-12-20
+thịt đùi gà tẩm bột chiên,accept,7105002,"Thịt gà, ta, đùi, luộc",Người duyệt nhập mã trong notebook ngày 2026-12-20

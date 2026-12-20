@@ -1,0 +1,7 @@
+﻿id,name,meal_times,_meta
+mt01,Vietnamese Rice Meal,"[""lunch"", ""dinner""]","{""source_ids"": [""source_design""]}"
+mt02,Rice Plate Meal,"[""breakfast"", ""lunch"", ""dinner""]","{""source_ids"": [""source_design""]}"
+mt03,Noodle Meal,"[""breakfast"", ""lunch"", ""dinner""]","{""source_ids"": [""source_design""]}"
+mt04,Light Meal,"[""breakfast"", ""lunch""]","{""source_ids"": [""source_design""]}"
+mt05,Porridge Meal,"[""breakfast"", ""lunch"", ""dinner""]","{""source_ids"": [""source_design""]}"
+mt06,Salad Meal,"[""lunch"", ""dinner""]","{""source_ids"": [""source_design""]}"

@@ -30,16 +30,22 @@ flowchart LR
     R --> N["Tính dinh dưỡng công thức"]
     F --> N
     N --> K["KB: Dish, Meal, Menu, UserProfile"]
-    V["Viện DD: 1092 món (chỉ tham chiếu)"] -.-> K
+    V["Viện DD: 1092 món tham chiếu"] --> Curation["curation/vdd_dishes.csv<br/>405 dòng accept"]
+    Curation --> R
 ```
 
 | Nguồn | Vai trò trong KB | `source_id` |
 |---|---|---|
 | monngonmoingay.com (SOT01) | Công thức, số suất, định lượng nguyên liệu. Không lưu HTML hay nguyên văn công thức | `source_sot01` |
 | Bảng thành phần thực phẩm Việt Nam 2007 (SOT02) | Nguồn chính cho hàm lượng dinh dưỡng, 526 mã | `source_sot02` |
-| CSDL trực tuyến Viện Dinh dưỡng (viendinhduong.vn) | Nguồn thứ hai: chỉ các mã mới (không có trong bảng 2007) và chỉ những tên đã được duyệt | `source_vdd` |
+| [CSDL trực tuyến Viện Dinh dưỡng](https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-thuc-pham) | Thực phẩm: mã mới so với bảng 2007 và tên đã duyệt. Món ăn: nguồn công thức thứ hai, thành phần và gram/khẩu phần chép từ ảnh vào `curation/vdd_dishes.csv` | `source_vdd` |
 | USDA SR Legacy 28 | Bù các chỉ số còn thiếu; cung cấp khẩu phần để đổi đơn vị | `source_usda_sr28` |
 | DGA 2020–2025, Health Canada (EER, RDA, AMDR), WHO, NHLBI, FAO/INFOODS | Căn cứ cho các luật năng lượng, nhu cầu chất, BMI, kiểm tra dữ liệu | xem [kb/sources.md](kb/sources.md) |
+
+Bảng món Viện Dinh dưỡng có 412 dòng: 405 accept và 7 reject. `prepare_data.py --reuse-sot01` giữ các công thức
+SOT01 đã parse, đọc lại bảng này và tạo công thức một suất cho mỗi dòng được nhận. Năng lượng tính từ nguyên liệu
+được so với năng lượng in trong ảnh (trung vị tỷ số ~1,00). Ảnh ghi gram phần ăn được nên không nhân tỷ lệ ăn được.
+Trong bản dựng hiện tại có 252 món từ Viện và 240 món SOT01.
 
 ## 3. Concepts (12)
 
@@ -51,7 +57,7 @@ flowchart LR
 | `nutrient_content` | Hàm lượng của một Food cho một Nutrient trên 100 g phần ăn được | `value` (số hoặc null), `status`, `source_id`, `source_record_id` |
 | `allergen` | 5 tác nhân: sữa, trứng, đậu nành, đậu phộng, giáp xác | — |
 | `diet_pattern` | ordinary, vegetarian (lacto-ovo), vegan | — |
-| `dish` | Món từ một công thức SOT01 | `servings`, `recipe_status`, `source_url`, `_meta.grade`, `_meta.skipped_seasonings` |
+| `dish` | Món từ công thức SOT01 hoặc bảng món Viện Dinh dưỡng đã duyệt | `servings`, `recipe_status`, `source_url`, `_meta.grade`, `_meta.skipped_seasonings`, `_meta.component_dishes` |
 | `meal` | Bữa ăn theo một template và một thời điểm | `meal_type` ∈ breakfast/lunch/dinner |
 | `menu` | Thực đơn một ngày, đúng 3 bữa | — |
 | `user_profile` | Hồ sơ người dùng giả lập | `profile`, `weight_goal`, `nutrition_goal`, `allergy_status`, `avoid_status` |
@@ -206,35 +212,53 @@ Thứ tự ưu tiên trạng thái là `rejected > requires_review > eligible_in
 
 Chi tiết IF–THEN của từng luật ở [kb/rules.md](kb/rules.md).
 
+Luật chay của bản dựng theo quyết định người duyệt ngày 20/12 được hiện thực ở `kb_facts.py` và
+`estimate_to_kb.py`, rồi R03/R05 sử dụng Facts tạo ra:
+
+- Food được accept trong `curation/food_attributes.csv` nhận origin, dị nguyên và trạng thái complete.
+  Origin thịt, hải sản, côn trùng chỉ hợp ordinary. Trứng/sữa hoặc dị nguyên trứng/sữa hợp ordinary và lacto-ovo.
+  Các origin còn lại hợp cả ba diet theo quy ước đã duyệt.
+- Gia vị bỏ qua có diet chưa complete được xét theo tên. Tên có “chay” hoặc sữa thực vật hợp cả ba diet;
+  dấu hiệu thịt/cá/hải sản/mắm chặn hai diet chay; trứng/sữa chặn vegan. Tên còn chưa rõ được cho qua về diet.
+- Món chay là món không có thịt, trứng, sữa, gà, cá, hải sản (lacto-ovo cho phép trứng, sữa). Nguyên liệu chưa rõ
+  nguồn gốc không chặn (`kb_facts.diets_for`, `seasoning_diets`).
+- Trạng thái dị ứng vẫn đọc riêng từ bằng chứng đã duyệt. Số món hợp lacto-ovo bao gồm các món hợp vegan.
+
+### Món ghép
+
+Một món có thể gồm món khác, ví dụ cơm phần = cơm trắng + cá thu kho + canh cải. Khi một dòng thành phần trùng tên
+một món đã tính đủ, pipeline lấy nguyên liệu của món con theo tỷ lệ gram dòng / tổng gram món con. Luật này được
+xét trước alias (người duyệt 20/12). Danh sách món con ghi ở `dish._meta.component_dishes`. Bản dựng có 39 món ghép.
+
 ## 8. Quy mô dữ liệu dự kiến
 
 | Hạng mục | KB gốc (`main`) | Đích |
 |---|---:|---:|
 | Food | 30 | Số mã thực tế được món hợp lệ dùng (không đặt mốc) |
 | Nutrient | 6 | 16 |
-| Dish | 12 | 150, theo 12 role |
-| Meal | 15 | 120, theo 6 template và 3 thời điểm |
-| Menu | 5 | 30, mỗi thực đơn 3 bữa |
+| Dish | 12 | Tối thiểu 150 theo 12 role, nhận mọi món đã đạt; hiện có 492 |
+| Meal | 15 | 240, theo 6 template và 3 thời điểm (phương án B) |
+| Menu | 5 | 60, mỗi thực đơn 3 bữa |
 | UserProfile | 7 | 30 hồ sơ mới |
 | Test | 14 ca đặc tả, 65 unit test | 24 ca đặc tả TC01–TC24 cùng unit test |
 
-**150 món theo role chính:** staple 10, main_dish 35, vegetable_dish 22, soup 20, rice_plate 12, noodle_dish 14, light_dish 10, porridge 7, salad 6, side_dish 5, dessert 6, beverage 3.
+**Mức tối thiểu 150 món theo role chính:** staple 10, main_dish 35, vegetable_dish 22, soup 20, rice_plate 12, noodle_dish 14, light_dish 10, porridge 7, salad 6, side_dish 5, dessert 6, beverage 3.
 
-**120 bữa theo template và thời điểm:**
+**240 bữa theo template và thời điểm (phương án B, người duyệt 20/12):**
 
 | Template | Sáng | Trưa | Tối | Tổng |
 |---|---:|---:|---:|---:|
-| MT01 | 0 | 22 | 23 | 45 |
-| MT02 | 3 | 8 | 9 | 20 |
-| MT03 | 10 | 7 | 8 | 25 |
-| MT04 | 12 | 3 | 0 | 15 |
-| MT05 | 5 | 1 | 1 | 7 |
-| MT06 | 0 | 4 | 4 | 8 |
-| **Tổng** | **30** | **45** | **45** | **120** |
+| MT01 | 0 | 55 | 55 | 110 |
+| MT02 | 7 | 7 | 8 | 22 |
+| MT03 | 12 | 8 | 8 | 28 |
+| MT04 | 28 | 6 | 0 | 34 |
+| MT05 | 8 | 3 | 3 | 14 |
+| MT06 | 0 | 16 | 16 | 32 |
+| **Tổng** | **55** | **95** | **90** | **240** |
 
-**Cùng 120 bữa theo chế độ ăn:** ordinary 80 (20/30/30), lacto-ovo 24 (6/9/9), vegan 16 (4/6/6).
+**Cùng 240 bữa theo chế độ ăn:** ordinary 200 (45/80/75), lacto-ovo 24 (6/9/9), vegan 16 (4/6/6).
 
-**30 thực đơn:** ordinary 20, lacto-ovo 6, vegan 4.
+**60 thực đơn:** ordinary 50, lacto-ovo 6, vegan 4.
 
 **Bộ test:** giữ TC01–TC14 với ID mới và thêm TC15–TC24:
 
@@ -255,42 +279,69 @@ Chi tiết IF–THEN của từng luật ở [kb/rules.md](kb/rules.md).
 
 Bản dựng ở `build/v1/kb/` gồm bốn JSON và thư mục `csv/` (một CSV cho mỗi loại thực thể, cùng `edges.csv`, `negative_edges.csv`, `sources.csv`). Thư mục `kb/` vẫn là KB gốc và chỉ được thay khi bản dựng đạt.
 
-**Trạng thái: BLOCKED ở Dish, Meal, Menu.** Validator báo 0 lỗi và 7 cảnh báo Atwater (do dữ liệu nguồn). Toàn bộ 147 unit test đạt.
+**Trạng thái: PASS** (lần đầu, 20/12). Validator 0 lỗi, 17 cảnh báo (Atwater, dữ liệu nguồn). 151 unit test OK.
+Mọi quota tổng và quota role đều đạt.
 
 | Hạng mục | Hiện có | Đích | Thiếu |
 |---|---:|---:|---:|
-| Food | 127 | — | — |
-| Nutrient / NutrientContent | 16 / 2032 | 16 / 16 × Food | 0 |
-| Dish | 87 | 150 | 63 |
-| Meal | 47 | 120 | 73 |
-| Menu | 20 | 30 | 10 |
+| Food | 343 | — | — |
+| Nutrient / NutrientContent | 16 / 5488 | 16 / 16 × Food | 0 |
+| Dish | 492 | Tối thiểu 150 và quota từng role | 0 |
+| Meal | 240 | 240 | 0 |
+| Menu | 60 | 60 | 0 |
 | UserProfile | 30 | 30 | 0 |
 | MealRole / MealTemplate | 12 / 6 | 12 / 6 | 0 |
 
-**Từ crawl đến món:** đọc được 2490/2490 trang, không lỗi; 2422 trang có số suất. Có 157 công thức hợp lệ theo cách tính ước lượng (mọi nguyên liệu chính đều tính được); chọn 87 món theo quota role.
+**Từ nguồn đến món:** 2.490 công thức SOT01 + 405 món Viện = 2.895 công thức, 492 món hợp lệ và vào KB
+(240 SOT01, 252 Viện; 39 món ghép). Quota role chỉ là mức tối thiểu. Trong 343 Food có 34 thực phẩm USDA,
+còn lại là mã BTP 2007 hoặc mã mới của Viện.
 
-| Role | Chọn / đích | Role | Chọn / đích |
+| Role | Có / tối thiểu | Role | Có / tối thiểu |
 |---|---:|---|---:|
-| staple | 0 / 10 | noodle_dish | 0 / 14 |
-| main_dish | 35 / 35 | light_dish | 9 / 10 |
-| vegetable_dish | 7 / 22 | porridge | 4 / 7 |
-| soup | 20 / 20 | salad | 6 / 6 |
-| rice_plate | 3 / 12 | side_dish | 3 / 5 |
-| dessert | 0 / 6 | beverage | 0 / 3 |
+| staple | 13 / 10 | noodle_dish | 94 / 14 |
+| main_dish | 122 / 35 | light_dish | 41 / 10 |
+| vegetable_dish | 30 / 22 | porridge | 31 / 7 |
+| soup | 37 / 20 | salad | 25 / 6 |
+| rice_plate | 31 / 12 | side_dish | 14 / 5 |
+| dessert | 36 / 6 | beverage | 18 / 3 |
 
-**Bữa theo template** (sáng/trưa/tối): MT01 = 0, vì không có món staple (SOT01 không có công thức cơm trắng); MT02 = 3/8/9, đủ; MT03 = 0, vì không có noodle_dish; MT04 = 9/3/0; MT05 = 5/1/1, đủ; MT06 = 0/4/4, đủ. Cả 47 bữa và 20 thực đơn đều thuộc ordinary.
+**Chế độ ăn** (số món hợp ordinary / lacto-ovo / vegan; lacto-ovo gồm cả vegan):
 
-**Dinh dưỡng:** trong 2032 bản ghi có 1563 giá trị dương, 186 giá trị 0 và 283 giá trị chưa biết. Theo nguồn: SOT02 1558, USDA SR28 362, Viện Dinh dưỡng 112. Chỉ số thiếu nhiều nhất trong 127 Food là VITB12 (42), VITA_RAE (41), DFE (36), VITB6A (35), ZN (28), FIBC (23). Năng lượng, đạm và carbohydrate không thiếu.
+| Role | ordinary | lacto-ovo | vegan | Role | ordinary | lacto-ovo | vegan |
+|---|---:|---:|---:|---|---:|---:|---:|
+| staple | 13 | 13 | 13 | noodle_dish | 94 | 0 | 0 |
+| main_dish | 122 | 10 | 2 | light_dish | 41 | 11 | 7 |
+| vegetable_dish | 30 | 18 | 17 | porridge | 31 | 4 | 4 |
+| soup | 37 | 1 | 0 | salad | 25 | 2 | 0 |
+| rice_plate | 31 | 1 | 1 | side_dish | 14 | 7 | 1 |
+| dessert | 36 | 28 | 18 | beverage | 18 | 17 | 7 |
+| **Tổng** | **492** | **112** | **70** | | | | |
+
+240 bữa đạt mọi ô quota ở mục 8, `exhausted_cells` rỗng; 60 thực đơn gồm 50 ordinary, 6 lacto-ovo và 4 vegan.
+
+**Dinh dưỡng:** 5.488 bản ghi gồm 3.795 giá trị dương, 475 giá trị 0 và 1.218 giá trị chưa biết.
+Theo nguồn: SOT02 3.687, Viện 1.200, USDA SR28 601. Số Food thiếu theo chỉ số (trên 343):
+
+| ENERC | PROTCNT | FAT | CHOCDF | FIBC | CA | FE | ZN |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 4 | 3 | 44 | 9 | 77 | 16 | 39 | 111 |
+
+| VITA_RAE | THIA | RIBF | NIA | VITB6A | DFE | VITB12 | VITC |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 151 | 74 | 70 | 83 | 148 | 152 | 166 | 71 |
+
+Carbohydrate âm do làm tròn ở bảng Viện (> −0,5 g, ví dụ thịt ngan luộc −0,03) được đặt về 0.
 
 **Hạn chế đã biết:**
 
-1. Cả 127 Food đều có `allergen_status` và `diet_status` là `unknown`. Bảng dinh dưỡng 2007, CSDL Viện và USDA không phải bằng chứng về dị ứng hay chế độ ăn, và danh sách mã dị ứng của bảng 2013 không được dùng lại. Hệ quả:
-   - chưa có cạnh `contains_allergen`;
-   - R05 trả `requires_review` cho người có dị ứng;
-   - mới có 1 món vegan và 1 món lacto-ovo, nên chưa sinh được bữa hay thực đơn chay.
-2. 30 hồ sơ được sinh khi danh mục Food và Dish còn rỗng, nên chưa có cạnh sở thích (REL12, REL17) và cần tránh (REL11). Cạnh "thích món chứa dị nguyên" của `user_028` đang hoãn.
-3. Chưa có món cho các role staple, noodle_dish, dessert, beverage. Phần thiếu ở noodle_dish chủ yếu do lượng dùng chung ("hành tỏi băm"), đơn vị của đậu hũ chiên và sả cây chưa quy đổi được.
-4. Năng lượng thực đơn thấp: 356–1093 kcal mỗi người mỗi ngày (trung vị 682), trong khi `user_001` cần 2000 kcal. Lý do: không có món staple (cơm), mỗi bữa thường chỉ 1–3 món, và dầu ăn không ghi lượng thì không được tính. R14 vẫn xếp hạng theo độ lệch, nhưng chưa thực đơn nào đạt mục tiêu.
+1. 203 Food có trạng thái dị ứng/diet complete từ quyết định đã duyệt, 140 Food còn unknown. Có 26 cạnh
+   `contains_allergen`. Nguyên liệu chưa rõ nguồn gốc không chặn chay, nên khả năng hợp chay phụ thuộc quy ước duyệt.
+2. Chưa có bún/phở/mì chay, canh chay; món chính chay ít (10 lacto-ovo, 2 vegan) nên bữa chay lặp món chính.
+3. 30 hồ sơ được sinh khi danh mục Food và Dish còn rỗng, nên chưa có cạnh sở thích (REL12, REL17) và cần tránh (REL11). Cạnh "thích món chứa dị nguyên" của `user_028` đang hoãn.
+4. 1.218/5.488 giá trị dinh dưỡng chưa biết, nhiều nhất VITB12, DFE, VITA_RAE, VITB6A, ZN.
+5. Hệ số cơm tẻ chín → gạo sống (0,5236) dùng chung cho xôi và cơm gạo lứt (gần đúng). Nước dùng tính như nước
+   (bảng Viện ghi ~16 kcal/100 g) nên món có canh hơi thấp năng lượng.
+7. `kb/` vẫn là KB cũ. KB V1 ở `build/v1/kb` (PASS), chưa thay vào `kb/` và chưa chạy `package_kb.py` (chờ người duyệt).
 
 ## 10. Thay đổi so với KB gốc (tóm tắt)
 
@@ -304,5 +355,5 @@ Bản dựng ở `build/v1/kb/` gồm bốn JSON và thư mục `csv/` (một CS
 | Giá trị thiếu | — | null (unknown), khác 0; không bắt buộc đủ 16 giá trị |
 | Hồ sơ | 7, `context` lẫn mục tiêu | 30 mới, `profile` + `weight_goal` + `nutrition_goal` |
 | Bối cảnh bữa | lưu trong hồ sơ | tham số truy vấn 3 trường |
-| Dish | 12, nhập tay | từ công thức SOT01, có `source_url`, `skipped_seasonings`, hạng A/B |
-| Test | TC01–TC14, 65 unit test | TC01–TC24, 147 unit test |
+| Dish | 12, nhập tay | 492 món: công thức SOT01 và món Viện đã duyệt, có `source_url`, `skipped_seasonings`, hạng A/B, món ghép |
+| Test | TC01–TC14, 65 unit test | TC01–TC24, 151 unit test |

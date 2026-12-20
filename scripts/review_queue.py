@@ -94,7 +94,7 @@ def passed_dishes(dishes, strict):
         rows.append({"name": d["name"], "url": d["url"], "strict_p3": d["canonical"] in strict,
                      "counted": d["counted"], "listed": d["listed"], "counted_grams": round(d["counted_grams"]),
                      "kcal": rnd("ENERC"), "protein_g": rnd("PROTCNT"), "fat_g": rnd("FAT"), "carb_g": rnd("CHOCDF"),
-                     "counted_lines": " | ".join(f"{r['name']} {round(r['grams'])} g [{r['sot02'] or 'USDA ' + r['ndb_no']}]"
+                     "counted_lines": " | ".join(f"{r['name']} {round(r['grams'])} g [{r['sot02'] or ('USDA ' + r['ndb_no'] if r['ndb_no'] else 'món ' + r.get('component_dish', ''))}]"
                                                  for r in d["ingredients"] if "grams" in r),
                      "skipped_lines": " | ".join(f"{r['name']}: {r.get('missing_amount_category') or r['skip']}"
                                                  for r in d["ingredients"] if "grams" not in r and r["role"] != "discard")})

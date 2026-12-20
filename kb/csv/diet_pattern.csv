@@ -1,0 +1,4 @@
+﻿id,name,policy_description,policy_status,_meta
+diet_ordinary,Ăn thông thường,Không loại theo nguồn gốc; dị ứng và cần tránh vẫn bắt buộc xét riêng.,complete,"{""source_ids"": [""source_design""]}"
+diet_vegetarian,Ăn chay lacto-ovo,"Cho phép thực vật, trứng, sữa; loại thịt, cá và hải sản. Phô mai không rõ rennet: chưa xác định.",complete,"{""source_ids"": [""source_vegetarian"", ""source_design""]}"
+diet_vegan,Thuần chay,"Chỉ thực phẩm từ thực vật; loại trứng, sữa, thịt, hải sản và thành phần động vật khác.",complete,"{""source_ids"": [""source_vegan"", ""source_design""]}"

@@ -36,15 +36,15 @@ from kb_loader import KnowledgeBase  # noqa: E402
 
 TIMES = ("breakfast", "lunch", "dinner")
 DIETS = ("diet_vegan", "diet_vegetarian", "diet_ordinary")   # thứ tự ưu tiên mục 7.2
-TEMPLATE_QUOTA = {  # bảng 7.3
-    "mt01": {"lunch": 22, "dinner": 23}, "mt02": {"breakfast": 3, "lunch": 8, "dinner": 9},
-    "mt03": {"breakfast": 10, "lunch": 7, "dinner": 8}, "mt04": {"breakfast": 12, "lunch": 3},
-    "mt05": {"breakfast": 5, "lunch": 1, "dinner": 1}, "mt06": {"lunch": 4, "dinner": 4},
+TEMPLATE_QUOTA = {  # phương án B (người duyệt 20/12): 200 bữa thường + 40 bữa chay (MT01, MT04, MT02 sáng)
+    "mt01": {"lunch": 55, "dinner": 55}, "mt02": {"breakfast": 7, "lunch": 7, "dinner": 8},
+    "mt03": {"breakfast": 12, "lunch": 8, "dinner": 8}, "mt04": {"breakfast": 28, "lunch": 6},
+    "mt05": {"breakfast": 8, "lunch": 3, "dinner": 3}, "mt06": {"lunch": 16, "dinner": 16},
 }
-DIET_QUOTA = {"diet_ordinary": {"breakfast": 20, "lunch": 30, "dinner": 30},   # bảng 7.4
+DIET_QUOTA = {"diet_ordinary": {"breakfast": 45, "lunch": 80, "dinner": 75},   # 240 bữa: sáng 55, trưa 95, tối 90
               "diet_vegetarian": {"breakfast": 6, "lunch": 9, "dinner": 9},
               "diet_vegan": {"breakfast": 4, "lunch": 6, "dinner": 6}}
-MENU_QUOTA = {"diet_ordinary": 20, "diet_vegetarian": 6, "diet_vegan": 4}      # bảng 7.5
+MENU_QUOTA = {"diet_ordinary": 50, "diet_vegetarian": 6, "diet_vegan": 4}      # 60 thực đơn
 COVERAGE_GROUPS = ("group_starch", "group_protein", "group_vegetables", "group_fruits", "group_dairy", "group_fats_oils")
 MAX_TRIES = 400        # số tổ hợp tối đa thử cho một bữa
 MENU_SAMPLES = 3000    # số bộ ba thử cho một thực đơn
@@ -140,7 +140,7 @@ def generate_meals(dishes, diets_of, rng):
     by_tt = Counter((m["template"], m["meal_type"]) for m in meals)
     by_dt = Counter((m["diet_group"], m["meal_type"]) for m in meals)
     stats = {
-        "meals": len(meals), "target": 120, "tries": tries_total, "exhausted_cells": exhausted,
+        "meals": len(meals), "target": sum(v for t in TEMPLATE_QUOTA.values() for v in t.values()), "tries": tries_total, "exhausted_cells": exhausted,
         "template_time": {t: {time: {"actual": by_tt[(t, time)], "target": q} for time, q in v.items()}
                           for t, v in TEMPLATE_QUOTA.items()},
         "diet_time": {d: {time: {"actual": by_dt[(d, time)], "target": q} for time, q in v.items()}

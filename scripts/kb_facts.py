@@ -295,7 +295,8 @@ def assemble(foods, dishes, meals=(), menus=(), users=(), notes=()):
                                          "grade": d["grade"],
                                          "skipped_seasonings": d["skipped_seasonings"],
                                          "excluded_components": d["excluded_components"],
-                                         "role_source": d["role_source"]}})
+                                         "role_source": d["role_source"],
+                                         "component_dishes": d.get("component_dishes", [])}})
         for code, g in sorted(d["ingredients"].items()):
             fb.add_edge("uses_ingredient", d["id"], f"food_{code}",
                         {"amount_g": round(g, 3), "unit": "g", "quantity_basis": "recipe_total"},
