@@ -59,7 +59,7 @@ $$
 |---|---|---|---|
 | `food` | food_state, origin, allergen_status, diet_status | `food_milk_whole` (dairy, complete/complete) | đối tượng chính của R01, R03–R05, R12, R21; ứng viên cấp 1 |
 | `food_group` | name, criterion | `group_dairy` | phân loại; R14 đếm nhóm có mặt |
-| `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13, R17, R18, R20) |
+| `nutrient` | unit, usda_nutrient_id | `nutrient_protein` (g, 1003) | đơn vị và chất mục tiêu (R06–R07, R11, R13, R17, R18, R20, R22) |
 | `nutrient_content` | value, basis_g = 100, status, source_id, source_record_id | `nc_shrimp_cooked_fiber` (unknown, null) | số liệu đầu vào R06; `unknown` kích hoạt R05 |
 | `allergen` | name, description | `allergen_peanut` | vế trái R01; loại nhóm sữa trong R14 |
 | `dish` | servings, role, recipe_status | `dish_rice_chicken` (1 khẩu phần) | ứng viên cấp 2; R02 lan truyền, R06 tổng hợp |
@@ -176,7 +176,7 @@ flowchart TB
     RJ --> R02["R02 lan truyền food → dish → meal → menu"]
     RV --> R02
   end
-  H --> AG["aggregation: R06 tổng dinh dưỡng → R19 theo số đo, thiếu thì R10 theo bảng → R11 mục tiêu năng lượng → R20 khoảng đạm → R15 mức năng lượng"]
+  H --> AG["aggregation: R06 tổng dinh dưỡng → R19 theo số đo, thiếu thì R10 theo bảng → R11 mục tiêu năng lượng → R20 khoảng đạm, R22 khoảng chất xơ, canxi → R15 mức năng lượng"]
   AG --> EL["eligibility: R09 eligible_in_model"]
   EL --> RK["ranking: R16 đủ năng lượng → R18 mức chấp nhận → R07/R13 nhóm ngang nhau theo mục tiêu → R08 sở thích → R14 cân bằng nhóm → R17 cân đối chất → giá trị chính xác → ID"]
 ```
@@ -218,10 +218,11 @@ flowchart LR
 | R19 | Tính toán | `EER(u) = (10·kg + 6,25·cm − 5·tuổi + s) × PAL[tuổi, activity]`, `s = +5♂ / −161♀` | Mifflin–St Jeor 1990; hệ số PAL: Bộ Y tế 2016, Bảng 4 |
 | R20 | Tính toán | `goal(u) = build_muscle → protein_range(u) = [1,4·w, 2,0·w]`, `w` = cân nặng của u, nếu thiếu thì của người mẫu | ISSN 2017; Bộ Y tế 2016, Bảng 2 |
 | R21 | Ràng buộc – chặn (an toàn) | `goal(u) = gain_weight ∧ (BMI(u) = null ∨ BMI(u) ≥ 23 ∨ u.sex ∉ {female, male}) → requires_review` mọi food | Bộ Y tế 2022 (QĐ 2892) |
+| R22 | Tính toán | `goal(u) = prefer_calcium → calcium_range(u) = [RDA, UL]`; `goal(u) = prefer_fiber → fiber_range(u) = [RDA, ∞)`, tra theo tuổi và giới; `sex ∉ {female, male}` thì lấy giao của hai giới | Bộ Y tế 2016, Bảng 15 (tr. 55) và Bảng 16 (tr. 59) |
 
-Tóm tắt phân loại: **ràng buộc loại bỏ** R01, R03, R04 (lan truyền bởi R02); **ràng buộc chặn kết luận** R05, R12, R21; **xác nhận** R09; **tính toán** R06, R10, R11, R15, R19, R20; **ưu tiên/heuristic** R07, R08, R13, R14, R16, R17, R18.
+Tóm tắt phân loại: **ràng buộc loại bỏ** R01, R03, R04 (lan truyền bởi R02); **ràng buộc chặn kết luận** R05, R12, R21; **xác nhận** R09; **tính toán** R06, R10, R11, R15, R19, R20, R22; **ưu tiên/heuristic** R07, R08, R13, R14, R16, R17, R18.
 
-R07 sử dụng ba ánh xạ prefer_protein → nutrient_protein, prefer_fiber → nutrient_fiber và prefer_calcium → nutrient_calcium; tất cả direction=desc. Hai mục tiêu build_muscle và prefer_low_fat ở cấp Menu so theo khoảng cần đạt thay vì nhiều hơn hoặc ít hơn. Đây là cấu hình luật, không thêm quan hệ lưu trữ. Xem [luật tổng quát R07](rules.md#luật-ưu-tiên-dinh-dưỡng-tổng-quát-r07).
+R07 sử dụng ba ánh xạ prefer_protein → nutrient_protein, prefer_fiber → nutrient_fiber và prefer_calcium → nutrient_calcium; tất cả direction=desc. Ở cấp Menu, build_muscle, prefer_fiber, prefer_calcium và prefer_low_fat so theo khoảng cần đạt thay vì nhiều hơn hoặc ít hơn. Đây là cấu hình luật, không thêm quan hệ lưu trữ. Xem [luật tổng quát R07](rules.md#luật-ưu-tiên-dinh-dưỡng-tổng-quát-r07).
 
 ## 7. Ví dụ minh họa bằng dữ liệu thật
 

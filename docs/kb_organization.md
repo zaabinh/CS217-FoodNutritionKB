@@ -7,7 +7,7 @@ Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, ki�
 ## 1. Nguyên tắc tổ chức
 
 - **Cơ sở tri thức** (dữ liệu + luật) nằm hoàn toàn trong `kb/*.json`. **Bộ máy suy diễn** (`src/*.py`) không chứa tên thực phẩm, tác nhân dị ứng, ngưỡng hay công thức nào của miền; mọi thứ đó được đọc từ JSON.
-- Mỗi luật đang dùng (R01–R21) có hai phần trong cùng một bản ghi của `rules.json`: phần đặc tả cho người đọc (`if_all`/`if_any`/`then`, nguồn) và phần thực thi `exec` cho máy. Thêm luật cùng loại chỉ cần thêm JSON.
+- Mỗi luật đang dùng (R01–R22) có hai phần trong cùng một bản ghi của `rules.json`: phần đặc tả cho người đọc (`if_all`/`if_any`/`then`, nguồn) và phần thực thi `exec` cho máy. Thêm luật cùng loại chỉ cần thêm JSON.
 - Chỉ dùng thư viện chuẩn Python (đã chạy trên Python 3.10), nên chạy được trên máy sạch không cần cài thêm gì.
 
 ## 2. Cấu trúc thư mục
@@ -19,7 +19,7 @@ CS217-FoodNutritionKB/
 │   ├── relations.json          13 Relations: domain/range, bội số, thuộc tính cạnh, chính sách phủ định
 │   ├── facts.json              phần nhóm soạn tay: thực thể, 600 cạnh khẳng định, 11 cạnh phủ định, 21 nguồn
 │   ├── facts_dataset.json      bộ món nhập thêm, sinh từ data/ bằng tools/import_dataset.py; gộp với facts.json khi nạp
-│   └── rules.json              21 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis, planning
+│   └── rules.json              22 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis, planning
 ├── data/                       DỮ LIỆU GỐC của bộ món nhập thêm và bảng biên tập, xem data/README.md
 ├── tools/import_dataset.py     kiểm tra data/ và sinh kb/facts_dataset.json
 ├── src/                        BỘ MÁY SUY DIỄN VÀ CÔNG CỤ
@@ -97,7 +97,7 @@ Hàm lượng dinh dưỡng là thực thể `nutrient_content` (giá trị trê
 |---|---|---|
 | `set_status`, `set_status_unless_rejected` | hard_constraints | R01, R03, R04, R05, R12, R21 |
 | `propagate_status` | propagation | R02 |
-| `aggregate_nutrients`, `energy_from_body`, `lookup_table`, `energy_target`, `range_per_body_weight`, `classify_ratio` | aggregation | R06, R19, R10, R11, R20, R15 |
+| `aggregate_nutrients`, `energy_from_body`, `lookup_table`, `energy_target`, `range_per_body_weight`, `range_by_age_sex`, `classify_ratio` | aggregation | R06, R19, R10, R11, R20, R22, R15 |
 | `set_eligible` | eligibility | R09 |
 | `prefer_level`, `goal_metric`, `preference_score`, `group_coverage`, `macro_balance` | ranking | R16, R18 và R17, R07, R13, R08, R14 |
 
@@ -115,7 +115,7 @@ flowchart LR
   B --> C{"validate_kb"}
   C -- "có lỗi" --> X["Dừng: KBValidationError, không suy diễn"]
   C -- "hợp lệ" --> D["hard_constraints + propagation<br/>R01 R03 R04 R05 R12 R21 + R02<br/>lặp tới điểm cố định"]
-  D --> E["aggregation<br/>R06 R19 R10 R11 R20 R15"]
+  D --> E["aggregation<br/>R06 R19 R10 R11 R20 R22 R15"]
   E --> F["eligibility<br/>R09"]
   F --> G["ranking khi truy vấn<br/>R16 → R18 → R07 R13 → R08 → R14 → R17 → ID"]
   G --> H["explain: luật + Facts + đường lan truyền"]
@@ -180,7 +180,7 @@ Engine gọi validator trước khi suy diễn và từ chối chạy nếu còn
 **Thêm luật mới bằng JSON** (không sửa engine), ví dụ loại cả một nhóm thực phẩm:
 
 ```json
-{"id": "R22", "name": "Loại thực phẩm thuộc nhóm chất béo", "phase": "hard_constraints", "priority": 100,
+{"id": "R23", "name": "Loại thực phẩm thuộc nhóm chất béo", "phase": "hard_constraints", "priority": 100,
  "kind": "hard", "if_all": ["belongs_to_group(f, group_fats_oils)"], "then": {"action": "set_status"},
  "concept_ids": ["food", "food_group"], "relation_names": ["belongs_to_group"], "source_ids": ["source_design"],
  "exec": {"when": [{"rel": "belongs_to_group", "args": ["?f", "group_fats_oils"]}],
@@ -206,7 +206,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 225 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 235 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```

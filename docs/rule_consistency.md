@@ -2,7 +2,7 @@
 
 `src/rulebase/` dùng ba thuật toán của BTTH3 để trả lời hai câu hỏi về `kb/rules.json`:
 
-1. 21 luật đang có mâu thuẫn, vòng lặp hay thừa luật nào không?
+1. 22 luật đang có mâu thuẫn, vòng lặp hay thừa luật nào không?
 2. Một luật mới có nên thêm vào không, và vì sao?
 
 `validate_kb.py` chỉ biết luật viết đúng cú pháp. Phần này xét ý nghĩa: hai luật đúng cú pháp vẫn có thể kết luận ngược nhau.
@@ -33,7 +33,7 @@ Ba thuật toán làm việc trên luật mệnh đề, còn luật của hệ t
 
 | Trong `rules.json` | Trong bản X → Y |
 |---|---|
-| Mỗi nhánh của `when_any` | Một luật riêng, mã dạng `R05/recipe_unknown`. 21 luật thành 45 nhánh |
+| Mỗi nhánh của `when_any` | Một luật riêng, mã dạng `R05/recipe_unknown`. 22 luật thành 47 nhánh |
 | Biến `?f`, `?a` | Một hằng đại diện mỗi concept: `food`, `allergen`. Suy ra được với hằng đại diện thì đúng với mọi thực phẩm |
 | `BMI < 18,5` và `BMI < 23` | Sinh luật nền: điều kiện trước kéo theo điều kiện sau; `BMI ≥ 23` loại trừ cả hai |
 | `true` / `false` / `unknown` của quan hệ | Ba giá trị loại trừ nhau |
@@ -63,7 +63,7 @@ Hai chỗ khác với BTTH3:
 
 ## Kết quả trên tập luật hiện tại
 
-- 21 luật, 45 nhánh: không có phát hiện nào.
+- 22 luật, 47 nhánh: không có phát hiện nào.
 - Bản X → Y cho cùng trạng thái với engine ở cả 7 hồ sơ mẫu × 281 ứng viên, mỗi hồ sơ 1216–1388 luật sau khi thay biến bằng dữ liệu thật. Test lặp lại việc này với 60 hồ sơ ngẫu nhiên, trong đó mọi nhánh luật ràng buộc đều kích hoạt ít nhất một lần.
 - Thử với luật sinh ngẫu nhiên rồi chạy engine có và không có luật đó: luật bị báo thừa không đổi trạng thái nào, luật bị báo không bao giờ kích hoạt thì không kích hoạt lần nào.
 
