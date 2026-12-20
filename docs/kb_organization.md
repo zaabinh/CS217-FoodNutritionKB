@@ -206,7 +206,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 235 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 264 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```
