@@ -1,18 +1,16 @@
-# Mô hình biểu diễn tri thức (Bước 3)
-
-> **Ghi chú phân công:** theo README, "Mô hình biểu diễn và Rules IF–THEN" là phần của Võ Hoài Chiều. Tài liệu này do Bùi Huy Chương viết để hỗ trợ, tổng hợp từ các tệp đã có ([concepts.md](concepts.md), [relations.md](relations.md), [rules.md](rules.md), `kb/*.json`), **cần Chiều duyệt**. Các luật cơ bản do Chiều đặc tả; R10–R14 do Chương bổ sung trong TH2, cần nhóm duyệt.
+# Mô hình biểu diễn tri thức
 
 > Hệ thống chỉ mang tính tham khảo trong phạm vi tri thức đã mô hình hóa, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng.
 
 ## 1. Mô hình lựa chọn và lý do
 
-Nhóm chọn mô hình **Concepts – Attributes – Relations – Facts – Rules** (README). Mô hình này phù hợp với bài toán tư vấn dinh dưỡng vì:
+Nhóm chọn mô hình **Concepts – Attributes – Relations – Facts – Rules**. Mô hình này phù hợp với bài toán tư vấn dinh dưỡng vì:
 
 - **Đối tượng có cấu trúc thuộc tính rõ ràng**: thực phẩm có trạng thái chế biến, nguồn gốc, hàm lượng trên 100 g; người dùng có tuổi, giới, mức vận động, mục tiêu. Concept + Attribute (giống frame) mô tả được kiểu và ràng buộc của từng trường.
 - **Quan hệ nhiều–nhiều có thuộc tính trên cạnh**: món dùng nhiều nguyên liệu với `amount_g`, bữa gồm nhiều món với `servings`. Relations có domain/range, bội số và `edge_attributes`.
 - **An toàn đòi hỏi phân biệt "không" với "chưa biết"**: thiếu cạnh "chứa dị nguyên" không có nghĩa là an toàn. Facts gồm cả cạnh khẳng định lẫn phủ định, kèm ngữ nghĩa 3 giá trị.
 - **Suy luận gồm loại trừ, tính toán và ưu tiên**: Rules IF–THEN chia theo pha giúp ràng buộc cứng luôn được xét trước ưu tiên mềm, và mỗi kết luận truy vết được.
-- **Lưu trữ khớp ví dụ JSON/Python trong slide** (trang 13–14), tách tri thức (JSON) khỏi chương trình.
+- **Tách tri thức khỏi chương trình**: tri thức lưu ở JSON, bộ suy diễn chỉ đọc và thực thi.
 
 ## 2. Mô tả hình thức
 
@@ -53,7 +51,7 @@ $$
 - Xếp hạng là thứ tự từ điển trên các luật pha `ranking` theo priority, cuối cùng theo ID tăng dần, và chỉ so ứng viên `eligible_in_model` cùng concept, cùng cơ sở (`comparison_basis`: Food/100 g, Dish/khẩu phần, Meal/cả bữa, Menu/một ngày).
 - Mỗi kết luận lưu `(mã luật, lý do, Facts tiền đề, thành phần con)`, là cơ sở của cơ chế giải thích.
 
-## 3. Ánh xạ thành phần tri thức (Bước 1) vào mô hình
+## 3. Ánh xạ thành phần tri thức vào mô hình
 
 | Concept (C) | Thuộc tính chính (A) | Ví dụ Facts (F) | Vai trò trong luật (R) |
 |---|---|---|---|
@@ -69,9 +67,9 @@ $$
 | `user_profile` | context (age, sex, activity, weight_kg?, height_cm?), nutrition_goal, allergy_status, avoid_status | `user_minh`, `user_an` | chủ thể suy luận `?u` của mọi luật |
 | `diet_pattern` | policy_description, policy_status | `diet_vegan` | vế trái R03; `policy_status = unknown` kích hoạt R05 |
 
-Các loại tri thức của TH1 được biểu diễn như sau: **khái niệm** → `C`; **thuộc tính** → `A`; **quan hệ** → `Rel`; **sự kiện** (thực phẩm, hàm lượng, công thức, hồ sơ) → `F`; **luật** (loại trừ, tính toán, ưu tiên) → `R`; **ràng buộc** dữ liệu (kiểu, enum, bội số, `F⁺ ∩ F⁻ = ∅`) → `A`, `card`, `neg` (do `validate_kb` kiểm tra); **kinh nghiệm/heuristic** (ưu tiên mục tiêu, sở thích, cân bằng nhóm) → luật `soft`.
+Các loại tri thức của bài toán được biểu diễn như sau: **khái niệm** → `C`; **thuộc tính** → `A`; **quan hệ** → `Rel`; **sự kiện** (thực phẩm, hàm lượng, công thức, hồ sơ) → `F`; **luật** (loại trừ, tính toán, ưu tiên) → `R`; **ràng buộc** dữ liệu (kiểu, enum, bội số, `F⁺ ∩ F⁻ = ∅`) → `A`, `card`, `neg` (do `validate_kb` kiểm tra); **kinh nghiệm/heuristic** (ưu tiên mục tiêu, sở thích, cân bằng nhóm) → luật `soft`.
 
-## 4. Ánh xạ quan hệ (Bước 2) vào mô hình
+## 4. Ánh xạ quan hệ vào mô hình
 
 | Mã | Quan hệ | Lưu trong F | Thuộc tính cạnh | Phủ định | Luật dùng |
 |---|---|---|---|---|---|
@@ -204,7 +202,7 @@ flowchart LR
 | R05 | Ràng buộc – chặn khi thiếu dữ liệu | `u.allergy_status = unknown ∨ u.avoid_status = unknown ∨ d.policy_status = unknown ∨ (allergic_to(u,a) ∧ ⟦contains_allergen(f,a)⟧ = unknown) ∨ (follows_diet(u,d) ∧ ⟦compatible_with_diet(f,d)⟧ = unknown) ∨ x.recipe_status = unknown ∨ (goal_nutrient(u,n) ∧ N(f,n) = null) → requires_review` | Không suy "an toàn" từ dữ liệu thiếu; USDA: thiếu giá trị ≠ 0 |
 | R06 | Tính toán | `N(dish,n) = Σ amount_g · v(f,n)/100 ÷ servings`; `N(meal,n) = Σ servings · N(dish,n)`; `N(menu,n) = Σ N(meal,n)`; có đầu vào null → null | USDA: số liệu trên 100 g phần ăn được |
 | R07 | Ưu tiên / heuristic | `n = nutrient_of_goal(u.nutrition_goal) ∧ eligible(x,y) ∧ same_concept_and_basis(x,y) ∧ known(N(x,n),N(y,n)) ∧ N(x,n)>N(y,n) → x ≻ y`; `x ≈ y` nếu cùng nhóm: `N(·,n) ≥ (1 − ε)·N(đầu nhóm, n)`, ε = 10% (menu 5%), ε = 0 khi `strict` | Mục tiêu người dùng (TH1); ánh xạ và hướng so sánh trong exec.then.goals |
-| R08 | Ưu tiên / heuristic | `pref(u,x) = Σ_{f ∈ foods(x)} w(f)`, `w(like) = +1`, `w(dislike) = −1`, khác = 0 | Sở thích là ưu tiên mềm (TH2) |
+| R08 | Ưu tiên / heuristic | `pref(u,x) = Σ_{f ∈ foods(x)} w(f)`, `w(like) = +1`, `w(dislike) = −1`, khác = 0 | Sở thích là ưu tiên mềm |
 | R09 | Xác nhận | sau điểm cố định, không còn `rejected`/`requires_review` → `eligible_in_model`; thứ tự cuối: R16, R18, R07/R13, R08, R14, R17, giá trị mục tiêu chính xác, ID | Thiết kế nhóm |
 | R10 | Tính toán (mặc định) | khi R19 không kết luận: `EER(u) = T_6[u.sex, u.age, map(u.activity)]`, `map: low→nhẹ, moderate→trung bình, high→nặng` | Bộ Y tế 2016, Bảng 6 (tr. 34–35) |
 | R11 | Tính toán | `target(u) = max(EER − 500, 1200♀ / 1500♂)` nếu `lose_weight`; `EER + 400` nếu `gain_weight`; ngược lại `EER`; `ratio(u,m) = N(m,energy) / target(u)` | AHA/ACC/TOS 2013, Recommendation 3a; NHS |
