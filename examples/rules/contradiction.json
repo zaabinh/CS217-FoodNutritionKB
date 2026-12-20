@@ -1,0 +1,41 @@
+{
+  "id": "R22",
+  "name": "Ví dụ: đã thích thì vẫn cho ăn dù dị ứng",
+  "phase": "hard_constraints",
+  "priority": 90,
+  "kind": "hard",
+  "exec": {
+    "when": [
+      {
+        "rel": "allergic_to",
+        "args": [
+          "?u",
+          "?a"
+        ]
+      },
+      {
+        "rel": "contains_allergen",
+        "args": [
+          "?f",
+          "?a"
+        ]
+      },
+      {
+        "rel": "prefers_food",
+        "args": [
+          "?u",
+          "?f"
+        ],
+        "where": {
+          "preference": "like"
+        }
+      }
+    ],
+    "then": {
+      "action": "set_status",
+      "target": "?f",
+      "value": "eligible_in_model",
+      "reason": "liked_food"
+    }
+  }
+}
