@@ -22,7 +22,9 @@ Công tắc **Xem suy luận** hiện mã luật, cách tính nhu cầu năng l�
 
 ## Hình món ăn
 
-Dataset không có ảnh, nên `plate.py` vẽ đĩa từ chính nguyên liệu và số gam. Hình dạng và màu chọn theo từ khóa trong tên (`BY_NAME`); không khớp thì dùng hình của nhóm (`BY_GROUP`). Món mới tự có hình, không phải sửa mã. Thấy nguyên liệu nào chưa giống thì thêm một dòng vào `BY_NAME`.
+Dataset không có ảnh, nên `plate.py` vẽ đĩa từ chính nguyên liệu và số gam. Hình dạng và màu chọn theo từ khóa trong tên (`BY_NAME`); không khớp thì dùng hình của nhóm (`BY_GROUP`). Món mới tự có hình, không phải sửa mã. Thấy nguyên liệu nào chưa giống thì thêm một dòng vào `BY_NAME`. Canh và cháo vẽ thành tô có nước; món nhiều nguyên liệu chỉ vẽ 6 thứ nhiều nhất.
+
+Cửa sổ chi tiết ghi nguyên liệu cho **một phần ăn**, đường dẫn tới công thức gốc và những lượng hệ thống tự ước lượng.
 
 ## Các tệp
 

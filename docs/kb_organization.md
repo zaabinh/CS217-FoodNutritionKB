@@ -17,8 +17,11 @@ CS217-FoodNutritionKB/
 ├── kb/                         CƠ SỞ TRI THỨC (dữ liệu + luật)
 │   ├── concepts.json           11 Concepts và Attributes (kiểu, enum, ràng buộc)
 │   ├── relations.json          13 Relations: domain/range, bội số, thuộc tính cạnh, chính sách phủ định
-│   ├── facts.json              thực thể, 597 cạnh khẳng định, 11 cạnh phủ định, 21 nguồn
+│   ├── facts.json              phần nhóm soạn tay: thực thể, 600 cạnh khẳng định, 11 cạnh phủ định, 21 nguồn
+│   ├── facts_dataset.json      bộ món nhập thêm, sinh từ data/ bằng tools/import_dataset.py; gộp với facts.json khi nạp
 │   └── rules.json              21 luật (đặc tả + exec), evaluation_plan, status_order, comparison_basis, planning
+├── data/                       DỮ LIỆU GỐC của bộ món nhập thêm và bảng biên tập, xem data/README.md
+├── tools/import_dataset.py     kiểm tra data/ và sinh kb/facts_dataset.json
 ├── src/                        BỘ MÁY SUY DIỄN VÀ CÔNG CỤ
 │   ├── kb_loader.py            nạp 4 JSON, đánh chỉ mục, truy vấn quan hệ 3 giá trị
 │   ├── rule_dsl.py             đặc tả ngôn ngữ exec, bộ tính biểu thức an toàn, kiểm tra cấu trúc luật
@@ -199,7 +202,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 159 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 194 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```
