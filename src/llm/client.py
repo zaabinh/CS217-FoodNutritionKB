@@ -18,7 +18,7 @@ from pathlib import Path
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 DEFAULTS = {"OPENAI_MODEL": "gpt-6-luna", "OPENAI_REASONING": "none", "OPENAI_BASE_URL": "https://api.openai.com/v1"}
 TIMEOUT = 15                    # giây; quá lâu thì dùng lời giải thích mẫu
-MAX_TOKENS = 1200
+MAX_TOKENS = 1200               # gồm cả phần model suy nghĩ
 HTTP_ERRORS = {401: "API key không đúng hoặc đã bị thu hồi", 403: "API key không có quyền dùng model này",
                404: "không có model này", 429: "gọi quá nhanh, thử lại sau ít giây"}
 
@@ -52,6 +52,7 @@ class Client:
     reasoning: str = DEFAULTS["OPENAI_REASONING"]
     base_url: str = DEFAULTS["OPENAI_BASE_URL"]
     timeout: float = TIMEOUT
+    max_tokens: int = MAX_TOKENS
 
     @classmethod
     def from_env(cls) -> "Client":
@@ -64,8 +65,8 @@ class Client:
 
     def ask(self, messages: list[dict], schema: dict) -> Reply:
         """Gửi hội thoại, nhận về JSON đúng ``schema``."""
-        body = {"model": self.model, "input": messages, "max_output_tokens": MAX_TOKENS, "store": False,
-                "text": {"format": {"type": "json_schema", "name": "explanation", "strict": True, "schema": schema}}}
+        body = {"model": self.model, "input": messages, "max_output_tokens": self.max_tokens, "store": False,
+                "text": {"format": {"type": "json_schema", "name": "answer", "strict": True, "schema": schema}}}
         if self.reasoning:
             body["reasoning"] = {"effort": self.reasoning}
         started = time.monotonic()
