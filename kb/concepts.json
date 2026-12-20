@@ -48,7 +48,8 @@
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
         {"name": "unit", "type": "string", "required": true, "enum": ["kcal", "g", "mg"]},
-        {"name": "usda_nutrient_id", "type": "integer", "required": true, "minimum": 1}
+        {"name": "usda_nutrient_id", "type": "integer", "required": true, "minimum": 1},
+        {"name": "purpose", "type": "string"}
       ],
       "example_id": "nutrient_protein",
       "related_rule_ids": ["R06", "R07", "R11", "R13", "R17", "R18", "R20", "R22"],

@@ -32,8 +32,9 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [src/services/](src/services) | Tư vấn cho hồ sơ nhập lúc chạy, xem [docs/services.md](docs/services.md); chạy thử bằng `src/consult.py` |
 | [docs/meal_planning.md](docs/meal_planning.md) | Cách máy tự lập thực đơn ba bữa: tri thức, thuật giải, chẩn đoán khi không đạt |
 | [src/rulebase/](src/rulebase) | Kiểm tra tập luật có mâu thuẫn, vòng lặp hay thừa không, dùng ba thuật toán của BTTH3, xem [docs/rule_consistency.md](docs/rule_consistency.md); chạy bằng `src/check_rules.py` |
+| [src/llm/](src/llm) | Nhờ AI viết lời giải thích từ dữ kiện của engine rồi đối chiếu lại, xem [docs/llm_explanations.md](docs/llm_explanations.md) |
 | [src/ui/](src/ui), `streamlit_app.py` | Giao diện web, xem [docs/ui.md](docs/ui.md) |
-| [tests/](tests) | 235 unit test |
+| [tests/](tests) | 264 unit test |
 
 Dữ liệu gồm **354 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 421 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 2124 bản ghi hàm lượng: 2074 giá trị đã biết và 50 giá trị `null`. Bộ món Việt do Đoàn Hữu Gia Bình thu thập từ trang Món Ngon Mỗi Ngày (218 món) và Viện Dinh dưỡng (190 món); cách nhập và các giả định xem [data/README.md](data/README.md).
 
@@ -89,7 +90,8 @@ python src/demo_queries.py recommend user_an --level menu         # gợi ý th�
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/consult.py examples/profiles/milk_allergy.json   # tư vấn cho hồ sơ trong tệp JSON
 python src/consult.py examples/profiles/gym.json --plan     # tự lập thực đơn ba bữa
-python -m unittest discover -s tests              # 225 test (hoặc: python -m pytest tests)
+python src/consult.py examples/profiles/gym.json --plan --ai   # thêm lời giải thích do AI viết, cần OPENAI_API_KEY trong .env
+python -m unittest discover -s tests              # 251 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
 python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
 ```

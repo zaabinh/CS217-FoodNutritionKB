@@ -29,7 +29,7 @@ Mỗi Concept có 3–6 thuộc tính nghiệp vụ; tất cả bắt buộc có
 | --- | --- |
 | `food` | `id`: string<br>`name`: string<br>`common_name`: string<br>`food_state`: string<br>`origin`: string {plant, dairy, egg, meat, seafood, unknown}<br>`allergen_status`: string {complete, unknown}<br>`diet_status`: string {complete, unknown} |
 | `food_group` | `id`: string<br>`name`: string<br>`criterion`: string |
-| `nutrient` | `id`: string<br>`name`: string<br>`unit`: string {kcal, g, mg}<br>`usda_nutrient_id`: integer ≥1 |
+| `nutrient` | `id`: string<br>`name`: string<br>`unit`: string {kcal, g, mg}<br>`usda_nutrient_id`: integer ≥1<br>`purpose`: string, công dụng theo Bộ Y tế 2016 |
 | `nutrient_content` | `id`: string<br>`value`: number/null ≥0<br>`basis_g`: number = 100 g<br>`status`: string {known, unknown}<br>`source_id`: string<br>`source_record_id`: string/null |
 | `allergen` | `id`: string<br>`name`: string<br>`description`: string |
 | `dish` | `id`: string<br>`name`: string<br>`servings`: integer ≥1<br>`role`: string {main, staple, savory, side, soup, dessert, drink}<br>`recipe_status`: string {complete, unknown}<br>`recipe_url`: string, không bắt buộc<br>`note`: string, không bắt buộc |

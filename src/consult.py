@@ -4,6 +4,7 @@
   python src/consult.py examples/profiles/vegan_active.json --level menu --top 3
   python src/consult.py examples/profiles/gym.json --plan       # tự lập thực đơn ba bữa
   python src/consult.py examples/profiles/milk_allergy.json --explain dish_oat_milk
+  python src/consult.py examples/profiles/gym.json --plan --ai  # nhờ AI viết lời giải thích
   python src/consult.py --options                # các giá trị được phép nhập
 Thêm --json để in kết quả máy đọc được. Cách ghi hồ sơ: docs/services.md.
 """
@@ -16,7 +17,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from llm.narrate import AI, narrate  # noqa: E402
 from services.advisor import LEVELS, NOTICE, Advisor  # noqa: E402
+from services.brief import dish_brief, menu_brief  # noqa: E402
 from services.profile import ProfileError  # noqa: E402
 
 
@@ -105,6 +108,16 @@ def print_explanation(data: dict) -> None:
         print(f"  {cell['name']}: {value}{missing}")
 
 
+def print_story(story: dict) -> None:
+    print(f"\nLời giải thích ({story['about']}):\n  {story['text']}")
+    if story["source"] == AI:
+        print(f"  Do AI viết, lần {story['attempts']}, {story['seconds']:.1f} giây; đã đối chiếu {story['names']} tên.")
+    else:
+        print(f"  Lời mẫu của hệ thống, vì {story['reason']}.")
+    for problem in story["rejected"]:
+        print(f"  Bản nháp bị trả lại: {problem}")
+
+
 class InputError(Exception):
     """Lỗi do dữ liệu người dùng nhập, in ra thành lời thay vì traceback."""
 
@@ -133,6 +146,17 @@ def answer(consultation, args) -> tuple:
     return "recommendation", consultation.recommend(args.level, args.top or 5), print_recommendation
 
 
+def tell(consultation, args, result) -> dict | None:
+    """Nhờ AI kể lại thực đơn đầu tiên, hoặc món đang hỏi."""
+    if args.plan and not result["plans"]:
+        return None
+    subject = result["plans"][0] if args.plan else result
+    brief = menu_brief(consultation, subject) if args.plan else dish_brief(consultation, subject["id"])
+    told = narrate(brief)
+    return {"about": subject["name"], "text": told.text, "source": told.source, "reason": told.reason, "attempts": told.attempts,
+            "seconds": round(told.seconds, 2), "names": told.report.names, "rejected": list(told.rejected)}
+
+
 def parse_args(argv):
     parser = argparse.ArgumentParser(description="Tư vấn cho một hồ sơ nhập từ tệp JSON.")
     parser.add_argument("profile", nargs="?", help="tệp JSON chứa hồ sơ")
@@ -141,10 +165,13 @@ def parse_args(argv):
     parser.add_argument("--plan", action="store_true", help="tự lập thực đơn ba bữa trong ngày")
     parser.add_argument("--top", type=positive, help="số kết quả (mặc định 5, với --plan là 3)")
     parser.add_argument("--explain", metavar="ID", help="giải thích chi tiết một món, bữa hoặc thực đơn")
+    parser.add_argument("--ai", action="store_true", help="nhờ AI viết lời giải thích, dùng với --plan hoặc --explain")
     parser.add_argument("--json", action="store_true", help="in kết quả dạng JSON")
     args = parser.parse_args(argv)
     if not args.options and not args.profile:
         parser.error("cần tệp hồ sơ, hoặc dùng --options")
+    if args.ai and not (args.plan or args.explain):
+        parser.error("--ai cần đi với --plan hoặc --explain")
     return args
 
 
@@ -170,12 +197,14 @@ def main(argv=None) -> int:
     except InputError as exc:
         print(exc)
         return 1
-    summary = consultation.summary()
+    summary, story = consultation.summary(), tell(consultation, args, result) if args.ai else None
     if args.json:
-        print(json.dumps({"summary": summary, key: result}, ensure_ascii=False, indent=2))
+        print(json.dumps({"summary": summary, key: result, **({"story": story} if story else {})}, ensure_ascii=False, indent=2))
         return 0
     print_summary(summary)
     show(result)
+    if story:
+        print_story(story)
     print(f"\n{NOTICE}")
     return 0
 

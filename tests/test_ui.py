@@ -11,7 +11,7 @@ from case_runner import ROOT
 
 from services.advisor import Advisor
 from ui import blocks, state
-from ui.fmt import num, plain, plain_letters, portion, short
+from wording import num, plain, plain_letters, portion, short
 from ui.plate import BY_GROUP, FORMS, glass_svg, look_of, plate_svg
 
 ADVISOR = Advisor()

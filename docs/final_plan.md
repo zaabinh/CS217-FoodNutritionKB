@@ -114,6 +114,8 @@ PR 6 kiểm tra được cả hai chiều: các luật đang có, và một lu�
 
 Đợt nhập dataset cuối thêm luật R22: khoảng chất xơ và canxi cần đạt theo tuổi và giới (Bộ Y tế 2016), thay cho "càng nhiều càng tốt". Bản cuối có 11 concept, 13 quan hệ và 22 luật.
 
+PR 7 thêm AI viết lời giải thích. AI chỉ viết lại dữ kiện của engine và bị đối chiếu từng câu; sai hoặc mất mạng thì dùng lời mẫu. Chi tiết: [llm_explanations.md](llm_explanations.md).
+
 ## 7. Lộ trình
 
 | PR | Nhánh | Nội dung | Xong khi | Hạn |
@@ -125,8 +127,8 @@ PR 6 kiểm tra được cả hai chiều: các luật đang có, và một lu�
 | 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | xong 19/12 |
 | 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích; nhu cầu theo số đo, ba mục tiêu mới | Demo trọn luồng trên trình duyệt | xong 20/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | xong 20/12 |
-| 6b | `feature/dataset-final` | Nhập bộ món KB V1 của nhánh `knowledge-base` (PR #9): 408 món, hai nguồn; luật R22 | 0 lỗi khi nhập; năng lượng khớp bảng của Viện Dinh dưỡng | 21/12 |
-| 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 23/12 |
+| 6b | `feature/dataset-final` | Nhập bộ món KB V1 của nhánh `knowledge-base` (PR #9): 408 món, hai nguồn; luật R22 | 0 lỗi khi nhập; năng lượng khớp bảng của Viện Dinh dưỡng | xong 20/12 |
+| 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 21/12 |
 | 8 | `feature/evaluation` | Golden cases, so sánh ba phương pháp | Bảng và biểu đồ kết quả | 23/12 |
 | 9 | `feature/backward-chaining` | Suy diễn lùi, hỏi lại thông tin thiếu (nên có) | `user_vy` được hỏi về dị ứng thay vì chỉ báo thiếu | 23/12 |
 | 10 | `docs/final-report` | README mới, báo cáo, slide, kịch bản demo | Chạy được trên máy sạch; gộp `develop` vào `main`, tag `v1.0` | 24/12 |

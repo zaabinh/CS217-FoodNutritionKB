@@ -33,6 +33,18 @@ def short(name: str) -> str:
     return name.split(", ")[0]
 
 
+def eaten(common_name: str) -> str:
+    """Tên thực phẩm khi nói về bữa ăn: 'Gạo trắng, cơm' -> 'cơm', 'Tôm' -> 'tôm'."""
+    name = common_name.split(", ")[-1]
+    return name[:1].lower() + name[1:]
+
+
+def joined(names) -> str:
+    """['tôm', 'cua', 'cá'] -> 'tôm, cua và cá'."""
+    *first, last = names
+    return f"{', '.join(first)} và {last}" if first else last
+
+
 def plain_letters(text: str) -> str:
     """Bỏ dấu để xếp theo bảng chữ cái: 'Ớt' -> 'ot'."""
     return "".join(c for c in normalize("NFD", text.lower().replace("đ", "dz")) if not combining(c))
@@ -68,4 +80,4 @@ def listing(names, limit: int = 3) -> str:
     return ", ".join(names[:limit]) + more
 
 
-__all__ = ["NUTRIENT", "derivation", "esc", "listing", "num", "percent", "plain", "plain_letters", "portion", "sentence", "short"]
+__all__ = ["NUTRIENT", "derivation", "eaten", "esc", "joined", "listing", "num", "percent", "plain", "plain_letters", "portion", "sentence", "short"]

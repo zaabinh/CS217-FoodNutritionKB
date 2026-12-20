@@ -9,7 +9,7 @@ import streamlit as st
 from engine import ELIGIBLE
 from services.profile import NEEDS_BMI, PLAUSIBLE
 from ui import blocks, data, state
-from ui.fmt import NUTRIENT, num, plain_letters
+from wording import NUTRIENT, num, plain_letters
 
 SAMPLES = Path(__file__).resolve().parents[2] / "examples" / "profiles"
 SAMPLE_NOTE = {"gym": "vận động nhiều, tăng cơ", "milk_allergy": "dị ứng sữa", "vegan_active": "thuần chay",
