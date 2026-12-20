@@ -333,7 +333,8 @@ class FactWriter:
         self.entities["food"].append({
             "id": fid, "name": food["name"], "common_name": food.get("common_name", food["name"]), "food_state": food["state"],
             "origin": food["origin"], "allergen_status": "complete" if food.get("allergens_complete", True) else "unknown",
-            "diet_status": "complete" if food.get("diets_complete", True) else "unknown", "_meta": meta})
+            "diet_status": "complete" if food.get("diets_complete", True) else "unknown",
+            **({"made_from": food["made_from"]} if "made_from" in food else {}), "_meta": meta})
         self.edge("belongs_to_group", fid, food["group"], ["source_design"])
         for allergen in food["allergens"]:
             self.edge("contains_allergen", fid, f"allergen_{allergen}", [label or "source_fda", "source_design"])
