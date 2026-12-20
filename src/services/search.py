@@ -37,7 +37,7 @@ class Combo(NamedTuple):
     def join(self, other: "Combo") -> "Combo":
         return Combo(self.items + other.items, self.dishes | other.dishes, self.roles | other.roles,
                      self.energy + other.energy, self.goal + other.goal,
-                     tuple(a + b for a, b in zip(self.macros, other.macros)),
+                     (self.macros[0] + other.macros[0], self.macros[1] + other.macros[1], self.macros[2] + other.macros[2]),
                      self.likes | other.likes, self.dislikes | other.dislikes, self.groups | other.groups)
 
 
@@ -88,12 +88,17 @@ def bits(mask: int) -> int:
 
 def within(shares, ranges) -> int:
     """Số chất nằm trong khoảng cho trước."""
-    return sum(low <= s <= high for s, (low, high) in zip(shares, ranges))
+    count = 0
+    for share, (low, high) in zip(shares, ranges):
+        if low <= share <= high:
+            count += 1
+    return count
 
 
 def macro_shares(combo: Combo) -> tuple:
-    total = sum(combo.macros)
-    return tuple(m / total for m in combo.macros) if total else ()
+    protein, fat, carbohydrate = combo.macros
+    total = protein + fat + carbohydrate
+    return (protein / total, fat / total, carbohydrate / total) if total else ()
 
 
 def shortfall(c: Combo, wishes: Wishes, best: float, final: bool) -> float:
@@ -170,16 +175,17 @@ def build_meals(slot: Slot, wishes: Wishes) -> tuple[list[Combo], int]:
         found.extend(level)
         checked += len(level)
         for _ in range(pattern.max_dishes - (len(level[0].items) if level else pattern.max_dishes)):
-            pairs = _add_one_dish(prune(level, wishes, MEAL_WIDTH, diverse=True), pattern.extras)
+            pairs = _add_one_dish(prune(level, wishes, MEAL_WIDTH, diverse=True), pattern.extras, ceiling)
             checked += len(pairs)
             # cùng món, cùng năng lượng nhưng khác thứ tự thêm món là một bữa
-            level = list({(c.dishes, c.energy): c for c in pairs if c.energy <= ceiling}.values())
+            level = list({(c.dishes, c.energy): c for c in pairs}.values())
             found.extend(level)
     return _fit_share(found, slot, wishes), checked
 
 
-def _add_one_dish(combos: list[Combo], extras: list[Combo]) -> list[Combo]:
-    return [c.join(e) for c in combos for e in extras if not (c.dishes & e.dishes or c.roles & e.roles)]
+def _add_one_dish(combos: list[Combo], extras: list[Combo], ceiling: float) -> list[Combo]:
+    return [c.join(e) for c in combos for e in extras
+            if c.energy + e.energy <= ceiling and not (c.dishes & e.dishes or c.roles & e.roles)]
 
 
 def _fit_share(meals: list[Combo], slot: Slot, wishes: Wishes) -> list[Combo]:

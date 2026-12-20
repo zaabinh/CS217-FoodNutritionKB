@@ -22,6 +22,7 @@ from working_memory import extend
 
 ADVISOR = Advisor()
 KB = ADVISOR.kb
+FEW = Advisor(KnowledgeBase(base_raw()))         # chỉ các món soạn tay, đủ ít để có hồ sơ không lập nổi thực đơn
 BASIC = {"age": 25, "sex": "male", "activity": "moderate", "diet": "ordinary", "allergies": [], "avoid": []}
 PLANNING = KB.raw["rules"]["planning"]
 PROFILES = 45
@@ -65,7 +66,7 @@ class EveryPlan(unittest.TestCase):
         cls.plans = [(data, result, plan) for data, result in cls.cases for plan in result["plans"]]
 
     def test_sample_covers_all_outcomes(self):
-        self.assertEqual({r["status"] for _, r in self.cases}, {"ok", "energy_not_met", "no_menu"})
+        self.assertLessEqual({"ok", "no_menu"}, {r["status"] for _, r in self.cases})         # energy_not_met: xem lớp NoSolution
         self.assertGreater(len(self.plans), PROFILES)
 
     def test_never_violates_allergy_avoid_or_diet(self):
@@ -89,7 +90,8 @@ class EveryPlan(unittest.TestCase):
                 self.assertEqual(len(set(roles)), len(roles), roles)
                 for dish in meal["dishes"]:
                     self.assertIn(f"slot_{meal['slot']}", linked("suitable_for", dish["id"]))
-                    self.assertIn(dish["portion"], PLANNING["portions"].get(dish["role"], PLANNING["portions"]["other"]))
+                    sizes = PLANNING["portions"]
+                    self.assertIn(dish["portion"], sizes.get(dish["id"]) or sizes.get(dish["role"], sizes["other"]))
                 follows = [p for p in PLANNING["meal_patterns"] if set(p["required_roles"]) <= set(roles)
                            and set(roles) <= {*p["required_roles"], *p["optional_roles"]} and len(roles) <= p["max_dishes"]]
                 if not follows:
@@ -100,9 +102,15 @@ class EveryPlan(unittest.TestCase):
         self.assertGreater(sum("savory" in roles for roles in meals), 20)
         self.assertTrue(all("staple" in roles for roles in meals if "savory" in roles))
 
+    def test_only_rice_is_eaten_twice_or_in_big_portions(self):
+        for _, _, plan in self.plans:
+            for dish in dishes_of(plan):
+                if dish["role"] == "staple" and dish["id"] != "dish_rice_plain":
+                    self.assertLessEqual(dish["portion"], 2, dish["name"])
+
     def test_only_rice_is_repeated_in_a_day(self):
         for _, _, plan in self.plans:
-            ids = [d["id"] for d in dishes_of(plan) if d["role"] not in PLANNING["repeatable_roles"]]
+            ids = [d["id"] for d in dishes_of(plan) if d["id"] not in PLANNING["repeatable_dishes"]]
             self.assertEqual(len(ids), len(set(ids)))
 
     def test_no_menu_only_when_a_meal_has_nothing_left(self):
@@ -223,12 +231,16 @@ class Optimality(unittest.TestCase):
 
     def test_real_kb_goal_is_not_beaten_by_stored_menus(self):
         """Thực đơn máy lập không kém thực đơn viết tay đủ năng lượng và có cùng số chất ở mức chấp nhận."""
-        for goal, nutrient in (("prefer_protein", "protein"), ("prefer_fiber", "fiber"), ("prefer_calcium", "calcium")):
+        for goal in ("prefer_protein", "prefer_fiber", "prefer_calcium"):
             consultation = ADVISOR.consult(profile(goal=goal, goal_priority="strict"))
-            best = consultation.plan()["plans"][0]["nutrients"][nutrient]["value"]
+
+            def merit(menu):
+                return menu["goal"]["value"] if goal == "prefer_protein" else -menu["goal"]["distance"]
+
+            best = merit(consultation.plan()["plans"][0])
             for menu in consultation.recommend("menu", top=None)["items"]:
                 if menu["energy_level"] == "adequate":
-                    self.assertGreaterEqual(best, menu["nutrients"][nutrient]["value"], (goal, menu["id"]))
+                    self.assertGreaterEqual(best, merit(menu), (goal, menu["id"]))
 
 
 class Wanted(unittest.TestCase):
@@ -298,7 +310,7 @@ class NoSolution(unittest.TestCase):
         self.assertEqual(result["diagnosis"]["suggestions"], [])
 
     def test_suggests_only_what_the_user_can_change(self):
-        result = ADVISOR.consult({**VEGAN, "allergies": ["sesame"], "avoid": ["peanut_roasted"]}).plan()
+        result = FEW.consult({**VEGAN, "allergies": ["sesame"], "avoid": ["peanut_roasted"]}).plan()
         self.assertEqual(result["status"], "energy_not_met")
         self.assertEqual(len(result["diagnosis"]["suggestions"]), 1)
         suggestion = result["diagnosis"]["suggestions"][0]
@@ -306,17 +318,27 @@ class NoSolution(unittest.TestCase):
         self.assertGreater(suggestion["energy_ratio"], result["diagnosis"]["best_energy_ratio"])
 
     def test_allergy_is_never_suggested_to_be_relaxed(self):
-        allergic = ADVISOR.consult({**VEGAN, "allergies": ["peanut"], "avoid": ["peanut_roasted"]}).plan()
+        allergic = FEW.consult({**VEGAN, "allergies": ["peanut"], "avoid": ["peanut_roasted"]}).plan()
         self.assertNotEqual(allergic["status"], "ok")
         self.assertEqual(allergic["diagnosis"]["suggestions"], [])
         changeable = {b["rule_id"] for s in allergic["diagnosis"]["slots"] for b in s["blocked"] if b["can_change"]}
         self.assertLessEqual(changeable, {"R04"})
 
     def test_blocked_dishes_add_up(self):
-        result = ADVISOR.consult({**VEGAN, "allergies": [], "avoid": ["peanut_roasted"]}).plan()
+        result = FEW.consult({**VEGAN, "allergies": [], "avoid": ["peanut_roasted"]}).plan()
         for slot in result["diagnosis"]["slots"]:
             blocked = {d for group in slot["blocked"] for d in group["dishes"]}
             self.assertEqual(slot["usable"] + len(blocked), slot["total"])
+
+    def test_losing_a_dish_never_helps(self):
+        """Từng có lỗi: còn đúng một món chính thì không lập được thực đơn, hết món chính lại lập được."""
+        avoid, best = ["vn_1001", "lentil_boiled", "chickpea_boiled", "tofu_firm"], []
+        for n in range(len(avoid) + 1):
+            result = ADVISOR.consult({**VEGAN, "allergies": [], "avoid": avoid[:n]}).plan()
+            self.assertEqual((result["status"], len(result["plans"])), ("ok", 3), avoid[:n])
+            best.append(sum("không có món chính" in note for note in result["plans"][0]["notes"]))
+        self.assertEqual(best[0], 0)
+        self.assertEqual(best, sorted(best), "càng ít món chính thì càng nhiều bữa phải bỏ món chính")
 
 
 class Interface(unittest.TestCase):
@@ -336,7 +358,7 @@ class Interface(unittest.TestCase):
         self.assertEqual(detail["nutrients"]["energy"], plan["nutrients"]["energy"])
 
     def test_command_line(self):
-        for name, code, text in (("gym", 0, "Thực đơn 1:"), ("vegan_active", 0, "Gợi ý: Nếu chấp nhận"),
+        for name, code, text in (("gym", 0, "Thực đơn 1:"), ("vegan_active", 0, "R16: đủ năng lượng"),
                                  ("khong_co", 1, "Không tìm thấy tệp")):
             run = subprocess.run([sys.executable, str(ROOT / "src/consult.py"), f"examples/profiles/{name}.json", "--plan"],
                                  cwd=ROOT, capture_output=True, encoding="utf-8")
@@ -356,7 +378,7 @@ class Interface(unittest.TestCase):
         self.assertEqual(errors_only(validate(base_raw())), [])
         for path, value in ((("meal_patterns",), []), (("meal_patterns", 0, "required_roles"), []),
                             (("meal_patterns", 0, "required_roles"), ["khong_co"]), (("meal_patterns", 1, "optional_roles"), ["khong_co"]),
-                            (("meal_patterns", 1, "max_dishes"), 1), (("repeatable_roles",), ["khong_co"]),
+                            (("meal_patterns", 1, "max_dishes"), 1), (("repeatable_dishes",), ["khong_co"]), (("fallback_roles",), ["khong_co"]),
                             (("portions", "main"), []), (("portions", "other"), [-1]), (("portions", "khong_co"), [1])):
             with self.subTest(path=path, value=value):
                 self.assertIn("planning_invalid", {i.code for i in errors_only(validate(edit(path, value)))})

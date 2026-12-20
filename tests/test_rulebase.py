@@ -34,13 +34,13 @@ def bmi(op, value=None):
 
 
 def new_rule(*when, target="?f", value=REJECTED, **changes):
-    return {"id": "R22", "phase": "hard_constraints", "priority": 90, "kind": "hard",
+    return {"id": "R23", "phase": "hard_constraints", "priority": 90, "kind": "hard",
             "exec": {"when": list(when), "then": {"action": "set_status", "target": target, "value": value, "reason": "thu"}},
             **changes}
 
 
 def ranking(priority, **then):
-    return {"id": "R22", "phase": "ranking", "priority": priority, "exec": {"then": then}}
+    return {"id": "R23", "phase": "ranking", "priority": priority, "exec": {"then": then}}
 
 
 def with_changes(**changes):
@@ -219,7 +219,7 @@ class NewRule(unittest.TestCase):
 
     def test_ranking_rules_must_not_compete(self):
         self.check(ranking(25, action="prefer_level", applies_to=["menu"], input="energy_level", preferred="low"),
-                   REFUSED, "ambiguous", says="R18 và R22")
+                   REFUSED, "ambiguous", says="R18 và R23")
         self.check(ranking(12, action="goal_metric", goals={"prefer_fiber": {"nutrient": "nutrient_fiber", "direction": "asc"}}),
                    REFUSED, "ambiguous", says="prefer_fiber")
 
@@ -251,8 +251,8 @@ class BrokenRuleSets(unittest.TestCase):
 
     def test_duplicated_rule(self):
         raw = with_changes()
-        raw["rules"]["rules"].append({**next(r for r in raw["rules"]["rules"] if r["id"] == "R04"), "id": "R22"})
-        self.assertFinds(raw, "redundant", "R22 đã suy ra rejected(food)")
+        raw["rules"]["rules"].append({**next(r for r in raw["rules"]["rules"] if r["id"] == "R04"), "id": "R23"})
+        self.assertFinds(raw, "redundant", "R23 đã suy ra rejected(food)")
 
 
 class VerdictsHoldInTheEngine(unittest.TestCase):
@@ -275,7 +275,7 @@ class VerdictsHoldInTheEngine(unittest.TestCase):
     def run_engine(cls, raw):
         engine = Engine(KnowledgeBase(raw), validate_first=False)
         results = {u: engine.infer(u) for u in cls.users}
-        fired = [(u, i) for u, r in results.items() for i, js in r.justifications.items() if any(j.rule_id == "R22" for j in js)]
+        fired = [(u, i) for u, r in results.items() for i, js in r.justifications.items() if any(j.rule_id == "R23" for j in js)]
         return {(u, i): r.status(i) for u, r in results.items() for i in r.justifications}, fired
 
     def random_rule(self):

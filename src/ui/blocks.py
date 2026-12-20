@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from ui.fmt import NUTRIENT, derivation, esc, listing, num, percent, plain, portion, sentence, short
-from ui.plate import image, plate_svg
+from ui.plate import glass_svg, image, plate_svg
 
 SLOTS = {"breakfast": "sun", "lunch": "tomato", "dinner": "taro"}
 NOTHING = {"R18": "Không lệch quá mức", "R08": "Không có món thích hay không thích"}      # luật không có gì để nói
@@ -14,10 +14,12 @@ BROTH, PORRIDGE = "#F9DFA0", "#FAF3DF"
 
 
 def dish_plate(kb, dish: str, detail: float = 1.0, title: bool = True) -> str:
-    liquid = BROTH if kb.attr(dish, "role") == "soup" else PORRIDGE if kb.name(dish).startswith("Cháo") else None
+    role = kb.attr(dish, "role")
+    liquid = BROTH if role == "soup" else PORRIDGE if kb.name(dish).startswith("Cháo") else None
     items = [(kb.name(e["object_id"]), kb.group_of(e["object_id"]), e["attributes"]["amount_g"])
              for e in kb.objects("uses_ingredient", dish)]
-    return image(plate_svg(items, dish, detail, liquid), esc(kb.name(dish)) if title else "")
+    drawing = glass_svg(items) if role == "drink" else plate_svg(items, dish, detail, liquid)
+    return image(drawing, esc(kb.name(dish)) if title else "")
 
 
 def logo() -> str:
@@ -69,7 +71,7 @@ def meal_head(meal: dict, kb) -> str:
 
 
 def dish_line(dish: dict) -> str:
-    return f'<p class="line">{portion(dish["portion"], dish["role"])}, {num(dish["energy"])} kcal</p>'
+    return f'<p class="line">{portion(dish["portion"], dish["name"])}, {num(dish["energy"])} kcal</p>'
 
 
 def energy_scale(plan: dict, own: bool, band=(0.9, 1.1)) -> str:
@@ -107,6 +109,9 @@ def goal_line(goal: dict | None, name: str) -> str | None:
     if "low" in goal:
         by_share = "share" in goal
         value, scale, unit = (goal["share"], 100, "% năng lượng") if by_share else (goal["value"], 1, f" {goal['unit']}")
+        if goal["high"] is None:
+            place = "chưa tới" if goal["distance"] else "đủ"
+            return f"{what} {num(value * scale)}{unit}, {place} mức {num(goal['low'] * scale)}{unit} cần cho mục tiêu {name}."
         place = "nằm trong" if not goal["distance"] else "thấp hơn" if value < goal["low"] else "cao hơn"
         wanted = f"{num(goal['low'] * scale)}–{num(goal['high'] * scale)}{unit}"
         return f"{what} {num(value * scale)}{unit}, {place} khoảng {wanted} cần cho mục tiêu {name}."
@@ -134,13 +139,15 @@ def why_plan(plan: dict, goal_name: str) -> str:
 
 def needs(values: dict) -> str:
     """Từng bước tính nhu cầu: mã luật, kết quả và phép tính."""
-    names = {"energy_requirement": "Nhu cầu năng lượng", "energy_target": "Mức cần đạt", "protein_range": "Đạm cần đạt"}
+    names = {"energy_requirement": "Nhu cầu năng lượng", "energy_target": "Mức cần đạt", "protein_range": "Đạm cần đạt",
+             "fiber_range": "Chất xơ cần đạt", "calcium_range": "Canxi cần đạt"}
     rows = ""
     for key, name in names.items():
         info = values.get(key)
         if info and info["value"] is not None:
             value = info["value"]
-            shown = f"{num(value['low'])}–{num(value['high'])}" if isinstance(value, dict) else num(value)
+            shown = num(value) if not isinstance(value, dict) else (
+                f"từ {num(value['low'])}" if value["high"] is None else f"{num(value['low'])}–{num(value['high'])}")
             rows += (f'<li><code>{info["rule_id"]}</code><b>{name}: {shown} {esc(info["unit"])}</b>'
                      f'<span>{esc(derivation(info["detail"]))}</span></li>')
     return f'<ul class="needs">{rows}</ul>' if rows else ""
@@ -180,7 +187,8 @@ def recipe(kb, dish: str) -> str:
     url, note = kb.attr(dish, "recipe_url"), kb.attr(dish, "note")
     if not url:
         return ""
-    return (f'<p class="recipe"><a href="{esc(url)}" target="_blank" rel="noopener">Xem cách nấu ở Món Ngon Mỗi Ngày</a>'
+    link = "Xem bảng thành phần ở Viện Dinh dưỡng" if "viendinhduong.vn" in url else "Xem cách nấu ở Món Ngon Mỗi Ngày"
+    return (f'<p class="recipe"><a href="{esc(url)}" target="_blank" rel="noopener">{link}</a>'
             f'{esc(note or "")}</p>')
 
 

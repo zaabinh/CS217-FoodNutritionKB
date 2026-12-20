@@ -21,7 +21,7 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [kb/relations.json](kb/relations.json) | 13 Relations: cú pháp, miền, miền giá trị, bội số, ràng buộc |
 | [kb/facts.json](kb/facts.json) | Phần nhóm soạn tay: `entities`, 600 `edges` khẳng định, 11 `negative_edges` phủ định và 21 `sources` |
 | [kb/facts_dataset.json](kb/facts_dataset.json) | 79 món Việt nhập thêm, 139 nguyên liệu, 2883 cạnh; sinh từ [data/](data/README.md), không sửa tay |
-| [kb/rules.json](kb/rules.json) | 21 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên, thứ tự xử lý và tri thức ghép món |
+| [kb/rules.json](kb/rules.json) | 22 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên, thứ tự xử lý và tri thức ghép món |
 | [docs/concepts.md](docs/concepts.md) | Bảng Concepts, Attributes và cách đọc Facts |
 | [docs/relations.md](docs/relations.md) | Bảng Relations, ràng buộc và sơ đồ tổng thể |
 | [docs/rules.md](docs/rules.md) | Bảng Rules và cách giải thích kết luận |
@@ -33,17 +33,17 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [docs/meal_planning.md](docs/meal_planning.md) | Cách máy tự lập thực đơn ba bữa: tri thức, thuật giải, chẩn đoán khi không đạt |
 | [src/rulebase/](src/rulebase) | Kiểm tra tập luật có mâu thuẫn, vòng lặp hay thừa không, dùng ba thuật toán của BTTH3, xem [docs/rule_consistency.md](docs/rule_consistency.md); chạy bằng `src/check_rules.py` |
 | [src/ui/](src/ui), `streamlit_app.py` | Giao diện web, xem [docs/ui.md](docs/ui.md) |
-| [tests/](tests) | 225 unit test |
+| [tests/](tests) | 235 unit test |
 
-Dữ liệu gồm **169 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 92 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 1014 bản ghi hàm lượng: 996 giá trị đã biết và 18 giá trị `null`. Bộ món Việt do Đoàn Hữu Gia Bình thu thập; cách nhập và các giả định xem [data/README.md](data/README.md).
+Dữ liệu gồm **354 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 421 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 2124 bản ghi hàm lượng: 2074 giá trị đã biết và 50 giá trị `null`. Bộ món Việt do Đoàn Hữu Gia Bình thu thập từ trang Món Ngon Mỗi Ngày (218 món) và Viện Dinh dưỡng (190 món); cách nhập và các giả định xem [data/README.md](data/README.md).
 
 Để dùng các tệp sẵn có, dữ liệu tương ứng `foods.json` và `dishes.json` trong phân công được lưu chung tại `facts.entities.food` và `facts.entities.dish`.
 
-R07 là luật ưu tiên dinh dưỡng tổng quát, nhận ba mục tiêu protein/chất xơ/canxi qua bảng ánh xạ. R15–R18 phục vụ lập thực đơn: phân loại mức năng lượng, ưu tiên thực đơn đủ năng lượng, cân đối đạm–béo–bột đường. R19–R21 tính nhu cầu theo cân nặng, chiều cao của người dùng và phục vụ mục tiêu tăng cơ, tăng cân. Repo có 21 luật, R01–R21.
+R07 là luật ưu tiên dinh dưỡng tổng quát, nhận ba mục tiêu protein/chất xơ/canxi qua bảng ánh xạ. R15–R18 phục vụ lập thực đơn: phân loại mức năng lượng, ưu tiên thực đơn đủ năng lượng, cân đối đạm–béo–bột đường. R19–R21 tính nhu cầu theo cân nặng, chiều cao của người dùng và phục vụ mục tiêu tăng cơ, tăng cân. R22 đặt khoảng chất xơ, canxi cần đạt theo tuổi và giới, nên mục tiêu là *đủ* chứ không phải càng nhiều càng tốt. Repo có 22 luật, R01–R22.
 
 ## Quy ước sử dụng
 
-- ID tiếng Anh `snake_case`; luật dùng mã `R01`–`R21`. Liên kết dùng `subject_id` và `object_id`.
+- ID tiếng Anh `snake_case`; luật dùng mã `R01`–`R22`. Liên kết dùng `subject_id` và `object_id`.
 - Dinh dưỡng theo 100 g phần ăn được, đúng `food_state`; đơn vị lấy từ Nutrient. Nguồn và ID bản ghi gốc được giữ để tra cứu.
 - Thiếu dữ liệu là `unknown`/`null`. Dị ứng, cần tránh và chế độ ăn được xét trước mục tiêu/sở thích.
 - Một nhóm chính/Food, một chế độ chính/User và ba bữa/Menu một ngày là lựa chọn thiết kế của nhóm.

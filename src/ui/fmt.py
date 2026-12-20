@@ -24,8 +24,8 @@ def percent(ratio: float) -> str:
     return f"{ratio * 100:.0f}%"
 
 
-def portion(value: float, role: str = "") -> str:
-    return f"{str(value).replace('.', ',')} {'chén' if role == 'staple' else 'phần'}"
+def portion(value: float, dish: str = "") -> str:
+    return f"{str(value).replace('.', ',')} {'chén' if dish == 'Cơm trắng' else 'phần'}"
 
 
 def short(name: str) -> str:
@@ -45,7 +45,7 @@ def plain(text: str) -> str:
     return re.sub(r"(\d)\.(\d)", r"\1,\2", text)
 
 
-_DETAIL = ((r"hàng male", "bảng Bộ Y tế, nam"), (r"hàng female", "bảng Bộ Y tế, nữ"), (r"cột light", "hoạt động nhẹ"),
+_DETAIL = ((r"hàng male và female", "bảng Bộ Y tế, cả nam và nữ"), (r"hàng male", "bảng Bộ Y tế, nam"), (r"hàng female", "bảng Bộ Y tế, nữ"), (r"cột light", "hoạt động nhẹ"),
            (r"cột moderate", "hoạt động vừa"), (r"cột heavy", "hoạt động nặng"), (r"energy_requirement", "nhu cầu ở trên"),
            (r" (cho|\()? ?mục tiêu [a-z_]+\)?", ""))
 

@@ -1,6 +1,6 @@
 # Rules IF–THEN
 
-[rules.json](../kb/rules.json) chứa 21 đặc tả khai báo (R10–R14 cho năng lượng, giảm cân và cân bằng nhóm; R15–R18 cho việc lập thực đơn; R19–R21 cho số đo của từng người và mục tiêu tăng cơ, tăng cân). `if_all` nghĩa là thỏa tất cả điều kiện; `if_any` nghĩa là thỏa ít nhất một; `then` mô tả kết luận/hành động. Mỗi luật có thêm trường `exec` để [src/engine.py](../src/engine.py) thực thi; cú pháp `exec` xem [kb_organization.md](kb_organization.md).
+[rules.json](../kb/rules.json) chứa 22 đặc tả khai báo (R10–R14 cho năng lượng, giảm cân và cân bằng nhóm; R15–R18 cho việc lập thực đơn; R19–R21 cho số đo của từng người và mục tiêu tăng cơ, tăng cân). `if_all` nghĩa là thỏa tất cả điều kiện; `if_any` nghĩa là thỏa ít nhất một; `then` mô tả kết luận/hành động. Mỗi luật có thêm trường `exec` để [src/engine.py](../src/engine.py) thực thi; cú pháp `exec` xem [kb_organization.md](kb_organization.md).
 
 ## Bảng Rules
 
@@ -29,21 +29,24 @@
 | R19 | calculation / 66 | Biết cân nặng, chiều cao, tuổi, giới (female/male) và mức vận động. | energy_requirement theo số đo của người dùng, xét trước R10. | user_profile | — | source_mifflin_1990, source_vn_rda_2016 |
 | R20 | calculation / 58 | Mục tiêu build_muscle; có cân nặng của người dùng, nếu không thì lấy của người mẫu. | protein_range = 1,4–2,0 g đạm cho mỗi kg cân nặng mỗi ngày. | user_profile, nutrient | — | source_issn_2017, source_vn_rda_2016, source_design |
 | R21 | hard / 90 | Mục tiêu gain_weight và (thiếu cân nặng/chiều cao, hoặc BMI ≥ 23, hoặc giới chưa rõ). | requires_review mọi food (R02 lan truyền); lý do weight_gain_not_supported. | user_profile, food | — | source_byt_obesity_2022, source_design |
+| R22 | calculation / 57 | Mục tiêu prefer_fiber hoặc prefer_calcium; biết tuổi. Giới chưa xác định thì lấy khoảng thỏa cả hai giới. | fiber_range (g/ngày, chỉ có mức cần đạt) hoặc calcium_range (mg/ngày, từ nhu cầu khuyến nghị đến giới hạn tối đa). | user_profile, nutrient | — | source_vn_rda_2016, source_design |
 
 
 ## Luật ưu tiên dinh dưỡng tổng quát R07
 
-Repo có 21 luật đánh số liên tục từ R01 đến R21. nutrient_of_goal là phép tra cấu hình trong `exec.then.goals`.
+Repo có 22 luật đánh số liên tục từ R01 đến R22. nutrient_of_goal là phép tra cấu hình trong `exec.then.goals`.
 
 | nutrition_goal | Chất dinh dưỡng n | Hướng so sánh |
 |---|---|---|
 | prefer_protein | nutrient_protein | desc: hàm lượng cao hơn |
-| prefer_fiber | nutrient_fiber | desc: hàm lượng cao hơn |
-| prefer_calcium | nutrient_calcium | desc: hàm lượng cao hơn |
+| prefer_fiber | nutrient_fiber | Menu: đạt mức cần trong fiber_range (R22); cấp khác: hàm lượng cao hơn |
+| prefer_calcium | nutrient_calcium | Menu: nằm trong calcium_range (R22); cấp khác: hàm lượng cao hơn |
 | build_muscle | nutrient_protein | Menu: nằm trong protein_range (R20); cấp khác: hàm lượng cao hơn |
 | prefer_low_fat | nutrient_lipid | Menu: chất béo chiếm 15–20% năng lượng; cấp khác: hàm lượng thấp hơn |
 
-`build_muscle` thay `prefer_protein` trên giao diện. "Càng nhiều đạm càng tốt" khiến thực đơn đứng đầu của hồ sơ 71 kg có 184 g đạm, tức 2,6 g/kg, vượt khoảng 1,4–2,0 g/kg. `prefer_protein` được giữ cho các hồ sơ mẫu và ca kiểm thử cũ. Chất xơ và canxi vẫn xếp theo lượng nhiều hơn.
+`build_muscle` thay `prefer_protein` trên giao diện. "Càng nhiều đạm càng tốt" khiến thực đơn đứng đầu của hồ sơ 71 kg có 184 g đạm, tức 2,6 g/kg, vượt khoảng 1,4–2,0 g/kg. `prefer_protein` được giữ cho các hồ sơ mẫu và ca kiểm thử cũ.
+
+Chất xơ và canxi từng có cùng vấn đề. Khi bộ món tăng lên 421 món, mục tiêu canxi chọn thực đơn có 7.934 mg canxi một ngày, trong khi giới hạn tối đa cho người 20–49 tuổi là 2.500 mg. Từ R22, thực đơn chỉ cần nằm trong khoảng; đã đạt thì ăn thêm không được xếp trước.
 
 IF mục tiêu của người dùng ánh xạ tới n; hai ứng viên cùng Concept, đủ điều kiện, cùng cơ sở tính; cả hai giá trị đã biết và N(x,n)>N(y,n), THEN ưu tiên x hơn y. R05 vẫn chặn khi thiếu chất cần so; luật cứng vẫn được xét trước.
 
@@ -57,7 +60,7 @@ Không chạy đơn thuần theo số mã hoặc priority toàn cục: R09 xác 
 
 Chỉ so ứng viên cùng Concept: Food/100 g, Dish/khẩu phần, Meal/toàn bữa, Menu/toàn ngày. R07 là so sánh tương đối theo mục tiêu đã chọn.
 
-R19, R10, R11, R20, R15 chạy ở pha aggregation sau R06 (priority 66, 65, 60, 58, 55); R12 và R21 thuộc pha ràng buộc cứng như R05.
+R19, R10, R11, R20, R22, R15 chạy ở pha aggregation sau R06 (priority 66, 65, 60, 58, 57, 55); R12 và R21 thuộc pha ràng buộc cứng như R05.
 
 ### Xếp hạng
 
@@ -84,7 +87,7 @@ Mức 10% và 5% là **lựa chọn thiết kế**, khai báo ở `exec.then.tol
 
 Giá trị cần dùng chưa biết thì kết quả chất đó là `null` kèm danh sách đầu vào thiếu. Không thay `null` bằng 0.
 
-## Công thức R10–R21
+## Công thức R10–R22
 
 - R19: `REE = 10 × weight_kg + 6,25 × height_cm − 5 × age + 5 (nam) | − 161 (nữ)`; `energy_requirement = REE × hệ số hoạt động` (Bảng 4 của nguồn Bộ Y tế: 1,5/1,75/2,0 ở tuổi 20–69), làm tròn tới 10. Ví dụ `user_an` (nữ, 35 tuổi, 72 kg, 158 cm, low): 1371,5 × 1,5 → 2060.
 - R19 và R10 là cặp luật ưu tiên – mặc định: có số đo thì tính riêng, thiếu thì dùng người mẫu. Kết quả luôn kèm `basis` là `own` hoặc `reference` để giao diện nói rõ.
@@ -95,6 +98,7 @@ Giá trị cần dùng chưa biết thì kết quả chất đó là `null` kèm
 - R14: điểm = số nhóm cần phủ có mặt trong các food của Menu.
 - R15: `energy_level(menu)` theo `energy_ratio`: < 0,9 → low; 0,9–1,1 → adequate; > 1,1 → high.
 - R17: `share(n) = factor(n) × N(menu, n) / Σ factor × N` với factor đạm 4, béo 9, bột đường 4 kcal/g; điểm = số chất nằm trong khoảng. R18 dùng cùng công thức với khoảng chấp nhận được.
+- R22: tra Bảng 15 và 16 của Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016. Ví dụ nam 20–49 tuổi: chất xơ từ 38 g, canxi 800–2500 mg; nữ 50–69 tuổi: chất xơ từ 21 g, canxi 900–2000 mg. Nguồn không nêu giới hạn tối đa cho chất xơ nên để `null`. Viện Dinh dưỡng đã giới thiệu bản 2026 nhưng chưa công bố đủ bảng số, nên hệ thống vẫn dùng bản 2016.
 
 ## Mục `planning`
 

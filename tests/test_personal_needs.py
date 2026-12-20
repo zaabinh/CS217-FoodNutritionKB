@@ -1,4 +1,4 @@
-"""Kiểm thử nhu cầu theo số đo (R19, R20), mục tiêu mới và cổng BMI (R12, R21).
+"""Kiểm thử nhu cầu theo số đo (R19, R20), theo tuổi và giới (R22), mục tiêu mới và cổng BMI (R12, R21).
 
 Kỳ vọng được tính tay từ công thức trong nguồn, không đọc lại kết quả của engine.
 """
@@ -101,6 +101,28 @@ class NewGoals(unittest.TestCase):
             self.assertTrue(1.4 * weight - 0.1 <= protein <= 2 * weight + 0.1, (weight, protein))
             self.assertLess(protein, most["nutrients"]["protein"]["value"])
 
+    def test_fiber_and_calcium_ranges_follow_the_ministry_table(self):
+        """Chép tay từ Bảng 15 và 16, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016."""
+        for age, sex, fiber, calcium, limit in ((19, "female", 26, 1000, 3000), (21, "male", 38, 800, 2500), (45, "female", 25, 800, 2500),
+                                                (60, "male", 30, 800, 2000), (60, "female", 21, 900, 2000), (75, "female", 21, 1000, 2000),
+                                                (60, "unspecified", 30, 900, 2000)):                # giới chưa rõ: thỏa cả hai giới
+            self.assertEqual(value(consult(goal="prefer_fiber", age=age, sex=sex), "fiber_range"), {"low": fiber, "high": None}, (age, sex))
+            self.assertEqual(value(consult(goal="prefer_calcium", age=age, sex=sex), "calcium_range"), {"low": calcium, "high": limit}, (age, sex))
+        self.assertIsNone(value(consult(goal="none"), "calcium_range"))
+
+    def test_calcium_menu_stays_below_the_upper_limit(self):
+        """Trước R22, mục tiêu canxi chọn thực đơn nhiều canxi nhất, có hồ sơ lên tới 7.934 mg một ngày."""
+        for changes in ({}, {"activity": "high", "weight_kg": 71, "height_cm": 175}, {"sex": "female", "age": 60}, {"diet": "vegetarian"}):
+            for plan in consult(goal="prefer_calcium", **changes).plan()["plans"]:
+                goal = plan["goal"]
+                self.assertTrue(goal["low"] <= goal["value"] <= goal["high"], (changes, goal))
+
+    def test_enough_fiber_is_enough(self):
+        """Hai thực đơn đều đạt mức cần thì ăn thêm chất xơ không được xếp trước."""
+        plans = consult(goal="prefer_fiber").plan()["plans"]
+        self.assertTrue(all(p["goal"]["value"] >= 38 and p["goal"]["distance"] == 0 for p in plans))
+        self.assertLess(plans[0]["goal"]["value"], 76)
+
     def test_low_fat_menu_has_a_smaller_share_but_not_below_the_minimum(self):
         low, normal = self.plan(goal="prefer_low_fat"), self.plan(goal="prefer_protein")
         fat = {name: next(m["share"] for m in p["macros"] if m["id"] == "lipid") for name, p in (("low", low), ("normal", normal))}
@@ -126,6 +148,8 @@ class Validation(unittest.TestCase):
         changes = [
             ("R19", lambda t: t["activity_factors"]["rows"][0].pop()), ("R19", lambda t: t["activity_factors"].pop("rows")),
             ("R20", lambda t: t.update(low=3)), ("R20", lambda t: t.update(goals=["khong_co"])),
+            ("R22", lambda t: t["table"]["columns"].pop()), ("R22", lambda t: t["goals"].update(khong_co={"output": "x", "low": "fiber"})),
+            ("R22", lambda t: t["goals"]["prefer_fiber"].update(low="khong_co")), ("R22", lambda t: t["table"]["rows"][0].__setitem__(5, 900)),
             ("R11", lambda t: t["adjustments"]["gain_weight"].pop("change_kcal")),
             ("R07", lambda t: t["goals"]["build_muscle"]["by_concept"]["menu"].pop("target")),
             ("R07", lambda t: t["goals"]["prefer_low_fat"]["by_concept"]["menu"].update(low=0.5)),

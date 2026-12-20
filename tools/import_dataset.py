@@ -1,10 +1,11 @@
 """Nhập bộ món ăn data/dishes.json vào CSTT, sinh ra kb/facts_dataset.json.
 
+  python tools/import_dataset.py pull      # lấy bộ món mới nhất từ nhánh knowledge-base
   python tools/import_dataset.py check     # kiểm tra dữ liệu, không ghi gì
   python tools/import_dataset.py build     # kiểm tra rồi ghi kb/facts_dataset.json
   python tools/import_dataset.py usda      # lấy lại số liệu USDA khi thêm mã sr28 mới
 
-Khi có món mới: chép đè data/dishes.json rồi chạy build. Công cụ dừng lại và nói rõ
+Khi có món mới: chạy pull rồi build. Công cụ dừng lại và nói rõ
 thiếu gì nếu gặp nguyên liệu lạ, dòng gia vị chưa có quyết định, hoặc tên món nhắc tới
 một dị nguyên mà nguyên liệu không có.
 
@@ -15,8 +16,11 @@ Cách dùng từng tệp: data/README.md.
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 import re
+import subprocess
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -40,6 +44,10 @@ SOURCES = [
     {"id": "source_monngonmoingay", "title": "Món Ngon Mỗi Ngày (Ajinomoto Việt Nam), trang công thức nấu ăn", "kind": "recipe_website",
      "url": "https://monngonmoingay.com/", "locator": "Tên món, số người ăn, định lượng nguyên liệu; địa chỉ từng món ở dish.recipe_url.",
      "retrieved_on": "2026-12-19"},
+    {"id": "source_nin_dishes", "title": "Giá trị dinh dưỡng món ăn, Viện Dinh dưỡng", "kind": "professional_dataset",
+     "url": "https://viendinhduong.vn/vi/cong-cu-va-tien-ich/gia-tri-dinh-duong-mon-an",
+     "locator": "Tên món và số gam từng thành phần cho một suất, chép từ ảnh của trang; mã món nằm sau dấu # trong dish.recipe_url.",
+     "retrieved_on": "2026-12-20"},
     {"id": "source_vn_fct_2007", "title": "Bảng thành phần thực phẩm Việt Nam 2007, Viện Dinh dưỡng, Bộ Y tế, NXB Y học",
      "kind": "professional_dataset", "locator": "Bản PDF 567 trang, 526 thực phẩm, số liệu trên 100 g phần ăn được; mã bản ghi là mã thực phẩm.",
      "retrieved_on": "2026-12-19"},
@@ -68,13 +76,16 @@ HINTS = {
     "peanut": r"đậu phộng|\blạc\b", "tree_nut": r"hạt điều|hạnh nhân|óc chó|mắc ca|hạt dẻ", "sesame": r"\bmè\b|\bvừng\b",
     "milk": r"phô mai|\bsữa\b|bơ lạt|\bkem\b", "egg": r"\btrứng\b|mayonnaise",
 }
-NOT_HINT = re.compile(r"sữa đậu nành|sữa dừa|sữa hạt|diếp cá|giấp cá|cà chua|cà rốt|cà tím|hạt nêm[^,]*")
+NOT_HINT = re.compile(r"sữa đậu nành|sữa dừa|sữa hạt|diếp cá|giấp cá|cà chua|cà rốt|cà tím|hạt nêm[^,]*|\btrứng(?= cá\b)")
 
 # Ngưỡng nhắc xem lại, tính trên một phần ăn. Chọn theo kinh nghiệm để bắt lỗi nhập, không phải chuẩn dinh dưỡng.
 KCAL_RANGE, MAX_DISH_G, MAX_FAT_G, MAX_OIL_G = (10, 1000), 900, 40, 20
 FULL_MEAL_KCAL = 100
+PRINTED_RATIO = (0.7, 1.4)              # năng lượng tính được so với số in trên bảng của Viện Dinh dưỡng
+BRANCH = "origin/knowledge-base"
+PULL_EDITION = {"source_sot02": "vietnam_fct_2007", "source_vdd": "viendinhduong", "source_usda_sr28": "usda_sr28"}
 FACT_PREFIX = "dataset"
-CHANGE_KEYS = {"name", "role", "meals", "replace", "add", "set_g", "note", "why"}
+CHANGE_KEYS = {"name", "role", "meals", "replace", "add", "set_g", "share", "note", "why"}
 
 
 class Report:
@@ -109,7 +120,7 @@ def read_json(path: Path) -> dict:
 def load_data(data_dir: Path = DATA_DIR) -> dict:
     dataset, decisions = read_json(data_dir / "dishes.json"), read_json(data_dir / "decisions.json")
     return {"dishes": dataset["dishes"], "values": dataset["foods"], "foods": read_json(data_dir / "foods.json")["foods"],
-            "sr28": read_json(data_dir / SR28_EXTRACT)["foods"], **{k: decisions[k] for k in ("drop", "roles", "changes", "unmeasured")}}
+            "sr28": read_json(data_dir / SR28_EXTRACT)["foods"], **{k: decisions[k] for k in ("drop", "roles", "changes", "unmeasured", "same_food", "wording")}}
 
 
 # ----- món: áp các quyết định của nhóm ------------------------------------------------------
@@ -119,22 +130,33 @@ class DishBuilder:
     def __init__(self, data: dict, report: Report):
         self.data, self.report = data, report
         self.rules = [(re.compile(r["match"], re.I), r) for r in data["unmeasured"]]
+        self.wording = [(re.compile(old, re.I), new) for old, new in data["wording"].items()]
 
     def decide(self, name: str) -> dict | None:
         return next((rule for pattern, rule in self.rules if pattern.search(name.lower())), None)
 
     def unmeasured(self, dish: dict, grams: dict) -> dict[str, float]:
         """Nguyên liệu trang gốc không ghi lượng -> gam mỗi phần theo giả định của nhóm."""
-        added = {}
+        added, ignored = {}, []
         for line in dish["skipped_seasonings"]:
             rule = self.decide(line["name"])
             if rule is None:
                 self.report.error(dish["name"], f"'{line['name']}' không có lượng và chưa có quyết định; thêm một dòng vào unmeasured")
             elif "use" in rule:
                 added.update({food: g for food, g in rule["use"].items() if food not in grams})
-            elif hinted(line["name"]) and not rule.get("not_ingredient"):
-                self.report.error(dish["name"], f"'{line['name']}' đang bị bỏ qua nhưng có thể chứa {', '.join(sorted(hinted(line['name'])))}")
+            elif not rule.get("not_ingredient"):
+                ignored.append(line["name"])
+        declared = {a for code in [*grams, *added] for a in self.data["foods"].get(code, {}).get("allergens", [])}
+        for name in ignored:
+            if hidden := hinted(name) - declared:
+                self.report.error(dish["name"], f"'{name}' đang bị bỏ qua nhưng có thể chứa {', '.join(sorted(hidden))}")
         return added
+
+    def rename(self, name: str) -> str:
+        """Thống nhất cách gọi trong tên món: 'Xôi lạc' -> 'Xôi đậu phộng'."""
+        for pattern, new in self.wording:
+            name = pattern.sub(new, name)
+        return name[:1].upper() + name[1:]
 
     def describe(self, assumed: dict[str, float]) -> list[str]:
         """'Công thức không ghi lượng Dầu ăn, Nước mắm. Ở đây tính 5 g mỗi phần.'"""
@@ -146,13 +168,16 @@ class DishBuilder:
 
     def build(self, dish: dict) -> dict | None:
         """Trả về món với nguyên liệu tính theo cả công thức; None nếu thiếu vai trò."""
-        change, servings = self.data["changes"].get(dish["id"], {}), dish["servings"]
+        change = self.data["changes"].get(dish["id"], {})
+        share = change.get("share", 1)                   # trang gốc tính cả đĩa, ở đây chia cho nhiều người
+        servings = dish["servings"] * share
         default = self.data["roles"].get(dish["primary_role"])
         if default is None and not {"role", "meals"} <= set(change):
             self.report.error(dish["name"], f"vai trò '{dish['primary_role']}' chưa có trong decisions.roles")
             return None
         grams = defaultdict(float)
         for code, g in dish["ingredients"].items():
+            code = self.data["same_food"].get(code, code)
             grams[change.get("replace", {}).get(code, code)] += g
         for code, g in {**change.get("set_g", {}), **change.get("add", {})}.items():
             grams[code] = g * servings
@@ -160,8 +185,10 @@ class DishBuilder:
         notes = [*filter(None, [change.get("note")]), *self.describe(assumed)]
         grams.update({code: g * servings for code, g in assumed.items()})
         merged = {**(default or {}), **change}
-        return {"id": dish["id"], "name": change.get("name", dish["name"]), "servings": servings, "url": dish["url"],
+        return {"id": dish["id"], "name": change.get("name") or self.rename(dish["name"]), "servings": servings, "url": dish["url"],
                 "role": merged["role"], "meals": merged["meals"], "note": " ".join(notes),
+                "printed_kcal": dish["printed_kcal"] / share if dish.get("printed_kcal") else None,
+                "source": "source_nin_dishes" if "viendinhduong.vn" in dish["url"] else "source_monngonmoingay",
                 "grams": {c: round(g, 3) for c, g in grams.items()}, "assumed": sorted(assumed)}
 
 
@@ -202,17 +229,24 @@ def nutrient_cell(code: str, nutrient: str, data: dict) -> tuple[float | None, s
     if value is not None:
         source, record = own.get("nc_sources", {}).get(tag, (EDITION[own["source_edition"]], f"{code}:{tag}"))
         return value, source, record
-    if nutrient == "lipid" and own["source_edition"] != "usda_sr28":
-        return _lipid_from_energy(own["values"]), EDITION[own["source_edition"]], f"{code}:suy từ năng lượng"
-    if nutrient == "fiber" and food["origin"] in ("meat", "seafood", "egg", "dairy"):
+    animal = food["origin"] in ("meat", "seafood", "egg", "dairy")
+    if nutrient == "lipid" or (nutrient == "carbohydrate" and animal):
+        rest = _from_energy(own["values"], nutrient) if own["source_edition"] != "usda_sr28" else None
+        if rest is not None:
+            return rest, EDITION[own["source_edition"]], f"{code}:suy từ năng lượng"
+    if nutrient == "fiber" and animal and not food.get("mixed"):
         return 0.0, "source_design", "thực phẩm động vật không có chất xơ"
     return from_usda, "source_usda_sr28", f"{ndb}:{usda_id}"
 
 
-def _lipid_from_energy(values: dict) -> float:
-    """Bảng 2007 để trống chất béo ở rau có rất ít béo, nhưng vẫn tính năng lượng = 4 đạm + 9 béo + 4 (bột đường − xơ)."""
-    carbohydrate = values["CHOCDF"] - (values.get("FIBC") or 0)
-    return round(max(0.0, (values["ENERC"] - 4 * values["PROTCNT"] - 4 * carbohydrate) / 9), 2)
+def _from_energy(values: dict, nutrient: str) -> float | None:
+    """Bảng Việt Nam để trống chất béo của rau và bột đường của thịt, nhưng vẫn tính năng lượng = 4 đạm + 9 béo + 4 (bột đường − xơ)."""
+    fields = {"lipid": ("CHOCDF", 4, 9), "carbohydrate": ("FAT", 9, 4)}
+    other, per_gram, divisor = fields[nutrient]
+    if any(values.get(tag) is None for tag in ("ENERC", "PROTCNT", other)):
+        return None
+    amount = values[other] - ((values.get("FIBC") or 0) if other == "CHOCDF" else 0)
+    return round(max(0.0, (values["ENERC"] - 4 * values["PROTCNT"] - per_gram * amount) / divisor), 2)
 
 
 # ----- kiểm tra ---------------------------------------------------------------------------
@@ -241,7 +275,7 @@ def check_dish(dish: dict, per_serving: dict, allergens: set[str], complete: boo
     """``allergens``: dị nguyên của mọi nguyên liệu; ``complete``: mọi nguyên liệu đã rõ dị nguyên."""
     where = dish["name"]
     missing = hinted(where) - allergens
-    if missing and complete:
+    if missing:
         report.error(where, f"tên món gợi ý {', '.join(sorted(missing))} nhưng nguyên liệu không có; dữ liệu có thể thiếu hoặc ghép nhầm")
     total = sum(dish["grams"].values()) / dish["servings"]
     if total > MAX_DISH_G:
@@ -256,6 +290,9 @@ def check_dish(dish: dict, per_serving: dict, allergens: set[str], complete: boo
         report.review(where, f"{energy:.0f} kcal mỗi phần")
     if fat is not None and fat > MAX_FAT_G:
         report.review(where, f"{fat:.0f} g béo mỗi phần")
+    printed = dish.get("printed_kcal")
+    if printed and not PRINTED_RATIO[0] <= energy / printed <= PRINTED_RATIO[1]:
+        report.error(where, f"tính ra {energy:.0f} kcal nhưng bảng của Viện Dinh dưỡng in {printed:.0f} kcal; kiểm tra lượng nguyên liệu")
     if dish["role"] == "main" and energy < FULL_MEAL_KCAL:
         report.review(where, f"xếp là món đủ bữa nhưng chỉ có {energy:.0f} kcal, có thể thiếu nguyên liệu")
 
@@ -267,6 +304,9 @@ def check_duplicates(dishes: list[dict], report: Report) -> None:
     for names in seen.values():
         if len(names) > 1:
             report.review(" và ".join(names), "trùng nguyên liệu và định lượng")
+    for name, times in Counter(d["name"].lower() for d in dishes).items():
+        if times > 1:
+            report.error(name, f"có {times} món cùng tên; đổi tên hoặc bỏ bớt")
 
 
 # ----- sinh Facts ---------------------------------------------------------------------------
@@ -315,9 +355,9 @@ class FactWriter:
                 "recipe_url": dish["url"]}
         if dish["note"]:
             item["note"] = dish["note"]
-        self.entities["dish"].append({**item, "_meta": {"source_ids": ["source_monngonmoingay", "source_design"]}})
+        self.entities["dish"].append({**item, "_meta": {"source_ids": [dish["source"], "source_design"]}})
         for code, grams in dish["grams"].items():
-            source = "source_design" if code in dish["assumed"] else "source_monngonmoingay"
+            source = "source_design" if code in dish["assumed"] else dish["source"]
             self.edge("uses_ingredient", dish["id"], food_id(code), [source], amount_g=grams, unit="g", quantity_basis="recipe_total")
         for meal in dish["meals"]:
             self.edge("suitable_for", dish["id"], f"slot_{meal}", ["source_design"])
@@ -377,6 +417,67 @@ def dump(facts: dict) -> str:
             f'  "sources": [\n{lines(facts["sources"], " " * 4)}\n  ]\n}}\n')
 
 
+# ----- lấy bộ món từ nhánh knowledge-base ----------------------------------------------------
+def from_branch(path: str, ref: str) -> str:
+    done = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True)
+    if done.returncode:
+        raise KBLoadError(f"Không đọc được {path} ở {ref}. Chạy git fetch origin rồi thử lại.")
+    return done.stdout.decode("utf-8-sig")
+
+
+def simplify(facts: dict, printed: dict[str, float]) -> dict:
+    """Rút từ facts.json của nhánh knowledge-base những gì việc nhập món cần: món, nguyên liệu, số liệu trên 100 g."""
+    links = defaultdict(list)
+    for e in facts["edges"]:
+        links[e["relation"]].append(e)
+    tags = {"nutrient_" + name: tag for name, (tag, _) in NUTRIENTS.items() if tag} | {"nutrient_crude_fibre": "FIBC"}
+    measured = {e["subject_id"]: tags.get(e["object_id"]) for e in links["measures_nutrient"]}
+    cells = {x["id"]: x for x in facts["entities"]["nutrient_content"]}
+    foods = {x["id"].removeprefix("food_"): {"code": x["sot02_code"].removeprefix("usda_"), "name_vi": x["name"], "values": {}, "nc_sources": {}}
+             for x in facts["entities"]["food"]}
+    for e in links["has_nutrient_content"]:
+        cell, tag = cells[e["object_id"]], measured[e["object_id"]]
+        if tag:
+            food = foods[e["subject_id"].removeprefix("food_")]
+            food["values"][tag] = cell["value"]
+            food["nc_sources"][tag] = (PULL_EDITION[cell["source_id"]], cell.get("source_record_id"))
+    for food in foods.values():                       # chỉ giữ nguồn riêng của ô nào khác nguồn chung của thực phẩm
+        food["source_edition"] = food["nc_sources"]["PROTCNT"][0]
+        food["nc_sources"] = {t: [EDITION[edition], record] for t, (edition, record) in food["nc_sources"].items()
+                              if edition != food["source_edition"] and record}
+        if not food["nc_sources"]:
+            del food["nc_sources"]
+    role = {e["subject_id"]: e["object_id"].removeprefix("role_") for e in links["has_meal_role"] if e["attributes"]["is_primary"]}
+    grams = defaultdict(dict)
+    for e in links["uses_ingredient"]:
+        grams[e["subject_id"]][e["object_id"].removeprefix("food_")] = e["attributes"]["amount_g"]
+    dishes = []
+    for d in facts["entities"]["dish"]:
+        item = {"id": d["id"], "url": d["source_url"], "name": d["name"], "servings": d["servings"], "primary_role": role[d["id"]],
+                "ingredients": grams[d["id"]], "skipped_seasonings": [{"name": x["name"], "reason": x["reason"], "allergen_ids": x["allergen_ids"],
+                                                                       "allergen_status": x["allergen_status"]}
+                                                                      for x in d["_meta"]["skipped_seasonings"]]}
+        if (code := d["source_url"].partition("#")[2]) in printed:
+            item["printed_kcal"] = printed[code]
+        dishes.append(item)
+    return {"dishes": dishes, "foods": foods}
+
+
+def pull(ref: str = BRANCH) -> int:
+    rows = csv.DictReader(io.StringIO(from_branch("curation/vdd_dishes.csv", ref)))
+    printed = {r["code"]: float(r["image_kcal"]) for r in rows if r["image_kcal"].strip()}
+    data = simplify(json.loads(from_branch("kb/facts.json", ref)), printed)
+
+    def lines(items):
+        return ",\n".join(f"    {x}" for x in items)
+
+    dishes = lines(json.dumps(d, ensure_ascii=False) for d in data["dishes"])
+    foods = lines(f'"{code}": {json.dumps(f, ensure_ascii=False)}' for code, f in sorted(data["foods"].items()))
+    (DATA_DIR / "dishes.json").write_text(f'{{\n  "dishes": [\n{dishes}\n  ],\n  "foods": {{\n{foods}\n  }}\n}}\n', encoding="utf-8", newline="\n")
+    print(f"Đã ghi {len(data['dishes'])} món và {len(data['foods'])} nguyên liệu vào data/dishes.json. Bước tiếp theo: chạy build.")
+    return 0
+
+
 # ----- USDA SR28 ----------------------------------------------------------------------------
 def extract_sr28(wanted: set[str], folder: Path = SR28_DIR) -> dict:
     """Đọc FOOD_DES.txt và NUT_DATA.txt (các cột ngăn bằng ^, chữ đặt trong ~)."""
@@ -420,8 +521,8 @@ def print_summary(facts: dict, data: dict) -> None:
 
 
 def run(command: str) -> int:
-    if command == "usda":
-        return update_usda()
+    if command in ("usda", "pull"):
+        return update_usda() if command == "usda" else pull()
     data, report = load_data(), Report()
     facts = convert(data, load_raw(KB_DIR, with_dataset=False), report)
     for text in report.reviews:
@@ -443,7 +544,7 @@ def main(argv=None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="Nhập data/dishes.json vào CSTT.")
-    parser.add_argument("command", choices=("check", "build", "usda"))
+    parser.add_argument("command", choices=("pull", "check", "build", "usda"))
     try:
         return run(parser.parse_args(argv).command)
     except KBLoadError as exc:

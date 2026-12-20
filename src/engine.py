@@ -329,6 +329,7 @@ class Engine:
             "lookup_table": self._fire_lookup,
             "energy_from_body": self._fire_energy_from_body,
             "range_per_body_weight": self._fire_range_per_weight,
+            "range_by_age_sex": self._fire_range_by_age_sex,
             "energy_target": self._fire_energy_target,
             "classify_ratio": self._fire_classify,
             "set_eligible": self._fire_eligible,
@@ -516,6 +517,25 @@ class Engine:
         self._log(res, rule, uid, f"{then['output']}={value}")
         return True
 
+    def _fire_range_by_age_sex(self, rule, res) -> bool:
+        """Khoảng lượng chất cần đạt mỗi ngày tra theo tuổi, giới; giới chưa rõ thì lấy khoảng thỏa cả hai giới."""
+        then, uid = rule["exec"]["then"], res.user_id
+        spec = then["goals"].get(self.kb.attr(uid, "nutrition_goal"))
+        if spec is None or spec["output"] in res.user_values:
+            return False
+        age, sex = (self.kb.attr(uid, f"context.{k}") for k in ("age", "sex"))
+        known = {row[then["table"]["columns"].index("sex")] for row in then["table"]["rows"]}
+        rows = [] if age is None else [r for s in sorted({sex} & known or known) if (r := self._age_row(then["table"], age=age, sex=s))]
+        value, detail = None, "không có hàng phù hợp trong bảng"
+        if rows:
+            value = {"low": max(r[spec["low"]] for r in rows), "high": min(r[spec["high"]] for r in rows) if "high" in spec else None}
+            ages = f"{rows[0]['age_min']}" + ("+" if rows[0]["age_max"] is None else f"–{rows[0]['age_max']}")
+            detail = f"hàng {'male và female' if len(rows) > 1 else rows[0]['sex']} {ages} tuổi"
+        res.user_values[spec["output"]] = {"value": value, "unit": spec["unit"], "rule_id": rule["id"], "basis": "reference",
+                                           "premises": [f"{uid}.context.age={age}", f"{uid}.context.sex={sex}"], "detail": detail}
+        self._log(res, rule, uid, f"{spec['output']}={value}")
+        return True
+
     def _fire_energy_target(self, rule, res) -> bool:
         then = rule["exec"]["then"]
         if then["output"] in res.user_values:
@@ -613,7 +633,7 @@ class Engine:
             if target is None:
                 return -math.inf, {**info, "target": None}
             low, high = (target["low"], target["high"]) if mode["mode"] == "within" else (target, target)
-        distance = max(low - value, value - high, 0)
+        distance = max(low - value, 0 if high is None else value - high, 0)        # high là None: chỉ có mức cần đạt
         if low != high:
             info.update(low=low, high=high)
         return -distance, {**info, "target": low, "distance": round(distance, 4)}

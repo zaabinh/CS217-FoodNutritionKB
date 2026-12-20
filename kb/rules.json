@@ -222,11 +222,11 @@
       "phase": "ranking",
       "priority": 20,
       "kind": "soft",
-      "if_all": ["u.nutrition_goal ánh xạ tới chất dinh dưỡng n trong exec.then.goals", "R09 cho phép hai ứng viên x, y cùng concept và cùng cơ sở so sánh tương ứng", "N(x,n) và N(y,n) đều known; N(x,n)>N(y,n), riêng prefer_low_fat là N(x,n)<N(y,n)", "Với Menu: build_muscle coi đạm trong protein_range (R20) là đạt; prefer_low_fat coi lipid chiếm 15–20% năng lượng là đạt; chưa đạt thì Menu gần khoảng hơn xếp trước", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
+      "if_all": ["u.nutrition_goal ánh xạ tới chất dinh dưỡng n trong exec.then.goals", "R09 cho phép hai ứng viên x, y cùng concept và cùng cơ sở so sánh tương ứng", "N(x,n) và N(y,n) đều known; N(x,n)>N(y,n), riêng prefer_low_fat là N(x,n)<N(y,n)", "Với Menu: build_muscle coi đạm trong protein_range (R20) là đạt; prefer_fiber, prefer_calcium coi lượng trong fiber_range, calcium_range (R22) là đạt; prefer_low_fat coi lipid chiếm 15–20% năng lượng là đạt; chưa đạt thì Menu gần khoảng hơn xếp trước", "Các ứng viên chênh nhau không quá tolerance (10%; Menu 5%) so với ứng viên đầu nhóm được coi là ngang nhau, để R08, R14, R17 phân định; goal_priority = strict thì tolerance = 0"],
       "then": {"action": "prefer_candidate", "preferred": "x", "over": "y", "reason": "higher_selected_nutrient_at_same_basis"},
       "concept_ids": ["user_profile", "food", "dish", "meal", "menu", "nutrient", "nutrient_content"],
       "relation_names": ["has_nutrient_content", "measures_nutrient", "uses_ingredient", "contains_dish", "contains_meal"],
-      "source_ids": ["source_th1", "source_issn_2017", "source_meal_share", "source_design"],
+      "source_ids": ["source_th1", "source_issn_2017", "source_vn_rda_2016", "source_meal_share", "source_design"],
       "exec": {
         "then": {
           "action": "goal_metric",
@@ -234,8 +234,16 @@
           "exact_when": [{"attr": "?u.context.goal_priority", "op": "eq", "value": "strict"}],
           "goals": {
             "prefer_protein": {"nutrient": "nutrient_protein", "direction": "desc"},
-            "prefer_fiber": {"nutrient": "nutrient_fiber", "direction": "desc"},
-            "prefer_calcium": {"nutrient": "nutrient_calcium", "direction": "desc"},
+            "prefer_fiber": {
+              "nutrient": "nutrient_fiber",
+              "direction": "desc",
+              "by_concept": {"menu": {"mode": "within", "target": "fiber_range"}}
+            },
+            "prefer_calcium": {
+              "nutrient": "nutrient_calcium",
+              "direction": "desc",
+              "by_concept": {"menu": {"mode": "within", "target": "calcium_range"}}
+            },
             "build_muscle": {
               "nutrient": "nutrient_protein",
               "direction": "desc",
@@ -768,19 +776,62 @@
           "reason": "weight_gain_not_supported"
         }
       }
+    },
+    {
+      "id": "R22",
+      "name": "Khoảng chất xơ, canxi cần đạt theo tuổi và giới",
+      "phase": "aggregation",
+      "priority": 57,
+      "kind": "calculation",
+      "if_all": ["u.nutrition_goal = prefer_fiber hoặc prefer_calcium", "Biết tuổi của u; giới chưa xác định thì lấy khoảng thỏa cả hai giới"],
+      "then": {
+        "action": "calculate_nutrient_range",
+        "target": "user u",
+        "output": "fiber_range (g/ngày) hoặc calcium_range (mg/ngày)",
+        "formula": "từ nhu cầu khuyến nghị đến giới hạn tiêu thụ tối đa, tra theo giới và nhóm tuổi; chất xơ không có giới hạn tối đa trong nguồn",
+        "use": "R07 dùng để xếp hạng Menu; không loại ứng viên."
+      },
+      "concept_ids": ["user_profile", "nutrient"],
+      "relation_names": [],
+      "source_ids": ["source_vn_rda_2016", "source_design"],
+      "exec": {
+        "then": {
+          "action": "range_by_age_sex",
+          "goals": {
+            "prefer_fiber": {"output": "fiber_range", "unit": "g/ngày", "low": "fiber"},
+            "prefer_calcium": {"output": "calcium_range", "unit": "mg/ngày", "low": "calcium", "high": "calcium_max"}
+          },
+          "table": {
+            "columns": ["sex", "age_min", "age_max", "fiber", "calcium", "calcium_max"],
+            "rows": [
+              ["male", 15, 19, 38, 1000, 3000],
+              ["male", 20, 29, 38, 800, 2500],
+              ["male", 30, 49, 38, 800, 2500],
+              ["male", 50, 69, 30, 800, 2000],
+              ["male", 70, null, 30, 1000, 2000],
+              ["female", 15, 19, 26, 1000, 3000],
+              ["female", 20, 29, 25, 800, 2500],
+              ["female", 30, 49, 25, 800, 2500],
+              ["female", 50, 69, 21, 900, 2000],
+              ["female", 70, null, 21, 1000, 2000]
+            ]
+          }
+        }
+      }
     }
   ],
   "evaluation_plan": ["validate_structure", "hard_constraints + propagation until fixed point", "aggregation", "eligibility", "ranking"],
   "status_order": ["rejected", "requires_review", "eligible_in_model"],
   "planning": {
     "description": "Tri thức về cách ghép món thành bữa và thực đơn, dùng khi máy tự lập thực đơn.",
-    "constraints": ["Một bữa theo một trong các khuôn ở meal_patterns: hoặc một món đủ bữa, hoặc cơm với một món mặn; phần còn lại là món kèm.", "Không còn món nào để theo khuôn thì chỉ dùng món kèm và ghi chú cho người dùng.", "Trong một bữa, mỗi vai trò có tối đa một món.", "Không lặp món trong ngày, trừ vai trò ở repeatable_roles."],
+    "constraints": ["Một bữa theo một trong các khuôn ở meal_patterns: hoặc một món đủ bữa, hoặc cơm (hay khoai, bắp) với một món mặn; phần còn lại là món kèm.", "Không còn món nào để theo khuôn thì ăn món kèm với món thuộc fallback_roles và ghi chú cho người dùng.", "Trong một bữa, mỗi vai trò có tối đa một món.", "Không lặp món trong ngày, trừ món ở repeatable_dishes; khẩu phần theo vai trò, riêng món có tên trong portions thì theo mức của món đó."],
     "meal_patterns": [
       {"name": "Một món đủ bữa", "required_roles": ["main"], "optional_roles": ["side", "soup", "dessert", "drink"], "max_dishes": 3},
       {"name": "Bữa cơm", "required_roles": ["savory", "staple"], "optional_roles": ["side", "soup", "dessert", "drink"], "max_dishes": 4}
     ],
-    "repeatable_roles": ["staple"],
-    "portions": {"main": [1, 1.5, 2, 2.5], "staple": [1, 1.5, 2, 2.5, 3], "savory": [1, 1.5, 2], "other": [1]},
+    "repeatable_dishes": ["dish_rice_plain"],
+    "fallback_roles": ["staple"],
+    "portions": {"main": [1, 1.5, 2, 2.5], "staple": [1, 1.5, 2], "savory": [1, 1.5, 2], "other": [1], "dish_rice_plain": [1, 1.5, 2, 2.5, 3]},
     "min_different_dishes": 5,
     "source_ids": ["source_design"]
   },

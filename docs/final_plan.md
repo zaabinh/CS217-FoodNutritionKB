@@ -110,7 +110,9 @@ PR 5 thêm ba luật và ba mục tiêu sau khi dùng thử giao diện:
 | R12, R21. Cổng BMI | Ngưỡng 23 của Bộ Y tế: dưới 23 không giảm cân, từ 23 không tăng cân |
 | Mục tiêu mới | Tăng cân, tăng cơ, ăn ít béo |
 
-PR 6 kiểm tra được cả hai chiều: 21 luật đang có, và một luật mới trước khi thêm. Chi tiết: [rule_consistency.md](rule_consistency.md). Trang thử luật mới trên giao diện vẫn ở mức nên có.
+PR 6 kiểm tra được cả hai chiều: các luật đang có, và một luật mới trước khi thêm. Chi tiết: [rule_consistency.md](rule_consistency.md). Trang thử luật mới trên giao diện vẫn ở mức nên có.
+
+Đợt nhập dataset cuối thêm luật R22: khoảng chất xơ và canxi cần đạt theo tuổi và giới (Bộ Y tế 2016), thay cho "càng nhiều càng tốt". Bản cuối có 11 concept, 13 quan hệ và 22 luật.
 
 ## 7. Lộ trình
 
@@ -123,6 +125,7 @@ PR 6 kiểm tra được cả hai chiều: 21 luật đang có, và một luật
 | 4 | `feature/meal-planner` | Lập thực đơn 3 bữa, báo không có nghiệm | 0 vi phạm ràng buộc trên hồ sơ ngẫu nhiên | xong 19/12 |
 | 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích; nhu cầu theo số đo, ba mục tiêu mới | Demo trọn luồng trên trình duyệt | xong 20/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | xong 20/12 |
+| 6b | `feature/dataset-final` | Nhập bộ món KB V1 của nhánh `knowledge-base` (PR #9): 408 món, hai nguồn; luật R22 | 0 lỗi khi nhập; năng lượng khớp bảng của Viện Dinh dưỡng | 21/12 |
 | 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 23/12 |
 | 8 | `feature/evaluation` | Golden cases, so sánh ba phương pháp | Bảng và biểu đồ kết quả | 23/12 |
 | 9 | `feature/backward-chaining` | Suy diễn lùi, hỏi lại thông tin thiếu (nên có) | `user_vy` được hỏi về dị ứng thay vì chỉ báo thiếu | 23/12 |

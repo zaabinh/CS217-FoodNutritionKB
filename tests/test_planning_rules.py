@@ -12,6 +12,7 @@ from validate_kb import errors_only, validate
 from working_memory import extend
 
 ADVISOR = Advisor()
+FEW = Advisor(KnowledgeBase(base_raw()))         # chỉ các món soạn tay: kết quả không đổi khi bộ món nhập thêm thay đổi
 BASIC = {"age": 20, "sex": "male", "activity": "high", "diet": "ordinary", "allergies": [], "avoid": []}
 GOALS = {"prefer_protein": "protein", "prefer_fiber": "fiber", "prefer_calcium": "calcium"}
 
@@ -57,7 +58,7 @@ class Tolerance(unittest.TestCase):
         self.assertEqual(tiers([0, 0, float("-inf"), float("-inf")], 0.1), [0, 0, 1, 1])
 
     def test_liked_dish_moves_up_within_tolerance_and_the_price_is_stated(self):
-        c = consult(goal="prefer_protein", likes=["beef_cooked"])
+        c = FEW.consult({**BASIC, "goal": "prefer_protein", "likes": ["beef_cooked"]})
         top = c.recommend("dish")["items"]
         self.assertEqual([x["id"] for x in top[:2]], ["dish_beef_rice", "dish_rice_chicken"])
         self.assertEqual(top[0]["trade_off"]["compared_to"], "dish_rice_chicken")
@@ -66,9 +67,9 @@ class Tolerance(unittest.TestCase):
 
     def test_strict_priority_ignores_preferences(self):
         for goal in GOALS:
-            plain = order(consult(goal=goal, goal_priority="strict"))
+            plain = FEW.consult({**BASIC, "goal": goal, "goal_priority": "strict"})
             for liked in ("beef_cooked", "tofu_firm", "banana_raw"):
-                self.assertEqual(order(consult(goal=goal, goal_priority="strict", likes=[liked])), plain)
+                self.assertEqual(order(FEW.consult({**BASIC, "goal": goal, "goal_priority": "strict", "likes": [liked]})), order(plain))
 
     def test_without_preferences_dishes_follow_the_goal_exactly(self):
         for goal, nutrient in GOALS.items():
@@ -93,7 +94,7 @@ class Tolerance(unittest.TestCase):
         self.assertGreater(changed, 20, "sở thích phải thực sự có tác dụng")
 
     def test_tolerance_comes_from_the_kb(self):
-        raw = load_raw()
+        raw = base_raw()
         rule = next(r for r in raw["rules"]["rules"] if r["id"] == "R07")
         self.assertEqual(rule["exec"]["then"]["tolerance"], {"food": 0.1, "dish": 0.1, "meal": 0.1, "menu": 0.05})
         rule["exec"]["then"]["tolerance"]["dish"] = 0.02
