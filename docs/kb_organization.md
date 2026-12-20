@@ -1,6 +1,6 @@
-# Tổ chức cơ sở tri thức trên máy (Bước 4)
+# Tổ chức cơ sở tri thức trên máy
 
-Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, kiểm tra, suy diễn và giải thích trên máy; cách mở rộng; cách chạy demo, kiểm thử và đóng gói. Mô hình biểu diễn (Bước 3) xem [model.md](model.md); bảng Concepts, Relations, Rules xem [concepts.md](concepts.md), [relations.md](relations.md), [rules.md](rules.md).
+Tài liệu này mô tả cách CSTT của đề tài được lưu, nạp, kiểm tra, suy diễn và giải thích trên máy; cách mở rộng; cách chạy demo, kiểm thử và đóng gói. Mô hình biểu diễn xem [model.md](model.md); bảng Concepts, Relations, Rules xem [concepts.md](concepts.md), [relations.md](relations.md), [rules.md](rules.md).
 
 > Hệ thống chỉ mang tính tham khảo trong phạm vi tri thức đã mô hình hóa, không thay thế tư vấn của bác sĩ hoặc chuyên gia dinh dưỡng. Hồ sơ người dùng là dữ liệu giả lập.
 
@@ -30,7 +30,7 @@ CS217-FoodNutritionKB/
 │   ├── engine.py               suy diễn tiến theo evaluation_plan, xếp hạng
 │   ├── explain.py              cơ chế giải thích bằng tiếng Việt
 │   ├── demo_queries.py         CLI truy vấn và kịch bản demo
-│   └── package_kb.py           đóng gói ZIP nộp bài kèm bằng chứng chạy thử
+│   └── package_kb.py           đóng gói ZIP kèm kết quả chạy thử
 ├── tests/
 │   ├── test_cases.md           14 ca đặc tả: input, expected, actual_result (do chương trình ghi)
 │   ├── case_runner.py          chạy từng TC, đọc input/expected trực tiếp từ test_cases.md
@@ -38,7 +38,8 @@ CS217-FoodNutritionKB/
 │   ├── test_validate.py        từng loại lỗi của validator
 │   ├── test_engine.py          luật chính và trường hợp biên (dị ứng luôn bị loại...)
 │   └── update_case_results.py  ghi kết quả thật vào actual_result
-└── docs/                       concepts.md, relations.md, rules.md, model.md, kb_organization.md
+├── evaluation/                 so ba cách lập thực đơn, bộ chấm độc lập, phiếu chấm tay
+└── docs/                       tài liệu; danh mục ở README.md
 ```
 
 ## 3. Định dạng từng tệp
@@ -206,9 +207,9 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 264 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 285 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
-python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
+python src/package_kb.py                     # tạo dist/CS217-FoodNutritionKB.zip kèm kết quả chạy thử
 ```
 
 ## 9. Giới hạn

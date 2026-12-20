@@ -2,7 +2,7 @@
 
 Định nghĩa nằm trong [relations.json](../kb/relations.json). Quan hệ mô tả cách hai loại đối tượng liên kết; Facts ghi các liên kết cụ thể.
 
-## Bảng Relations theo mẫu slide
+## Bảng Relations
 
 `signature` là cú pháp khẳng định (cột Positive rules), không phải luật IF–THEN. Nguồn chung: `source_th1`, `source_th2`, `source_design`, `source_slides`.
 

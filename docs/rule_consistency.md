@@ -64,7 +64,7 @@ Hai chỗ khác với BTTH3:
 ## Kết quả trên tập luật hiện tại
 
 - 22 luật, 47 nhánh: không có phát hiện nào.
-- Bản X → Y cho cùng trạng thái với engine ở cả 7 hồ sơ mẫu × 281 ứng viên, mỗi hồ sơ 1216–1388 luật sau khi thay biến bằng dữ liệu thật. Test lặp lại việc này với 60 hồ sơ ngẫu nhiên, trong đó mọi nhánh luật ràng buộc đều kích hoạt ít nhất một lần.
+- Bản X → Y cho cùng trạng thái với engine ở cả 7 hồ sơ mẫu × 795 ứng viên, mỗi hồ sơ 5.210–5.573 luật sau khi thay biến bằng dữ liệu thật. Test lặp lại việc này với 60 hồ sơ ngẫu nhiên, trong đó mọi nhánh luật ràng buộc đều kích hoạt ít nhất một lần.
 - Thử với luật sinh ngẫu nhiên rồi chạy engine có và không có luật đó: luật bị báo thừa không đổi trạng thái nào, luật bị báo không bao giờ kích hoạt thì không kích hoạt lần nào.
 
 `tests/test_rulebase.py` chạy trong CI, nên sửa `rules.json` mà gây ra một trong các lỗi trên thì PR sẽ đỏ.

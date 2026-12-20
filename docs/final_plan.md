@@ -128,10 +128,10 @@ PR 7 thêm AI viết lời giải thích. AI chỉ viết lại dữ kiện củ
 | 5 | `feature/ui` | Web: hồ sơ, gợi ý món, thực đơn, giải thích; nhu cầu theo số đo, ba mục tiêu mới | Demo trọn luồng trên trình duyệt | xong 20/12 |
 | 6 | `feature/rule-consistency` | Ghép BTTH3, kiểm tra luật trong CI | Không mâu thuẫn, không vòng lặp; trùng kết quả engine | xong 20/12 |
 | 6b | `feature/dataset-final` | Nhập bộ món KB V1 của nhánh `knowledge-base` (PR #9): 408 món, hai nguồn; luật R22 | 0 lỗi khi nhập; năng lượng khớp bảng của Viện Dinh dưỡng | xong 20/12 |
-| 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Số liệu trong lời văn khớp kết quả engine | 21/12 |
-| 8 | `feature/evaluation` | Golden cases, so sánh ba phương pháp | Bảng và biểu đồ kết quả | 23/12 |
+| 7 | `feature/llm-explain` | LLM diễn giải (OpenAI API), có phương án khi mất mạng | Lời văn khớp kết quả engine; AI thật trả lời 20/20 hồ sơ mẫu | xong 20/12 |
+| 8 | `feature/evaluation` | 30 ca cố định, so sánh ba phương pháp, phiếu chấm tay, README mới | Bảng và biểu đồ kết quả | 23/12 |
 | 9 | `feature/backward-chaining` | Suy diễn lùi, hỏi lại thông tin thiếu (nên có) | `user_vy` được hỏi về dị ứng thay vì chỉ báo thiếu | 23/12 |
-| 10 | `docs/final-report` | README mới, báo cáo, slide, kịch bản demo | Chạy được trên máy sạch; gộp `develop` vào `main`, tag `v1.0` | 24/12 |
+| 10 | `docs/final-report` | Báo cáo, slide, kịch bản demo | Chạy được trên máy sạch; gộp `develop` vào `main`, tag `v1.0` | 24/12 |
 
 **Khóa tính năng tối 23/12.** Ngày 24/12 chỉ sửa lỗi, hoàn tất tài liệu và diễn tập.
 
@@ -161,10 +161,10 @@ So sánh ba phương pháp trên cùng hồ sơ và cùng danh sách món:
 | Phương pháp | Mô tả |
 |---|---|
 | A. Hệ thống | Lập thực đơn bằng luật và tìm kiếm |
-| B. Thực đơn có sẵn | Chọn trong 5 thực đơn của BTTH2 |
+| B. Thực đơn có sẵn | Chọn trong 5 thực đơn viết tay của CSTT |
 | C. Chỉ dùng LLM | Đưa hồ sơ và danh sách món, yêu cầu LLM tự lập thực đơn |
 
-Dữ liệu gồm 30 golden cases dùng cho cả ba phương pháp và 300 hồ sơ ngẫu nhiên dùng cho A và B.
+Dữ liệu gồm 30 ca cố định dùng cho cả ba phương pháp và 300 hồ sơ ngẫu nhiên dùng cho A và B. Cách làm và kết quả: [evaluation.md](evaluation.md).
 
 | Chỉ số | Ý nghĩa | Mục tiêu của A |
 |---|---|---|
@@ -174,7 +174,7 @@ Dữ liệu gồm 30 golden cases dùng cho cả ba phương pháp và 300 hồ 
 | Giải thích đúng | Mọi luật và dữ kiện được nêu đều có thật và khớp kết luận | 100% |
 | Thời gian | Từ lúc gửi hồ sơ tới lúc có thực đơn, không tính LLM | Dưới 3 giây |
 
-Đáp án golden do người làm dataset viết **trước khi** chạy hệ thống, để phép thử độc lập với người viết mã. Kết quả được báo cáo đúng như đo được, kể cả khi không đạt mục tiêu.
+Phiếu chấm tay do người không viết mã điền và không được xem kết quả của hệ thống, để phép thử độc lập. Kết quả được báo cáo đúng như đo được, kể cả khi không đạt mục tiêu.
 
 ## 10. Quy ước Git
 
