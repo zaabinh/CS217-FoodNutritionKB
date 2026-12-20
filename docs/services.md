@@ -48,7 +48,7 @@ python src/consult.py --options
 | `weight_kg`, `height_cm` | | Có cả hai thì năng lượng tính theo số đo của người dùng (R19), thiếu thì theo người mẫu của Bộ Y tế (R10). Bắt buộc với `lose_weight`, `gain_weight` |
 | `allergies` | | Danh sách dị nguyên, `[]` hoặc `null` |
 | `other_allergies` | | Dị ứng ngoài danh mục, ghi bằng chữ |
-| `avoid` | | Danh sách thực phẩm cần tránh, `[]` hoặc `null`. Hiểu theo tên chung: tránh `shrimp_cooked` là tránh mọi dạng tôm |
+| `avoid` | | Danh sách thực phẩm cần tránh, `[]` hoặc `null`. Hiểu theo tên chung, kể cả sản phẩm làm từ nó: tránh `shrimp_cooked` là tránh mọi dạng tôm và mắm tôm |
 | `likes`, `dislikes` | | Danh sách thực phẩm, cũng hiểu theo tên chung, dùng để xếp hạng |
 
 ID được viết đầy đủ (`allergen_milk`) hoặc bỏ tiền tố (`milk`). Lựa chọn đọc từ CSTT, nên thêm dị nguyên vào `kb/` thì form tự có, không phải sửa mã.
@@ -74,6 +74,7 @@ except ProfileError as exc:
 | `consultation.summary()` | Mục tiêu năng lượng, `basis` (tính theo số đo của ai, kèm một câu để hiển thị), số lượng theo trạng thái, cảnh báo |
 | `consultation.recommend("dish", top=5)` | `items` (đã xếp hạng, kèm lý do; `trade_off` nói rõ cái giá khi món được xếp nhờ sở thích), `excluded` (bị loại, kèm lý do), `message` khi không có gì phù hợp |
 | `consultation.plan(top=3)` | Thực đơn ba bữa do máy lập: `status`, `message`, `plans` (bữa, món, khẩu phần, lý do, `notes`, các số liệu `likes`, `dislikes`, `groups`, `macros`), `diagnosis` khi không đạt. Xem [meal_planning.md](meal_planning.md) |
+| `consultation.questions()`, `questions("dish_oat_milk")` | Các câu cần hỏi lại để kết luận được, kèm luật đang chờ; rỗng là không cần hỏi. Xem [backward_chaining.md](backward_chaining.md) |
 | `consultation.explain("dish_oat_milk")` | Trạng thái, lý do, đường lan truyền, dữ kiện đã dùng, dinh dưỡng |
 
 Thực đơn máy lập chỉ tồn tại trong phiên đó; muốn giải thích sâu thì gọi `consultation.planned.explain("menu_plan_1")` sau `plan()`.

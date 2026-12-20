@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 from engine import ELIGIBLE, REVIEW
 from services.menu_planning import ROLE_TEXT, adequate_band
-from services.profile import form_options
+from services.profile import avoided_by_choice, form_options
 from wording import NUTRIENT, eaten, joined, listing, num, plain, sentence, short
 
 SOURCE_MIN, SOURCE_MAX = .1, 3  # một thực phẩm được nêu khi góp từ 10% lượng chất; nêu tối đa ba
@@ -203,7 +203,7 @@ def _safety(consultation, where: str) -> list[Fact]:
     if allergens := tuple(kb.name(e["object_id"]) for e in kb.objects("allergic_to", user)):
         facts.append(Fact("allergy", f"Theo dữ liệu của hệ thống, {where} không chứa {', '.join(map(_lower, allergens))}, chất bạn dị ứng.",
                           ("R01", "R02"), absent=allergens))
-    if avoided := tuple(dict.fromkeys(kb.attr(e["object_id"], "common_name") for e in kb.objects("avoids_food", user))):
+    if avoided := tuple(dict.fromkeys(kb.attr(f, "common_name") for f in avoided_by_choice(kb, user))):
         facts.append(Fact("avoid", f"{where.capitalize()} không dùng {', '.join(map(_lower, avoided))}, thứ bạn muốn tránh.",
                           ("R04", "R02"), absent=avoided))
     diet = next((e["object_id"] for e in kb.objects("follows_diet", user)), None)
@@ -253,6 +253,18 @@ def _label(kb, food: str) -> str:
     return kb.attr(food, "common_name") if len(name) > 25 or any(c.isdigit() for c in name) else name
 
 
+def _condition(condition: dict) -> Fact:
+    """Người chưa khai dị ứng vẫn cần biết món có những chất gì để tự xét."""
+    contains, unclear = condition["contains"], condition["unclear"]
+    text = "không ghi nhận chất nào trong các nhóm dị ứng thường gặp ở món này."
+    if contains:
+        which = "một trong các chất đó" if len(contains) > 1 else "chất đó"
+        text = f"món này có {joined([_lower(a) for a in contains])}; dị ứng {which} thì không ăn được."
+    if unclear:
+        text += f" Chưa rõ hết thành phần của {', '.join(map(short, unclear))}."
+    return Fact("condition", f"Theo dữ liệu của hệ thống, {text}", ("R01", "R05"), present=tuple(contains))
+
+
 def _blocked(consultation, detail: dict) -> list[Fact]:
     kb, dish = consultation.kb, detail["id"]
     verdict = "cần xem lại trước khi gợi ý cho bạn" if detail["status"] == REVIEW else "không hợp với bạn"
@@ -270,6 +282,8 @@ def _blocked(consultation, detail: dict) -> list[Fact]:
         harmful = {"allergen_match": [a for a in allergens if a in reason["summary"]], "explicit_avoid": avoided}
         facts.append(Fact(f"reason_{i}", sentence(("món " if about_dish else "") + text), (reason["rule_id"],),
                           must=True, present=tuple(dict.fromkeys(harmful.get(reason["reason"], ())))))
+    if condition := consultation.condition(dish):
+        facts.append(_condition(condition))
     if others := alternatives(consultation, dish):
         role = ROLE_TEXT.get(kb.attr(dish, "role"), "món")
         facts.append(Fact("instead", f"Cùng là {role}, bạn ăn được: {'; '.join(map(kb.name, others))}.", ("R09",)))
@@ -299,7 +313,7 @@ def dish_brief(consultation, dish: str) -> Brief:
     facts = _blocked(consultation, detail) if blocked else _allowed(consultation, detail)
     subject = "vì sao món này không được gợi ý cho người dùng" if blocked else "món này cho người dùng những gì"
     return Brief(subject, tuple(facts), vocabulary(consultation.kb), dish_names(consultation.kb),
-                 ("instead", "allergy", "avoid", "diet", "light", "likes", "source_protein", "vegetables", "fruits"))
+                 ("condition", "instead", "allergy", "avoid", "diet", "light", "likes", "source_protein", "vegetables", "fruits"))
 
 
 def dish_names(kb) -> tuple:
