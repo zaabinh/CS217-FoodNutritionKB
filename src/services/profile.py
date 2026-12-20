@@ -5,6 +5,9 @@ không ghi cứng ở đây. Phân biệt rõ hai trường hợp:
 
 - ``"allergies": []``   -> người dùng xác nhận không dị ứng chất nào trong danh mục
 - ``"allergies": null`` -> chưa khai báo; R05 sẽ không kết luận món nào là hợp lệ
+
+Thích, không thích và cần tránh được hiểu theo tên chung (food.common_name): chọn "Tôm" là
+tính cả tôm tươi, tôm chín và tôm khô.
 """
 from __future__ import annotations
 
@@ -53,6 +56,20 @@ def _attribute(kb: KnowledgeBase, name: str) -> dict:
     return next(a for a in kb.concepts["user_profile"]["attributes"] if a["name"] == name)
 
 
+def food_family(kb: KnowledgeBase, food: str) -> list[str]:
+    """Mọi thực phẩm cùng tên chung, ví dụ tôm biển, tôm chín, tôm khô. Phần tử đầu đại diện cho cả nhóm."""
+    name = kb.attr(food, "common_name")
+    return [f["id"] for f in kb.items("food") if f["common_name"] == name]
+
+
+def _food_options(kb: KnowledgeBase) -> list[dict]:
+    """Mỗi tên chung một lựa chọn."""
+    first = {}
+    for f in kb.items("food"):
+        first.setdefault(f["common_name"], f["id"])
+    return [{"id": food, "name": name, "group": kb.name(kb.group_of(food))} for name, food in first.items()]
+
+
 def form_options(kb: KnowledgeBase) -> dict:
     """Các lựa chọn cho form nhập, lấy từ CSTT."""
     context = _attribute(kb, "context")["properties"]
@@ -71,7 +88,7 @@ def form_options(kb: KnowledgeBase) -> dict:
         "goal_priority": enum("goal_priority", context["goal_priority"]["enum"]),
         "diet": entities("diet_pattern"),
         "allergies": entities("allergen"),
-        "foods": [{"id": f["id"], "name": f["name"], "group": kb.name(kb.group_of(f["id"]))} for f in kb.items("food")],
+        "foods": _food_options(kb),
     }
 
 
@@ -140,6 +157,11 @@ def _read_fields(kb: KnowledgeBase, data: dict) -> dict:
     _check_fields(errors, data)
     options = form_options(kb)
     ids = {key: [x["id"] for x in values] for key, values in options.items() if isinstance(values, list)}
+    all_foods = [f["id"] for f in kb.items("food")]
+
+    def foods(name):
+        chosen = _ids(errors, data, name, all_foods, "food_")
+        return chosen and list(dict.fromkeys(food_family(kb, f)[0] for f in chosen))
 
     def required_choice(name, prefix=""):
         # thiếu trường đã được báo ở _check_fields, không báo lần hai
@@ -155,13 +177,13 @@ def _read_fields(kb: KnowledgeBase, data: dict) -> dict:
         "goal": _choice(errors, data, "goal", ids["goal"], default="none"),
         "goal_priority": _choice(errors, data, "goal_priority", ids["goal_priority"], default="balanced"),
         "allergies": _ids(errors, data, "allergies", ids["allergies"], "allergen_"),
-        "avoid": _ids(errors, data, "avoid", ids["foods"], "food_"),
-        "likes": _ids(errors, data, "likes", ids["foods"], "food_") or [],
-        "dislikes": _ids(errors, data, "dislikes", ids["foods"], "food_") or [],
+        "avoid": foods("avoid"),
+        "likes": foods("likes") or [],
+        "dislikes": foods("dislikes") or [],
     }
     both = sorted(set(values["likes"]) & set(values["dislikes"]))
     if both:
-        errors.append({"field": "dislikes", "message": f"vừa thích vừa không thích: {', '.join(map(kb.name, both))}"})
+        errors.append({"field": "dislikes", "message": f"vừa thích vừa không thích: {', '.join(kb.attr(f, 'common_name') for f in both)}"})
     values["other_allergies"] = _other_allergies(errors, data)
     if errors:
         raise ProfileError(errors)
@@ -179,24 +201,27 @@ def _warnings(kb: KnowledgeBase, v: dict) -> list[str]:
                                "món nào là phù hợp. Hãy hỏi bác sĩ hoặc chuyên gia dinh dưỡng."),
         (v["avoid"] is None, "Chưa khai báo thực phẩm cần tránh nên hệ thống không kết luận món nào là phù hợp. "
                              "Nếu không cần tránh gì, hãy xác nhận điều đó."),
-        (clash, f"{', '.join(map(kb.name, clash))} vừa nằm trong mục thích vừa trong mục cần tránh; hệ thống ưu tiên tránh."),
+        (clash, f"{', '.join(kb.attr(f, 'common_name') for f in clash)} vừa nằm trong mục thích vừa trong mục cần tránh; hệ thống ưu tiên tránh."),
         (v["sex"] == "unspecified", "Chưa có giới tính nên không ước tính được nhu cầu năng lượng."),
         (no_bmi, "Mục tiêu giảm cân và tăng cân cần cả cân nặng và chiều cao để tính BMI."),
     ]
     return [text for applies, text in notes if applies]
 
 
-def _as_edges(v: dict) -> list[dict]:
+def _as_edges(kb: KnowledgeBase, v: dict) -> list[dict]:
     """Các quan hệ của người dùng với chế độ ăn, dị nguyên và thực phẩm."""
+    def each(foods):
+        return [f for chosen in foods or [] for f in food_family(kb, chosen)]
+
     def edge(relation, target, **attributes):
         return {"id": f"runtime_{relation}__{target}", "relation": relation, "subject_id": RUNTIME_USER,
                 "object_id": target, "attributes": attributes, "_meta": {"source_ids": [RUNTIME_SOURCE["id"]]}}
 
     return [edge("follows_diet", v["diet"]),
             *(edge("allergic_to", a) for a in v["allergies"] or []),
-            *(edge("avoids_food", f) for f in v["avoid"] or []),
-            *(edge("prefers_food", f, preference="like") for f in v["likes"]),
-            *(edge("prefers_food", f, preference="dislike") for f in v["dislikes"])]
+            *(edge("avoids_food", f) for f in each(v["avoid"])),
+            *(edge("prefers_food", f, preference="like") for f in each(v["likes"])),
+            *(edge("prefers_food", f, preference="dislike") for f in each(v["dislikes"]))]
 
 
 def parse_profile(kb: KnowledgeBase, data: dict) -> Profile:
@@ -215,4 +240,4 @@ def parse_profile(kb: KnowledgeBase, data: dict) -> Profile:
         "avoid_status": "unknown" if v["avoid"] is None else "complete",
         "_meta": {"source_ids": [RUNTIME_SOURCE["id"]]},
     }
-    return Profile(entity, _as_edges(v), _warnings(kb, v))
+    return Profile(entity, _as_edges(kb, v), _warnings(kb, v))

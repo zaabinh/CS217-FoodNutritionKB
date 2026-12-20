@@ -15,9 +15,10 @@ from dataclasses import dataclass, field
 from typing import Callable, NamedTuple
 
 BIN = 0.025              # độ rộng một khoảng năng lượng, tính theo mục tiêu cả ngày
-MEAL_WIDTH = 40          # số phương án giữ lại trong mỗi khoảng khi ghép bữa
-DAY_WIDTH = 40           # số phương án giữ lại trong mỗi khoảng khi ghép ngày
-PER_MAIN = 8             # trong một khoảng, số phương án tối đa có cùng món chính
+MEAL_WIDTH = 30          # số phương án giữ lại trong mỗi khoảng khi ghép bữa
+DAY_WIDTH = 30           # số phương án giữ lại trong mỗi khoảng khi ghép ngày
+PER_MAIN = 6             # trong một khoảng, số phương án tối đa có cùng món chính
+SPARE_WIDTH, PER_DISH = 15, 3    # mỗi khoảng giữ thêm 15 phương án mà không món nào xuất hiện quá 3 lần
 NEAREST_SLACK = 0.05     # khi không đủ năng lượng: chỉ xét phương án kém phương án sát nhất tối đa mức này
 
 
@@ -55,16 +56,23 @@ class Wishes:
     goal_macro: int = 0                         # share: vị trí của chất trong macros
     macro_ranges: tuple = ()                    # khoảng khuyến nghị của từng chất, cùng thứ tự với macros
     macro_limits: tuple = ()                    # mức tối thiểu, tối đa chấp nhận được
+    repeatable: dict = field(default_factory=dict)      # món được lặp trong ngày (cơm trắng) -> bit của món đó
+
+
+@dataclass
+class Pattern:
+    """Một khuôn bữa: phần bắt buộc đã ghép sẵn (món chính đứng đầu), các món kèm và số món tối đa."""
+    bases: list[Combo]
+    extras: list[Combo]
+    max_dishes: int
 
 
 @dataclass
 class Slot:
-    """Một bữa: món chính, món kèm và phần năng lượng của bữa trong ngày."""
+    """Một bữa: các khuôn dùng được và phần năng lượng của bữa trong ngày."""
     key: str
-    mains: list[Combo]
-    extras: list[Combo]
+    patterns: list[Pattern]
     share: tuple
-    max_dishes: int
 
 
 @dataclass
@@ -75,7 +83,7 @@ class Outcome:
 
 
 def bits(mask: int) -> int:
-    return bin(mask).count("1")
+    return mask.bit_count()
 
 
 def within(shares, ranges) -> int:
@@ -116,8 +124,12 @@ def quality(wishes: Wishes, best: float, final: bool) -> Callable[[Combo], tuple
     return key
 
 
-def prune(combos: list[Combo], wishes: Wishes, width: int, per_main: int | None = None) -> list[Combo]:
-    """Giữ ``width`` phương án tốt nhất trong mỗi khoảng năng lượng."""
+def prune(combos: list[Combo], wishes: Wishes, width: int, diverse: bool = False) -> list[Combo]:
+    """Giữ ``width`` phương án tốt nhất trong mỗi khoảng năng lượng.
+
+    ``diverse`` dùng khi ghép bữa: nếu chỉ giữ phương án tốt nhất thì các bữa giữ lại dễ có chung
+    một món canh hay món rau, rồi bữa tối không còn cách nào tránh lặp món của bữa trưa.
+    """
     bins = defaultdict(list)
     for c in combos:
         bins[int(c.energy / (wishes.target * BIN)) if wishes.target else 0].append(c)
@@ -125,32 +137,44 @@ def prune(combos: list[Combo], wishes: Wishes, width: int, per_main: int | None 
     for members in bins.values():
         key = quality(wishes, max(c.goal for c in members), final=False)
         members.sort(key=lambda c: (key(c), c.items), reverse=True)
-        kept.extend((_limit_per_main(members, per_main) if per_main else members)[:width])
+        if diverse:
+            best = _limit(members, width, PER_MAIN, lambda c: c.items[:1])
+            spare = _limit(members, SPARE_WIDTH, PER_DISH, lambda c: [i for i in c.items if i[0] not in wishes.repeatable])
+            kept.extend(dict.fromkeys(best + spare))
+        else:
+            kept.extend(members[:width])
     return kept
 
 
-def _limit_per_main(members: list[Combo], per_main: int) -> list[Combo]:
-    """Giữ nguyên thứ tự, mỗi món chính xuất hiện tối đa ``per_main`` lần để chùm không dồn vào một món."""
+def _limit(members: list[Combo], width: int, most: int, dishes_of: Callable) -> list[Combo]:
+    """Lấy theo thứ tự cho đủ ``width``, mỗi món trong ``dishes_of`` xuất hiện tối đa ``most`` lần."""
     seen, kept = defaultdict(int), []
     for c in members:
-        main = c.items[0][0]
-        if seen[main] < per_main:
-            seen[main] += 1
+        dishes = [dish for dish, _ in dishes_of(c)]
+        if all(seen[d] < most for d in dishes):
             kept.append(c)
+            if len(kept) == width:
+                break
+            for d in dishes:
+                seen[d] += 1
     return kept
 
 
 def build_meals(slot: Slot, wishes: Wishes) -> tuple[list[Combo], int]:
-    """Ghép một món chính với các món kèm khác vai trò. Không có món chính thì chỉ dùng món kèm."""
+    """Ghép phần bắt buộc của từng khuôn với các món kèm khác vai trò."""
     ceiling = slot.share[1] * wishes.target if wishes.target else float("inf")
-    level = [m for m in slot.mains if m.energy <= ceiling] or slot.mains or slot.extras
-    found, checked = list(level), len(level)
-    for _ in range(slot.max_dishes - 1):
-        pairs = _add_one_dish(prune(level, wishes, MEAL_WIDTH, PER_MAIN), slot.extras)
-        checked += len(pairs)
-        # cùng món, cùng năng lượng nhưng khác thứ tự thêm món là một bữa
-        level = list({(c.dishes, c.energy): c for c in pairs if c.energy <= ceiling}.values())
+    fitting = any(c.energy <= ceiling for p in slot.patterns for c in p.bases)
+    found, checked = [], 0
+    for pattern in slot.patterns:
+        level = [c for c in pattern.bases if c.energy <= ceiling or not fitting]
         found.extend(level)
+        checked += len(level)
+        for _ in range(pattern.max_dishes - (len(level[0].items) if level else pattern.max_dishes)):
+            pairs = _add_one_dish(prune(level, wishes, MEAL_WIDTH, diverse=True), pattern.extras)
+            checked += len(pairs)
+            # cùng món, cùng năng lượng nhưng khác thứ tự thêm món là một bữa
+            level = list({(c.dishes, c.energy): c for c in pairs if c.energy <= ceiling}.values())
+            found.extend(level)
     return _fit_share(found, slot, wishes), checked
 
 
@@ -161,13 +185,13 @@ def _add_one_dish(combos: list[Combo], extras: list[Combo]) -> list[Combo]:
 def _fit_share(meals: list[Combo], slot: Slot, wishes: Wishes) -> list[Combo]:
     """Chỉ giữ bữa có năng lượng đúng phần của nó; không có thì lấy các bữa gần nhất."""
     if not wishes.target:
-        return prune(meals, wishes, MEAL_WIDTH * 4, PER_MAIN)
+        return prune(meals, wishes, MEAL_WIDTH * 4, diverse=True)
     low, high = (s * wishes.target for s in slot.share)
     fitting = [m for m in meals if low <= m.energy <= high]
     if not fitting:
         meals.sort(key=lambda m: max(low - m.energy, m.energy - high))
         fitting = meals[:MEAL_WIDTH]
-    return prune(fitting, wishes, MEAL_WIDTH, PER_MAIN)
+    return prune(fitting, wishes, MEAL_WIDTH, diverse=True)
 
 
 def off_band(energy: float, wishes: Wishes) -> float:
@@ -179,7 +203,7 @@ def off_band(energy: float, wishes: Wishes) -> float:
 
 
 def plan_day(slots: list[Slot], wishes: Wishes, limit: int = 40) -> Outcome:
-    """Trả về tối đa ``limit`` thực đơn đề xuất, không lặp món trong ngày, tốt nhất đứng trước."""
+    """Trả về tối đa ``limit`` thực đơn đề xuất, tốt nhất đứng trước. Chỉ món ở wishes.repeatable được lặp trong ngày."""
     out = Outcome()
     options = []
     for slot in slots:
@@ -190,13 +214,14 @@ def plan_day(slots: list[Slot], wishes: Wishes, limit: int = 40) -> Outcome:
     if not all(options):
         return out
 
+    once = ~sum(wishes.repeatable.values())              # các bit không được trùng giữa hai bữa
     # mỗi trạng thái là (tổng cộng dồn, các bữa đã chọn)
     states = {m: (m,) for m in options[0]}
     for position, meals in enumerate(options[1:], 2):
         grown = {}
         for total, chosen in states.items():
             for meal in meals:
-                if not total.dishes & meal.dishes:
+                if not total.dishes & meal.dishes & once:
                     grown[total.join(meal)] = (*chosen, meal)
         out.checked += len(states) * len(meals)
         final = position == len(options)
@@ -219,11 +244,12 @@ def _closest_to_band(totals, wishes: Wishes, limit: int) -> list[Combo]:
     allowed = nearest + NEAREST_SLACK if nearest else 0
     members = [c for c, gap in gaps.items() if gap <= allowed]
     key = quality(wishes, max(c.goal for c in members), final=True)
-    chosen, seen = [], set()
+    ranked, seen = [], set()
     for c in sorted(members, key=lambda c: (key(c), c.items), reverse=True):
         if c.dishes not in seen:
             seen.add(c.dishes)
-            chosen.append(c)
-            if len(chosen) == limit:
-                break
-    return chosen
+            ranked.append(c)
+    # một nửa là thực đơn tốt nhất, nửa còn lại ưu tiên món chưa xuất hiện để người dùng có lựa chọn khác hẳn
+    best = ranked[:limit // 2]
+    varied = _limit(ranked, limit, PER_DISH, lambda c: [i for i in c.items if i[0] not in wishes.repeatable])
+    return list(dict.fromkeys(best + varied + ranked[:limit]))[:limit]

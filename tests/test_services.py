@@ -42,11 +42,13 @@ def as_input(kb, user):
 
 class RuntimeProfile(unittest.TestCase):
     def test_same_conclusions_as_profiles_stored_in_kb(self):
-        kb = ADVISOR.kb
+        # chỉ dùng CSTT soạn tay: ở đó mỗi tên chung có đúng một thực phẩm, nên "tránh tôm" không mở rộng thêm gì
+        advisor = Advisor(KnowledgeBase(load_raw(with_dataset=False)))
+        kb = advisor.kb
         stored = Engine(kb)
         for user in kb.items("user_profile"):
             expected = stored.infer(user["id"])
-            got = ADVISOR.consult(as_input(kb, user))
+            got = advisor.consult(as_input(kb, user))
             with self.subTest(user["id"]):
                 for level in LEVELS:
                     for item in kb.items(level):
@@ -55,6 +57,27 @@ class RuntimeProfile(unittest.TestCase):
                                      stored.rank(expected, concept=level)["order"])
                 self.assertEqual({k: v["value"] for k, v in got.result.user_values.items()},
                                  {k: v["value"] for k, v in expected.user_values.items()})
+
+    def test_choosing_a_food_covers_every_form_of_it(self):
+        """Tránh "Tôm" thì không còn món nào có tôm tươi, tôm chín hay tôm khô; chọn dạng nào cũng cho cùng kết quả."""
+        kb = ADVISOR.kb
+        shrimp = [f["id"] for f in kb.items("food") if f["common_name"] == "Tôm"]
+        self.assertGreater(len(shrimp), 3)
+        with_shrimp = {e["subject_id"] for f in shrimp for e in kb.subjects("uses_ingredient", f)}
+        results = [ADVISOR.consult(profile(avoid=[f])).result for f in (shrimp[0], shrimp[-1])]
+        for dish in kb.items("dish"):
+            allowed = {r.status(dish["id"]) == ELIGIBLE for r in results}
+            self.assertEqual(allowed, {dish["id"] not in with_shrimp}, dish["name"])
+
+    def test_each_common_name_is_offered_once(self):
+        names = [x["name"] for x in ADVISOR.options()["foods"]]
+        self.assertEqual(len(names), len(set(names)))
+        self.assertEqual(set(names), {f["common_name"] for f in ADVISOR.kb.items("food")})
+
+    def test_liking_and_disliking_two_forms_of_one_food_is_a_conflict(self):
+        with self.assertRaises(ProfileError) as caught:
+            ADVISOR.consult(profile(likes=["shrimp_cooked"], dislikes=["vn_8051"]))
+        self.assertIn("Tôm", str(caught.exception))
 
     def test_base_kb_is_never_modified(self):
         files = {p: p.read_bytes() for p in (ROOT / "kb").glob("*.json")}
