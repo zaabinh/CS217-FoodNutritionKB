@@ -1,0 +1,31 @@
+{
+  "id": "R22",
+  "name": "Ví dụ: muốn giảm cân khi BMI dưới 18,5 thì cần xem lại",
+  "phase": "hard_constraints",
+  "priority": 90,
+  "kind": "hard",
+  "exec": {
+    "when": [
+      {
+        "attr": "?u.nutrition_goal",
+        "op": "eq",
+        "value": "lose_weight"
+      },
+      {
+        "expr": "?u.context.weight_kg / (?u.context.height_cm / 100) ** 2",
+        "op": "lt",
+        "value": 18.5
+      },
+      {
+        "each": "food",
+        "var": "?f"
+      }
+    ],
+    "then": {
+      "action": "set_status_unless_rejected",
+      "target": "?f",
+      "value": "requires_review",
+      "reason": "underweight"
+    }
+  }
+}

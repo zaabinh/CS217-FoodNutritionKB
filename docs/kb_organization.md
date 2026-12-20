@@ -26,6 +26,7 @@ CS217-FoodNutritionKB/
 │   ├── kb_loader.py            nạp 4 JSON, đánh chỉ mục, truy vấn quan hệ 3 giá trị
 │   ├── rule_dsl.py             đặc tả ngôn ngữ exec, bộ tính biểu thức an toàn, kiểm tra cấu trúc luật
 │   ├── validate_kb.py          kiểm tra tính hợp lệ của CSTT (CLI)
+│   ├── check_rules.py          kiểm tra tính nhất quán của tập luật (CLI), dùng rulebase/
 │   ├── engine.py               suy diễn tiến theo evaluation_plan, xếp hạng
 │   ├── explain.py              cơ chế giải thích bằng tiếng Việt
 │   ├── demo_queries.py         CLI truy vấn và kịch bản demo
@@ -186,6 +187,8 @@ Engine gọi validator trước khi suy diễn và từ chối chạy nếu còn
           "then": {"action": "set_status", "target": "?f", "value": "rejected", "reason": "group_excluded"}}}
 ```
 
+Trước khi chép vào `rules.json`, lưu luật ra một tệp rồi chạy `python src/check_rules.py --rule TEP.json` để biết luật có mâu thuẫn, tạo vòng lặp hay thừa so với các luật đang có, xem [rule_consistency.md](rule_consistency.md).
+
 Luật này đã được thử trong `tests/test_engine.py` (`Extensibility`): R02 tự lan truyền lên các món có dầu ô liu mà không cần sửa mã. Tương tự, đổi tham số chỉ cần sửa JSON: ngưỡng BMI của R12 (`"value": 25`), mức thâm hụt hoặc sàn năng lượng của R11, bảng của R10, nhóm cần phủ của R14. Chỉ khi cần **loại hành động mới** (khác các hành động ở mục 3.4) mới phải thêm một hàm xử lý trong `engine.py` và khai báo nó trong `rule_dsl.ACTIONS`.
 
 ## 8. Cách chạy
@@ -194,6 +197,7 @@ Từ thư mục gốc của repo (Windows, macOS, Linux; Python ≥ 3.10):
 
 ```bash
 python src/validate_kb.py                    # kiểm tra CSTT (thêm --json, --strict)
+python src/check_rules.py                    # kiểm tra tính nhất quán của tập luật (thêm --rule TEP.json, --show)
 python src/demo_queries.py demo              # kịch bản minh họa cho 7 hồ sơ mẫu
 python src/demo_queries.py users             # danh sách hồ sơ
 python src/demo_queries.py lookup food_rice_cooked
@@ -202,7 +206,7 @@ python src/demo_queries.py nutrients dish_rice_chicken
 python src/demo_queries.py recommend user_an --level menu      # --level food|dish|meal|menu, --top N
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/demo_queries.py rules
-python -m unittest discover -s tests         # 196 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests         # 225 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py          # chạy 14 TC và ghi actual_result vào test_cases.md
 python src/package_kb.py                     # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip kèm bằng chứng
 ```
