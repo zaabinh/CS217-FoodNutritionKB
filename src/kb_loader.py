@@ -1,7 +1,4 @@
-"""Nạp cơ sở tri thức (các tệp JSON trong kb/) và cung cấp truy vấn trên Facts.
-
-Facts gồm ``facts.json`` (dữ liệu nhóm soạn tay) và ``facts_dataset.json`` nếu
-có (sinh từ data/*.json bằng tools/import_dataset.py); hai phần được gộp khi nạp.
+"""Nạp cơ sở tri thức (4 tệp JSON trong kb/) và cung cấp truy vấn trên Facts.
 
 Module này chỉ đọc và đánh chỉ mục tri thức; không chứa luật suy diễn.
 Ngữ nghĩa ba giá trị của quan hệ (true / false / unknown) theo
@@ -29,8 +26,6 @@ KB_FILES = {
     "rules": "rules.json",
 }
 
-DATASET_FILE = "facts_dataset.json"     # tùy chọn, gộp vào facts khi nạp
-
 TRUE, FALSE, UNKNOWN = "true", "false", "unknown"
 
 
@@ -38,36 +33,21 @@ class KBLoadError(Exception):
     """Không đọc được một tệp CSTT (thiếu tệp hoặc JSON sai cú pháp)."""
 
 
-def _read_json(path: Path) -> dict:
-    try:
-        with path.open(encoding="utf-8") as fh:
-            return json.load(fh)
-    except FileNotFoundError as exc:
-        raise KBLoadError(f"Thiếu tệp {path}") from exc
-    except json.JSONDecodeError as exc:
-        raise KBLoadError(
-            f"{path}: JSON sai cú pháp tại dòng {exc.lineno}, cột {exc.colno}: {exc.msg}"
-        ) from exc
-
-
-def merge_facts(facts: dict, extra: dict) -> dict:
-    """Gộp hai khối Facts thành một; không sửa khối nào. ID trùng do validate_kb báo lỗi."""
-    merged = dict(facts)
-    merged["entities"] = {k: list(v) for k, v in facts["entities"].items()}
-    for concept, items in extra.get("entities", {}).items():
-        merged["entities"].setdefault(concept, []).extend(items)
-    for section in ("edges", "negative_edges", "sources"):
-        merged[section] = list(facts.get(section, [])) + list(extra.get(section, []))
-    return merged
-
-
-def load_raw(kb_dir: Path | str = KB_DIR, with_dataset: bool = True) -> dict:
-    """Đọc các tệp JSON, trả về dict {concepts, relations, facts, rules}."""
+def load_raw(kb_dir: Path | str = KB_DIR) -> dict:
+    """Đọc 4 tệp JSON, trả về dict {concepts, relations, facts, rules}."""
     kb_dir = Path(kb_dir)
-    raw = {key: _read_json(kb_dir / filename) for key, filename in KB_FILES.items()}
-    dataset = kb_dir / DATASET_FILE
-    if with_dataset and dataset.exists():
-        raw["facts"] = merge_facts(raw["facts"], _read_json(dataset))
+    raw = {}
+    for key, filename in KB_FILES.items():
+        path = kb_dir / filename
+        try:
+            with path.open(encoding="utf-8") as fh:
+                raw[key] = json.load(fh)
+        except FileNotFoundError as exc:
+            raise KBLoadError(f"Thiếu tệp {path}") from exc
+        except json.JSONDecodeError as exc:
+            raise KBLoadError(
+                f"{path}: JSON sai cú pháp tại dòng {exc.lineno}, cột {exc.colno}: {exc.msg}"
+            ) from exc
     return raw
 
 

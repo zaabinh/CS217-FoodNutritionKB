@@ -162,61 +162,8 @@ class ConflictsAndRanking(unittest.TestCase):
         self.assertEqual(ranking["basis"], "per_100g")
 
 
-
-class GeneralizedNutrientGoal(unittest.TestCase):
-    """R07 dùng chung ánh xạ mục tiêu/chất; không còn nhánh luật riêng cho chất xơ/canxi."""
-
-    def test_three_nutrient_goals_are_decided_by_r07(self):
-        cases = [
-            ("prefer_protein", "user_minh", "dish_rice_chicken", "dish_chickpea_salad", "nutrient_protein"),
-            ("prefer_fiber", "user_lan", "dish_lentil_potato", "dish_chickpea_salad", "nutrient_fiber"),
-            ("prefer_calcium", "user_minh", "dish_rice_tofu", "dish_chickpea_salad", "nutrient_calcium"),
-        ]
-        for goal, uid, higher, lower, nutrient in cases:
-            with self.subTest(goal=goal):
-                raw = base_raw()
-                set_user_goal(raw, uid, goal)
-                handlers = [r["id"] for r in raw["rules"]["rules"] if r["exec"]["then"]["action"] == "goal_metric"
-                            and goal in r["exec"]["then"]["goals"]]
-                self.assertEqual(handlers, ["R07"])
-                eng = engine_for(raw)
-                ranking = eng.rank(eng.infer(uid), [lower, higher])
-                self.assertEqual(ranking["order"], [higher, lower])
-                self.assertEqual(ranking["criteria"], ["R07", "R08"])
-                self.assertEqual(ranking["decisions"][0]["rule_id"], "R07")
-                self.assertEqual(ranking["scores"][higher]["R07"]["nutrient"], nutrient)
-
-    def test_each_goal_blocks_unknown_target_nutrient(self):
-        for goal, suffix in [("prefer_protein", "protein"), ("prefer_fiber", "fiber"), ("prefer_calcium", "calcium")]:
-            with self.subTest(goal=goal):
-                raw = base_raw()
-                set_user_goal(raw, "user_minh", goal)
-                nc = next(n for n in raw["facts"]["entities"]["nutrient_content"]
-                          if n["id"] == "nc_rice_cooked_" + suffix)
-                nc.update(status="unknown", value=None, source_record_id=None)
-                eng = engine_for(raw)
-                res = eng.infer("user_minh")
-                self.assertEqual(res.status("dish_rice_chicken"), REVIEW)
-                self.assertIn("goal_nutrient_unknown", res.details("dish_rice_chicken"))
-                self.assertNotIn("dish_rice_chicken", eng.rank(res, concept="dish")["order"])
-
-    def test_new_nutrient_goal_only_needs_json_configuration(self):
-        raw = base_raw()
-        profile = next(c for c in raw["concepts"]["concepts"] if c["id"] == "user_profile")
-        goal = next(a for a in profile["attributes"] if a["name"] == "nutrition_goal")
-        goal["enum"].append("prefer_lipid")
-        r07 = next(r for r in raw["rules"]["rules"] if r["id"] == "R07")
-        r07["exec"]["then"]["goals"]["prefer_lipid"] = {"nutrient": "nutrient_lipid", "direction": "desc"}
-        set_user_goal(raw, "user_minh", "prefer_lipid")
-        eng = engine_for(raw)
-        ranking = eng.rank(eng.infer("user_minh"), ["food_rice_cooked", "food_olive_oil"])
-        self.assertEqual(ranking["order"], ["food_olive_oil", "food_rice_cooked"])
-        self.assertEqual(ranking["decisions"][0]["rule_id"], "R07")
-        self.assertEqual(ranking["scores"]["food_olive_oil"]["R07"]["nutrient"], "nutrient_lipid")
-
-
 class EnergyAndWeightGoal(unittest.TestCase):
-    """R10–R14: năng lượng, giảm cân an toàn, cân bằng nhóm."""
+    """R11–R15: năng lượng, giảm cân an toàn, cân bằng nhóm."""
 
     def _values(self, **context):
         raw = base_raw()
@@ -224,18 +171,14 @@ class EnergyAndWeightGoal(unittest.TestCase):
         return engine_for(raw).infer("user_minh").user_values
 
     def test_energy_table_boundaries(self):
-        # Bảng 6, Nhu cầu dinh dưỡng khuyến nghị cho người Việt Nam 2016
-        for age, activity, sex, kcal in ((19, "low", "male", 2500), (20, "low", "male", 2200), (29, "high", "male", 2940),
-                                         (30, "high", "male", 2680), (49, "moderate", "female", 2010),
-                                         (50, "moderate", "female", 1980), (69, "low", "male", 2000),
-                                         (70, "low", "male", 1870), (90, "low", "female", 1550)):
-            with self.subTest(age=age, activity=activity, sex=sex):
-                values = self._values(age=age, activity=activity, sex=sex)
-                self.assertEqual(values["energy_requirement"]["value"], kcal)
+        self.assertEqual(self._values(age=20, activity="low")["energy_requirement"]["value"], 2600)
+        self.assertEqual(self._values(age=21, activity="low")["energy_requirement"]["value"], 2400)
+        self.assertEqual(self._values(age=90, activity="high")["energy_requirement"]["value"], 2400)
+        self.assertEqual(self._values(age=90, sex="female", activity="low")["energy_requirement"]["value"], 1600)
 
     def test_every_adult_age_sex_activity_has_a_value(self):
         raw = base_raw()
-        rule = next(r for r in raw["rules"]["rules"] if r["id"] == "R10")
+        rule = next(r for r in raw["rules"]["rules"] if r["id"] == "R11")
         rows = rule["exec"]["then"]["rows"]
         for sex in ("male", "female"):
             for age in range(18, 101):
@@ -249,7 +192,7 @@ class EnergyAndWeightGoal(unittest.TestCase):
 
     def test_weight_loss_target_never_below_floor(self):
         raw = base_raw()
-        user(raw, "user_an")["context"].update(age=80)        # (720 + 987,5 - 400 - 161) × 1,45 ≈ 1660; trừ 500 < sàn 1200
+        user(raw, "user_an")["context"].update(age=80)        # EER 1600 -> 1600 - 500 < sàn 1200
         self.assertEqual(engine_for(raw).infer("user_an").user_values["energy_target"]["value"], 1200)
 
     def test_weight_loss_blocked_without_bmi_or_below_threshold(self):
@@ -279,13 +222,13 @@ class EnergyAndWeightGoal(unittest.TestCase):
         eng = engine_for(base_raw())
         ranking = eng.rank(eng.infer("user_minh"), concept="menu")
         for scores in ranking["scores"].values():
-            self.assertEqual(scores["R14"]["required"], 5)
-            self.assertEqual(scores["R14"]["excluded"][0]["group"], "group_dairy")
+            self.assertEqual(scores["R15"]["required"], 5)
+            self.assertEqual(scores["R15"]["excluded"][0]["group"], "group_dairy")
 
     def test_group_coverage_only_for_menus(self):
         eng = engine_for(base_raw())
         ranking = eng.rank(eng.infer("user_huy"), concept="dish")
-        self.assertNotIn("R14", ranking["criteria"])
+        self.assertNotIn("R15", ranking["criteria"])
 
 
 class Extensibility(unittest.TestCase):

@@ -11,9 +11,9 @@
         "objects_per_subject": "1..1",
         "subjects_per_object": "0..*"
       },
-      "meaning": "Một thực phẩm thuộc đúng một nhóm phân loại chính trong bộ 7 nhóm.",
+      "meaning": "Một thực phẩm thuộc đúng một nhóm phân loại chính trong bộ 6 nhóm của TH2.",
       "edge_attributes": {},
-      "constraints": ["Mỗi food có một nhóm chính do thiết kế bài chọn; các nhóm được định nghĩa trong facts.entities.food_group.", "Không suy ra giàu protein từ group_protein."],
+      "constraints": ["Mỗi food có một nhóm chính do thiết kế bài chọn; 6 nhóm được định nghĩa trong facts.entities.food_group.", "Không suy ra giàu protein từ group_protein."],
       "source_ids": ["source_th1", "source_th2", "source_design", "source_slides"],
       "properties": [],
       "negative_rules": []
@@ -91,12 +91,12 @@
       "domain": "food",
       "range": "allergen",
       "cardinality": {
-        "objects_per_subject": "0..9",
+        "objects_per_subject": "0..5",
         "subjects_per_object": "0..*"
       },
       "meaning": "Ghi nhận tác nhân dị ứng đã xác định trong một thực phẩm.",
       "edge_attributes": {},
-      "constraints": ["Không có cạnh không có nghĩa là không có dị ứng.", "food.allergen_status là complete/unknown; complete chỉ hoàn tất kiểm tra bộ 9 tác nhân theo danh mục FDA.", "Dị ứng của dish/meal/menu được hợp từ nguyên liệu và phải giữ đường dẫn truy vết."],
+      "constraints": ["Không có cạnh không có nghĩa là không có dị ứng.", "food.allergen_status là complete/unknown; complete chỉ hoàn tất kiểm tra bộ 5 tác nhân của TH2.", "Dị ứng của dish/meal/menu được hợp từ nguyên liệu và phải giữ đường dẫn truy vết."],
       "source_ids": ["source_th1", "source_th2", "source_design", "source_slides"],
       "properties": [],
       "negative_rules": [
@@ -117,7 +117,7 @@
       "domain": "user_profile",
       "range": "allergen",
       "cardinality": {
-        "objects_per_subject": "0..9",
+        "objects_per_subject": "0..5",
         "subjects_per_object": "0..*"
       },
       "meaning": "Người dùng khai báo dị ứng với tác nhân trong danh mục.",
@@ -250,24 +250,6 @@
       },
       "constraints": ["preference thuộc {like, dislike}; một (user, food) chỉ có một giá trị.", "Thiếu cạnh = không khai báo sở thích; đây là ưu tiên mềm.", "Chỉ xét sở thích sau khi vượt qua kiểm tra dị ứng, tránh và chế độ ăn."],
       "source_ids": ["source_th1", "source_th2", "source_design", "source_slides"],
-      "properties": [],
-      "negative_rules": []
-    },
-    {
-      "id": "rel13",
-      "name": "suitable_for",
-      "label_vi": "Hợp bữa",
-      "signature": "suitable_for(dish, meal_slot)",
-      "domain": "dish",
-      "range": "meal_slot",
-      "cardinality": {
-        "objects_per_subject": "1..3",
-        "subjects_per_object": "0..*"
-      },
-      "meaning": "Món phù hợp để dùng trong khung bữa sáng, trưa hoặc tối.",
-      "edge_attributes": {},
-      "constraints": ["Mỗi món khai báo ít nhất một bữa phù hợp.", "Thiếu cạnh = không xếp món vào bữa đó khi lập thực đơn.", "Là lựa chọn thiết kế theo thói quen ăn uống, không phải ràng buộc an toàn."],
-      "source_ids": ["source_design"],
       "properties": [],
       "negative_rules": []
     }
