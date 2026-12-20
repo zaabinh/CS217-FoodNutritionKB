@@ -210,6 +210,9 @@ def _calculation(rule, relations) -> list[tuple]:
         goal = Test("attr", ("?u.nutrition_goal",), "in", tuple(then["goals"]))
         return [("own", (goal, *_known("weight_kg")), (), _value(then["output"], "own"), user),
                 ("reference", (goal, _sex_in(_column(then["reference_body"], "sex")), *_known("age")), (), _value(then["output"], "reference"), user)]
+    if action == "range_by_age_sex":
+        return [(spec["output"], (Test("attr", ("?u.nutrition_goal",), "in", (goal,)), *_known("age")), (), _value(spec["output"]), user)
+                for goal, spec in then["goals"].items()]
     if action == "energy_target":
         out = [(then["output"], (), (_value(then["requirement"]),), _value(then["output"]), user)]
         if ratio := then.get("ratio"):

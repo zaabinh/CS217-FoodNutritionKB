@@ -51,7 +51,7 @@
         {"name": "usda_nutrient_id", "type": "integer", "required": true, "minimum": 1}
       ],
       "example_id": "nutrient_protein",
-      "related_rule_ids": ["R06", "R07", "R11", "R13", "R17", "R18", "R20"],
+      "related_rule_ids": ["R06", "R07", "R11", "R13", "R17", "R18", "R20", "R22"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }
@@ -182,7 +182,7 @@
         {"name": "avoid_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
       ],
       "example_id": "user_minh",
-      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R20", "R21"],
+      "related_rule_ids": ["R01", "R03", "R04", "R05", "R07", "R08", "R09", "R10", "R11", "R12", "R13", "R14", "R15", "R19", "R20", "R21", "R22"],
       "_meta": {
         "source_ids": ["source_th1", "source_th2", "source_design"]
       }

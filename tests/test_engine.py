@@ -176,7 +176,8 @@ class GeneralizedNutrientGoal(unittest.TestCase):
             with self.subTest(goal=goal):
                 raw = base_raw()
                 set_user_goal(raw, uid, goal)
-                handlers = [r["id"] for r in raw["rules"]["rules"] if goal in r["exec"]["then"].get("goals", {})]
+                handlers = [r["id"] for r in raw["rules"]["rules"] if r["exec"]["then"]["action"] == "goal_metric"
+                            and goal in r["exec"]["then"]["goals"]]
                 self.assertEqual(handlers, ["R07"])
                 eng = engine_for(raw)
                 ranking = eng.rank(eng.infer(uid), [lower, higher])

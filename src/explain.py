@@ -153,9 +153,12 @@ def explain_user_values(res) -> list[str]:
 
 
 def goal_range_text(kb, info) -> str:
-    """Mục tiêu dạng khoảng: 'Protein 128.0 g, trong khoảng cần đạt 99–142 g'."""
+    """Mục tiêu dạng khoảng: 'Protein 128.0 g, trong khoảng cần đạt 99–142 g', 'Chất xơ 45.0 g, đủ mức cần 38 g'."""
     by_share = "share" in info
     value, scale, unit = (info["share"], 100, "% năng lượng") if by_share else (info["value"], 1, f" {info['unit']}")
+    if info["high"] is None:
+        place = "thấp hơn" if info["distance"] else "đủ"
+        return f"{kb.name(info['nutrient'])} {value * scale:.1f}{unit}, {place} mức cần {info['low'] * scale:.0f}{unit}"
     place = "trong" if not info["distance"] else "thấp hơn" if value < info["low"] else "cao hơn"
     return (f"{kb.name(info['nutrient'])} {value * scale:.1f}{unit}, {place} khoảng cần đạt "
             f"{info['low'] * scale:.0f}–{info['high'] * scale:.0f}{'%' if by_share else unit}")

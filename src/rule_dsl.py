@@ -43,6 +43,7 @@ ACTIONS = {
     "lookup_table": ({"aggregation"}, ("output", "inputs", "columns", "rows", "match", "select")),
     "energy_from_body": ({"aggregation"}, ("output", "coefficients", "constant_by_sex", "activity_factors")),
     "range_per_body_weight": ({"aggregation"}, ("goals", "output", "low", "high", "reference_body")),
+    "range_by_age_sex": ({"aggregation"}, ("goals", "table")),
     "energy_target": ({"aggregation"}, ("requirement", "output")),
     "classify_ratio": ({"aggregation"}, ("concept", "input", "output", "bands")),
     "set_eligible": ({"eligibility"}, ("value", "reason", "concepts")),
@@ -380,6 +381,19 @@ def check_exec(rule: dict, raw: dict, phases: set[str]) -> list[str]:
         if not 0 < then.get("low", 0) < then.get("high", 0):
             problems.append("range_per_body_weight: cần 0 < low < high")
         problems += [f"goals: mục tiêu {g!r} không có trong enum nutrition_goal" for g in then.get("goals", []) if g not in ctx.goals]
+    elif action == "range_by_age_sex":
+        table = then.get("table", {})
+        shape = _age_table_problems(table, "table") or ([] if "sex" in table["columns"] else ["table: cần cột sex"])
+        problems += shape
+        for goal, spec in then.get("goals", {}).items():
+            if goal not in ctx.goals:
+                problems.append(f"goals: mục tiêu {goal!r} không có trong enum nutrition_goal")
+            if not spec.get("output") or not {spec.get("low"), spec.get("high", spec.get("low"))} <= set(table.get("columns", [])):
+                problems.append(f"goals.{goal}: cần output và low, high là tên cột của bảng")
+            elif not shape and "high" in spec:
+                for row in (dict(zip(table["columns"], r)) for r in table["rows"]):
+                    if not 0 < row[spec["low"]] < row[spec["high"]]:
+                        problems.append(f"goals.{goal}: hàng {row['sex']} {row['age_min']} cần 0 < {spec['low']} < {spec['high']}")
     elif action == "energy_target":
         for goal, adjust in then.get("adjustments", {}).items():
             if goal not in ctx.goals or not isinstance(adjust.get("change_kcal"), (int, float)):
