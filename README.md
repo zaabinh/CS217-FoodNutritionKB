@@ -31,8 +31,9 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [tests/test_cases.md](tests/test_cases.md) | 14 ca kiểm thử: đầu vào, kỳ vọng, kết quả thực tế do chương trình ghi |
 | [src/services/](src/services) | Tư vấn cho hồ sơ nhập lúc chạy, xem [docs/services.md](docs/services.md); chạy thử bằng `src/consult.py` |
 | [docs/meal_planning.md](docs/meal_planning.md) | Cách máy tự lập thực đơn ba bữa: tri thức, thuật giải, chẩn đoán khi không đạt |
+| [src/rulebase/](src/rulebase) | Kiểm tra tập luật có mâu thuẫn, vòng lặp hay thừa không, dùng ba thuật toán của BTTH3, xem [docs/rule_consistency.md](docs/rule_consistency.md); chạy bằng `src/check_rules.py` |
 | [src/ui/](src/ui), `streamlit_app.py` | Giao diện web, xem [docs/ui.md](docs/ui.md) |
-| [tests/](tests) | 196 unit test |
+| [tests/](tests) | 225 unit test |
 
 Dữ liệu gồm **169 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 92 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 1014 bản ghi hàm lượng: 996 giá trị đã biết và 18 giá trị `null`. Bộ món Việt do Đoàn Hữu Gia Bình thu thập; cách nhập và các giả định xem [data/README.md](data/README.md).
 
@@ -77,6 +78,8 @@ Phần lõi chỉ cần Python 3.10 trở lên, không cài thêm thư viện. C
 
 ```bash
 python src/validate_kb.py                         # kiểm tra CSTT: 0 lỗi -> HỢP LỆ
+python src/check_rules.py                         # kiểm tra tập luật: mâu thuẫn, vòng lặp, luật thừa
+python src/check_rules.py --rule examples/rules/loop.json   # thử một luật mới trước khi thêm
 python tools/import_dataset.py build              # nhập lại bộ món sau khi sửa data/
 python src/demo_queries.py demo                   # kịch bản minh họa đầy đủ
 python src/demo_queries.py users                  # danh sách hồ sơ mẫu
@@ -86,7 +89,7 @@ python src/demo_queries.py recommend user_an --level menu         # gợi ý th�
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/consult.py examples/profiles/milk_allergy.json   # tư vấn cho hồ sơ trong tệp JSON
 python src/consult.py examples/profiles/gym.json --plan     # tự lập thực đơn ba bữa
-python -m unittest discover -s tests              # 196 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests              # 225 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
 python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
 ```
