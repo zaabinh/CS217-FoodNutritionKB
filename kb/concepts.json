@@ -13,7 +13,8 @@
         {"name": "food_state", "type": "string", "required": true},
         {"name": "origin", "type": "string", "required": true, "enum": ["plant", "dairy", "egg", "meat", "seafood", "unknown"]},
         {"name": "allergen_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
-        {"name": "diet_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {"name": "diet_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
+        {"name": "made_from", "type": "string"}
       ],
       "example_id": "food_rice_cooked",
       "related_rule_ids": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R12", "R13", "R14", "R21"],

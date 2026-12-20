@@ -9,11 +9,14 @@ Mọi kết luận lấy từ engine; lớp này chỉ chọn và diễn đạt 
 """
 from __future__ import annotations
 
+from functools import cached_property
+
+from backward import OPEN, REFUTED, Prover
 from engine import ELIGIBLE, REJECTED, REVIEW, Engine
 from explain import DETAIL_VI, LEVEL_VI, REASON_VI, describe_premise, goal_range_text, label, rule_name
-from kb_loader import KnowledgeBase
+from kb_loader import TRUE, KnowledgeBase
 from services.menu_planning import plan_menus
-from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, food_family, form_options, parse_profile
+from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, avoided_by_choice, avoided_family, form_options, parse_profile
 from working_memory import extend
 
 LEVELS = ("food", "dish", "meal", "menu")
@@ -54,8 +57,8 @@ class Consultation:
         return Consultation(self.base, self.profile, entities, edges)
 
     def without_avoiding(self, food: str) -> "Consultation":
-        """Cùng hồ sơ nhưng bỏ một thực phẩm (và các dạng cùng tên chung) khỏi danh sách cần tránh, để trả lời câu hỏi 'nếu như'."""
-        family = food_family(self.kb, food)
+        """Cùng hồ sơ nhưng bỏ một thực phẩm (cùng các dạng và sản phẩm làm từ nó) khỏi danh sách cần tránh, để trả lời câu hỏi 'nếu như'."""
+        family = avoided_family(self.kb, food)
         edges = [e for e in self.profile.edges if e["relation"] != "avoids_food" or e["object_id"] not in family]
         return Consultation(self.base, Profile(self.profile.entity, edges, self.profile.warnings))
 
@@ -106,7 +109,38 @@ class Consultation:
         """Tự ghép món thành thực đơn ba bữa; xem services/menu_planning.py."""
         result = plan_menus(self, top)
         self.planned = result.pop("checked")
-        return {**result, "notice": NOTICE}
+        return {**result, "questions": [] if result["plans"] else self.questions(), "notice": NOTICE}
+
+    # ----- hỏi lại --------------------------------------------------------------
+    @cached_property
+    def prover(self) -> Prover:
+        return Prover(self.engine, self.profile.entity["id"])
+
+    def questions(self, item: str | None = None) -> list[dict]:
+        """Những điều cần biết thêm để kết luận về một món, hoặc về mọi món. Rỗng: có hỏi thêm cũng không đổi gì."""
+        items = [item] if item else [d["id"] for d in self.kb.items("dish")]
+        return [{**q, "rules": [{"rule_id": r, "name": rule_name(self.kb, r)} for r in q["rules"]]} for q in self.prover.questions(items)]
+
+    def decisive_reasons(self, item: str) -> list[dict]:
+        """Như ``reasons``, bỏ những lý do mà người dùng trả lời thêm cũng không cứu được món này."""
+        proof = self.prover.prove(item)
+        waiting = {n.branch for n in proof.needs} if proof.status == REFUTED else set()
+        return [r for r in self.reasons(item) if f"{r['rule_id']}/{r['detail']}" not in waiting]
+
+    def condition(self, dish: str) -> dict | None:
+        """Món đang chờ khai báo dị ứng thì ăn được với điều kiện gì: những chất món có, nguyên liệu chưa rõ thành phần.
+
+        ``foods``: mã các nguyên liệu cần để ý, để giao diện đánh dấu."""
+        proof = self.prover.prove(dish)
+        needs = [n for n in proof.needs if n.field == "allergies" and n.about]
+        if proof.status != OPEN or not any(n.field == "allergies" for n in proof.needs):
+            return None
+        contains: dict[str, list[str]] = {}
+        for need in needs:
+            if self.kb.holds("contains_allergen", need.subject, need.about)[0] == TRUE:
+                contains.setdefault(self.kb.name(need.about), []).append(self.kb.name(need.subject))
+        unclear = [self.kb.name(n.subject) for n in needs if self.kb.holds("contains_allergen", n.subject, n.about)[0] != TRUE]
+        return {"contains": contains, "unclear": list(dict.fromkeys(unclear)), "foods": list(dict.fromkeys(n.subject for n in needs))}
 
     def _present(self, ranking: dict, top: int | None) -> dict:
         level, items = ranking["concept"], []
@@ -199,10 +233,17 @@ class Consultation:
                 "diet_mismatch": f"không hợp chế độ {self.kb.name(cause)}" if cause else None,
                 "explicit_avoid": "có thực phẩm bạn cần tránh",
             }.get(reason) or label(detail, DETAIL_VI) or label(reason, REASON_VI)
-            names = [self.kb.name(f) for f in foods]
-            out.append({"rule_id": rule_id, "reason": reason, "summary": summary, "foods": names,
+            names = [self.kb.name(f) + (self._made_from(f) if reason == "explicit_avoid" else "") for f in foods]
+            out.append({"rule_id": rule_id, "reason": reason, "detail": detail, "summary": summary, "foods": names,
                         "text": summary + (f" ({', '.join(names)})" if names else "")})
         return out
+
+    def _made_from(self, food: str) -> str:
+        """' làm từ thịt heo' khi người dùng tránh nguyên liệu của sản phẩm mà cái tên không nói ra điều đó."""
+        source = (self.kb.attr(food, "made_from") or "").lower()
+        if not source or source.split()[-1] in self.kb.name(food).lower() or food in avoided_by_choice(self.kb, self.profile.entity["id"]):
+            return ""
+        return f" làm từ {source}"
 
     def _cause(self, origin) -> str | None:
         """Dị nguyên hoặc chế độ ăn của người dùng đã khiến luật kích hoạt."""

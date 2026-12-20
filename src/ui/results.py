@@ -11,8 +11,8 @@ from llm.narrate import AI
 from services.advisor import NOTICE
 from services.brief import dish_brief, menu_brief, why_menu
 from services.profile import ProfileError
-from ui import blocks, data, state
-from wording import NUTRIENT, esc, num, percent, plain, sentence
+from ui import ask, blocks, data, state
+from wording import NUTRIENT, esc, num, percent, plain, sentence, short
 
 PAGE = 24          # số món hiện mỗi lần ở danh sách món
 
@@ -94,12 +94,14 @@ def open_dish(consultation, dish: str) -> None:
 
 def dish_detail(consultation, dish: str) -> None:
     detail, kb = consultation.explain(dish), consultation.kb
-    blamed = {step["path"][0]["id"] for step in detail["trace"] if len(step["path"]) > 1}
+    condition = consultation.condition(dish)
+    kind = "wait" if condition else "no" if detail["reasons"] else "ok"
+    blamed = set(condition["foods"]) if condition else {step["path"][0]["id"] for step in detail["trace"] if len(step["path"]) > 1}
     left, right = st.columns([2, 3], gap="medium")
-    left.html(f'<div class="hero-plate {"no" if detail["reasons"] else ""}">{blocks.dish_plate(kb, dish)}</div>')
-    brief, blocked = dish_brief(consultation, dish), bool(detail["reasons"])
+    left.html(f'<div class="hero-plate {kind}">{blocks.dish_plate(kb, dish)}</div>')
+    brief = dish_brief(consultation, dish)
     with right:
-        call_ai = explain(brief, "dish", lambda story: blocks.verdict(brief.facts, blocked, story))
+        call_ai = explain(brief, "dish", lambda story: blocks.verdict(brief.facts, kind, story))
         st.html(blocks.ingredients(kb, dish, blamed))
     st.html(blocks.nutrients(detail["nutrients"]) + blocks.recipe(kb, dish))
     if st.session_state.logic:
@@ -143,11 +145,20 @@ def ranking_rules(consultation, plans: list[dict]) -> list[tuple[str, str]]:
     return [(rule, rule_name(consultation.kb, rule)) for rule in criteria]
 
 
+def warn(consultation) -> None:
+    for warning in consultation.summary()["warnings"]:
+        st.html(f'<p class="warnline">{esc(warning)}</p>')
+
+
 def menu_view(profile: dict, consultation, goal_name: str) -> None:
-    basis = consultation.basis()
-    basis_strip(basis)
     with st.spinner("Đang ghép thực đơn"):
         result, planned = data.plan(profile)
+    if result["questions"]:
+        ask.panel(result["questions"], data.advisor().options())
+        return
+    warn(consultation)
+    basis = consultation.basis()
+    basis_strip(basis)
     if result["diagnosis"]:
         st.html(blocks.diagnosis(result))
         if result["diagnosis"]["common_cause"] in FIX:
@@ -180,12 +191,15 @@ def menu_view(profile: dict, consultation, goal_name: str) -> None:
 # ----- danh sách món --------------------------------------------------------------------------
 def dishes_view(consultation, nutrient: str | None) -> None:
     ranking = consultation.recommend("dish", top=None)
-    good, bad = ranking["items"], ranking["excluded"]
-    tabs = {"good": f"Dùng được ({len(good)})", "bad": f"Bị loại ({len(bad)})"}
+    waiting = {x["id"]: c for x in ranking["excluded"] if (c := consultation.condition(x["id"]))}
+    groups = {"good": ranking["items"], "wait": [x for x in ranking["excluded"] if x["id"] in waiting],
+              "bad": [x for x in ranking["excluded"] if x["id"] not in waiting]}
+    names = {"good": "Dùng được", "wait": "Chờ khai dị ứng", "bad": "Bị loại"}
+    tabs = {k: f"{names[k]} ({len(v)})" for k, v in groups.items() if v or k != "wait"}
     with st.container(key="filters", horizontal=True, vertical_alignment="bottom"):
-        picked = st.pills("Nhóm món", list(tabs), format_func=tabs.get, default="good" if good else "bad", required=True, key="dish_group")
+        picked = st.pills("Nhóm món", list(tabs), format_func=tabs.get, default=next((k for k in tabs if groups[k]), "bad"), required=True, key="dish_group")
         word = st.text_input("Tìm món", placeholder="Tên món", key="dish_search", width=260)
-    items = [x for x in (good if picked == "good" else bad) if word.strip().lower() in x["name"].lower()]
+    items = [x for x in groups[picked] if word.strip().lower() in x["name"].lower()]
     if not items:
         st.html('<p class="empty">Không có món nào ở mục này.</p>')
         return
@@ -196,9 +210,16 @@ def dishes_view(consultation, nutrient: str | None) -> None:
                 st.html(blocks.dish_plate(consultation.kb, item["id"], .7))
                 if st.button(item["name"], key=f"open_{item['id']}", type="tertiary"):
                     open_dish(consultation, item["id"])
-                st.html(f'<p class="line">{esc(figure(item, nutrient))}</p>')
+                st.html(f'<p class="line">{esc(inside(waiting[item["id"]]) if picked == "wait" else figure(item, nutrient))}</p>')
     if len(items) > shown:
         st.button(f"Xem thêm {min(PAGE, len(items) - shown)} món", on_click=lambda: st.session_state.update(dish_limit=shown + PAGE))
+
+
+def inside(condition: dict) -> str:
+    """Món chờ khai dị ứng: nói luôn món có những chất nào."""
+    contains = ", ".join(condition["contains"]).lower()
+    unclear = f"chưa rõ {', '.join(map(short, condition['unclear'])).lower()}" if condition["unclear"] else ""
+    return sentence("; ".join(filter(None, (contains and f"có {contains}", unclear))) or "không ghi nhận dị nguyên thường gặp")
 
 
 def figure(item: dict, nutrient: str | None) -> str:
@@ -230,9 +251,8 @@ def render() -> None:
                 f"<p>Theo hồ sơ: {esc(about(answers, options))}</p></div>")
         view = st.segmented_control("Xem", list(views), format_func=views.get, default="menu", required=True, key="view",
                                     label_visibility="collapsed", width="content")
-    for warning in consultation.summary()["warnings"]:
-        st.html(f'<p class="warnline">{esc(warning)}</p>')
     if view == "dishes":
+        warn(consultation)
         dishes_view(consultation, data.goal_spec(consultation)[0])
     else:
         menu_view(profile, consultation, next(x["name"].lower() for x in options["goal"] if x["id"] == answers["goal"]))

@@ -20,7 +20,7 @@ Trang kết quả luôn ghi thực đơn **tính theo số đo của bạn** hay
 
 Công tắc **Xem suy luận** hiện mã luật, cách tính nhu cầu năng lượng, bảng so ba thực đơn theo từng luật, và đường lan truyền khi mở một món.
 
-"Mình chưa chắc" ở câu dị ứng được gửi thành `null`, khác với "Không dị ứng" là `[]`. Khi đó R05 không cho kết luận món nào là phù hợp.
+"Mình chưa chắc" ở câu dị ứng được gửi thành `null`, khác với "Không dị ứng" là `[]`. Khi đó R05 không cho kết luận món nào là phù hợp, và trang kết quả [hỏi lại đúng điều còn thiếu](backward_chaining.md), mỗi lần một câu. Người vẫn chưa chắc thì vào *Tất cả món*: nhóm *Chờ khai dị ứng* ghi sẵn mỗi món có những chất nào.
 
 ## Hình món ăn
 
@@ -35,6 +35,7 @@ Cửa sổ chi tiết ghi nguyên liệu cho **một phần ăn**, đường d�
 | `streamlit_app.py` | Điểm vào, chọn màn hình |
 | `src/ui/wizard.py` | Ba bước hỏi và bảng bên phải |
 | `src/ui/results.py` | Trang kết quả, danh sách món, cửa sổ chi tiết |
+| `src/ui/ask.py` | Câu hỏi lại trên trang kết quả |
 | `src/ui/state.py` | Câu trả lời và cách đổi thành hồ sơ |
 | `src/ui/blocks.py`, `src/wording.py` | Khối HTML và cách viết số, tên |
 | `src/ui/plate.py` | Vẽ đĩa ăn |

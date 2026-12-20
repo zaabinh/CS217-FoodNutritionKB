@@ -201,10 +201,33 @@ class Flow(unittest.TestCase):
                 with self.subTest(path.stem, view=view):
                     self.assertIn("ăn gì?", self.html(self.open(answers=loaded, step=3, nudge=[], logic=True, view=view)))
 
-    def test_undeclared_allergy_shows_no_menu(self):
-        html = self.html(self.results(allergy=[state.UNSURE]))
-        self.assertIn("chưa khai báo", html)
-        self.assertNotIn("Bữa sáng</h3>", html)
+    def test_undeclared_allergy_is_asked_before_any_menu(self):
+        app = self.results(allergy=[state.UNSURE])
+        self.assertIn("Bạn có dị ứng chất nào không?", self.html(app))
+        self.assertIn("R05", self.html(app))                                     # đang bật xem suy luận
+        self.assertNotIn("Bữa sáng</h3>", self.html(app))
+        self.assertTrue(app.button(key="reply").disabled)
+        app.pills(key="q_allergies").set_value([state.NONE]).run()
+        app.pills(key="q_allergies").set_value([state.NONE, "allergen_milk"]).run()
+        app = self.ok(app.button(key="reply").click().run())
+        self.assertEqual(app.session_state["answers"]["allergy"], ["allergen_milk"])
+        self.assertIn("Bữa sáng</h3>", self.html(app))
+
+    def test_unsure_user_sees_what_each_dish_contains(self):
+        app = self.open(answers=answers(allergy=[state.UNSURE]), step=3, nudge=[], logic=False, view="dishes")
+        self.assertEqual([o for o in app.pills(key="dish_group").options], ["Dùng được (0)", f"Chờ khai dị ứng ({len(ADVISOR.kb.items('dish'))})", "Bị loại (0)"])
+        self.assertIn("Có sữa", self.html(app))
+        self.assertIn("Không ghi nhận dị nguyên thường gặp", self.html(app))
+
+    def test_questions_follow_each_other_until_settled(self):
+        app = self.results(sex="unspecified", goal="lose_weight", weight_kg=72.0, height_cm=158.0, avoid_mode=None)
+        self.assertIn("Giới tính của bạn là gì?", self.html(app))
+        app.pills(key="q_sex").set_value("female").run()
+        app = self.ok(app.button(key="reply").click().run())
+        self.assertIn("cần tránh vì lý do khác không?", self.html(app))
+        app = self.ok(app.button(key="reply").click().run())                     # để trống nghĩa là không có
+        self.assertEqual(app.session_state["answers"]["avoid_mode"], "none")
+        self.assertIn("Bữa sáng</h3>", self.html(app))
 
     def test_suggestion_button_updates_the_profile(self):
         app = self.results(sex="male", activity="high", weight_kg=90.0, height_cm=195.0, diet="diet_vegan", goal="prefer_fiber",

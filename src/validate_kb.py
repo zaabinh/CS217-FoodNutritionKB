@@ -23,14 +23,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from kb_loader import KB_DIR, KBLoadError, load_raw  # noqa: E402
-from rule_dsl import RULE_KINDS, check_exec  # noqa: E402
+from rule_dsl import OPS, RULE_KINDS, check_exec  # noqa: E402
 
 ERROR, WARNING = "error", "warning"
 REQUIRED_SECTIONS = {
     "concepts": ["concepts"],
     "relations": ["relations"],
     "facts": ["entities", "edges", "negative_edges", "sources"],
-    "rules": ["rules", "evaluation_plan", "status_order", "planning"],
+    "rules": ["rules", "evaluation_plan", "status_order", "planning", "questions"],
 }
 ATWATER_TOLERANCE = (0.7, 1.4)  # chỉ cảnh báo, không chặn
 ATWATER_MIN_GAP = 25            # kcal trên 100 g; rau rất ít năng lượng thì lệch vài kcal đã ra tỷ lệ lớn
@@ -156,6 +156,25 @@ def _check_planning(raw, concepts, sources, col):
             col.error("planning_invalid", where, f"portions.{name} phải là danh sách số dương")
     _check_count(col, where, "min_different_dishes", planning.get("min_different_dishes"), 1)
     _check_source_ids(col, where, planning, sources)
+
+
+def _check_questions(raw, concepts, relations, sources, col):
+    """Câu hỏi lại: thuộc tính phải có trong hồ sơ, phép so phải dùng được, mỗi trường hỏi một lần."""
+    questions, where, seen = raw["rules"]["questions"], "rules:questions", set()
+    profile = {a["name"]: a for a in concepts.get("user_profile", {}).get("attributes", [])}
+    known = set(profile) | {f"context.{name}" for name in profile.get("context", {}).get("properties", {})}
+    for q in questions.get("items", []):
+        field, test = q.get("field"), q.get("unanswered") or {}
+        if not field or field in seen or not q.get("text"):
+            col.error("question_invalid", where, f"câu hỏi {field!r} thiếu nội dung hoặc bị trùng")
+        seen.add(field)
+        if q.get("attr") not in known:
+            col.error("question_invalid", where, f"{field}: hồ sơ không có thuộc tính {q.get('attr')!r}")
+        if test.get("op") not in OPS:
+            col.error("question_invalid", where, f"{field}: phép so {test.get('op')!r} không dùng được")
+        if "relation" in q and relations.get(q["relation"], {}).get("domain") != "user_profile":
+            col.error("question_invalid", where, f"{field}: {q['relation']!r} không phải quan hệ của người dùng")
+    _check_source_ids(col, where, questions, sources)
 
 
 def _check_count(col, where, name, value, minimum):
@@ -378,6 +397,7 @@ def validate(raw: dict) -> list[Issue]:
         for problem in check_exec(rule, raw, phases):
             col.error("rule_invalid", where, problem)
     _check_planning(raw, concepts, sources, col)
+    _check_questions(raw, concepts, relations, sources, col)
     for c in concepts.values():
         for rid in c.get("related_rule_ids", []):
             if rid not in rule_ids:

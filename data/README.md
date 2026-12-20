@@ -12,7 +12,7 @@ python tools/import_dataset.py build     # kiểm tra rồi ghi kb/facts_dataset
 | Tệp | Nội dung | Ai sửa |
 |---|---|---|
 | `dishes.json` | 492 món và số liệu dinh dưỡng, rút từ `kb/facts.json` và `curation/vdd_dishes.csv` của nhánh `knowledge-base` | Lệnh `pull` sinh ra, không sửa tay |
-| `foods.json` | Mỗi nguyên liệu: tên dễ đọc, tên chung, nhóm, dị nguyên, kiểu ăn, mã USDA | Sửa tay |
+| `foods.json` | Mỗi nguyên liệu: tên dễ đọc, tên chung, nhóm, dị nguyên, kiểu ăn, mã USDA; `made_from` là nguyên liệu gốc khi tên không nói ra, ví dụ hạt nêm nấu từ thịt heo | Sửa tay |
 | `decisions.json` | Món bỏ qua, món chỉnh lại, cách tính dòng không ghi lượng | Sửa tay |
 | `usda_sr28.json` | Số liệu trích từ USDA SR28 cho các mã dùng trong `foods.json` | Lệnh `usda` sinh ra |
 

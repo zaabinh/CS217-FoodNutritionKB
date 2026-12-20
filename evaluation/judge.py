@@ -104,7 +104,7 @@ class Judge:
             if diet not in self.diets[food]:
                 sure = self.foods[food]["diet_status"] == "complete" or (food, diet) in self.not_for
                 found.append((food, DIET if sure else UNSURE))
-            if self.foods[food]["common_name"] in avoided:
+            if {self.foods[food]["common_name"], self.foods[food].get("made_from")} & avoided:
                 found.append((food, AVOID))
         return found
 

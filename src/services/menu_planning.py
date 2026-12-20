@@ -14,7 +14,7 @@ from functools import reduce
 from itertools import product
 
 from engine import ELIGIBLE
-from services.profile import food_family
+from services.profile import avoided_by_choice, food_family
 from services.search import EMPTY, Combo, Outcome, Pattern, Slot, Wishes, off_band, plan_day
 
 SOURCE = {"source_ids": ["source_design"]}
@@ -252,7 +252,7 @@ def _blocked_dishes(consultation, slot_id: str) -> list[dict]:
         dish = e["subject_id"]
         if res.status(dish) == ELIGIBLE:
             continue
-        for reason in consultation.reasons(dish):
+        for reason in consultation.decisive_reasons(dish):
             group = groups.setdefault(reason["summary"], {"cause": reason["summary"], "rule_id": reason["rule_id"],
                                                           "can_change": reason["reason"] == "explicit_avoid", "dishes": []})
             group["dishes"].append(kb.name(dish))
@@ -262,7 +262,7 @@ def _blocked_dishes(consultation, slot_id: str) -> list[dict]:
 def _suggestions(consultation, best_ratio: float | None) -> list[dict]:
     """Thử bỏ từng thực phẩm người dùng tự tránh xem có giúp không. Không thử với dị ứng và chế độ ăn."""
     out = []
-    avoided = [e["object_id"] for e in consultation.kb.objects("avoids_food", consultation.profile.entity["id"])]
+    avoided = avoided_by_choice(consultation.kb, consultation.profile.entity["id"])
     for food in dict.fromkeys(food_family(consultation.kb, f)[0] for f in avoided):
         relaxed = consultation.without_avoiding(food)
         gained = sum(map(len, _usable_dishes(relaxed).values())) - sum(map(len, _usable_dishes(consultation).values()))

@@ -186,14 +186,17 @@ def nutrients(cells: dict) -> str:
     return f'<div class="facts"><h3>Dinh dưỡng một phần</h3><dl class="nutri">{rows}</dl></div>'
 
 
-def verdict(facts, blocked: bool, story: str = "") -> str:
-    """Món này ăn được không, cho bạn gì hoặc vì sao bị loại: lời AI nếu có, không thì lấy từ dish_brief."""
-    wanted = [f for f in facts if f.must or f.id in ("instead", "allergy", "avoid", "diet")]
-    if blocked and len(wanted) > 1:
+def verdict(facts, kind: str, story: str = "") -> str:
+    """Món này ăn được không, cho bạn gì hoặc vì sao bị loại: lời AI nếu có, không thì lấy từ dish_brief.
+
+    ``kind``: ok là ăn được, no là bị loại, wait là còn chờ người dùng khai dị ứng.
+    """
+    wanted = [f for f in facts if f.must or f.id in ("condition", "instead", "allergy", "avoid", "diet")]
+    if kind != "ok" and len(wanted) > 1:
         wanted = wanted[1:]                           # lý do đã đủ rõ là món không hợp
     gives = "".join(f"<li>{esc(f.text)}</li>" for f in facts if f.dishes)
     body = story or f"<p>{esc(' '.join(f.text for f in wanted))}</p>" + (f"<ul class=reasons>{gives}</ul>" if gives else "")
-    return f'<div class="verdict {"no" if blocked else "ok"}">{body}</div>'
+    return f'<div class="verdict {kind}">{body}</div>'
 
 
 def trace(detail: dict) -> str:
@@ -205,6 +208,14 @@ def trace(detail: dict) -> str:
         out.append(f'<li><p><code>{step["rule_id"]}</code>{esc(step["rule_name"])}</p>' + (f'<div class="path">{path}</div>' if len(step["path"]) > 1 else "") +
                    f'<ul class="premises">{facts}</ul></li>')
     return f'<div class="logic small"><h3>Chuỗi suy luận</h3><ol class="trace">{"".join(out)}</ol></div>'
+
+
+def question(asked: dict, why: str, more: int, logic: bool) -> str:
+    """Một câu hỏi lại kèm lý do; khi xem suy luận thì ghi luật đang chờ câu trả lời."""
+    rules = "".join(f'<li><code>{r["rule_id"]}</code>{esc(r["name"])}</li>' for r in asked["rules"]) if logic else ""
+    waiting = f'<p>{asked["items"]} món chưa kết luận được vì các luật này còn thiếu dữ kiện:</p><ul>{rules}</ul>' if logic else ""
+    later = f"<small>Có thể còn {more} câu nữa, tùy câu trả lời này.</small>" if more else ""
+    return f'<div class="question"><h2>{esc(asked["text"])}</h2><p>{esc(why)}</p>{later}{waiting}</div>'
 
 
 def diagnosis(result: dict) -> str:

@@ -1,4 +1,4 @@
-"""Kiểm thử phần đánh giá: bộ chấm độc lập, hồ sơ thử, cách C với máy chủ giả, phiếu chấm tay và báo cáo."""
+"""Kiểm thử phần đánh giá: bộ chấm độc lập, hồ sơ thử, cách C với máy chủ giả, phiếu chấm độc lập và báo cáo."""
 import copy
 import importlib.util
 import json
@@ -204,8 +204,18 @@ class Sheet(unittest.TestCase):
                 book["Chấm"].cell(golden.FIRST_ROW + i, 5, answer)
             book.save(path)
             rows = golden.read_sheet(path)
-            self.assertEqual([r["human"] for r in rows], answers)
+            self.assertEqual([r["sheet"] for r in rows], answers)
             self.assertEqual([(r["case"], r["dish"]) for r in rows], golden.pick(JUDGE))
+
+    def test_recorded_sheet_matches_the_system_today(self):
+        """Sửa luật hay dữ liệu làm đổi kết luận thì phải đọc lại phiếu; và không cặp nào trái ngược hẳn."""
+        data = json.loads(report.GOLDEN.read_text(encoding="utf-8"))
+        verdict = {"eligible_in_model": golden.YES, "rejected": golden.NO, "requires_review": golden.UNSURE}
+        results = {case: ADVISOR.consult({**CASES[case], "goal": "none"}).result for case in {r["case"] for r in data["rows"]}}
+        for row in data["rows"]:
+            self.assertEqual(row["system"], verdict[results[row["case"]].status(row["dish"])], row)
+            self.assertNotEqual({row["sheet"], row["system"]}, {golden.YES, golden.NO}, row)
+        self.assertIn(data["by"], report.by_hand())
 
 
 if __name__ == "__main__":

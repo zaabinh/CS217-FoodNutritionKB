@@ -7,7 +7,7 @@ không ghi cứng ở đây. Phân biệt rõ hai trường hợp:
 - ``"allergies": null`` -> chưa khai báo; R05 sẽ không kết luận món nào là hợp lệ
 
 Thích, không thích và cần tránh được hiểu theo tên chung (food.common_name): chọn "Tôm" là
-tính cả tôm tươi, tôm chín và tôm khô.
+tính cả tôm tươi, tôm chín và tôm khô. Riêng cần tránh còn tính cả sản phẩm làm từ nó (food.made_from).
 """
 from __future__ import annotations
 
@@ -60,6 +60,19 @@ def food_family(kb: KnowledgeBase, food: str) -> list[str]:
     """Mọi thực phẩm cùng tên chung, ví dụ tôm biển, tôm chín, tôm khô. Phần tử đầu đại diện cho cả nhóm."""
     name = kb.attr(food, "common_name")
     return [f["id"] for f in kb.items("food") if f["common_name"] == name]
+
+
+def avoided_family(kb: KnowledgeBase, food: str) -> list[str]:
+    """Như ``food_family``, thêm các sản phẩm làm từ nó: tránh thịt heo là tránh cả hạt nêm nấu từ xương heo."""
+    name = kb.attr(food, "common_name")
+    return food_family(kb, food) + [f["id"] for f in kb.items("food") if f.get("made_from") == name and f["common_name"] != name]
+
+
+def avoided_by_choice(kb: KnowledgeBase, user: str) -> list[str]:
+    """Thực phẩm người dùng tự chọn tránh, không kể sản phẩm bị tránh theo."""
+    avoided = [e["object_id"] for e in kb.objects("avoids_food", user)]
+    names = {kb.attr(f, "common_name") for f in avoided}
+    return [f for f in avoided if kb.attr(f, "made_from") not in names]
 
 
 def _food_options(kb: KnowledgeBase) -> list[dict]:
@@ -210,8 +223,8 @@ def _warnings(kb: KnowledgeBase, v: dict) -> list[str]:
 
 def _as_edges(kb: KnowledgeBase, v: dict) -> list[dict]:
     """Các quan hệ của người dùng với chế độ ăn, dị nguyên và thực phẩm."""
-    def each(foods):
-        return [f for chosen in foods or [] for f in food_family(kb, chosen)]
+    def each(foods, family=food_family):
+        return list(dict.fromkeys(f for chosen in foods or [] for f in family(kb, chosen)))
 
     def edge(relation, target, **attributes):
         return {"id": f"runtime_{relation}__{target}", "relation": relation, "subject_id": RUNTIME_USER,
@@ -219,7 +232,7 @@ def _as_edges(kb: KnowledgeBase, v: dict) -> list[dict]:
 
     return [edge("follows_diet", v["diet"]),
             *(edge("allergic_to", a) for a in v["allergies"] or []),
-            *(edge("avoids_food", f) for f in each(v["avoid"])),
+            *(edge("avoids_food", f) for f in each(v["avoid"], avoided_family)),
             *(edge("prefers_food", f, preference="like") for f in each(v["likes"])),
             *(edge("prefers_food", f, preference="dislike") for f in each(v["dislikes"]))]
 

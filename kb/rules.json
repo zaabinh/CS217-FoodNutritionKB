@@ -835,6 +835,17 @@
     "min_different_dishes": 5,
     "source_ids": ["source_design"]
   },
+  "questions": {
+    "description": "Những điều hệ thống được phép hỏi lại người dùng khi suy diễn lùi gặp dữ kiện chưa biết. Thứ tự là thứ tự hỏi: câu có thể khép lại cả bài toán đứng trước.",
+    "items": [
+      {"field": "height_cm", "attr": "context.height_cm", "unanswered": {"op": "missing"}, "text": "Bạn cao bao nhiêu cm?"},
+      {"field": "weight_kg", "attr": "context.weight_kg", "unanswered": {"op": "missing"}, "text": "Bạn nặng bao nhiêu kg?"},
+      {"field": "sex", "attr": "context.sex", "unanswered": {"op": "eq", "value": "unspecified"}, "text": "Giới tính của bạn là gì?"},
+      {"field": "allergies", "attr": "allergy_status", "unanswered": {"op": "eq", "value": "unknown"}, "relation": "allergic_to", "text": "Bạn có dị ứng chất nào không?"},
+      {"field": "avoid", "attr": "avoid_status", "unanswered": {"op": "eq", "value": "unknown"}, "relation": "avoids_food", "text": "Có thực phẩm nào bạn cần tránh vì lý do khác không?"}
+    ],
+    "source_ids": ["source_design"]
+  },
   "derived_terms": {
     "children": "View từ REL04, REL09, REL10; không lưu thành relation riêng.",
     "candidate_status": "Kết quả suy luận theo user, không phải Concept mới.",

@@ -5,6 +5,7 @@
   python src/consult.py examples/profiles/gym.json --plan       # tự lập thực đơn ba bữa
   python src/consult.py examples/profiles/milk_allergy.json --explain dish_oat_milk
   python src/consult.py examples/profiles/gym.json --plan --ai  # nhờ AI viết lời giải thích
+  python src/consult.py examples/profiles/undeclared_allergy.json --plan --ask   # hỏi lại điều còn thiếu rồi mới lập
   python src/consult.py --options                # các giá trị được phép nhập
 Thêm --json để in kết quả máy đọc được. Cách ghi hồ sơ: docs/services.md.
 """
@@ -21,6 +22,7 @@ from llm.narrate import AI, narrate  # noqa: E402
 from services.advisor import LEVELS, NOTICE, Advisor  # noqa: E402
 from services.brief import dish_brief, menu_brief  # noqa: E402
 from services.profile import ProfileError  # noqa: E402
+from services.questions import read_answer  # noqa: E402
 
 
 def print_options(options: dict) -> None:
@@ -57,7 +59,11 @@ def print_plan(result: dict) -> None:
         print(f"\n{result['message']}")
     for menu in result["plans"]:
         print_menu(menu)
-    if result["diagnosis"]:
+    if result["questions"]:
+        print("\nCần biết thêm (chạy lại với --ask để trả lời):")
+        for question in result["questions"]:
+            print(f"  {question['text']} ({', '.join(r['rule_id'] for r in question['rules'])})")
+    elif result["diagnosis"]:
         print_diagnosis(result["diagnosis"])
 
 
@@ -122,16 +128,52 @@ class InputError(Exception):
     """Lỗi do dữ liệu người dùng nhập, in ra thành lời thay vì traceback."""
 
 
-def load_consultation(advisor: Advisor, path: str):
+def load_profile(path: str) -> dict:
     try:
-        return advisor.consult(json.loads(Path(path).read_text(encoding="utf-8-sig")))
+        return json.loads(Path(path).read_text(encoding="utf-8-sig"))
     except FileNotFoundError:
         raise InputError(f"Không tìm thấy tệp {path}") from None
     except json.JSONDecodeError as exc:
         raise InputError(f"{path}: JSON sai cú pháp ở dòng {exc.lineno}, cột {exc.colno}") from None
+
+
+def consult(advisor: Advisor, profile: dict):
+    try:
+        return advisor.consult(profile)
     except ProfileError as exc:
         lines = [f"  - {e['field']}: {e['message']}" for e in exc.errors]
         raise InputError("\n".join(["Hồ sơ chưa hợp lệ:", *lines])) from None
+
+
+HOW = {"height_cm": "Nhập số cm", "weight_kg": "Nhập số kg", "sex": "Nhập nam hoặc nữ",
+       "allergies": "Nhập tên chất, cách nhau bằng dấu phẩy; Enter nếu không dị ứng",
+       "avoid": "Nhập tên thực phẩm, cách nhau bằng dấu phẩy; Enter nếu không có"}
+
+
+def ask_back(advisor: Advisor, profile: dict, dish: str | None):
+    """Hỏi từng điều còn thiếu cho tới khi kết luận được. Suy diễn lại sau mỗi câu, nên câu không còn cần thì không hỏi."""
+    consultation = consult(advisor, profile)
+    while questions := consultation.questions(dish):
+        question = questions[0]
+        waiting = "kết luận về món này" if dish else f"{question['items']} món"
+        print(f"\n{question['text']} (luật {', '.join(r['rule_id'] for r in question['rules'])} đang chờ, ảnh hưởng tới {waiting})")
+        if question["field"] == "allergies":
+            print("  Các chất có trong dữ liệu: " + ", ".join(x["name"] for x in advisor.options()["allergies"]))
+        try:
+            given = read_answer(advisor.options(), question["field"], input(f"  {HOW[question['field']]}; ? nếu chưa chắc: "))
+            if given is None:
+                print("  Chưa có câu trả lời này thì hệ thống chưa thể kết luận.")
+                break
+            consultation = advisor.consult({**profile, **given})
+            profile = {**profile, **given}
+        except ProfileError as exc:
+            print("  " + "; ".join(e["message"] for e in exc.errors))
+        except ValueError as exc:
+            print(f"  {exc}")
+        except EOFError:
+            raise InputError("Chưa trả lời hết các câu hỏi.") from None
+    print()
+    return consultation
 
 
 def answer(consultation, args) -> tuple:
@@ -165,6 +207,7 @@ def parse_args(argv):
     parser.add_argument("--plan", action="store_true", help="tự lập thực đơn ba bữa trong ngày")
     parser.add_argument("--top", type=positive, help="số kết quả (mặc định 5, với --plan là 3)")
     parser.add_argument("--explain", metavar="ID", help="giải thích chi tiết một món, bữa hoặc thực đơn")
+    parser.add_argument("--ask", action="store_true", help="hỏi lại điều còn thiếu trong hồ sơ, dùng với --plan hoặc --explain")
     parser.add_argument("--ai", action="store_true", help="nhờ AI viết lời giải thích, dùng với --plan hoặc --explain")
     parser.add_argument("--json", action="store_true", help="in kết quả dạng JSON")
     args = parser.parse_args(argv)
@@ -172,6 +215,8 @@ def parse_args(argv):
         parser.error("cần tệp hồ sơ, hoặc dùng --options")
     if args.ai and not (args.plan or args.explain):
         parser.error("--ai cần đi với --plan hoặc --explain")
+    if args.ask and (args.json or not (args.plan or args.explain)):
+        parser.error("--ask cần đi với --plan hoặc --explain, và không dùng chung với --json")
     return args
 
 
@@ -192,7 +237,8 @@ def main(argv=None) -> int:
         print(json.dumps(options, ensure_ascii=False, indent=2)) if args.json else print_options(options)
         return 0
     try:
-        consultation = load_consultation(advisor, args.profile)
+        profile = load_profile(args.profile)
+        consultation = ask_back(advisor, profile, args.explain) if args.ask else consult(advisor, profile)
         key, result, show = answer(consultation, args)
     except InputError as exc:
         print(exc)

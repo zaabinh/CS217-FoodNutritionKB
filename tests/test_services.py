@@ -59,11 +59,12 @@ class RuntimeProfile(unittest.TestCase):
                                  {k: v["value"] for k, v in expected.user_values.items()})
 
     def test_choosing_a_food_covers_every_form_of_it(self):
-        """Tránh "Tôm" thì không còn món nào có tôm tươi, tôm chín hay tôm khô; chọn dạng nào cũng cho cùng kết quả."""
+        """Tránh "Tôm" thì không còn món nào có tôm tươi, tôm chín, tôm khô hay mắm tôm; chọn dạng nào cũng cho cùng kết quả."""
         kb = ADVISOR.kb
         shrimp = [f["id"] for f in kb.items("food") if f["common_name"] == "Tôm"]
+        products = [f["id"] for f in kb.items("food") if f.get("made_from") == "Tôm"]           # mắm tôm
         self.assertGreater(len(shrimp), 3)
-        with_shrimp = {e["subject_id"] for f in shrimp for e in kb.subjects("uses_ingredient", f)}
+        with_shrimp = {e["subject_id"] for f in shrimp + products for e in kb.subjects("uses_ingredient", f)}
         results = [ADVISOR.consult(profile(avoid=[f])).result for f in (shrimp[0], shrimp[-1])]
         for dish in kb.items("dish"):
             allowed = {r.status(dish["id"]) == ELIGIBLE for r in results}
