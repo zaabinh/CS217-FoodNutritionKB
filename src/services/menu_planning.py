@@ -10,11 +10,18 @@ Dị ứng và chế độ ăn không bao giờ được nới.
 """
 from __future__ import annotations
 
+from functools import reduce
+from itertools import product
+
 from engine import ELIGIBLE
-from services.search import EMPTY, Combo, Outcome, Slot, Wishes, off_band, plan_day
+from services.profile import food_family
+from services.search import EMPTY, Combo, Outcome, Pattern, Slot, Wishes, off_band, plan_day
 
 SOURCE = {"source_ids": ["source_design"]}
-ROLE_TEXT = {"main": "món chính", "side": "món phụ", "soup": "canh", "dessert": "tráng miệng", "drink": "đồ uống"}
+# thứ tự này cũng là thứ tự bày món trong một bữa
+ROLE_TEXT = {"main": "món chính", "savory": "món mặn", "staple": "cơm", "side": "món phụ", "soup": "canh",
+             "dessert": "tráng miệng", "drink": "đồ uống"}
+ROLES = list(ROLE_TEXT)
 STATUS = {"ok": "ok", "energy": "energy_not_met", "none": "no_menu"}
 
 
@@ -119,19 +126,39 @@ def _usable_dishes(consultation) -> dict[str, list[str]]:
     return out
 
 
+def _patterns(planning: dict, options: dict[str, list[Combo]]) -> list[Pattern]:
+    """Các khuôn bữa ghép được từ món còn lại; ``options``: vai trò -> món kèm từng mức khẩu phần.
+
+    Không khuôn nào đủ món bắt buộc thì chỉ còn món kèm, ăn với cơm nếu có.
+    """
+    def pick(roles):
+        return [c for role in roles for c in options.get(role, [])]
+
+    out = []
+    for pattern in planning["meal_patterns"]:
+        parts = [options.get(role, []) for role in pattern["required_roles"]]
+        if all(parts):
+            bases = [reduce(Combo.join, combination) for combination in product(*parts)]
+            out.append(Pattern(bases, pick(pattern["optional_roles"]), pattern["max_dishes"]))
+    if out:
+        return out
+    optional = {role: None for p in planning["meal_patterns"] for role in p["optional_roles"]}
+    largest = max(p["max_dishes"] for p in planning["meal_patterns"])
+    return [Pattern(pick(planning.get("repeatable_roles", [])) or pick(optional), pick(optional), largest - 1)]
+
+
 def _search(consultation, limit: int) -> Outcome:
     kb, encoder, wishes = consultation.kb, _Encoder(consultation), _wishes(consultation)
     planning = kb.raw["rules"]["planning"]
-    pattern, portions = planning["meal_pattern"], planning["portions"]
-    slots = []
+    sizes, slots = planning["portions"], []
+    wishes.repeatable = {d: bit for d, bit in encoder.dish_bit.items() if kb.attr(d, "role") in planning.get("repeatable_roles", [])}
     for slot_id, dishes in _usable_dishes(consultation).items():
-        slot = kb.entity(slot_id)
-        mains = [d for d in dishes if kb.attr(d, "role") == pattern["required_role"]]
-        extras = [d for d in dishes if kb.attr(d, "role") in pattern["optional_roles"]]
-        sizes = portions["main"] if wishes.target else [1]
-        slots.append(Slot(slot_id, [encoder.combo(d, p) for d in mains for p in sizes],
-                          [encoder.combo(d, p) for d in extras for p in portions["other"]],
-                          (slot["energy_share_min"], slot["energy_share_max"]), pattern["max_dishes"]))
+        slot, options = kb.entity(slot_id), {}
+        for dish in dishes:
+            role = kb.attr(dish, "role")
+            portions = sizes.get(role, sizes["other"]) if wishes.target else [1]
+            options.setdefault(role, []).extend(encoder.combo(dish, p) for p in portions)
+        slots.append(Slot(slot_id, _patterns(planning, options), (slot["energy_share_min"], slot["energy_share_max"])))
     return plan_day(slots, wishes, limit)
 
 
@@ -179,11 +206,11 @@ def _describe_dish(checked, edge: dict) -> dict:
             "energy": round(checked.result.nutrients[dish]["nutrient_energy"] * portion)}
 
 
-def _meal_notes(slot: dict, dishes: list[dict], share: float | None) -> list[str]:
+def _meal_notes(slot: dict, dishes: list[dict], share: float | None, patterns: list[dict]) -> list[str]:
     """Những điểm bữa ăn chưa đúng khuôn mẫu, để người dùng biết."""
-    notes = []
-    if "main" not in {d["role"] for d in dishes}:
-        notes.append(f"{slot['name']} không có món chính vì không còn món chính nào phù hợp với hồ sơ.")
+    notes, roles = [], {d["role"] for d in dishes}
+    if not any(set(p["required_roles"]) <= roles for p in patterns):
+        notes.append(f"{slot['name']} không có món chính vì không còn món đủ bữa hay món mặn nào phù hợp với hồ sơ.")
     low, high = slot["energy_share_min"], slot["energy_share_max"]
     if share is not None and not low <= round(share, 3) <= high:
         notes.append(f"{slot['name']} chiếm {share * 100:.0f}% năng lượng ngày, ngoài khoảng {low * 100:.0f}–{high * 100:.0f}%.")
@@ -192,6 +219,7 @@ def _meal_notes(slot: dict, dishes: list[dict], share: float | None) -> list[str
 
 def _describe_menu(checked, item: dict) -> dict:
     kb, res = checked.kb, checked.result
+    patterns = kb.raw["rules"]["planning"]["meal_patterns"]
     target = res.user_values.get("energy_target", {}).get("value")
     slots = {s["meal_type"]: s for s in kb.items("meal_slot")}
     meals, notes = [], []
@@ -200,8 +228,8 @@ def _describe_menu(checked, item: dict) -> dict:
         slot = slots[kb.attr(meal, "meal_type")]
         energy = res.nutrients[meal]["nutrient_energy"]
         share = energy / target if target else None
-        dishes = [_describe_dish(checked, e) for e in kb.objects("contains_dish", meal)]
-        notes += _meal_notes(slot, dishes, share)
+        dishes = sorted((_describe_dish(checked, e) for e in kb.objects("contains_dish", meal)), key=lambda d: ROLES.index(d["role"]))
+        notes += _meal_notes(slot, dishes, share, patterns)
         meals.append({"id": meal, "slot": slot["meal_type"], "name": slot["name"], "energy": round(energy),
                       "share": None if share is None else round(share, 3), "dishes": dishes})
     return {**item, "energy_target": target, "meals": meals, "notes": notes}
@@ -225,7 +253,8 @@ def _blocked_dishes(consultation, slot_id: str) -> list[dict]:
 def _suggestions(consultation, best_ratio: float | None) -> list[dict]:
     """Thử bỏ từng thực phẩm người dùng tự tránh xem có giúp không. Không thử với dị ứng và chế độ ăn."""
     out = []
-    for food in [e["object_id"] for e in consultation.kb.objects("avoids_food", consultation.profile.entity["id"])]:
+    avoided = [e["object_id"] for e in consultation.kb.objects("avoids_food", consultation.profile.entity["id"])]
+    for food in dict.fromkeys(food_family(consultation.kb, f)[0] for f in avoided):
         relaxed = consultation.without_avoiding(food)
         gained = sum(map(len, _usable_dishes(relaxed).values())) - sum(map(len, _usable_dishes(consultation).values()))
         if gained <= 0:
@@ -233,7 +262,7 @@ def _suggestions(consultation, best_ratio: float | None) -> list[dict]:
         ratio = _best_ratio(relaxed)
         if ratio is not None and (best_ratio is None or ratio > best_ratio + 0.01):
             out.append({"food": food, "energy_ratio": round(ratio, 3),
-                        "text": f"Nếu chấp nhận {consultation.kb.name(food)}, thực đơn có thể đạt khoảng "
+                        "text": f"Nếu chấp nhận {consultation.kb.attr(food, 'common_name')}, thực đơn có thể đạt khoảng "
                                 f"{ratio * 100:.0f}% mục tiêu năng lượng."})
     return out
 

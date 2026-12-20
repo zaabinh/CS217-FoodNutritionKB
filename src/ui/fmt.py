@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 from html import escape as esc
+from unicodedata import combining, normalize
 
 NUTRIENT = {"energy": "Năng lượng", "protein": "Đạm", "lipid": "Chất béo", "carbohydrate": "Bột đường",
             "fiber": "Chất xơ", "calcium": "Canxi"}
@@ -23,13 +24,18 @@ def percent(ratio: float) -> str:
     return f"{ratio * 100:.0f}%"
 
 
-def portion(value: float) -> str:
-    return f"{str(value).replace('.', ',')} phần"
+def portion(value: float, role: str = "") -> str:
+    return f"{str(value).replace('.', ',')} {'chén' if role == 'staple' else 'phần'}"
 
 
 def short(name: str) -> str:
     """Bỏ phần mô tả sau dấu phẩy: 'Ức gà, bỏ da, nướng' -> 'Ức gà'. Giữ dấu phẩy thập phân."""
     return name.split(", ")[0]
+
+
+def plain_letters(text: str) -> str:
+    """Bỏ dấu để xếp theo bảng chữ cái: 'Ớt' -> 'ot'."""
+    return "".join(c for c in normalize("NFD", text.lower().replace("đ", "dz")) if not combining(c))
 
 
 def plain(text: str) -> str:
@@ -62,4 +68,4 @@ def listing(names, limit: int = 3) -> str:
     return ", ".join(names[:limit]) + more
 
 
-__all__ = ["NUTRIENT", "derivation", "esc", "listing", "num", "percent", "plain", "portion", "sentence", "short"]
+__all__ = ["NUTRIENT", "derivation", "esc", "listing", "num", "percent", "plain", "plain_letters", "portion", "sentence", "short"]

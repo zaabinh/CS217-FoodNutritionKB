@@ -30,9 +30,10 @@ def parse_cases(path: Path = CASES_MD) -> list[dict]:
 
 
 def base_raw() -> dict:
+    """CSTT soạn tay, không gồm bộ món nhập thêm, để ca kiểm thử không đổi kết quả khi dataset đổi."""
     global _BASE
     if _BASE is None:
-        _BASE = load_raw()
+        _BASE = load_raw(with_dataset=False)
     return copy.deepcopy(_BASE)
 
 

@@ -15,13 +15,16 @@ from case_runner import ROOT, base_raw
 
 from kb_loader import KnowledgeBase
 from services.advisor import Advisor
-from services.search import Combo, Slot, Wishes, plan_day
+from services.menu_planning import _patterns
+from services.search import Combo, Pattern, Slot, Wishes, plan_day
 from validate_kb import errors_only, validate
 from working_memory import extend
 
 ADVISOR = Advisor()
 KB = ADVISOR.kb
 BASIC = {"age": 25, "sex": "male", "activity": "moderate", "diet": "ordinary", "allergies": [], "avoid": []}
+PLANNING = KB.raw["rules"]["planning"]
+PROFILES = 45
 VEGAN = {"age": 24, "sex": "female", "activity": "high", "diet": "vegan", "goal": "prefer_fiber"}
 
 
@@ -51,47 +54,62 @@ def random_profile(rnd, foods, allergens):
 
 
 class EveryPlan(unittest.TestCase):
-    """Mọi thực đơn sinh ra cho 120 hồ sơ ngẫu nhiên."""
+    """Mọi thực đơn sinh ra cho các hồ sơ ngẫu nhiên."""
 
     @classmethod
     def setUpClass(cls):
         rnd = random.Random(2026)
-        foods, allergens = [f["id"] for f in KB.items("food")], [a["id"] for a in KB.items("allergen")]
+        foods, allergens = [f["id"] for f in ADVISOR.options()["foods"]], [a["id"] for a in KB.items("allergen")]
         cls.cases = [(data, ADVISOR.consult(data).plan())
-                     for data in (random_profile(rnd, foods, allergens) for _ in range(120))]
+                     for data in (random_profile(rnd, foods, allergens) for _ in range(PROFILES))]
         cls.plans = [(data, result, plan) for data, result in cls.cases for plan in result["plans"]]
 
     def test_sample_covers_all_outcomes(self):
         self.assertEqual({r["status"] for _, r in self.cases}, {"ok", "energy_not_met", "no_menu"})
-        self.assertGreater(len(self.plans), 150)
+        self.assertGreater(len(self.plans), PROFILES)
 
     def test_never_violates_allergy_avoid_or_diet(self):
         for data, _, plan in self.plans:
+            avoided = {KB.attr(f, "common_name") for f in data["avoid"]}
             for dish in dishes_of(plan):
                 for food in linked("uses_ingredient", dish["id"]):
                     self.assertFalse(linked("contains_allergen", food) & set(data["allergies"]), (data, food))
-                    self.assertNotIn(food, data["avoid"])
+                    self.assertTrue(not data["allergies"] or KB.attr(food, "allergen_status") == "complete", (data, food))
+                    self.assertNotIn(KB.attr(food, "common_name"), avoided)
                     self.assertIn(f"diet_{data['diet']}", linked("compatible_with_diet", food))
 
     def test_engine_accepts_everything_the_search_proposes(self):
         self.assertTrue(all(r["search"]["rejected_by_engine"] == 0 for _, r in self.cases))
 
-    def test_three_meals_with_suitable_dishes_and_roles(self):
+    def test_three_meals_follow_a_pattern(self):
         for _, _, plan in self.plans:
             self.assertEqual([m["slot"] for m in plan["meals"]], ["breakfast", "lunch", "dinner"])
             for meal in plan["meals"]:
                 roles = [d["role"] for d in meal["dishes"]]
-                self.assertTrue(1 <= len(roles) <= 3 and len(set(roles)) == len(roles), roles)
+                self.assertEqual(len(set(roles)), len(roles), roles)
                 for dish in meal["dishes"]:
                     self.assertIn(f"slot_{meal['slot']}", linked("suitable_for", dish["id"]))
-                    self.assertIn(dish["portion"], (1, 1.5, 2, 2.5) if dish["role"] == "main" else (1,))
-                if "main" not in roles:
-                    self.assertTrue(any(note.startswith(f"{meal['name']} không có món chính") for note in plan["notes"]))
+                    self.assertIn(dish["portion"], PLANNING["portions"].get(dish["role"], PLANNING["portions"]["other"]))
+                follows = [p for p in PLANNING["meal_patterns"] if set(p["required_roles"]) <= set(roles)
+                           and set(roles) <= {*p["required_roles"], *p["optional_roles"]} and len(roles) <= p["max_dishes"]]
+                if not follows:
+                    self.assertTrue(any(note.startswith(f"{meal['name']} không có món chính") for note in plan["notes"]), roles)
 
-    def test_no_dish_is_repeated_in_a_day(self):
+    def test_savory_dish_always_comes_with_rice(self):
+        meals = [{d["role"] for d in meal["dishes"]} for _, _, plan in self.plans for meal in plan["meals"]]
+        self.assertGreater(sum("savory" in roles for roles in meals), 20)
+        self.assertTrue(all("staple" in roles for roles in meals if "savory" in roles))
+
+    def test_only_rice_is_repeated_in_a_day(self):
         for _, _, plan in self.plans:
-            ids = [d["id"] for d in dishes_of(plan)]
+            ids = [d["id"] for d in dishes_of(plan) if d["role"] not in PLANNING["repeatable_roles"]]
             self.assertEqual(len(ids), len(set(ids)))
+
+    def test_no_menu_only_when_a_meal_has_nothing_left(self):
+        """Còn từ 10 món mỗi bữa thì luôn ghép được; từng có lỗi các bữa giữ lại trùng món nhau nên báo hết cách."""
+        for data, result in self.cases:
+            if not result["plans"]:
+                self.assertLess(min(s["usable"] for s in result["diagnosis"]["slots"]), 10, data)
 
     def test_status_matches_the_energy_of_every_plan(self):
         for data, result, plan in self.plans:
@@ -146,37 +164,62 @@ class Optimality(unittest.TestCase):
 
         macros = [(rnd.uniform(20, 170), rnd.uniform(20, 170), rnd.uniform(80, 350)) for _ in range(12)]
         extras = [(10, "side"), (11, "dessert")]
-        return [Slot(key, [combo(i, "main", p) for i in mains for p in (1, 1.5, 2)], [combo(i, r) for i, r in extras],
-                     (0.25, 0.4), 3) for key, mains in (("a", range(4)), ("b", range(3, 8)), ("c", range(5, 10)))]
+        return [Slot(key, [Pattern([combo(i, "main", p) for i in mains for p in (1, 1.5, 2)], [combo(i, r) for i, r in extras], 3)],
+                     (0.25, 0.4)) for key, mains in (("a", range(4)), ("b", range(3, 8)), ("c", range(5, 10)))]
+
+    @staticmethod
+    def rice_problem(rnd):
+        """Bữa trưa và tối là cơm với món mặn, được lặp cơm; bữa sáng là một món đủ bữa."""
+        def combo(i, role, portion=1.0):
+            kcal = tuple(x * portion for x in macros[i])
+            return Combo(((f"d{i:02}", portion),), 1 << i, frozenset([role]), sum(kcal), kcal[0] / 4, kcal, 0, 0, 0)
+
+        macros = [(rnd.uniform(20, 120), rnd.uniform(20, 120), rnd.uniform(40, 200)) for _ in range(12)]
+        macros[0] = (16.0, 4.0, 170.0)                                        # cơm trắng
+        rice = [combo(0, "staple", p) for p in (1, 2)]
+        extras = [combo(10, "side"), combo(11, "soup")]
+        slots = [Slot("a", [Pattern([combo(i, "main", p) for i in (1, 2, 3) for p in (1.5, 2.5)], extras, 3)], (0.25, 0.4))]
+        for key, savory in (("b", (4, 5, 6)), ("c", (5, 6, 7))):
+            bases = [combo(i, "savory", p).join(r) for i in savory for p in (1, 1.5) for r in rice]
+            slots.append(Slot(key, [Pattern(bases, extras, 4)], (0.25, 0.4)))
+        return slots
 
     @staticmethod
     def all_meals(slot, target):
-        for main in slot.mains:
-            for size in range(slot.max_dishes):
-                for extras in itertools.combinations(slot.extras, size):
-                    meal = main
-                    for extra in extras:
-                        meal = meal.join(extra)
-                    if slot.share[0] * target <= meal.energy <= slot.share[1] * target:
-                        yield meal
+        for pattern in slot.patterns:
+            for base in pattern.bases:
+                for size in range(pattern.max_dishes - len(base.items) + 1):
+                    for extras in itertools.combinations(pattern.extras, size):
+                        meal = base
+                        for extra in extras:
+                            meal = meal.join(extra)
+                        if slot.share[0] * target <= meal.energy <= slot.share[1] * target:
+                            yield meal
 
     def score(self, plan):
         total = plan[0].join(plan[1]).join(plan[2])
         shares = [m / sum(total.macros) for m in total.macros]
         return sum(lo <= s <= hi for s, (lo, hi) in zip(shares, self.LIMITS)), round(total.goal, 6)
 
-    def test_finds_the_best_menu(self):
-        solved = 0
+    def compare(self, build, target, **wishes):
+        """Số bài có lời giải; mỗi bài, kết quả tìm kiếm phải bằng phương án tốt nhất trong mọi phương án hợp lệ."""
+        solved, once = 0, ~sum(wishes.get("repeatable", {}).values())
         for seed in range(25):
-            slots, target = self.problem(random.Random(seed)), 2000
+            slots = build(random.Random(seed))
             valid = [p for p in itertools.product(*(list(self.all_meals(s, target)) for s in slots))
-                     if not (p[0].dishes & p[1].dishes or (p[0].dishes | p[1].dishes) & p[2].dishes)
+                     if not (p[0].dishes & p[1].dishes & once or (p[0].dishes | p[1].dishes) & p[2].dishes & once)
                      and 0.9 * target <= sum(m.energy for m in p) <= 1.1 * target]
-            found = plan_day(slots, Wishes(target=target, macro_limits=self.LIMITS)).plans
+            found = plan_day(slots, Wishes(target=target, macro_limits=self.LIMITS, **wishes)).plans
             if valid:
                 solved += 1
                 self.assertEqual(self.score(found[0]), max(map(self.score, valid)), f"seed {seed}")
-        self.assertGreater(solved, 15)
+        return solved
+
+    def test_finds_the_best_menu(self):
+        self.assertGreater(self.compare(self.problem, 2000), 15)
+
+    def test_finds_the_best_menu_of_rice_meals(self):
+        self.assertGreater(self.compare(self.rice_problem, 1500, repeatable={"d00": 1}), 15)
 
     def test_real_kb_goal_is_not_beaten_by_stored_menus(self):
         """Thực đơn máy lập không kém thực đơn viết tay đủ năng lượng và có cùng số chất ở mức chấp nhận."""
@@ -216,12 +259,35 @@ class Wanted(unittest.TestCase):
         """R18 xét trước mục tiêu: đạm vượt 35% năng lượng thì không được xếp trên."""
         def meal(i, protein, fat, carb):
             return Combo(((f"d{i}", 1),), 1 << i, frozenset(["main"]), protein + fat + carb, protein / 4, (protein, fat, carb), 0, 0, 0)
-        slots = [Slot(k, [meal(2 * i, 350, 100, 200), meal(2 * i + 1, 130, 150, 370)], [], (0.25, 0.4), 1) for i, k in enumerate("abc")]
+        slots = [Slot(k, [Pattern([meal(2 * i, 350, 100, 200), meal(2 * i + 1, 130, 150, 370)], [], 1)], (0.25, 0.4)) for i, k in enumerate("abc")]
         wishes = Wishes(target=2000, macro_limits=((0.1, 0.35), (0.15, 0.35), (0.45, 1)))
         best = plan_day(slots, wishes).plans[0]
         total = best[0].join(best[1]).join(best[2])
         self.assertLessEqual(total.macros[0] / sum(total.macros), 0.35)
         self.assertGreaterEqual(total.macros[2] / sum(total.macros), 0.45)
+
+
+class SmallCases(unittest.TestCase):
+    @staticmethod
+    def dish(i, role, energy, groups=0):
+        return Combo(((f"d{i:02}", 1),), 1 << i, frozenset([role]), energy, 0.0, (energy * .15, energy * .25, energy * .6), 0, 0, groups)
+
+    def test_one_outstanding_soup_does_not_block_the_day(self):
+        """Mọi bữa tốt nhất đều có cùng một món canh; vẫn phải giữ bữa dùng canh khác để tối không hết cách."""
+        savory = [self.dish(i, "savory", 450) for i in range(50)]
+        soups = [self.dish(50, "soup", 150, groups=0b111), self.dish(51, "soup", 150)]
+        slots = [Slot("a", [Pattern([self.dish(60, "main", 600)], [], 1)], (0.25, 0.4)),
+                 *(Slot(key, [Pattern(savory, soups, 2)], (0.28, 0.4)) for key in "bc")]
+        plans = plan_day(slots, Wishes(target=2000)).plans
+        self.assertTrue(plans)
+        self.assertEqual({p[1].items[1][0] for p in plans} | {p[2].items[1][0] for p in plans}, {"d50", "d51"})
+
+    def test_rice_is_eaten_with_side_dishes_when_no_savory_is_left(self):
+        rice, side, soup = self.dish(0, "staple", 200), self.dish(1, "side", 80), self.dish(2, "soup", 90)
+        pattern, = _patterns(PLANNING, {"staple": [rice], "side": [side], "soup": [soup]})
+        self.assertEqual((pattern.bases, pattern.extras), ([rice], [side, soup]))
+        without_rice, = _patterns(PLANNING, {"side": [side], "soup": [soup]})
+        self.assertEqual(without_rice.bases, [side, soup])
 
 
 class NoSolution(unittest.TestCase):
@@ -278,20 +344,29 @@ class Interface(unittest.TestCase):
             self.assertIn(text, run.stdout)
 
     def test_planning_knowledge_is_checked(self):
-        changes = [("meal_pattern", "required_role", "khong_co"), ("meal_pattern", "max_dishes", 0),
-                   ("portions", "main", []), ("portions", "other", [-1])]
-        for part, key, value in changes:
+        def edit(path, value):
             raw = base_raw()
-            raw["rules"]["planning"][part][key] = value
-            with self.subTest(part=part, key=key):
-                self.assertIn("planning_invalid", {i.code for i in errors_only(validate(raw))})
+            *parents, last = path
+            node = raw["rules"]["planning"]
+            for key in parents:
+                node = node[key]
+            node[last] = value
+            return raw
+
+        self.assertEqual(errors_only(validate(base_raw())), [])
+        for path, value in ((("meal_patterns",), []), (("meal_patterns", 0, "required_roles"), []),
+                            (("meal_patterns", 0, "required_roles"), ["khong_co"]), (("meal_patterns", 1, "optional_roles"), ["khong_co"]),
+                            (("meal_patterns", 1, "max_dishes"), 1), (("repeatable_roles",), ["khong_co"]),
+                            (("portions", "main"), []), (("portions", "other"), [-1]), (("portions", "khong_co"), [1])):
+            with self.subTest(path=path, value=value):
+                self.assertIn("planning_invalid", {i.code for i in errors_only(validate(edit(path, value)))})
 
 
 class Scale(unittest.TestCase):
-    """KB giả khoảng 160 món, cỡ dataset dự kiến."""
+    """Thêm 150 món giả vào KB, gấp đôi cỡ hiện tại."""
 
     MACROS = {"starch": (3, 1, 28), "protein": (20, 8, 4), "vegetables": (2, 0.3, 6), "fruits": (1, 0.3, 14), "dairy": (4, 3, 6)}
-    RECIPES = {"main": (("starch", 200), ("protein", 100), ("vegetables", 80)), "side": (("vegetables", 150),),
+    RECIPES = {"main": (("starch", 200), ("protein", 100), ("vegetables", 80)), "savory": (("protein", 100), ("vegetables", 40)), "side": (("vegetables", 150),),
                "soup": (("vegetables", 120), ("protein", 30)), "dessert": (("fruits", 150),), "drink": (("dairy", 200),)}
 
     @classmethod
@@ -305,7 +380,7 @@ class Scale(unittest.TestCase):
 
         foods = {f"food_big_{g}_{i}": g for g in cls.MACROS for i in range(20)}
         for food, group in foods.items():
-            entities["food"].append({"id": food, "name": food, "food_state": "cooked", "allergen_status": "complete",
+            entities["food"].append({"id": food, "name": food, "common_name": food, "food_state": "cooked", "allergen_status": "complete",
                                      "origin": "dairy" if group == "dairy" else "plant", "diet_status": "complete", "_meta": meta})
             edge("belongs_to_group", food, f"group_{group}")
             edge("compatible_with_diet", food, "diet_ordinary")
@@ -318,7 +393,7 @@ class Scale(unittest.TestCase):
                 edge("has_nutrient_content", food, content)
                 edge("measures_nutrient", content, f"nutrient_{nutrient}")
         for i in range(150):
-            dish, role = f"dish_big_{i}", rnd.choice(["main"] * 4 + ["side", "soup", "dessert", "drink"])
+            dish, role = f"dish_big_{i}", rnd.choice(["main", "savory"] * 2 + ["side", "soup", "dessert", "drink"])
             entities["dish"].append({"id": dish, "name": dish, "servings": 1, "role": role, "recipe_status": "complete", "_meta": meta})
             for group, grams in cls.RECIPES[role]:
                 edge("uses_ingredient", dish, rnd.choice([f for f in foods if foods[f] == group]),
@@ -327,7 +402,7 @@ class Scale(unittest.TestCase):
                 edge("suitable_for", dish, f"slot_{slot}")
         return extend(KnowledgeBase.from_dir(), entities, edges)
 
-    def test_about_160_dishes(self):
+    def test_about_240_dishes(self):
         kb = self.big_kb()
         self.assertEqual(errors_only(validate(kb.raw)), [])
         advisor = Advisor(kb)

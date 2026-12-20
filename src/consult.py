@@ -24,7 +24,7 @@ def print_options(options: dict) -> None:
     print(f"age: từ {options['age_min']}")
     for key in ("sex", "activity", "goal", "goal_priority", "diet", "allergies"):
         print(f"{key}: " + ", ".join(f"{x['id']} ({x['name']})" for x in options[key]))
-    print("avoid, likes, dislikes: " + ", ".join(x["id"] for x in options["foods"]))
+    print("avoid, likes, dislikes: " + ", ".join(f"{x['id']} ({x['name']})" for x in options["foods"]))
 
 
 def print_summary(summary: dict) -> None:

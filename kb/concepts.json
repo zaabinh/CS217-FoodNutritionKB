@@ -9,6 +9,7 @@
       "attributes": [
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
+        {"name": "common_name", "type": "string", "required": true},
         {"name": "food_state", "type": "string", "required": true},
         {"name": "origin", "type": "string", "required": true, "enum": ["plant", "dairy", "egg", "meat", "seafood", "unknown"]},
         {"name": "allergen_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
@@ -102,8 +103,10 @@
         {"name": "id", "type": "string", "required": true},
         {"name": "name", "type": "string", "required": true},
         {"name": "servings", "type": "integer", "required": true, "minimum": 1},
-        {"name": "role", "type": "string", "required": true, "enum": ["main", "side", "soup", "dessert", "drink"]},
-        {"name": "recipe_status", "type": "string", "required": true, "enum": ["complete", "unknown"]}
+        {"name": "role", "type": "string", "required": true, "enum": ["main", "staple", "savory", "side", "soup", "dessert", "drink"]},
+        {"name": "recipe_status", "type": "string", "required": true, "enum": ["complete", "unknown"]},
+        {"name": "recipe_url", "type": "string", "required": false},
+        {"name": "note", "type": "string", "required": false}
       ],
       "example_id": "dish_rice_chicken",
       "related_rule_ids": ["R02", "R05", "R06", "R07", "R08", "R09", "R12", "R13"],

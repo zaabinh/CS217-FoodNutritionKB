@@ -27,12 +27,12 @@ Mỗi Concept có 3–6 thuộc tính nghiệp vụ; tất cả bắt buộc có
 
 | Concept | Thuộc tính: kiểu và điều kiện |
 | --- | --- |
-| `food` | `id`: string<br>`name`: string<br>`food_state`: string<br>`origin`: string {plant, dairy, egg, meat, seafood, unknown}<br>`allergen_status`: string {complete, unknown}<br>`diet_status`: string {complete, unknown} |
+| `food` | `id`: string<br>`name`: string<br>`common_name`: string<br>`food_state`: string<br>`origin`: string {plant, dairy, egg, meat, seafood, unknown}<br>`allergen_status`: string {complete, unknown}<br>`diet_status`: string {complete, unknown} |
 | `food_group` | `id`: string<br>`name`: string<br>`criterion`: string |
 | `nutrient` | `id`: string<br>`name`: string<br>`unit`: string {kcal, g, mg}<br>`usda_nutrient_id`: integer ≥1 |
 | `nutrient_content` | `id`: string<br>`value`: number/null ≥0<br>`basis_g`: number = 100 g<br>`status`: string {known, unknown}<br>`source_id`: string<br>`source_record_id`: string/null |
 | `allergen` | `id`: string<br>`name`: string<br>`description`: string |
-| `dish` | `id`: string<br>`name`: string<br>`servings`: integer ≥1<br>`role`: string {main, side, soup, dessert, drink}<br>`recipe_status`: string {complete, unknown} |
+| `dish` | `id`: string<br>`name`: string<br>`servings`: integer ≥1<br>`role`: string {main, staple, savory, side, soup, dessert, drink}<br>`recipe_status`: string {complete, unknown}<br>`recipe_url`: string, không bắt buộc<br>`note`: string, không bắt buộc |
 | `meal` | `id`: string<br>`name`: string<br>`meal_type`: string {breakfast, lunch, dinner} |
 | `menu` | `id`: string<br>`name`: string<br>`scope`: string = one_day |
 | `meal_slot` | `id`: string<br>`name`: string<br>`meal_type`: string {breakfast, lunch, dinner}<br>`energy_share_min`, `energy_share_max`: number >0, tỷ lệ năng lượng của bữa trong ngày |
@@ -41,19 +41,21 @@ Mỗi Concept có 3–6 thuộc tính nghiệp vụ; tất cả bắt buộc có
 
 ## Facts và nguồn
 
-| Vị trí trong facts.entities | Số lượng |
-| --- | --- |
-| `food` | 30 |
-| `food_group` | 7 |
-| `nutrient` | 6 |
-| `nutrient_content` | 180 |
-| `allergen` | 9 |
-| `dish` | 12 |
-| `meal` | 15 |
-| `menu` | 5 |
-| `meal_slot` | 3 |
-| `user_profile` | 7 |
-| `diet_pattern` | 3 |
+| Vị trí trong facts.entities | Soạn tay | Cả bộ món nhập thêm |
+| --- | --- | --- |
+| `food` | 30 | 169 |
+| `food_group` | 7 | 7 |
+| `nutrient` | 6 | 6 |
+| `nutrient_content` | 180 | 1014 |
+| `allergen` | 9 | 9 |
+| `dish` | 13 | 92 |
+| `meal` | 15 | 15 |
+| `menu` | 5 | 5 |
+| `meal_slot` | 3 | 3 |
+| `user_profile` | 7 | 7 |
+| `diet_pattern` | 3 | 3 |
+
+`food.common_name` là tên chung để người dùng chọn thứ mình thích hoặc cần tránh: chọn "Tôm" là gồm cả tôm biển, tôm chín, tôm khô. `dish.role`: `main` món đủ bữa, `savory` món mặn ăn với cơm, `staple` cơm, còn lại là món kèm.
 
 `edges` lưu quan hệ khẳng định; `negative_edges` lưu phủ định tường minh. Mỗi cạnh có `id`, `relation`, `subject_id`, `object_id`, `attributes` và `_meta.source_ids`. ID phải duy nhất, đầu mút đúng Concept và bội số trong Relations.
 

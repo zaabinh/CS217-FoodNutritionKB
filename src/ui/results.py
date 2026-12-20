@@ -56,7 +56,7 @@ def dish_detail(consultation, dish: str) -> None:
     left, right = st.columns([2, 3], gap="medium")
     left.html(f'<div class="hero-plate {"no" if detail["reasons"] else ""}">{blocks.dish_plate(kb, dish)}</div>')
     right.html(blocks.verdict(detail) + blocks.ingredients(kb, dish, blamed))
-    st.html(blocks.nutrients(detail["nutrients"]))
+    st.html(blocks.nutrients(detail["nutrients"]) + blocks.recipe(kb, dish))
     if st.session_state.logic:
         st.html(blocks.trace(detail))
 

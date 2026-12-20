@@ -48,8 +48,8 @@ python src/consult.py --options
 | `weight_kg`, `height_cm` | | Có cả hai thì năng lượng tính theo số đo của người dùng (R19), thiếu thì theo người mẫu của Bộ Y tế (R10). Bắt buộc với `lose_weight`, `gain_weight` |
 | `allergies` | | Danh sách dị nguyên, `[]` hoặc `null` |
 | `other_allergies` | | Dị ứng ngoài danh mục, ghi bằng chữ |
-| `avoid` | | Danh sách thực phẩm cần tránh, `[]` hoặc `null` |
-| `likes`, `dislikes` | | Danh sách thực phẩm, dùng để xếp hạng |
+| `avoid` | | Danh sách thực phẩm cần tránh, `[]` hoặc `null`. Hiểu theo tên chung: tránh `shrimp_cooked` là tránh mọi dạng tôm |
+| `likes`, `dislikes` | | Danh sách thực phẩm, cũng hiểu theo tên chung, dùng để xếp hạng |
 
 ID được viết đầy đủ (`allergen_milk`) hoặc bỏ tiền tố (`milk`). Lựa chọn đọc từ CSTT, nên thêm dị nguyên vào `kb/` thì form tự có, không phải sửa mã.
 

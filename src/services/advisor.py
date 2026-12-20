@@ -13,7 +13,7 @@ from engine import ELIGIBLE, REJECTED, REVIEW, Engine
 from explain import DETAIL_VI, LEVEL_VI, REASON_VI, describe_premise, goal_range_text, label, rule_name
 from kb_loader import KnowledgeBase
 from services.menu_planning import plan_menus
-from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, form_options, parse_profile
+from services.profile import RUNTIME_SOURCE, RUNTIME_USER, Profile, food_family, form_options, parse_profile
 from working_memory import extend
 
 LEVELS = ("food", "dish", "meal", "menu")
@@ -54,8 +54,9 @@ class Consultation:
         return Consultation(self.base, self.profile, entities, edges)
 
     def without_avoiding(self, food: str) -> "Consultation":
-        """Cùng hồ sơ nhưng bỏ một thực phẩm khỏi danh sách cần tránh, để trả lời câu hỏi 'nếu như'."""
-        edges = [e for e in self.profile.edges if (e["relation"], e["object_id"]) != ("avoids_food", food)]
+        """Cùng hồ sơ nhưng bỏ một thực phẩm (và các dạng cùng tên chung) khỏi danh sách cần tránh, để trả lời câu hỏi 'nếu như'."""
+        family = food_family(self.kb, food)
+        edges = [e for e in self.profile.edges if e["relation"] != "avoids_food" or e["object_id"] not in family]
         return Consultation(self.base, Profile(self.profile.entity, edges, self.profile.warnings))
 
     # ----- tổng quan --------------------------------------------------------
@@ -234,7 +235,7 @@ class Consultation:
             return text + (f", lệch {info['distance']:.0f} so với mục tiêu {info['target']:g}" if "distance" in info else "")
         if "likes" in info:
             parts = [("có thực phẩm bạn thích: ", info["likes"]), ("có thực phẩm bạn không thích: ", info["dislikes"])]
-            return "; ".join(t + ", ".join(map(self.kb.name, f)) for t, f in parts if f) or None
+            return "; ".join(t + ", ".join(self._common_names(f)) for t, f in parts if f) or None
         if "level" in info:
             return LEVEL_VI[info["level"]]
         if "balanced" in info:
@@ -243,6 +244,9 @@ class Consultation:
             missing = ", ".join(self.kb.name(g) for g in info["missing"])
             return f"có {info['value']}/{info['required']} nhóm thực phẩm" + (f", thiếu {missing}" if missing else "")
         return None
+
+    def _common_names(self, foods) -> list[str]:
+        return list(dict.fromkeys(self.kb.attr(f, "common_name") for f in foods))
 
     def _highlights(self, scores) -> dict:
         """Số liệu đứng sau các lý do, để giao diện tự trình bày thay vì tách chữ."""
@@ -253,7 +257,7 @@ class Consultation:
         goal = next((s for s in infos if "nutrient" in s), None)
         return {
             "goal": goal and {**goal, "nutrient": goal["nutrient"].removeprefix("nutrient_")},
-            "likes": [self.kb.name(f) for f in taste["likes"]], "dislikes": [self.kb.name(f) for f in taste["dislikes"]],
+            "likes": self._common_names(taste["likes"]), "dislikes": self._common_names(taste["dislikes"]),
             "groups": groups and {"covered": groups["value"], "required": groups["required"],
                                   "missing": [self.kb.name(g) for g in groups["missing"]]},
             "macros": [{"id": n.removeprefix("nutrient_"), "share": share, "low": macro["ranges"][n][0],

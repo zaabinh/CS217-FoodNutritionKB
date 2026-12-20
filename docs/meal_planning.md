@@ -31,27 +31,39 @@ Mọi con số nằm trong `kb/`, mã nguồn chỉ đọc ra.
 | Tri thức | Vị trí |
 |---|---|
 | Món hợp bữa nào; mỗi bữa chính chiếm 25–40% năng lượng ngày | `suitable_for`, `meal_slot` |
-| Một bữa có 1 món chính và tối đa 2 món kèm khác vai trò | `rules.json`, mục `planning.meal_pattern` |
-| Khẩu phần món chính 1, 1,5, 2 hoặc 2,5; món kèm 1 | `planning.portions` |
-| Hai thực đơn đề xuất khác nhau ít nhất 2 món (thiếu món thì nới còn 1) | `planning.min_different_dishes` |
+| Khuôn bữa, xem bên dưới | `rules.json`, mục `planning.meal_patterns` |
+| Khẩu phần món đủ bữa 1–2,5; cơm 1–3 chén; món mặn 1–2; món kèm 1 | `planning.portions` |
+| Trong ngày chỉ cơm trắng được lặp | `planning.repeatable_roles` |
+| Hai thực đơn đề xuất khác nhau ít nhất 5 món (thiếu món thì nới dần còn 1) | `planning.min_different_dishes` |
 | Đủ năng lượng là 90–110% mục tiêu | R15, R16 |
 | Mức chấp nhận được: đạm 10–35%, béo 15–35%, bột đường từ 45% năng lượng | R18 |
 | Năng lượng và lượng đạm cần đạt theo số đo của người dùng hoặc người mẫu | R19, R10, R11, R20 |
 | Mục tiêu, mức ngang nhau, sở thích, nhóm thực phẩm, khoảng khuyến nghị | R07/R13, R08, R14, R17 |
+
+**Khuôn bữa.** Món mặn trong dataset chỉ khoảng 100–400 kcal một phần và vốn ăn với cơm, nên một bữa theo một trong hai khuôn:
+
+| Khuôn | Bắt buộc | Thêm được | Tối đa |
+|---|---|---|---|
+| Một món đủ bữa (cháo, cơm chiên, gỏi cuốn) | `main` | món phụ, canh, tráng miệng, đồ uống | 3 món |
+| Bữa cơm | `savory` (món mặn) + `staple` (cơm trắng) | món phụ, canh, tráng miệng, đồ uống | 4 món |
+
+Ý tưởng khuôn bữa lấy từ mẫu bữa MT01–MT06 trong bộ dữ liệu của Đoàn Hữu Gia Bình.
 
 **Vì sao cần R18.** Thử trên KB giả 160 món với mục tiêu đạm được ưu tiên tuyệt đối: bỏ R18 thì có trường hợp thực đơn đứng đầu lấy 36% năng lượng từ đạm và chỉ 39% từ bột đường. R18 đứng trước mục tiêu nên thực đơn lệch quá mức bị xếp xuống; trong phạm vi chấp nhận được thì mục tiêu của người dùng vẫn quyết định.
 
 ## Thuật giải
 
 1. Lấy các món engine kết luận `eligible_in_model` và đã biết năng lượng, chia theo bữa.
-2. **Ghép bữa**: mỗi món chính với từng khẩu phần, thêm dần tối đa 2 món kèm, giữ bữa có năng lượng đúng phần của nó.
-3. **Ghép ngày**: sáng, rồi trưa, rồi tối; bỏ cách ghép lặp món.
-4. Sau mỗi bước chỉ giữ một số phương án tốt nhất (tìm kiếm chùm). Phương án được chia thành các khoảng năng lượng rộng 2,5% mục tiêu ngày, mỗi khoảng giữ 40.
-5. Thực đơn tốt nhất được engine kiểm chứng và xếp hạng, sau đó chọn 3 thực đơn khác nhau.
+2. **Ghép bữa**: ghép phần bắt buộc của từng khuôn với từng khẩu phần, thêm dần món kèm, giữ bữa có năng lượng đúng phần của nó.
+3. **Ghép ngày**: sáng, rồi trưa, rồi tối; bỏ cách ghép lặp món (trừ cơm trắng).
+4. Sau mỗi bước chỉ giữ một số phương án tốt nhất (tìm kiếm chùm). Phương án được chia thành các khoảng năng lượng rộng 2,5% mục tiêu ngày, mỗi khoảng giữ 30, cộng 15 phương án đa dạng.
+5. 40 thực đơn (một nửa tốt nhất, một nửa khác món) được engine kiểm chứng và xếp hạng, sau đó chọn 3 thực đơn khác nhau.
 
 **Vì sao chia theo khoảng năng lượng.** Nếu chỉ giữ các phương án nhiều đạm nhất, chùm toàn bữa lớn và tới bữa tối không còn cách nào khớp tổng năng lượng. Giữ đại diện ở mọi mức năng lượng thì luôn còn đường về mục tiêu.
 
-Tìm kiếm chùm không chứng minh được kết quả tối ưu. Bộ test vì vậy so với vét cạn trên 25 bài toán nhỏ sinh ngẫu nhiên.
+**Vì sao giữ thêm phương án đa dạng.** Khi thử với 93 món, 3 trong 8 hồ sơ báo "không lập được thực đơn" dù còn rất nhiều món: mọi bữa trưa và tối được giữ lại đều có chung một món canh ngon nhất, nên không ghép được ngày nào mà không lặp món. Mỗi khoảng năng lượng vì vậy giữ thêm 15 phương án, trong đó không món nào xuất hiện quá 3 lần.
+
+Tìm kiếm chùm không chứng minh được kết quả tối ưu. Bộ test vì vậy so với vét cạn trên 50 bài toán nhỏ sinh ngẫu nhiên, gồm cả bữa cơm.
 
 ## Khi không lập được
 
@@ -65,6 +77,8 @@ Chẩn đoán đếm số món bị loại theo từng nguyên nhân. Hệ thố
 
 ## Giới hạn
 
-- Cả khẩu phần món được nhân 1–2,5 lần, chưa chỉnh lượng từng nguyên liệu. Món hiện có chỉ khoảng 280–450 kcal một phần, nên người cần trên 3.000 kcal phải dùng tới 2,5 phần.
-- Với 12 món hiện có, thực đơn còn ít lựa chọn và lượng đạm thường cao hơn mức khuyến nghị 13–20%. Kết quả sẽ tốt hơn khi có dataset.
+- Cả khẩu phần món được nhân, chưa chỉnh lượng từng nguyên liệu.
+- Món chay còn ít: trong 92 món chỉ khoảng 10 món ăn chay được và 7 món thuần chay, nên thực đơn chay ít lựa chọn.
+- Người dị ứng sữa, trứng, đậu nành, cá, giáp xác hoặc lúa mì chỉ còn 17–25 món, chủ yếu vì 48 món có hạt nêm mà nhãn khuyến cáo sáu chất này. Vẫn lập đủ ba thực đơn, nhưng ít lựa chọn.
+- Món dùng gia vị trộn sẵn chưa tra được nhãn cũng không được gợi ý cho người có dị ứng.
 - Chưa tính bữa phụ, giá tiền, thời gian nấu và thực đơn nhiều ngày.

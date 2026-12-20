@@ -11,7 +11,7 @@ from case_runner import ROOT
 
 from services.advisor import Advisor
 from ui import blocks, state
-from ui.fmt import num, plain, portion, short
+from ui.fmt import num, plain, plain_letters, portion, short
 from ui.plate import BY_GROUP, FORMS, look_of, plate_svg
 
 ADVISOR = Advisor()
@@ -71,6 +71,20 @@ class Plates(unittest.TestCase):
             self.assertEqual(svg, plate_svg(items, dish["id"]))
             self.assertGreater(len(list(ET.fromstring(svg).iter())), 20, dish["id"])
 
+    def test_vegetables_are_not_drawn_as_meat_or_rice(self):
+        """Tên rau chứa chữ của món khác: rau diếp cá, cải bó xôi, bắp chuối."""
+        kb = ADVISOR.kb
+        for food in kb.items("food"):
+            if kb.group_of(food["id"]) == "group_vegetables":
+                self.assertNotIn(look_of(food["name"], "group_vegetables").form, ("slice", "grain", "shrimp", "egg", "crumb"), food["name"])
+
+    def test_soup_is_drawn_in_a_bowl(self):
+        items = [("Tôm", "group_protein", 50), ("Bí đỏ", "group_vegetables", 80)]
+        bowl, plate = plate_svg(items, "x", liquid="#F9DFA0"), plate_svg(items, "x")
+        self.assertIn("#F9DFA0", bowl)
+        self.assertNotEqual(bowl, plate)
+        ET.fromstring(bowl)
+
     def test_new_food_falls_back_to_its_group(self):
         for group, look in BY_GROUP.items():
             self.assertEqual(look_of("Nguyên liệu chưa từng có", group), look)
@@ -88,6 +102,8 @@ class Wording(unittest.TestCase):
     def test_numbers_and_names(self):
         self.assertEqual((num(2876.8), num(184.07, 1), num(None)), ("2.877", "184,1", "chưa có số liệu"))
         self.assertEqual((portion(1.5), portion(2)), ("1,5 phần", "2 phần"))
+        self.assertEqual(portion(1.5, "staple"), "1,5 chén")
+        self.assertEqual(sorted(["Ớt", "Đậu", "Cá", "Dưa"], key=plain_letters), ["Cá", "Dưa", "Đậu", "Ớt"])
         self.assertEqual(short("Sữa nguyên kem 3,25%, bổ sung vitamin D"), "Sữa nguyên kem 3,25%")
         self.assertEqual(plain("ít hơn 3.2 g Protein"), "ít hơn 3,2 g đạm")
 
@@ -95,6 +111,18 @@ class Wording(unittest.TestCase):
         html = blocks.table_panel([{"name": '"><script>', "ok": True, "svg": ""}], {"<b>": 1})
         self.assertNotIn("<script>", html)
         self.assertIn("&lt;b&gt;", html)
+
+    def test_ingredients_are_shown_per_serving(self):
+        kb, dish = ADVISOR.kb, "dish_ga_ram_gung"                             # 300 g gà cho 4 người
+        self.assertEqual(kb.attr(dish, "servings"), 4)
+        self.assertIn("<span>Thịt gà</span>", blocks.ingredients(kb, dish, set()))
+        self.assertIn("<b>75 g</b>", blocks.ingredients(kb, dish, set()))
+
+    def test_recipe_link_and_note(self):
+        html = blocks.recipe(ADVISOR.kb, "dish_ga_ram_gung")
+        self.assertIn('href="https://monngonmoingay.com/', html)
+        self.assertIn("hệ thống tự ước lượng", html)
+        self.assertEqual(blocks.recipe(ADVISOR.kb, "dish_rice_chicken"), "")
 
     def test_dish_picture_has_a_name_for_screen_readers(self):
         html = blocks.dish_plate(ADVISOR.kb, "dish_rice_chicken")
@@ -138,7 +166,10 @@ class Flow(unittest.TestCase):
         app.pills(key="w_diet").set_value("diet_ordinary")
         app.pills(key="w_allergy").set_value(["allergen_milk"])
         app.pills(key="w_avoid_mode").set_value("none").run()
-        self.assertIn("Còn 8 trong 12 món", self.html(app))
+        total = ADVISOR.kb.items("dish")
+        free = ADVISOR.consult({"age": 20, "sex": "male", "activity": "high", "diet": "ordinary", "allergies": ["milk"], "avoid": []})
+        left = sum(free.result.status(d["id"]) == "eligible_in_model" for d in total)
+        self.assertIn(f"Còn {left} trong {len(total)} món", self.html(app))
         app = self.ok(self.press(app, "Tiếp tục"))
         app.pills(key="w_goal").set_value("build_muscle").run()
         self.assertIn("Nhiều đạm nhất", self.html(app))
