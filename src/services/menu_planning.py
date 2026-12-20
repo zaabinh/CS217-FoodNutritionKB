@@ -19,7 +19,7 @@ from services.search import EMPTY, Combo, Outcome, Pattern, Slot, Wishes, off_ba
 
 SOURCE = {"source_ids": ["source_design"]}
 # thứ tự này cũng là thứ tự bày món trong một bữa
-ROLE_TEXT = {"main": "món chính", "savory": "món mặn", "staple": "cơm", "side": "món phụ", "soup": "canh",
+ROLE_TEXT = {"main": "món chính", "savory": "món mặn", "staple": "món ăn với món mặn", "side": "món phụ", "soup": "canh",
              "dessert": "tráng miệng", "drink": "đồ uống"}
 ROLES = list(ROLE_TEXT)
 STATUS = {"ok": "ok", "energy": "energy_not_met", "none": "no_menu"}
@@ -40,7 +40,7 @@ def _macro_bounds(kb, meaning: str) -> tuple:
     return ()
 
 
-def _adequate_band(kb) -> tuple[float, float]:
+def adequate_band(kb) -> tuple[float, float]:
     """Khoảng được coi là đủ năng lượng, theo luật phân loại và nhãn mà luật xếp hạng ưu tiên."""
     preferred = _rule_action(kb, "prefer_level").get("preferred")
     low = 0.0
@@ -79,7 +79,7 @@ def _wishes(consultation) -> Wishes:
     kb, goal = consultation.kb, _goal_spec(consultation)
     return Wishes(
         target=consultation.result.user_values.get("energy_target", {}).get("value"),
-        band=_adequate_band(kb),
+        band=adequate_band(kb),
         tolerance=goal.get("tolerance", 0.0),
         macro_ranges=_macro_bounds(kb, "recommended"), macro_limits=_macro_bounds(kb, "acceptable"),
         **_aim(consultation, goal))
