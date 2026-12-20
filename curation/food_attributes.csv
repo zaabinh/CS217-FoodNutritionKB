@@ -14,7 +14,7 @@ accept,food_6001,6001,BƠ,"Butter, unsalted",source_sot02,Added fats,group_fats_
 accept,food_5009,5009,DÂU TÂY,Strawberry,source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Dâu tây, trái cây.",0.98
 accept,food_5055,5055,XOÀI CHÍN,"Mango, common; India mango, ripe",source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Xoài chín, trái cây.",0.98
 accept,food_10001,10001,SỮA BÒ TƯƠI,"Milk cow, fresh (fluid)",source_sot02,Dairy products,group_dairy,dairy,allergen_milk,diet_ordinary;diet_vegetarian,Sữa bò tươi.,0.98
-accept,food_12026,12026,MẬT ONG,Honey,source_sot02,Sweetened snacks & desserts,group_sugars_snacks,unknown,,diet_ordinary,"Mật ong là sản phẩm của ong, không thuần chay; ngoài 6 nguồn gốc đã định nên để unknown.",0.9
+accept,food_12026,12026,MẬT ONG,Honey,source_sot02,Sweetened snacks & desserts,group_sugars_snacks,unknown,,diet_ordinary;diet_vegetarian;diet_vegan,"Mật ong là sản phẩm của ong, không thuần chay; ngoài 6 nguồn gốc đã định nên để unknown.",0.9
 accept,food_5037,5037,NHO NGỌT,"Grape, European, sweet",source_sot02,Fruits,group_fruits,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Nho ngọt, trái cây.",0.98
 accept,food_1010,1010,BÁNH ĐA NEM,Rice paper for rollers,source_sot02,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bánh đa nem (bánh tráng) làm từ bột gạo.,0.92
 accept,food_4088,4088,RAU RĂM,Polygonum odoratum,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,"Rau răm, rau thơm.",0.98
@@ -102,7 +102,7 @@ accept,food_8069,8069,Thịt cua,,source_vdd,"Meat,fish & eggs",group_protein,se
 accept,food_1020,1020,BÚN,Rice vermicelli,source_sot02,Grains & grain products,group_starch,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Bún làm từ bột gạo.,0.95
 accept,food_4079,4079,"RAU MÁ, MÁ MƠ","Wort, India penny",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Rau má.,0.98
 accept,food_7005,7005,"THỊT BÒ, LƯNG, NẠC","Beef, top loin, seperable lean only, trimmed to 1/8"" fat, prime, raw",source_sot02,"Meat,fish & eggs",group_protein,meat,,diet_ordinary,Thịt bò thăn lưng nạc.,0.98
-accept,food_usda_18368,usda_18368,Lá hoành thánh,Wonton wrappers (includes egg roll wrappers),source_usda_sr28,Grains & grain products,group_starch,unknown,allergen_egg,diet_ordinary,"Vỏ hoành thánh/vỏ chả giò cuốn (wonton, egg roll wrappers) làm từ bột mì, thường có trứng nhưng không chắc; đề xuất gắn allergen_egg để an toàn.",0.6
+accept,food_usda_18368,usda_18368,Lá hoành thánh,Wonton wrappers (includes egg roll wrappers),source_usda_sr28,Grains & grain products,group_starch,unknown,allergen_egg,diet_ordinary;diet_vegetarian,"Vỏ hoành thánh/vỏ chả giò cuốn (wonton, egg roll wrappers) làm từ bột mì, thường có trứng nhưng không chắc; đề xuất gắn allergen_egg để an toàn.",0.6
 accept,food_4081,4081,RAU MÙI,Coriander,source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Rau mùi (ngò).,0.98
 accept,food_8038,8038,LƯƠN,"Eel, silver - pike Mã số:",source_sot02,"Meat,fish & eggs",group_protein,seafood,,diet_ordinary,"Lươn, cá nước ngọt; không phải giáp xác.",0.95
 accept,food_4052,4052,MĂNG TÂY,"Asparagus, white",source_sot02,Vegetables,group_vegetables,plant,,diet_ordinary;diet_vegetarian;diet_vegan,Măng tây trắng.,0.98

@@ -62,6 +62,34 @@ def food_state(name_en):
     return "as_sold"
 
 
+# Luật người duyệt 20/12/2026: món chay = không có thịt, trứng, sữa, gà, cá, hải sản; chưa rõ nguồn gốc thì không chặn.
+MEAT_WORDS = re.compile(r"\b(thịt|heo|lợn|gà|vịt|ngan|ngỗng|bò|bê|dê|cừu|cá|tôm|cua|ghẹ|mực|bạch tuộc|ốc|nghêu|sò|hến|hàu|"
+                        r"mắm|ruốc|xương|giò|chả|lạp xưởng|xúc xích|mỡ|tiết|huyết)\b")
+EGG_MILK_WORDS = re.compile(r"\b(trứng|sữa|bơ lạt|bơ thực vật|phô mai|kem sữa|mayonnaise|mayo)\b")
+PLANT_WORDS = re.compile(r"\bchay\b|sữa (đậu|hạt|dừa|gạo|yến mạch)")
+
+
+def diets_for(origin, allergens=()):
+    """Chế độ ăn hợp với một Food theo origin (luật chay ở trên)."""
+    if origin in ("meat", "seafood", "insect"):
+        return ["diet_ordinary"]
+    if origin in ("egg", "dairy") or {"allergen_egg", "allergen_milk"} & set(allergens):
+        return ALL_DIETS[:2]
+    return list(ALL_DIETS)
+
+
+def seasoning_diets(name):
+    """Gia vị bỏ qua chưa rõ chế độ ăn: chỉ chặn chay khi tên cho thấy thành phần động vật."""
+    n = (name or "").lower()
+    if PLANT_WORDS.search(n):
+        return list(ALL_DIETS)
+    if MEAT_WORDS.search(n):
+        return ["diet_ordinary"]
+    if EGG_MILK_WORDS.search(n):
+        return ALL_DIETS[:2]
+    return list(ALL_DIETS)
+
+
 @lru_cache(maxsize=None)
 def approved_attributes(path=FOOD_DECISIONS):
     """{mã: (origin, allergen_ids, diet_ids)} từ các dòng accept của curation/food_attributes.csv (người duyệt)."""
@@ -71,7 +99,8 @@ def approved_attributes(path=FOOD_DECISIONS):
     for row in csv.DictReader(Path(path).open(encoding="utf-8-sig")):
         if (row.get("decision") or row.get("decision (accept/reject)") or "").strip() == "accept":
             split = lambda v: [x.strip() for x in v.split(";") if x.strip()]
-            out[row["code"]] = (row["origin"], split(row["allergen_ids"]), split(row["diet_compatible"]))
+            allergens = split(row["allergen_ids"])
+            out[row["code"]] = (row["origin"], allergens, diets_for(row["origin"], allergens))
     return out
 
 

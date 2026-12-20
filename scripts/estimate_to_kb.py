@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_dishes import BUILD, CURATION, QUOTA, ROOT, key, rule_role, select, signature  # noqa: E402
+from kb_facts import seasoning_diets  # noqa: E402
 from estimate_dishes import TAGS, VDD_FOODS, load_usda, load_vdd  # noqa: E402
 
 # Nhóm thực phẩm USDA (FdGrp_Cd) -> (số nhóm, tên nhóm) kiểu BTP 2007 để dùng chung luật origin/diet và nhóm KB.
@@ -99,9 +100,12 @@ def skipped_item(row, aliases):
         reason = "brand_product" if a.get("brand_product") else UNRESOLVED_REASON.get(a.get("match"), "not_in_sot02")
     else:
         reason = REASON[row["skip"]]
+    diets, diet_status = a.get("diet_compatible", []), a.get("diet_status", "unknown")
+    if diet_status != "complete":   # luật người duyệt 20/12: chưa rõ thì chỉ chặn chay khi tên có thành phần động vật
+        diets, diet_status = seasoning_diets(row["name"]), "complete"
     return {"name": row["name"], "reason": reason, "dom_pos": row["pos"],
             "allergen_ids": a.get("allergen_ids", []), "allergen_status": a.get("allergen_status", "unknown"),
-            "diet_compatible": a.get("diet_compatible", []), "diet_status": a.get("diet_status", "unknown")}
+            "diet_compatible": diets, "diet_status": diet_status}
 
 
 def to_dish(x, servings, aliases, codes_ndb, role=None):
