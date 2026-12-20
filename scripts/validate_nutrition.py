@@ -16,7 +16,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from normalize_vietnam_fct import DIRECT, METADATA, TAGS, inside_repo, parse_number, source_row
+from normalize_vietnam_fct import DIRECT, METADATA, TAGS, parse_number, source_row
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUP_COUNTS = [23, 26, 33, 126, 56, 14, 82, 59, 11, 9, 21, 27, 23, 16]
@@ -168,28 +168,26 @@ def render(report):
     print(f"{len(samples)} mẫu, {len(outlier_tiles)} ô outlier, {len(warning_tiles)} cảnh báo, {len(files)} ảnh")
 
 
+
 def main():
     """Đọc CLI/CSV/raw, ghi JSON report và trả 0/1 theo lỗi validation."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--output", type=Path, default=ROOT / "build/nutrition_validation.json")
     parser.add_argument("--render", action="store_true", help="render ảnh đối chiếu (cần PyMuPDF)")
     args = parser.parse_args()
-    data_dir_path = inside_repo(args.data_dir, "--data-dir")
-    output_path = inside_repo(args.output, "--output")
-    path = data_dir_path / "nutrition_raw.csv"
+    args.data_dir, args.output = ROOT / "data", ROOT / "build/nutrition_validation.json"
+    path = args.data_dir / "nutrition_raw.csv"
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if reader.fieldnames != METADATA + TAGS:
             raise ValueError("CSV sai schema metadata + đúng 16 chỉ số")
         rows = list(reader)
-    with (data_dir_path / "nutrient_mapping.csv").open(encoding="utf-8-sig", newline="") as stream:
+    with (args.data_dir / "nutrient_mapping.csv").open(encoding="utf-8-sig", newline="") as stream:
         mapping = list(csv.DictReader(stream))
-    raw = json.loads((data_dir_path / "raw/BangTPthucphamVN.json").read_text(encoding="utf-8"))
+    raw = json.loads((args.data_dir / "raw/BangTPthucphamVN.json").read_text(encoding="utf-8"))
     result = validate(rows, mapping, raw)
     result["csv_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{result['status']}: {len(rows)} thực phẩm, {len(result['groups'])} nhóm, "
           f"{len(result['errors'])} lỗi, {len(result['warnings'])} cảnh báo")
     if args.render:

@@ -97,7 +97,7 @@ chế độ ăn nào do chính engine suy ra (R02, R03, R05), món `requires_rev
    `build/review/{unresolved_names,unit_blockers,passed_dishes}.csv`.
 2. Với tên chưa ghép, chọn một trong hai cách:
    - Cho sub-agent đề xuất theo `curation/CLASSIFY_INGREDIENTS.md`. Danh sách đầu vào lấy bằng
-     `python scripts/build_dishes.py --export-unclassified build/unclassified.json`. Đề xuất ghi vào
+     `python scripts/build_dishes.py --export-unclassified` (ghi `build/unclassified.json`). Đề xuất ghi vào
      `curation/proposals/vn2007/ingredients_<k>.json`. Model chỉ đề xuất, còn `merge_aliases.py` kiểm từng đề xuất.
    - Hoặc ghi quyết định thẳng vào tệp `curation/` theo bảng dưới.
 3. Với đơn vị thiếu hệ số, thêm đề xuất `curation/proposals/conversions_<n>.json` có nguồn (SR Legacy `fdc_id` +

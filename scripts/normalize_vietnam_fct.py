@@ -9,7 +9,6 @@ import argparse
 import csv
 import json
 import math
-import os
 import re
 from pathlib import Path
 
@@ -154,34 +153,18 @@ def mapping_rows():
     return sorted(rows, key=lambda r: TAGS.index(r["tagname"]))
 
 
-def inside_repo(user_path, flag):
-    """Path tuyệt đối của user_path nếu nằm trong repo; ngoài repo thì thoát (chặn path traversal)."""
-    base = os.path.realpath(ROOT)
-    path = os.path.realpath(user_path)
-    try:
-        inside = os.path.commonpath((base, path)) == base
-    except ValueError:   # khác ổ đĩa trên Windows
-        inside = False
-    if not inside:
-        raise SystemExit(f"{flag} phải nằm trong {base}")
-    return Path(path)
-
-
 def main():
-    """Đọc raw JSON theo CLI, ghi CSV/provenance/mapping; mã thoát khác 0 khi nguồn sai."""
+    """Đọc raw JSON cố định trong data/raw, ghi CSV/provenance/mapping; mã thoát khác 0 khi nguồn sai."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "data/raw/BangTPthucphamVN.json")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "data")
-    args = parser.parse_args()
-    input_path = inside_repo(args.input, "--input")
-    output_dir_path = inside_repo(args.output_dir, "--output-dir")
-    rows, proof, extras = normalize(json.loads(input_path.read_text(encoding="utf-8")))
-    output_dir_path.mkdir(parents=True, exist_ok=True)
-    write_csv(output_dir_path / "nutrition_raw.csv", METADATA + TAGS, rows)
+    parser.parse_args()
+    args = argparse.Namespace(input=ROOT / "data/raw/BangTPthucphamVN.json", output_dir=ROOT / "data")
+    rows, proof, extras = normalize(json.loads(args.input.read_text(encoding="utf-8")))
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    write_csv(args.output_dir / "nutrition_raw.csv", METADATA + TAGS, rows)
     mapping = mapping_rows()
-    write_csv(output_dir_path / "nutrient_mapping.csv", list(mapping[0]), mapping)
-    write_csv(output_dir_path / "nutrition_extra.csv", list(extras[0]), extras)
-    (output_dir_path / "nutrition_provenance.json").write_text(json.dumps(proof, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_csv(args.output_dir / "nutrient_mapping.csv", list(mapping[0]), mapping)
+    write_csv(args.output_dir / "nutrition_extra.csv", list(extras[0]), extras)
+    (args.output_dir / "nutrition_provenance.json").write_text(json.dumps(proof, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} thực phẩm, {len(TAGS)} chỉ số, {len(extras)} ô nguồn lưu riêng.")
 
 
