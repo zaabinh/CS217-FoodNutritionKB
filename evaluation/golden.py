@@ -1,7 +1,7 @@
-"""Phiếu chấm tay: người không viết mã tự đánh giá từng món, rồi so với kết luận của hệ thống.
+"""Phiếu chấm độc lập: đánh giá từng món mà không xem kết luận của hệ thống, rồi so hai bên.
 
   python evaluation/golden.py sheet                    # tạo dist/phieu_cham_tay.xlsx để gửi người chấm
-  python evaluation/golden.py read <phiếu đã điền>     # đọc đáp án, ghi evaluation/golden.json
+  python evaluation/golden.py read <phiếu> --by "..."  # đọc phiếu đã điền, ghi evaluation/golden.json
 
 Bộ chấm trong judge.py dùng chung dữ liệu với hệ thống, nên không thấy được lỗi của chính dữ liệu, ví dụ
 quên ghi nước mắm có cá. Người chấm đọc tên nguyên liệu và tự quyết, nên thấy được.
@@ -145,7 +145,7 @@ def read_sheet(path: Path) -> list[dict]:
         answer = str(row[4] or "").strip().capitalize()
         if answer not in (YES, NO, UNSURE):
             problems.append(f"dòng {number}: {'chưa chấm' if not answer else repr(row[4])}")
-        rows.append({"case": row[7], "dish": row[8], "human": answer, "because": str(row[5] or "").strip(), "note": str(row[6] or "").strip()})
+        rows.append({"case": row[7], "dish": row[8], "sheet": answer, "because": str(row[5] or "").strip(), "note": str(row[6] or "").strip()})
     if problems:
         raise SystemExit(f"Phiếu còn {len(problems)} dòng chưa dùng được: " + "; ".join(problems[:10]))
     return rows
@@ -158,7 +158,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Tạo phiếu chấm tay hoặc đọc phiếu đã điền.")
     parser.add_argument("action", choices=["sheet", "read"])
     parser.add_argument("path", nargs="?", type=Path)
-    parser.add_argument("--by", default="", help="tên người chấm, ghi kèm đáp án")
+    parser.add_argument("--by", default="", help="phiếu được điền thế nào, ví dụ 'AI điền, nhóm rà soát lại'; được ghi vào báo cáo")
     args = parser.parse_args(argv)
     from methods import Advisor
 
@@ -170,6 +170,8 @@ def main(argv=None) -> int:
         return 0
     if not args.path:
         parser.error("thiếu đường dẫn tới phiếu đã điền")
+    if not args.by.strip():
+        parser.error("cần --by để báo cáo ghi đúng phiếu được điền thế nào")
     rows = read_sheet(args.path)
     seen, cases = {}, fixed_cases()
     verdict = {"eligible_in_model": YES, "rejected": NO, "requires_review": UNSURE}
@@ -177,11 +179,11 @@ def main(argv=None) -> int:
         case = row["case"]
         seen[case] = seen.get(case) or advisor.consult({**cases[case], "goal": "none"})
         row["system"] = verdict[seen[case].result.status(row["dish"])]
-        row["system_because"] = [judge.foods[f]["name"] for f, _ in judge.problems(cases[case], row["dish"])]
+        row["system_because"] = list(dict.fromkeys(judge.foods[f]["name"] for f, _ in judge.problems(cases[case], row["dish"])))
     body = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows)
     ANSWERS.write_text(f'{{\n "by": {json.dumps(args.by, ensure_ascii=False)},\n "rows": [\n{body}\n ]\n}}\n', encoding="utf-8", newline="\n")
-    same = sum(r["human"] == r["system"] for r in rows)
-    print(f"Đã ghi {ANSWERS.name}: {len(rows)} dòng, hệ thống trùng với người chấm {same}. Chạy evaluation/report.py để đưa vào báo cáo.")
+    same = sum(r["sheet"] == r["system"] for r in rows)
+    print(f"Đã ghi {ANSWERS.name}: {len(rows)} dòng, hệ thống trùng với phiếu {same}. Chạy evaluation/report.py để đưa vào báo cáo.")
     return 0
 
 

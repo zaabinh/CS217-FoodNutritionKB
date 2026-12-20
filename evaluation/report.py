@@ -109,20 +109,20 @@ def missed(judge: Judge, scores: Scores) -> str:
 
 
 def by_hand() -> str:
-    """Bảng so kết luận của hệ thống với người chấm tay."""
+    """Bảng so kết luận của hệ thống với phiếu chấm độc lập."""
     if not GOLDEN.exists():
-        return "Đang chờ phiếu chấm tay."
+        return "Đang chờ phiếu chấm."
     data = json.loads(GOLDEN.read_text(encoding="utf-8"))
-    count, kinds = Counter((r["human"], r["system"]) for r in data["rows"]), ("Được", "Không", "Không chắc")
+    count, kinds = Counter((r["sheet"], r["system"]) for r in data["rows"]), ("Được", "Không", "Không chắc")
     same, total = sum(count[k, k] for k in kinds), len(data["rows"])
-    rows = [[f"Người chấm: {h}", *(str(count[h, s]) for s in kinds)] for h in kinds]
-    differ = [r for r in data["rows"] if r["human"] != r["system"]]
+    rows = [[f"Phiếu: {h}", *(str(count[h, s]) for s in kinds)] for h in kinds]
+    differ = [r for r in data["rows"] if r["sheet"] != r["system"]]
     judge = Judge()
-    cases = "\n".join(f"- {judge.dishes[r['dish']]['name']} ({r['case']}): người chấm “{r['human']}”{' vì ' + r['because'] if r['because'] else ''}, "
+    cases = "\n".join(f"- {judge.dishes[r['dish']]['name']} ({r['case']}): phiếu “{r['sheet']}”{' vì ' + r['because'] if r['because'] else ''}, "
                       f"hệ thống “{r['system']}”{' vì ' + ', '.join(r['system_because']) if r['system_because'] else ''}." for r in differ)
-    who = f"{data['by']} chấm" if data.get("by") else "Đã chấm"
-    danger = count["Không", "Được"]
-    return (f"{who} {total} cặp, hệ thống trùng {part(same, total)}. Nguy hiểm nhất là người chấm nói không ăn được mà hệ thống cho ăn: {danger} cặp.\n\n"
+    opposite = count["Không", "Được"] + count["Được", "Không"]
+    return (f"Phiếu do {data['by']}. Trong {total} cặp, hệ thống trùng {part(same, total)}. Trái ngược hẳn, một bên “Được” một bên “Không”: "
+            f"{opposite} cặp. Các cặp lệch còn lại đều có một bên “Không chắc”.\n\n"
             + table(["", *(f"Hệ thống: {k}" for k in kinds)], rows) + (f"\n\nCác cặp khác nhau:\n\n{cases}" if cases else ""))
 
 
