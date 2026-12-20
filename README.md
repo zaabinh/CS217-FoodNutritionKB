@@ -20,7 +20,7 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [kb/concepts.json](kb/concepts.json) | 11 Concepts, mỗi Concept có 3–6 thuộc tính, kiểu và ràng buộc |
 | [kb/relations.json](kb/relations.json) | 13 Relations: cú pháp, miền, miền giá trị, bội số, ràng buộc |
 | [kb/facts.json](kb/facts.json) | Phần nhóm soạn tay: `entities`, 600 `edges` khẳng định, 11 `negative_edges` phủ định và 21 `sources` |
-| [kb/facts_dataset.json](kb/facts_dataset.json) | 79 món Việt nhập thêm, 136 nguyên liệu, 2775 cạnh; sinh từ [data/](data/README.md), không sửa tay |
+| [kb/facts_dataset.json](kb/facts_dataset.json) | 79 món Việt nhập thêm, 139 nguyên liệu, 2883 cạnh; sinh từ [data/](data/README.md), không sửa tay |
 | [kb/rules.json](kb/rules.json) | 21 luật IF–THEN (đặc tả + trường `exec` để thực thi), nguồn, ưu tiên, thứ tự xử lý và tri thức ghép món |
 | [docs/concepts.md](docs/concepts.md) | Bảng Concepts, Attributes và cách đọc Facts |
 | [docs/relations.md](docs/relations.md) | Bảng Relations, ràng buộc và sơ đồ tổng thể |
@@ -32,9 +32,9 @@ Mô hình **Concepts–Attributes–Relations–Facts–Rules**: Concepts địn
 | [src/services/](src/services) | Tư vấn cho hồ sơ nhập lúc chạy, xem [docs/services.md](docs/services.md); chạy thử bằng `src/consult.py` |
 | [docs/meal_planning.md](docs/meal_planning.md) | Cách máy tự lập thực đơn ba bữa: tri thức, thuật giải, chẩn đoán khi không đạt |
 | [src/ui/](src/ui), `streamlit_app.py` | Giao diện web, xem [docs/ui.md](docs/ui.md) |
-| [tests/](tests) | 194 unit test |
+| [tests/](tests) | 196 unit test |
 
-Dữ liệu gồm **166 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 92 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 996 bản ghi hàm lượng: 978 giá trị đã biết và 18 giá trị `null`. Bộ món Việt do Đoàn Hữu Gia Bình thu thập; cách nhập và các giả định xem [data/README.md](data/README.md).
+Dữ liệu gồm **169 thực phẩm, 7 nhóm, 6 chất dinh dưỡng, 9 tác nhân dị ứng, 92 món có định lượng, 15 bữa cụ thể thuộc 3 loại, 5 thực đơn, 7 hồ sơ giả lập và 3 chế độ ăn**. Có 1014 bản ghi hàm lượng: 996 giá trị đã biết và 18 giá trị `null`. Bộ món Việt do Đoàn Hữu Gia Bình thu thập; cách nhập và các giả định xem [data/README.md](data/README.md).
 
 Để dùng các tệp sẵn có, dữ liệu tương ứng `foods.json` và `dishes.json` trong phân công được lưu chung tại `facts.entities.food` và `facts.entities.dish`.
 
@@ -86,7 +86,7 @@ python src/demo_queries.py recommend user_an --level menu         # gợi ý th�
 python src/demo_queries.py compare user_minh dish_rice_chicken dish_chickpea_salad
 python src/consult.py examples/profiles/milk_allergy.json   # tư vấn cho hồ sơ trong tệp JSON
 python src/consult.py examples/profiles/gym.json --plan     # tự lập thực đơn ba bữa
-python -m unittest discover -s tests              # 194 test (hoặc: python -m pytest tests)
+python -m unittest discover -s tests              # 196 test (hoặc: python -m pytest tests)
 python tests/update_case_results.py               # chạy 14 ca và ghi actual_result vào tests/test_cases.md
 python src/package_kb.py                          # tạo dist/CS217_TH2_Nhom1_KnowledgeBase.zip
 ```

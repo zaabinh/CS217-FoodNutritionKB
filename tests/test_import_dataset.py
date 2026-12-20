@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 
 import import_dataset as tool  # noqa: E402
 from kb_loader import KnowledgeBase, load_raw  # noqa: E402
+from services.advisor import Advisor  # noqa: E402
 
 DATA = tool.load_data()
 HAND = load_raw(with_dataset=False)
@@ -22,9 +23,11 @@ FACTS = json.loads((ROOT / "kb" / tool.DATASET_FILE).read_text(encoding="utf-8")
 ORIGINAL = {d["id"]: d for d in DATA["dishes"]}
 
 # Dị nguyên chắc chắn có trong một dòng nguyên liệu của trang gốc, viết riêng ở đây để đối chiếu với foods.json.
-SURE = {"egg": r"mayonnaise|\btrứng\b", "soy": r"nước tương|đậu hũ|mayonnaise", "wheat": r"nước tương|bột xù|bột mì",
-        "fish": r"nước mắm|\bcá (?!chua|rốt|tím)|\blươn\b", "shellfish": r"\btôm\b|\bcua\b|mắm ruốc|bánh phồng tôm",
-        "milk": r"phô mai|bơ lạt|sữa đặc", "peanut": r"đậu phộng", "sesame": r"\bmè\b"}
+# Hạt nêm có sáu chất theo khuyến cáo trên nhãn Aji-ngon.
+SURE = {"egg": r"mayonnaise|\btrứng\b|hạt nêm", "soy": r"nước tương|đậu hũ|mayonnaise|hạt nêm",
+        "wheat": r"nước tương|bột xù|bột mì|bột chiên|bột tẩm|hạt nêm", "fish": r"nước mắm|\bcá (?!chua|rốt|tím)|\blươn\b|hạt nêm",
+        "shellfish": r"\btôm\b|\bcua\b|mắm ruốc|bánh phồng tôm|hạt nêm", "milk": r"phô mai|bơ lạt|sữa đặc|hạt nêm",
+        "peanut": r"đậu phộng", "sesame": r"\bmè\b"}
 
 
 def convert(**changes):
@@ -87,21 +90,29 @@ class AllergenSafety(unittest.TestCase):
             replaced = DATA["changes"].get(dish["id"], {}).get("replace", {})
             lines += [DATA["foods"][c]["name"] for c in ORIGINAL[dish["id"]]["ingredients"] if c not in replaced]
             for line in lines:
-                if re.search(r"hạt nêm|tráng miệng|^canh ", line, re.I):           # gia vị đã thay bằng muối, gợi ý món ăn cùng
+                if re.search(r"tráng miệng|^canh ", line, re.I):                   # gợi ý món ăn cùng, không phải nguyên liệu
                     continue
                 for allergen, pattern in SURE.items():
                     if re.search(pattern, line, re.I):
                         checked += 1
                         self.assertIn(allergen, allergens_of(dish["id"]), f"{dish['name']}: {line}")
-        self.assertGreater(checked, 150)
+        self.assertGreater(checked, 400)
 
     def test_original_labels_agree_with_ours(self):
         """Dị nguyên bạn làm dữ liệu gán cho từng dòng phải nằm trong dị nguyên của món."""
         for dish in FACTS["entities"]["dish"]:
             for line in ORIGINAL[dish["id"]]["skipped_seasonings"]:
-                if line["allergen_status"] == "complete" and "hạt nêm" not in line["name"].lower():
+                if line["allergen_status"] == "complete":
                     given = {a.removeprefix("allergen_") for a in line["allergen_ids"]}
                     self.assertLessEqual(given, allergens_of(dish["id"]), f"{dish['name']}: {line['name']}")
+
+    def test_allergic_users_still_get_three_menus(self):
+        """Chặn chặt theo nhãn nhưng mỗi dị ứng đơn lẻ vẫn lập được thực đơn."""
+        advisor = Advisor(KB)
+        for allergen in KB.items("allergen"):
+            result = advisor.consult({"age": 21, "sex": "male", "activity": "moderate", "diet": "ordinary", "avoid": [],
+                                      "allergies": [allergen["id"]]}).plan()
+            self.assertEqual((result["status"], len(result["plans"])), ("ok", 3), allergen["name"])
 
     def test_seafood_and_meat_are_never_vegetarian(self):
         for food in KB.items("food"):
@@ -111,8 +122,19 @@ class AllergenSafety(unittest.TestCase):
             if food["origin"] in ("egg", "dairy"):
                 self.assertNotIn("diet_vegan", diets, food["name"])
 
-    def test_packaged_mixes_are_not_declared_safe(self):
-        for name in ("Bột chiên giòn trộn sẵn", "Gia vị lẩu Thái trộn sẵn", "Dầu hào", "Sa tế"):
+    def test_labelled_products_match_their_labels(self):
+        """Chép tay từ ảnh nhãn. Gluten được xếp vào lúa mì; sulfit không nằm trong 9 nhóm của CSTT."""
+        labels = {"Hạt nêm": {"wheat", "shellfish", "egg", "fish", "soy", "milk"}, "Bột tẩm khô chiên giòn": {"wheat"},
+                  "Bột chiên giòn": {"wheat", "milk"}, "Gia vị lẩu Thái": {"shellfish", "milk", "fish", "soy", "peanut"}}
+        for name, expected in labels.items():
+            food = next(f for f in KB.items("food") if f["name"] == name)
+            found = KB.objects("contains_allergen", food["id"])
+            self.assertEqual(food["allergen_status"], "complete", name)
+            self.assertEqual({e["object_id"].removeprefix("allergen_") for e in found}, expected, name)
+            self.assertTrue(all(e["_meta"]["source_ids"][0].startswith("source_label_") for e in found), name)
+
+    def test_packaged_mixes_without_a_label_are_not_declared_safe(self):
+        for name in ("Dầu hào", "Sa tế", "Bột canh", "Tương đen"):
             food = next(f for f in KB.items("food") if f["name"] == name)
             self.assertEqual(food["allergen_status"], "unknown", name)
 

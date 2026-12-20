@@ -79,5 +79,6 @@ Chẩn đoán đếm số món bị loại theo từng nguyên nhân. Hệ thố
 
 - Cả khẩu phần món được nhân, chưa chỉnh lượng từng nguyên liệu.
 - Món chay còn ít: trong 92 món chỉ khoảng 10 món ăn chay được và 7 món thuần chay, nên thực đơn chay ít lựa chọn.
-- Người có dị ứng không được gợi ý món dùng gia vị trộn sẵn chưa rõ thành phần (khoảng 30 món).
+- Người dị ứng sữa, trứng, đậu nành, cá, giáp xác hoặc lúa mì chỉ còn 17–25 món, chủ yếu vì 48 món có hạt nêm mà nhãn khuyến cáo sáu chất này. Vẫn lập đủ ba thực đơn, nhưng ít lựa chọn.
+- Món dùng gia vị trộn sẵn chưa tra được nhãn cũng không được gợi ý cho người có dị ứng.
 - Chưa tính bữa phụ, giá tiền, thời gian nấu và thực đơn nhiều ngày.

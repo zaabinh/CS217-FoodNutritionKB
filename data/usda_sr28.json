@@ -11,6 +11,7 @@
     "04025": {"description": "Salad dressing, mayonnaise, regular", "energy": 680.0, "protein": 0.96, "lipid": 74.85, "carbohydrate": 0.57, "fiber": 0.0, "calcium": 8.0},
     "04044": {"description": "Oil, soybean, salad or cooking", "energy": 884.0, "protein": 0.0, "lipid": 100.0, "carbohydrate": 0.0, "fiber": 0.0, "calcium": 0.0},
     "04058": {"description": "Oil, sesame, salad or cooking", "energy": 884.0, "protein": 0.0, "lipid": 100.0, "carbohydrate": 0.0, "fiber": 0.0, "calcium": 0.0},
+    "06075": {"description": "Soup, beef broth or bouillon, powder, dry", "energy": 213.0, "protein": 15.97, "lipid": 8.89, "carbohydrate": 17.4, "fiber": 0.0, "calcium": 60.0},
     "06168": {"description": "Sauce, ready-to-serve, pepper or hot", "energy": 11.0, "protein": 0.51, "lipid": 0.37, "carbohydrate": 1.75, "fiber": 0.3, "calcium": 8.0},
     "06172": {"description": "Soup, stock, chicken, home-prepared", "energy": 36.0, "protein": 2.52, "lipid": 1.2, "carbohydrate": 3.53, "fiber": 0.0, "calcium": 3.0},
     "06175": {"description": "Sauce, hoisin, ready-to-serve", "energy": 220.0, "protein": 3.31, "lipid": 3.39, "carbohydrate": 44.08, "fiber": 2.8, "calcium": 32.0},

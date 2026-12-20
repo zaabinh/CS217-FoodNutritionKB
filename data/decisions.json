@@ -4,7 +4,7 @@
     "drop: món bỏ qua, kèm lý do.",
     "roles: vai trò và bữa mặc định theo primary_role của dữ liệu gốc.",
     "changes: chỉnh riêng từng món. name đổi tên; role, meals đổi vai trò và bữa; replace đổi mã nguyên liệu ghép nhầm; add thêm nguyên liệu, set_g đặt lại lượng (gam mỗi phần); why ghi lý do cho nhóm; note là ghi chú hiện cho người dùng.",
-    "unmeasured: dòng nguyên liệu trang gốc không ghi lượng. Xét từ trên xuống, dùng dòng khớp đầu tiên. use: tính số gam mỗi phần (giả định của nhóm). ignore: không tính, kèm lý do; note: ghi chú hiện cho người dùng ở món có dòng đó. Tên có thể chứa dị nguyên thì không được bỏ qua, trừ khi not_ingredient=true (dòng không phải nguyên liệu). Tên không khớp dòng nào thì công cụ dừng lại để hỏi."
+    "unmeasured: dòng nguyên liệu trang gốc không ghi lượng. Xét từ trên xuống, dùng dòng khớp đầu tiên. use: tính số gam mỗi phần (giả định của nhóm). ignore: không tính, kèm lý do. Tên có thể chứa dị nguyên thì không được bỏ qua, trừ khi not_ingredient=true (dòng không phải nguyên liệu). Tên không khớp dòng nào thì công cụ dừng lại để hỏi."
   ],
   "drop": {
     "dish_hanh_toi_ngam_giam": "Đồ chua muối cả hũ, ăn dần với bánh chưng; chia 4 người thành 40 g tỏi mỗi phần là không thực tế.",
@@ -54,9 +54,11 @@
   "unmeasured": [
     {"match": "ốc bưu|^canh tôm chua cay|tráng miệng", "ignore": "gợi ý món ăn cùng, không phải nguyên liệu", "not_ingredient": true},
     {"match": "cơm|\\bbún\\b", "ignore": "ăn kèm, không tính vào món"},
-    {"match": "hạt nêm|bột canh", "ignore": "nhóm nêm bằng muối vì nhãn hạt nêm chưa rõ dị nguyên", "note": "Công thức dùng hạt nêm. Nhãn hạt nêm chưa rõ chất gây dị ứng, nếu bạn dị ứng hãy nêm bằng muối."},
+    {"match": "hạt nêm", "use": {"hat_nem": 3}},
+    {"match": "bột canh", "use": {"bot_canh": 3}},
     {"match": "mayonnaise", "use": {"sr_04025": 5}},
-    {"match": "bột chiên|bột tẩm khô", "use": {"bot_chien_gion": 15}},
+    {"match": "bột tẩm khô", "use": {"bot_tam_kho": 7}},
+    {"match": "bột chiên", "use": {"bot_chien_gion": 15}},
     {"match": "bột xù", "use": {"usda_18079": 15}},
     {"match": "bột mì", "use": {"1018": 15}},
     {"match": "lẩu thái", "use": {"gia_vi_lau_thai": 5}},

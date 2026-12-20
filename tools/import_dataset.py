@@ -50,6 +50,15 @@ SOURCES = [
      "url": "https://www.ars.usda.gov/northeast-area/beltsville-md-bhnrc/beltsville-human-nutrition-research-center/methods-and-application-of-food-composition-laboratory/mafcl-site-pages/sr11-sr28/",
      "locator": "Mã bản ghi là NDB_No:Nutr_No. Dùng cho tổng chất xơ, thực phẩm không có trong bảng Việt Nam và số liệu còn thiếu.",
      "retrieved_on": "2026-12-20"},
+    {"id": "source_label_aji_ngon", "title": "Nhãn sản phẩm hạt nêm Aji-ngon, Công ty Ajinomoto Việt Nam", "kind": "product_label",
+     "locator": "Ảnh chụp nhãn: khuyến cáo người nhạy cảm với gluten, giáp xác, trứng, thủy sản, đậu nành, sữa, sulfit; khẩu phần 3 g.",
+     "retrieved_on": "2026-12-20"},
+    {"id": "source_label_bot_tam_kho", "title": "Nhãn sản phẩm bột tẩm khô chiên giòn Aji-Quick, Công ty Ajinomoto Việt Nam", "kind": "product_label",
+     "locator": "Ảnh chụp nhãn: có chứa sulfite, gluten; dùng 14 g bột cho 200 g nguyên liệu.", "retrieved_on": "2026-12-20"},
+    {"id": "source_label_bot_chien_gion", "title": "Nhãn sản phẩm bột chiên giòn Aji-Quick, Công ty Ajinomoto Việt Nam", "kind": "product_label",
+     "locator": "Ảnh chụp phần thành phần: khuyến cáo người nhạy cảm với sữa, gluten, sulfit.", "retrieved_on": "2026-12-20"},
+    {"id": "source_label_lau_thai", "title": "Nhãn sản phẩm gia vị nêm sẵn lẩu Thái Aji-Quick, Công ty Ajinomoto Việt Nam", "kind": "product_label",
+     "locator": "Ảnh chụp nhãn: khuyến cáo người nhạy cảm với sulfit, giáp xác, sữa, thủy sản, đậu nành, đậu phộng.", "retrieved_on": "2026-12-20"},
 ]
 
 # Từ trong tên gợi ý một dị nguyên. Dùng để bắt lỗi ghép dữ liệu, không dùng để kết luận.
@@ -114,9 +123,9 @@ class DishBuilder:
     def decide(self, name: str) -> dict | None:
         return next((rule for pattern, rule in self.rules if pattern.search(name.lower())), None)
 
-    def unmeasured(self, dish: dict, grams: dict) -> tuple[dict[str, float], list[str]]:
-        """Nguyên liệu trang gốc không ghi lượng -> (gam mỗi phần theo giả định của nhóm, ghi chú cho người dùng)."""
-        added, notes = {}, []
+    def unmeasured(self, dish: dict, grams: dict) -> dict[str, float]:
+        """Nguyên liệu trang gốc không ghi lượng -> gam mỗi phần theo giả định của nhóm."""
+        added = {}
         for line in dish["skipped_seasonings"]:
             rule = self.decide(line["name"])
             if rule is None:
@@ -125,9 +134,7 @@ class DishBuilder:
                 added.update({food: g for food, g in rule["use"].items() if food not in grams})
             elif hinted(line["name"]) and not rule.get("not_ingredient"):
                 self.report.error(dish["name"], f"'{line['name']}' đang bị bỏ qua nhưng có thể chứa {', '.join(sorted(hinted(line['name'])))}")
-            if rule and rule.get("note"):
-                notes.append(rule["note"])
-        return added, list(dict.fromkeys(notes))
+        return added
 
     def describe(self, assumed: dict[str, float]) -> list[str]:
         """'Công thức không ghi lượng Dầu ăn, Nước mắm. Ở đây tính 5 g mỗi phần.'"""
@@ -149,8 +156,8 @@ class DishBuilder:
             grams[change.get("replace", {}).get(code, code)] += g
         for code, g in {**change.get("set_g", {}), **change.get("add", {})}.items():
             grams[code] = g * servings
-        assumed, notes = self.unmeasured(dish, grams)
-        notes = [*filter(None, [change.get("note")]), *self.describe(assumed), *notes]
+        assumed = self.unmeasured(dish, grams)
+        notes = [*filter(None, [change.get("note")]), *self.describe(assumed)]
         grams.update({code: g * servings for code, g in assumed.items()})
         merged = {**(default or {}), **change}
         return {"id": dish["id"], "name": change.get("name", dish["name"]), "servings": servings, "url": dish["url"],
@@ -186,6 +193,9 @@ def nutrient_cell(code: str, nutrient: str, data: dict) -> tuple[float | None, s
     food, own = data["foods"][code], data["values"].get(code)
     ndb = food.get("sr28")
     from_usda = data["sr28"].get(ndb, {}).get(nutrient)
+    label = food.get("label", {})
+    if nutrient in label:
+        return label[nutrient], label["source"], f"nhãn:{nutrient}"
     if own is None:
         return from_usda, "source_usda_sr28", f"{ndb}:{usda_id}"
     value = own["values"].get(tag) if tag else None
@@ -275,7 +285,8 @@ class FactWriter:
         """Ghi một thực phẩm, trả về số liệu trên 100 g."""
         food, fid = data["foods"][code], food_id(code)
         own = data["values"].get(code)
-        origin = EDITION[own["source_edition"]] if own else "source_usda_sr28"
+        label = food.get("label", {}).get("source")
+        origin = label or (EDITION[own["source_edition"]] if own else "source_usda_sr28")
         meta = {"source_ids": [origin, "source_design"], "record": own["code"] if own and "code" in own else food.get("sr28", code)}
         if food.get("note"):
             meta["note"] = food["note"]
@@ -285,7 +296,7 @@ class FactWriter:
             "diet_status": "complete" if food.get("diets_complete", True) else "unknown", "_meta": meta})
         self.edge("belongs_to_group", fid, food["group"], ["source_design"])
         for allergen in food["allergens"]:
-            self.edge("contains_allergen", fid, f"allergen_{allergen}", ["source_fda", "source_design"])
+            self.edge("contains_allergen", fid, f"allergen_{allergen}", [label or "source_fda", "source_design"])
         for diet in food["diets"]:
             self.edge("compatible_with_diet", fid, f"diet_{diet}", ["source_design"])
         values = {}

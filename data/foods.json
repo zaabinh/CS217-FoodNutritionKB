@@ -3,6 +3,7 @@
     "Bảng biên tập nguyên liệu, nhóm soạn và soát tay. Khóa là mã trong data/dishes.json; mã không có ở đó là nguyên liệu nhóm thêm.",
     "name: tên hiện cho người dùng. common_name: tên chung để chọn 'thích' và 'cần tránh' (mặc định bằng name).",
     "allergens: dị nguyên theo danh mục 9 nhóm của CSTT. allergens_complete=false khi sản phẩm đóng gói chưa rõ thành phần: luật R05 sẽ không kết luận là an toàn.",
+    "label: số liệu trên 100 g và nguồn lấy từ nhãn sản phẩm, ưu tiên hơn sr28.",
     "sr28: mã USDA SR28 dùng để lấy tổng chất xơ và bù số liệu thiếu. Không có thực phẩm tương đương thì bỏ trống, chất xơ để là chưa biết."
   ],
   "foods": {
@@ -153,7 +154,7 @@
     "usda_01017": {"name": "Phô mai kem", "common_name": "Phô mai", "group": "group_dairy", "origin": "dairy", "state": "raw", "allergens": ["milk"], "diets": ["ordinary"], "diets_complete": false, "sr28": "01017"},
     "usda_01053": {"name": "Kem béo", "group": "group_dairy", "origin": "dairy", "state": "raw", "allergens": ["milk"], "diets": ["ordinary", "vegetarian"], "sr28": "01053"},
     "usda_06172": {"name": "Nước dùng gà", "common_name": "Thịt gà", "group": "group_condiments", "origin": "meat", "state": "raw", "allergens": [], "diets": ["ordinary"], "sr28": "06172"},
-    "usda_06176": {"name": "Dầu hào", "group": "group_condiments", "origin": "seafood", "state": "raw", "allergens": [], "allergens_complete": false, "diets": ["ordinary"], "sr28": "06176"},
+    "usda_06176": {"name": "Dầu hào", "group": "group_condiments", "origin": "seafood", "state": "raw", "allergens": [], "allergens_complete": false, "diets": ["ordinary"], "sr28": "06176", "note": "Chưa thấy dòng khuyến cáo dị ứng; thành phần có đạm thực vật thủy phân không ghi nguồn, nên để dị nguyên là chưa rõ."},
     "usda_06179": {"name": "Nước mắm", "group": "group_condiments", "origin": "seafood", "state": "raw", "allergens": ["fish"], "diets": ["ordinary"], "sr28": "06179"},
     "usda_09266": {"name": "Thơm (dứa)", "group": "group_fruits", "origin": "plant", "state": "raw", "allergens": [], "diets": ["ordinary", "vegetarian", "vegan"], "sr28": "09266"},
     "usda_10123": {"name": "Thịt ba rọi xông khói", "common_name": "Thịt heo", "group": "group_protein", "origin": "meat", "state": "raw", "allergens": [], "diets": ["ordinary"], "sr28": "10123"},
@@ -184,8 +185,11 @@
     "sr_06175": {"name": "Tương đen", "group": "group_condiments", "origin": "plant", "state": "processed", "allergens": ["soy", "wheat"], "allergens_complete": false, "diets": ["ordinary", "vegetarian", "vegan"], "sr28": "06175"},
     "sr_25070": {"name": "Bánh phồng tôm", "common_name": "Tôm", "group": "group_starch", "origin": "seafood", "state": "processed", "allergens": ["shellfish"], "allergens_complete": false, "diets": ["ordinary"], "sr28": "25070"},
     "mam_ruoc": {"name": "Mắm ruốc", "group": "group_condiments", "origin": "seafood", "state": "processed", "allergens": ["shellfish", "fish"], "diets": ["ordinary"], "sr28": "06179", "note": "Lấy số liệu của nước mắm vì không có số liệu riêng."},
-    "bot_chien_gion": {"name": "Bột chiên giòn trộn sẵn", "common_name": "Bột mì", "group": "group_starch", "origin": "plant", "state": "processed", "allergens": ["wheat"], "allergens_complete": false, "diets": ["ordinary"], "diets_complete": false, "sr28": "20081", "note": "Lấy số liệu của bột mì vì không có số liệu riêng."},
-    "gia_vi_lau_thai": {"name": "Gia vị lẩu Thái trộn sẵn", "group": "group_condiments", "origin": "unknown", "state": "processed", "allergens": [], "allergens_complete": false, "diets": ["ordinary"], "diets_complete": false, "sr28": "02076", "note": "Lấy số liệu của một loại gia vị khô trộn sẵn vì không có số liệu riêng."},
+    "bot_chien_gion": {"name": "Bột chiên giòn", "common_name": "Bột mì", "group": "group_starch", "origin": "plant", "state": "processed", "allergens": ["wheat", "milk"], "diets": ["ordinary", "vegetarian"], "label": {"source": "source_label_bot_chien_gion"}, "sr28": "20081", "note": "Dị nguyên ghi theo nhãn. Dinh dưỡng lấy số liệu của bột mì vì ảnh nhãn không có bảng dinh dưỡng."},
+    "gia_vi_lau_thai": {"name": "Gia vị lẩu Thái", "group": "group_condiments", "origin": "seafood", "state": "processed", "allergens": ["shellfish", "milk", "fish", "soy", "peanut"], "diets": ["ordinary"], "label": {"source": "source_label_lau_thai", "energy": 189, "protein": 5, "lipid": 2.3, "carbohydrate": 37}, "sr28": "02076", "note": "Dị nguyên ghi theo nhãn. Dinh dưỡng lấy giữa khoảng trên nhãn, béo suy từ năng lượng; chất xơ và canxi theo một loại gia vị khô trộn sẵn của USDA."},
+    "hat_nem": {"name": "Hạt nêm", "group": "group_condiments", "origin": "meat", "state": "processed", "allergens": ["wheat", "shellfish", "egg", "fish", "soy", "milk"], "diets": ["ordinary"], "label": {"source": "source_label_aji_ngon", "energy": 275, "protein": 13.3, "lipid": 8.3, "carbohydrate": 25}, "sr28": "06075", "note": "Dị nguyên ghi theo nhãn. Dinh dưỡng lấy giữa khoảng ghi trên nhãn (khẩu phần 3 g); chất xơ và canxi theo bột nêm khô của USDA."},
+    "bot_canh": {"name": "Bột canh", "group": "group_condiments", "origin": "plant", "state": "processed", "allergens": [], "allergens_complete": false, "diets": ["ordinary"], "diets_complete": false, "sr28": "06075", "note": "Lấy số liệu của bột nêm khô vì không có số liệu riêng."},
+    "bot_tam_kho": {"name": "Bột tẩm khô chiên giòn", "common_name": "Bột mì", "group": "group_starch", "origin": "plant", "state": "processed", "allergens": ["wheat"], "diets": ["ordinary", "vegetarian", "vegan"], "label": {"source": "source_label_bot_tam_kho", "energy": 330, "protein": 3, "lipid": 1.1, "carbohydrate": 77}, "sr28": "20081", "note": "Dị nguyên ghi theo nhãn. Năng lượng, bột đường lấy giữa khoảng trên nhãn, đạm lấy mức tối thiểu, béo suy từ năng lượng; chất xơ và canxi theo bột mì của USDA."},
     "sa_te": {"name": "Sa tế", "group": "group_condiments", "origin": "plant", "state": "processed", "allergens": [], "allergens_complete": false, "diets": ["ordinary"], "diets_complete": false, "sr28": "04044", "note": "Lấy số liệu của dầu đậu nành vì không có số liệu riêng."}
   }
 }

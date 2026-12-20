@@ -42,10 +42,11 @@ python tools/import_dataset.py build     # kiểm tra rồi ghi kb/facts_dataset
 
 ## Giả định của nhóm
 
-- Trang công thức không ghi lượng dầu ăn, nước mắm, nước tương, mayonnaise... thì tính **5 g mỗi phần**; bột áo chiên 15 g. Các lượng này có nguồn `source_design` trong CSTT và hiện trong ghi chú của món.
+- Trang công thức không ghi lượng dầu ăn, nước mắm, nước tương, mayonnaise... thì tính **5 g mỗi phần**; bột chiên giòn (pha ướt) và bột chiên xù 15 g; bột tẩm khô 7 g, theo hướng dẫn trên nhãn là 14 g cho 200 g nguyên liệu. Các lượng này có nguồn `source_design` trong CSTT và hiện trong ghi chú của món.
 - Đường, muối, tiêu, rau thơm không ghi lượng thì bỏ qua.
-- Hạt nêm không được tính là nguyên liệu vì chưa tra được thành phần dị ứng trên nhãn. Món có hạt nêm kèm lời nhắc nêm bằng muối nếu bị dị ứng.
-- Bột chiên giòn, gia vị lẩu Thái, dầu hào, sa tế trộn sẵn để dị nguyên là *chưa rõ*, nên luật R05 không gợi ý các món đó cho người có dị ứng.
+- Hạt nêm tính **3 g mỗi phần** (một khẩu phần trên nhãn). Nhãn Aji-ngon khuyến cáo người nhạy cảm với gluten, giáp xác, trứng, thủy sản, đậu nành, sữa, sulfit, nên món có hạt nêm bị loại với người dị ứng lúa mì, hải sản giáp xác, trứng, cá, đậu nành hoặc sữa. Các loại hạt nêm khác trong công thức được coi như Aji-ngon.
+- Bột tẩm khô, bột chiên giòn và gia vị lẩu Thái Aji-Quick cũng ghi dị nguyên theo nhãn. Dòng "không dành cho người nhạy cảm với..." được hiểu là **có chứa**. Gluten xếp vào lúa mì.
+- Dầu hào, sa tế, bột canh, tương đen, bánh phồng tôm, giò lụa chưa có nhãn rõ ràng nên để dị nguyên là *chưa rõ*; luật R05 không gợi ý các món đó cho người có dị ứng.
 - Khối lượng là lúc còn sống. Chưa tính hao hụt khi nấu.
 
 ## Lệnh `usda`

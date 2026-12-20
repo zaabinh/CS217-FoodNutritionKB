@@ -30,7 +30,7 @@ BY_NAME = [
     (("bắp chuối",), Look("leaf", "#C9799A", "#E9B3C8", "#97496B")),
     (("đậu bắp", "khổ qua", "mướp", "bí ngòi"), Look("coin", "#7DBB57", "#D6EDB8", "#4C8A34")),
     (("đậu cô ve", "đậu đũa", "măng tây"), Look("leaf", "#6DB04F", "#A9DB86", "#437E2E")),
-    (("bột mì", "bột chiên", "bột bắp", "bột năng"), Look("crumb", "#E7B765", "#F6D79B", "#C08F3C")),
+    (("bột mì", "bột chiên", "bột tẩm", "bột bắp", "bột năng"), Look("crumb", "#E7B765", "#F6D79B", "#C08F3C")),
     (("đậu phộng", "lạc rang", "hạt điều", "hạnh nhân", "óc chó"), Look("bean", "#C98A4B", "#E2AE73", "#9A6230")),
     (("đậu hũ", "đậu phụ"), Look("cube", "#FBF1D6", "#FFFBEF", "#E3CF9F")),
     (("đậu lăng",), Look("bean", "#B5652F", "#D08A52", "#8A4720")),

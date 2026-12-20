@@ -43,10 +43,10 @@ Mỗi Concept có 3–6 thuộc tính nghiệp vụ; tất cả bắt buộc có
 
 | Vị trí trong facts.entities | Soạn tay | Cả bộ món nhập thêm |
 | --- | --- | --- |
-| `food` | 30 | 166 |
+| `food` | 30 | 169 |
 | `food_group` | 7 | 7 |
 | `nutrient` | 6 | 6 |
-| `nutrient_content` | 180 | 996 |
+| `nutrient_content` | 180 | 1014 |
 | `allergen` | 9 | 9 |
 | `dish` | 13 | 92 |
 | `meal` | 15 | 15 |
