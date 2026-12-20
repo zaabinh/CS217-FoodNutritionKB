@@ -199,8 +199,9 @@ def estimate(recipe, aliases, local, local_names, sr_names, sr, conversions, vdd
         convs = {a.get("unit"): unit_conversion(conversions, code, a.get("unit"), name) for a in c["amounts"]} if code else {}
         approved = {unit: conv["g_per_unit"] for unit, conv in convs.items() if conv}
         g, method = amount_grams(c["amounts"], approved, food.get("portions", {}))
-        if g is not None and method == "mass" and a and not a.get("edible_as_listed"):
+        if g is not None and method == "mass" and a and not a.get("edible_as_listed") and recipe.get("source") != "vdd_dish":
             # Gram ghi khi mua nhân tỷ lệ ăn được của nguồn dinh dưỡng chính (người duyệt 19/12/2026); thiếu tỷ lệ thì giữ giả định.
+            # Món Viện DD ghi sẵn gram phần ăn được (năng lượng tính lại khớp ảnh), không nhân lần nữa.
             ratio = local.get(code, {}).get("edible_portion_ratio") if code else food.get("edible_portion_ratio")
             if ratio is not None:
                 g, method = g * ratio, "mass_edible_ratio"

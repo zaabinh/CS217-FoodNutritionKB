@@ -3,9 +3,11 @@
 Ví dụ:
     python scripts/prepare_data.py            # đọc SOT02 + mọi trang đã cache
     python scripts/prepare_data.py --sot02-only
+    python scripts/prepare_data.py --reuse-sot01   # chỉ đọc lại curation/vdd_dishes.csv (món Viện DD), nhanh
 
 Đầu vào: data/nutrition_raw.csv (BTP Việt Nam 2007, đã validate),
-         data/raw/monngonmoingay/{index.jsonl, html/} (do crawl_sot01.py tạo).
+         data/raw/monngonmoingay/{index.jsonl, html/} (do crawl_sot01.py tạo),
+         curation/vdd_dishes.csv (món Viện Dinh dưỡng chép từ ảnh, nguồn công thức thứ hai).
 Đầu ra:  build/sot02_index.json  (526 mã, metadata nguồn, kiểm tra Atwater)
          build/recipes.jsonl     (một dòng/URL: dữ kiện, không lưu quy trình làm tri thức KB)
          build/source_stats.json (thống kê nguồn)
@@ -15,6 +17,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -50,28 +53,34 @@ def vdd_recipes(path=VDD_DISHES):
     """Món của Viện Dinh dưỡng (thành phần + gram/khẩu phần chép từ ảnh minh họa) thành công thức 1 suất.
 
     Đọc mọi dòng chưa bị reject (dòng chờ duyệt vẫn được tính để so năng lượng với ảnh); chỉ dòng accept vào KB
-    (estimate_to_kb). Cột ingredients: "Xoài: 100 | Sữa đặc: 10" (gram phần sống/mua như ảnh ghi).
+    (estimate_to_kb). Cột ingredients: "Xoài: 100 | Sữa đặc: 10" (số trần = gram như ảnh ghi; "Nước: 200ml", "Trứng: 1 quả", "Gia vị" giữ nguyên).
     """
     if not path.exists():
         return []
     out = []
     for row in csv.DictReader(path.open(encoding="utf-8-sig")):
-        if row["decision"].strip() == "reject":
+        decision = (row.get("decision") or row.get("decision (accept/reject)") or "").strip()   # file duyệt hoặc bản chép
+        if decision == "reject":
             continue
         lines = []
         for pos, part in enumerate(x for x in row["ingredients"].split("|") if x.strip()):
-            name, grams = part.rsplit(":", 1)
-            lines.append({"pos": pos, "kind": "line", "tab": "gram", **parse_line(f"{name.strip()} {grams.strip()}g")})
+            name, _, amount = part.rpartition(":") if ":" in part else (part, "", "")
+            amount = amount.strip()
+            # số trần = gram như ảnh ghi; "200ml", "1 quả" giữ đơn vị; dòng không lượng ("Gia vị") giữ tên
+            text = f"{name.strip()} {amount}g" if re.fullmatch(r"\d+(\.\d+)?", amount) else f"{name.strip()} {amount}"
+            lines.append({"pos": pos, "kind": "line", "tab": "gram", **parse_line(text.strip())})
         out.append({"url": VDD_DISH_URL + row["code"], "canonical": VDD_DISH_URL + row["code"], "name": row["name_vi"],
                     "servings": 1, "ingredients": lines, "problems": [], "source": "vdd_dish",
                     "primary_role": row["primary_role"], "image_kcal": float(row["image_kcal"] or 0) or None,
-                    "vdd_decision": row["decision"].strip()})
+                    "vdd_decision": decision})
     return out
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--sot02-only", action="store_true")
+    ap.add_argument("--reuse-sot01", action="store_true",
+                    help="giữ công thức SOT01 đã parse trong build/recipes.jsonl, chỉ đọc lại curation/vdd_dishes.csv")
     args = ap.parse_args(argv)
     BUILD.mkdir(exist_ok=True)
     path = sot02.find_csv()
@@ -89,7 +98,12 @@ def main(argv=None):
           f"Atwater cảnh báo: {len(index['meta']['atwater_outliers'])}")
     if args.sot02_only:
         return 0
-    recipes = build_recipes() + vdd_recipes()
+    old = BUILD / "recipes.jsonl"
+    if args.reuse_sot01 and old.exists():   # parse lại 2490 trang mất hàng chục phút; món Viện DD đổi thường xuyên hơn
+        sot01 = [r for r in map(json.loads, old.read_text(encoding="utf-8").splitlines()) if r.get("source") != "vdd_dish"]
+    else:
+        sot01 = build_recipes()
+    recipes = sot01 + vdd_recipes()
     with (BUILD / "recipes.jsonl").open("w", encoding="utf-8") as f:
         for r in recipes:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

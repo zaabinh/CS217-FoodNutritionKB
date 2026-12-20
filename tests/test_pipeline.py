@@ -136,7 +136,7 @@ class VddRecipeTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "vdd_dishes.csv"
             path.write_text("decision,code,name_vi,primary_role,serving,image_kcal,ingredients,evidence,confidence\n"
-                            ",VPF-1,Sinh tố xoài,beverage,1 cốc,105,Xoài: 100 | Sữa đặc: 10,,0.9\n"
+                            ",VPF-1,Sinh tố xoài,beverage,1 cốc,105,Xoài: 100 | Sữa đặc: 10 | Nước: 200ml | Trứng: 1 quả | Gia vị,,0.9\n"
                             "reject,VPF-2,Bia,beverage,1 lon,150,Bia: 330,,0.9\n", encoding="utf-8")
             recipes = vdd_recipes(path)
         self.assertEqual(len(recipes), 1)
@@ -144,7 +144,10 @@ class VddRecipeTests(unittest.TestCase):
         self.assertEqual((r["servings"], r["primary_role"], r["image_kcal"], r["vdd_decision"]), (1, "beverage", 105.0, ""))
         self.assertEqual([(i["name"], i["amounts"]) for i in r["ingredients"]],
                          [("Xoài", [{"value": 100.0, "value_max": None, "unit": "g"}]),
-                          ("Sữa đặc", [{"value": 10.0, "value_max": None, "unit": "g"}])])
+                          ("Sữa đặc", [{"value": 10.0, "value_max": None, "unit": "g"}]),
+                          ("Nước", [{"value": 200.0, "value_max": None, "unit": "ml"}]),
+                          ("Trứng", [{"value": 1.0, "value_max": None, "unit": "quả"}]),
+                          ("Gia vị", [])])
 
 
 if __name__ == "__main__":

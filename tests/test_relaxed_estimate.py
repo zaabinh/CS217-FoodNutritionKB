@@ -51,6 +51,9 @@ class EstimateTests(unittest.TestCase):
         self.assertEqual((line["grams"], line["method"]), (179.0, "mass_edible_ratio"))
         alias["cà rốt"]["edible_as_listed"] = True
         self.assertEqual(estimate(recipe, alias, local, {}, {}, {}, {})["ingredients"][0]["grams"], 200)
+        alias["cà rốt"]["edible_as_listed"] = False
+        recipe["source"] = "vdd_dish"   # ảnh Viện DD ghi gram phần ăn được
+        self.assertEqual(estimate(recipe, alias, local, {}, {}, {}, {})["ingredients"][0]["grams"], 200)
 
     def test_vdd_food_second_then_usda_fills_gaps(self):
         import json, tempfile
